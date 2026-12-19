@@ -111,11 +111,11 @@ export function createRider(): RiderRig {
   const metal = lambert(0x8aa0b5);
   const root = new THREE.Group();
   const blob = new THREE.Mesh(
-    new THREE.CircleGeometry(0.42, 14),
-    new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.4, depthWrite: false }),
+    new THREE.CircleGeometry(0.46, 20),
+    new THREE.MeshBasicMaterial({ color: 0x05050a, transparent: true, opacity: 0.72, depthWrite: false }),
   );
   blob.rotation.x = -Math.PI / 2;
-  blob.position.y = 0.02;
+  blob.position.y = 0.025;
   blob.name = "shadow";
   root.add(blob);
   const hips = bone(root, 0, 0.9, 0);
@@ -284,7 +284,10 @@ export function poseRider(rig: RiderRig, sim: Sim, lean: number, dt: number): Mo
   const spin = sim.speed * dt * (sim.mode === "grind" ? 0.15 : 1.3);
   applyToRig(rig, frame, spin);
   const shadow = rig.root.getObjectByName("shadow");
-  if (shadow) shadow.visible = frame.shadowVisible;
+  if (shadow) {
+    shadow.visible = true;
+    shadow.position.y = Math.max(-sim.y, -4) + 0.025;
+  }
   rig.frame = frame;
   if (frame.events.length > 0 && rig.onMotionEvents) rig.onMotionEvents(frame.events, frame);
   return frame;

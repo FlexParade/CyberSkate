@@ -111,8 +111,7 @@ export class GameplaySession {
     speed: number,
   ): LandingResult {
     const r = composeLanding(pendingName, pendingBase, spinDegrees, popped, speed);
-    if (r.bail) this.bail("sloppy_landing");
-    else if (r.name) this.addTrick(r.name, r.base, 1);
+    if (r.name) this.addTrick(r.name, r.base, 1);
     return r;
   }
   bail(_reason: string) {
@@ -195,21 +194,20 @@ export class GameplaySession {
     this.lastRider = { pos: { ...rider.pos }, speed: rider.speed, mode: rider.mode };
     this.handleTransitions(rider, input);
     this.modeTime += dt;
-    if (
-      rider.mode === "manual" &&
-      this.manualBalance.active &&
-      this.manualBalance.update(dt, input.steer, this.log)
-    ) {
-      this.bail("manual_balance");
-      this.bailRequested = true;
+    // BRC / JSRF arcade rule: keep balance sway active visually, but never bail on manual or grind.
+    if (rider.mode === "manual" && this.manualBalance.active) {
+      this.manualBalance.update(dt, input.steer, this.log);
+      if (Math.abs(this.manualBalance.value) > 0.85) {
+        this.manualBalance.value = Math.sign(this.manualBalance.value) * 0.85;
+        this.manualBalance.velocity *= -0.35;
+      }
     }
-    if (
-      rider.mode === "grind" &&
-      this.grindBalance.active &&
-      this.grindBalance.update(dt, input.steer, this.log)
-    ) {
-      this.bail("grind_balance");
-      this.bailRequested = true;
+    if (rider.mode === "grind" && this.grindBalance.active) {
+      this.grindBalance.update(dt, input.steer, this.log);
+      if (Math.abs(this.grindBalance.value) > 0.85) {
+        this.grindBalance.value = Math.sign(this.grindBalance.value) * 0.85;
+        this.grindBalance.velocity *= -0.35;
+      }
     }
     this.combo.tick(dt, rider.mode === "ground");
     const canSpray = rider.mode === "ground" || rider.mode === "manual";

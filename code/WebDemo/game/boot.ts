@@ -31,6 +31,7 @@ import {
   step,
   type ControlState,
   type Sim,
+  shadowSurfaceY,
 } from "./sim";
 export type Phase = "start" | "play" | "pause";
 export type HudNodes = {
@@ -193,6 +194,15 @@ export function mountGame(opts: Mount) {
   scene.add(wallInst);
   const rider = createRider();
   scene.add(rider.root);
+  // Grounded hard-edged BRC / JSRF drop shadow projected directly onto the ground/rail/ramp below the rider
+  const dropShadow = new THREE.Mesh(
+    new THREE.CircleGeometry(0.5, 22),
+    new THREE.MeshBasicMaterial({ color: 0x05050a, transparent: true, opacity: 0.72, depthWrite: false }),
+  );
+  dropShadow.name = "rider_ground_shadow";
+  dropShadow.rotation.x = -Math.PI / 2;
+  dropShadow.position.set(0, 0.025, 4);
+  scene.add(dropShadow);
   // Studio hook: swap in models/characters/chrom.glb when Pod 3/4 deliver it (procedural fallback otherwise).
   // QA P1-6: 12-rider roster (incl. Zeno #12); KeyC cycles riders, KeyR cycles the rider's own gear.
   let riderEntry: RosterEntry = findRider(controls.character ?? "chrom") ?? findRider("chrom")!;
@@ -565,12 +575,10 @@ export function mountGame(opts: Mount) {
     } else {
       const lead = Math.min(sim.speed / PHYSICS.maxSpeed, 1) * PHYSICS.lookAheadDistance;
       const dist = PHYSICS.followDistance + sim.speed * PHYSICS.speedZoom;
-      const rx = Math.cos(sim.yaw);
-      const rz = -Math.sin(sim.yaw);
       desired.set(
-        sim.x - f.x * dist + rx * 0.42,
+        sim.x - f.x * dist,
         sim.y + PHYSICS.followHeight,
-        sim.z - f.z * dist + rz * 0.42,
+        sim.z - f.z * dist,
       );
       // Right stick camera orbit (ReJet Alpha 9 style): yaw/pitch offsets around the rider, gentle auto-recenter, R3 resets.
       if (pad.active) {
@@ -608,11 +616,11 @@ export function mountGame(opts: Mount) {
         shake *= Math.max(0, 1 - 4 * dt);
       }
       camera.position.copy(camPos);
-      look.set(sim.x + f.x * lead, sim.y + 0.96, sim.z + f.z * lead);
+      look.set(sim.x + f.x * lead, sim.y + 1.02, sim.z + f.z * lead);
       if (orbitPitch !== 0) look.y -= orbitPitch * 1.2;
       camera.lookAt(look);
-      const targetFov = 50 + Math.min(sim.speed / PHYSICS.maxSpeed, 1.35) * 7.5 + (sim.boosting ? 4.5 : 0);
-      const nextFov = camera.fov + (targetFov - camera.fov) * (1 - Math.exp(-5.5 * dt));
+      const targetFov = 52 + Math.min(sim.speed / PHYSICS.maxSpeed, 1.35) * 6.0 + (sim.boosting ? 4.0 : 0);
+      const nextFov = camera.fov + (targetFov - camera.fov) * (1 - Math.exp(-8.0 * dt));
       if (Math.abs(camera.fov - nextFov) > 0.08) {
         camera.fov = nextFov;
         camera.updateProjectionMatrix();
@@ -625,6 +633,14 @@ export function mountGame(opts: Mount) {
     rider.root.rotation.set(0, sim.yaw + Math.PI, 0);
     sim.gearTune = GEAR[gearClass].tune;
     const motion = poseRider(rider, sim, lean, dt);
+    const localShadow = rider.root.getObjectByName("shadow");
+    if (localShadow) localShadow.visible = false;
+    const surfY = shadowSurfaceY(sim);
+    const heightAbove = Math.max(0, sim.y - surfY);
+    const shadowScale = Math.max(0.55, 1 - heightAbove * 0.14);
+    dropShadow.position.set(sim.x, surfY + 0.028, sim.z);
+    dropShadow.scale.set(shadowScale * 1.05, shadowScale * 1.2, 1);
+    dropShadow.visible = true;
     rider.board.visible = rider.board.visible && loadout.boardVisible;
     if (loadout.vehicle) {
       const bike = motion.bike;

@@ -190,17 +190,13 @@ export function selectWallTrick(): TrickDef {
 
 export type SpinResult = { spinId: string; sloppy: boolean };
 export function resolveSpin(spinDegrees: number): SpinResult {
+  // BRC / JSRF arcade rule: bails are disabled — every spin lands cleanly regardless of angle.
   const deg = Math.abs(spinDegrees);
-  const wrapped = ((deg % 360) + 360) % 360;
-  const toStraight = Math.min(wrapped, 360 - wrapped);
-  const toFakie = Math.abs(wrapped - 180);
-  const sloppy = deg > 80 && toStraight > 40 && toFakie > 40;
-  const r: SpinResult = { spinId: "", sloppy };
-  if (sloppy) return r;
-  if (deg >= 660 && toStraight <= 40) r.spinId = "spin_720";
-  else if (deg >= 300 && toStraight <= 40) r.spinId = "spin_360";
-  else if (deg >= 480 && toFakie <= 40) r.spinId = "spin_540";
-  else if (deg >= 120 && toFakie <= 40) r.spinId = "spin_180";
+  const r: SpinResult = { spinId: "", sloppy: false };
+  if (deg >= 630) r.spinId = "spin_720";
+  else if (deg >= 450) r.spinId = "spin_540";
+  else if (deg >= 270) r.spinId = "spin_360";
+  else if (deg >= 120) r.spinId = "spin_180";
   return r;
 }
 
@@ -212,8 +208,8 @@ export function composeLanding(
   popped: boolean,
   speed: number,
 ): LandingResult {
+  // All tricks and spins are always landable cleanly — never bail.
   const spin = resolveSpin(spinDegrees);
-  if (spin.sloppy) return { bail: true, name: "", base: 0 };
   let name = pendingName;
   let base = pendingBase;
   if (spin.spinId) {

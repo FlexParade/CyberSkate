@@ -85,7 +85,7 @@ export const JOINT_LIMITS: Record<ChannelName, [number, number]> = {
   "shinL": [0, 150 * D], "shinR": [0, 150 * D],
   "board.x": [-1.2, 1.2], "board.y": [-Math.PI, Math.PI], "board.z": [-1.6, 1.6],
   "boardY": [-0.1, 0.8],
-  "rootRot.x": [-1.3, 1.3], "rootRot.y": [-Math.PI, Math.PI], "rootRot.z": [-1.0, 1.0],
+  "rootRot.x": [-1.3, 1.3], "rootRot.y": [-Math.PI, Math.PI], "rootRot.z": [-1.58, 1.58],
   "boardOff.x": [-1.0, 1.0], "boardOff.y": [-1.0, 1.0], "boardOff.z": [-1.0, 1.0],
 };
 
@@ -295,9 +295,9 @@ const GRIND_BASE = P(0.6, [0.18, 0, 0], [0.05, 0, 0], [0.12, 0.2, 0],
   [-0.35, 0.15, -0.85], [-0.3, -0.1, 0.85], [-0.4, 0, 0], [-0.35, 0, 0],
   [-0.85, 0, -0.05], [-0.4, 0, 0.08], 1.15, 0.7, Z, 0.05);
 
-const IDLE_STAND = P(0.76, [-0.06, 0, 0], [0.08, 0, 0], [0.16, 0, 0],
-  [-0.25, 0.1, -0.18], [-0.22, -0.08, 0.16], [-0.55, 0, 0], [-0.5, 0, 0],
-  [-0.35, 0, -0.06], [-0.28, 0, 0.06], 0.55, 0.45, Z, 0.09);
+const IDLE_STAND = P(0.73, [-0.08, 0, 0], [0.12, 0, 0], [0.14, 0, 0],
+  [-0.28, 0.12, -0.26], [-0.26, -0.1, 0.24], [-0.58, 0, 0], [-0.54, 0, 0],
+  [-0.42, 0, -0.14], [-0.36, 0, 0.14], 0.66, 0.60, Z, 0.09);
 
 // Board hidden for bike gear (boardAttach "bike"); seat height 0.82 m (skeleton-spec gearRigs.motorcycle.contacts.seatHeight).
 const BIKE_SEATED = P(0.82, [0.35, 0, 0], [0.45, 0, 0], [-0.35, 0, 0],
@@ -411,13 +411,18 @@ function wallLoop(side: 1 | -1): ClipDef {
 export const CLIP_DEFS: ClipDef[] = [
   // ── Locomotion ──
   clip({
-    id: "idle", state: "idle", cppState: "Idle", duration: 3.0, loop: true,
+    id: "idle", state: "idle", cppState: "Idle", duration: 2.4, loop: true,
     covers: ["rider.ts:idle", "AnimationState::Idle", "PlayerState::Idle", "CharacterAnimations:Idle"],
-    contacts: [{ foot: "L", start: 0, end: 3, target: "board", ik: true }, { foot: "R", start: 0, end: 3, target: "board", ik: true }],
+    contacts: [{ foot: "L", start: 0, end: 2.4, target: "board", ik: true }, { foot: "R", start: 0, end: 2.4, target: "board", ik: true }],
     author: (u) => {
       const b = Math.sin(TAU * u);
       return withPose(IDLE_STAND, {
-        hipY: 0.76 + b * 0.018, hip: [-0.06, 0, b * 0.03], chest: [0.08, b * 0.05, 0], head: [0.16, b * 0.08, 0],
+        hipY: 0.73 + b * 0.022,
+        hip: [-0.08 + b * 0.02, 0, b * 0.03],
+        chest: [0.12 - b * 0.035, b * 0.05, 0],
+        head: [0.14 + b * 0.02, b * 0.08, 0],
+        armL: [-0.28 + b * 0.04, 0.12, -0.26 - b * 0.03],
+        armR: [-0.26 + b * 0.04, -0.1, 0.24 + b * 0.03],
       });
     },
   }),

@@ -100,7 +100,7 @@ test("boost raises the cap and drains the meter", () => {
   assert.ok(sim.boost < 1);
 });
 
-test("JSRF/ReJet smooth acceleration curve: progressive ramp from 0 to cruise (no instant snap)", () => {
+test("BRC/JSRF smooth arcade acceleration curve: fluid ramp to cruise (~1.2–1.5s, no instant snap)", () => {
   const sim = laneSim();
   sim.gear = "blades";
   let t50 = -1;
@@ -111,25 +111,37 @@ test("JSRF/ReJet smooth acceleration curve: progressive ramp from 0 to cruise (n
     if (t50 < 0 && sim.speed >= PHYSICS.maxSpeed * 0.5) t50 = t;
     if (t90 < 0 && sim.speed >= PHYSICS.maxSpeed * 0.9) t90 = t;
   }
-  assert.ok(t50 >= 0.7 && t50 <= 1.5, `expected smooth 0->50% ramp (~1.0s), got ${t50.toFixed(2)}s`);
-  assert.ok(t90 >= 1.6 && t90 <= 3.2, `expected smooth 0->90% ramp (~2.1s), got ${t90.toFixed(2)}s`);
+  assert.ok(t50 >= 0.4 && t50 <= 0.85, `expected fluid 0->50% ramp (~0.55s), got ${t50.toFixed(2)}s`);
+  assert.ok(t90 >= 1.0 && t90 <= 1.7, `expected fluid 0->90% ramp (~1.25s), got ${t90.toFixed(2)}s`);
 });
 
-test("JSRF/ReJet smooth speed-dependent carving (no >500 deg/s twitch snap)", () => {
+test("BRC/JSRF responsive arcade turning + jump arc (~2.0m height, ~1.0s hang time)", () => {
   const sim = laneSim();
   sim.gear = "blades";
-  ride(sim, 150, { throttle: 1 });
-  const prevYaw = sim.yaw;
-  step(sim, 1, 1, false, false, false, false, 0, 1 / 60);
-  const firstFrameRate = Math.abs(sim.yaw - prevYaw) * 60;
-  assert.ok(firstFrameRate < 2.0, `first-frame yaw rate should ramp smoothly, got ${firstFrameRate.toFixed(2)} rad/s`);
+  ride(sim, 120, { throttle: 1 });
   let maxRate = 0;
   for (let i = 0; i < 30; i++) {
     const y0 = sim.yaw;
     step(sim, 1, 1, false, false, false, false, 0, 1 / 60);
     maxRate = Math.max(maxRate, Math.abs(sim.yaw - y0) * 60);
   }
-  assert.ok(maxRate <= 3.0, `cruise carve yaw rate should stay smooth (<=3.0 rad/s), got ${maxRate.toFixed(2)}`);
+  assert.ok(maxRate >= 4.0 && maxRate <= 7.5, `cruise turn rate should be crisp arcade carving (4.0-7.5 rad/s), got ${maxRate.toFixed(2)}`);
+
+  // Jump arc check (~1.8–2.3m height, ~0.9–1.1s hang time)
+  const jSim = laneSim();
+  ride(jSim, 90, { throttle: 1 });
+  ride(jSim, 1, { throttle: 1, jump: true });
+  let peakY = 0;
+  let airFrames = 0;
+  for (let i = 0; i < 120; i++) {
+    step(jSim, 1, 0, false, false, false, false, 0, 1 / 60);
+    if (jSim.y > peakY) peakY = jSim.y;
+    if (jSim.mode === "air") airFrames++;
+    else break;
+  }
+  const hangSec = airFrames / 60;
+  assert.ok(peakY >= 1.8 && peakY <= 2.35, `jump peak height should be ~2.0m, got ${peakY.toFixed(2)}m`);
+  assert.ok(hangSec >= 0.88 && hangSec <= 1.12, `jump hang time should be ~1.0s, got ${hangSec.toFixed(2)}s`);
 });
 
 test("JSRF/ReJet 3-step ground, air, boost & rail trick chains", () => {
@@ -182,7 +194,7 @@ test("ollie: jump edge launches, gravity lands, OLLIE scores into combo", () => 
   assert.ok(land.some((e) => e.type === "TRICK" && e.id === "OLLIE"));
 });
 
-test("flip trick + full 360 spin lands as 'KICKFLIP 360'; sloppy spin bails", () => {
+test("flip trick + full 360 spin lands as 'KICKFLIP 360'; off-angle spins & late tricks ALWAYS land cleanly (no bails)", () => {
   const sim = laneSim();
   ride(sim, 20, { throttle: 1 });
   ride(sim, 1, { throttle: 1, jump: true });
@@ -195,13 +207,17 @@ test("flip trick + full 360 spin lands as 'KICKFLIP 360'; sloppy spin bails", ()
     ev.some((e) => e.type === "TRICK" && e.id === "KICKFLIP 360"),
     JSON.stringify(ev.map((e) => e.id)),
   );
+  // Off-angle 250 deg spin + late trick triggered right before touchdown -> NEVER bails
   const s2 = laneSim();
   ride(s2, 20, { throttle: 1 });
   ride(s2, 1, { throttle: 1, jump: true });
+  ride(s2, 48, { throttle: 1 });
+  ride(s2, 1, { trick: true });
   s2.spin = (Math.PI * 250) / 180;
-  const ev2 = ride(s2, 90);
-  assert.ok(types(ev2).includes("BAIL"));
-  assert.equal(s2.trickName, "BAIL");
+  const ev2 = ride(s2, 45);
+  assert.ok(!types(ev2).includes("BAIL"), "bails must be completely disabled");
+  assert.notEqual(s2.trickName, "BAIL");
+  assert.ok(ev2.some((e) => e.type === "TRICK" && e.id.startsWith("KICKFLIP")), "late trick must still score cleanly");
 });
 
 test("grind snaps to an aligned rail, scores, and grind balance eventually drops the rider", () => {
@@ -270,14 +286,14 @@ test("wall ride attaches next to a wall and exits into the air", () => {
   assert.ok(types(out).includes("WALLRIDE_END"));
 });
 
-test("manual balance: holding grind at speed starts a manual that is lost without correction", () => {
+test("manual balance: holding grind at speed starts a manual and never bails", () => {
   const sim = laneSim();
   sim.z = 40;
   ride(sim, 55, { throttle: 1 });
   const ev = ride(sim, 170, { throttle: 0.4, grind: true });
   assert.ok(types(ev).includes("MANUAL_START"));
-  assert.ok(types(ev).includes("BAIL"), "uncorrected manual should bail");
-  assert.equal(sim.manualLock, true);
+  assert.ok(!types(ev).includes("BAIL"), "manuals should never bail");
+  assert.equal(sim.manualLock, false);
 });
 
 // ---------------------------------------------------------------- tricks & combos
@@ -295,7 +311,7 @@ test("trick table + selection rules", () => {
   assert.equal(resolveSpin(370).spinId, "spin_360");
   assert.equal(resolveSpin(540).spinId, "spin_540");
   assert.equal(resolveSpin(720).spinId, "spin_720");
-  assert.equal(resolveSpin(250).sloppy, true);
+  assert.equal(resolveSpin(250).sloppy, false);
   assert.deepEqual(composeLanding("", 0, 0, true, 8), { bail: false, name: "OLLIE", base: 100 });
 });
 

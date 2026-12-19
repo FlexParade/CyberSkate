@@ -125,7 +125,7 @@ export type MotionFrame = {
   blendWeights: { lower: number[]; upper: number[] };
   events: string[];
   boardVisible: boolean;
-  shadowVisible: boolean;
+  shadowVisible: true
   expression: "Neutral" | "Happy" | "Angry" | "Shocked" | "Laughing";
   impact: number;
   compression: number;
@@ -213,7 +213,7 @@ export class MotionFluidityController {
   private contactPrimed = false;
   readonly springs = {
     lean: new Spring(8, 1), bank: new Spring(9, 0.9), comp: new Spring(16, 0.5), prep: new Spring(14, 1),
-    preload: new Spring(18, 1), bal: new Spring(6, 0.8), balW: new Spring(10, 1), wall: new Spring(9, 1),
+    preload: new Spring(18, 1), bal: new Spring(6, 0.8), balW: new Spring(10, 1), wall: new Spring(16, 0.95),
     look: new Spring(10, 1), boardLag: new Spring(7, 0.55), drift: new Spring(8, 1), accel: new Spring(12, 1),
     bikeLean: new Spring(6, 0.95), bar: new Spring(9, 0.6), suspF: new Spring(18, 0.55), suspR: new Spring(18, 0.55),
   };
@@ -531,10 +531,10 @@ export class MotionFluidityController {
       o[I["armL.z"]] -= 0.2 * Math.abs(bs) * balW; o[I["armR.z"]] += 0.2 * Math.abs(bs) * balW;
     }
 
-    // 7. wall-ride gravity-angle roll (banked lean)
-    const wallTarget = st === "wall" ? Math.sign(inp.wallSide || 1) * clamp(0.18 + 0.015 * speed, 0.18, 0.5) : 0;
+    // 7. wall-ride gravity-angle roll (~85° parallel to the ground like BRC/JSRF)
+    const wallTarget = st === "wall" ? Math.sign(inp.wallSide || 1) * 1.48 : 0;
     const wr = S.wall.step(wallTarget, dt);
-    o[I["rootRot.z"]] += 0.6 * wr; o[I["chest.z"]] -= 0.3 * wr; o[I["board.z"]] += 0.4 * wr;
+    o[I["rootRot.z"]] += wr; o[I["chest.z"]] -= 0.18 * wr; o[I["board.z"]] += 0.25 * wr;
 
     // 8. velocity-driven head / torso look-ahead (into turns, toward rails, leading air spins)
     const speedScale = clamp(speed / 4, 0, 1);
