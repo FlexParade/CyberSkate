@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T10:35:46.329Z",
+  "generated": "2026-12-19T21:57:27.700Z",
   "failures": 0,
   "checks": [
     {
@@ -10,7 +10,7 @@
     {
       "name": "0 pose pops across every transition",
       "ok": true,
-      "detail": "worst 36.8 rad/s, 9.30 m/s; continuous landing-impact compression peaks over 9 m/s (not pops): 3"
+      "detail": "worst 42.6 rad/s, 9.30 m/s; continuous landing-impact compression peaks over 9 m/s (not pops): 4"
     },
     {
       "name": "0 dead frames across every transition",
@@ -25,12 +25,12 @@
     {
       "name": "blend snaps: grind/jump entries 0.06 s, land entries 0.08 s",
       "ok": true,
-      "detail": "10 grind/jump @0.06, 6 land @0.08"
+      "detail": "10 grind/jump @0.06, 5 land @0.08"
     },
     {
       "name": "cruise/turn/manual blends 0.12-0.18 s; curves cubic/spring only (no linear)",
       "ok": true,
-      "detail": "6 loco blends; curves smootherstep/sCurve/criticalSpring/cubicHermite/easeOutExpo"
+      "detail": "6 loco blends; curves smootherstep/criticalSpring/sCurve/cubicHermite/easeOutExpo"
     },
     {
       "name": "spec table via rider.motionBlendSpec (0.06 grind/jump, 0.08 land, 0.12-0.18 cruise/turn/manual)",
@@ -50,32 +50,32 @@
     {
       "name": "spring-damped knee compression on landing (dual-knee: both shins flex, hips drop, settles)",
       "ok": true,
-      "detail": "peak comp 0.242, knee flex L 0.560 / R 1.896"
+      "detail": "peak comp 0.174, knee flex L 0.522 / R 1.873"
     },
     {
       "name": "active rail balance sway while grinding",
       "ok": true,
-      "detail": "sustained grind: hip.z range 0.194, chest.z range 0.251 (chain grind segment 20 frames, range 0.009)"
+      "detail": "sustained grind: hip.z range 0.194, chest.z range 0.251 (chain grind segment 28 frames, range 0.034)"
     },
     {
       "name": "active manual balance sway",
       "ok": true,
-      "detail": "hip.x range 0.151 over 60 frames"
+      "detail": "hip.x range 0.157 over 60 frames"
     },
     {
       "name": "frame.events emitted across the chain (pop, rail_lock, landing, push, ...)",
       "ok": true,
-      "detail": "111 events, kinds: air_drift bail_impact board_detach board_grab body_ground_hit catch enter:coast enter:coast_tuck enter:crash_getup enter:crash_tumble enter:fall enter:grind_snap enter:jump enter:land_heavy enter:land_soft enter:manual_tail enter:powerslide enter:push enter:trick_kickflip enter:turn_left enter:wall_left land_compress_max land_impact land_impact_heavy land_recover pop pop_anticipation pop_apex push_foot_plant rail_lock slide_scrape slide_stop trick_flick wall_drive_pump"
+      "detail": "115 events, kinds: air_drift bail_impact board_detach body_ground_hit catch enter:coast enter:coast_tuck enter:crash_getup enter:crash_tumble enter:fall enter:grind_5050 enter:grind_snap enter:jump enter:land_heavy enter:land_soft enter:manual_tail enter:powerslide enter:push enter:trick_kickflip enter:turn_left enter:wall_left enter:wall_right grind_loop_scrape land_compress_max land_impact land_impact_heavy land_recover pop pop_anticipation pop_apex push_foot_lift push_foot_plant rail_lock slide_scrape slide_stop trick_flick wall_drive_pump"
     },
     {
       "name": "every emitted motion event is recognised by game/audio.ts (0 silent drops)",
       "ok": true,
-      "detail": "111/111 handled"
+      "detail": "115/115 handled"
     },
     {
       "name": "no duplicate delivery: each poseRider call delivers its events once",
       "ok": true,
-      "detail": "111 events delivered once each"
+      "detail": "115 events delivered once each"
     },
     {
       "name": "boot.ts installs the audio hook (attachMotionAudio) and routes sim audio",
@@ -105,27 +105,27 @@
     {
       "name": "drop-in meshy_mixamo_prefixed: alias-bound, 15/15 core bones, sockets attached, animates from frame 1, finite",
       "ok": true,
-      "detail": "fwd undefined, unit xundefined, h 1.75 m, 13/15 animated"
+      "detail": "fwd undefined, unit xundefined, h 1.80 m, 13/15 animated"
     },
     {
       "name": "drop-in meshy_mixamo_colon_prefix: alias-bound, 15/15 core bones, sockets attached, animates from frame 1, finite",
       "ok": true,
-      "detail": "fwd undefined, unit xundefined, h 1.80 m, 13/15 animated"
+      "detail": "fwd undefined, unit xundefined, h 1.85 m, 13/15 animated"
     },
     {
       "name": "drop-in meshy_plain_names: alias-bound, 15/15 core bones, sockets attached, animates from frame 1, finite",
       "ok": true,
-      "detail": "fwd undefined, unit xundefined, h 1.70 m, 13/15 animated"
+      "detail": "fwd undefined, unit xundefined, h 1.74 m, 13/15 animated"
     },
     {
       "name": "drop-in meshy_cm_units: alias-bound, 15/15 core bones, sockets attached, animates from frame 1, finite",
       "ok": true,
-      "detail": "fwd undefined, unit xundefined, h 1.78 m, 13/15 animated"
+      "detail": "fwd undefined, unit xundefined, h 1.83 m, 13/15 animated"
     },
     {
       "name": "drop-in mixamo_minusZ_forward: alias-bound, 15/15 core bones, sockets attached, animates from frame 1, finite",
       "ok": true,
-      "detail": "fwd undefined, unit xundefined, h 1.75 m, 13/15 animated"
+      "detail": "fwd undefined, unit xundefined, h 1.80 m, 13/15 animated"
     },
     {
       "name": "alias resolver: mixamorigHips/Hips/LeftUpLeg/Spine1/upper_arm.L/thigh_r -> canonical",
@@ -144,56 +144,57 @@
     }
   ],
   "metrics": {
-    "frames": 1020,
+    "frames": 1084,
     "statesSeen": [
       "push",
       "coast",
+      "powerslide",
       "jump",
       "fall",
-      "land",
-      "powerslide",
+      "crash",
+      "getup",
       "trick",
+      "land",
       "grind",
       "wall",
       "manual",
-      "carve",
-      "crash",
-      "getup"
+      "carve"
     ],
     "reached": {
       "grind": true,
       "wall": true
     },
     "landingImpactPeaksOverBudget": [
-      "turn_left ch0 9.3/s",
-      "wall ch0 9.0/s",
-      "land ch0 9.2/s"
+      "trick ch0 9.1/s",
+      "wall ch0 9.1/s",
+      "land ch0 9.1/s",
+      "bail ch0 9.3/s"
     ],
     "posePops": 0,
     "deadFrames": 0,
     "nonFinite": 0,
-    "worstAngularVel": 36.79,
-    "worstPositionalVel": 9.296,
+    "worstAngularVel": 42.6,
+    "worstPositionalVel": 9.297,
     "transitions": [
       "push->coast 0.16s smootherstep",
-      "coast->jump 0.06s criticalSpring",
-      "jump->fall 0.2s sCurve",
-      "fall->land 0.08s cubicHermite",
-      "land->powerslide 0.2s smootherstep",
+      "coast->powerslide 0.16s smootherstep",
       "powerslide->jump 0.06s criticalSpring",
       "jump->fall 0.2s sCurve",
-      "fall->trick 0.07s easeOutExpo",
-      "trick->land 0.08s cubicHermite",
-      "land->coast 0.2s smootherstep",
-      "coast->grind 0.06s criticalSpring",
+      "fall->crash 0.1s criticalSpring",
+      "crash->getup 0.12s smootherstep",
+      "getup->trick 0.2s smootherstep",
+      "trick->fall 0.2s sCurve",
+      "fall->land 0.08s cubicHermite",
+      "land->push 0.2s smootherstep",
+      "push->grind 0.06s criticalSpring",
       "grind->jump 0.06s criticalSpring",
       "jump->fall 0.2s sCurve",
       "fall->grind 0.06s criticalSpring",
       "grind->jump 0.06s criticalSpring",
       "jump->fall 0.2s sCurve",
       "fall->land 0.08s cubicHermite",
-      "land->push 0.2s smootherstep",
-      "push->jump 0.06s criticalSpring",
+      "land->coast 0.2s smootherstep",
+      "coast->jump 0.06s criticalSpring",
       "jump->wall 0.13s criticalSpring",
       "wall->jump 0.06s criticalSpring",
       "jump->fall 0.2s sCurve",
@@ -204,16 +205,15 @@
       "powerslide->carve 0.14s smootherstep",
       "carve->coast 0.14s smootherstep",
       "coast->jump 0.06s criticalSpring",
+      "jump->wall 0.13s criticalSpring",
+      "wall->jump 0.06s criticalSpring",
       "jump->fall 0.2s sCurve",
       "fall->land 0.08s cubicHermite",
       "land->jump 0.06s criticalSpring",
       "jump->trick 0.07s easeOutExpo",
       "trick->fall 0.2s sCurve",
       "fall->land 0.08s cubicHermite",
-      "land->crash 0.14s criticalSpring",
-      "crash->getup 0.12s smootherstep",
-      "getup->push 0.2s smootherstep",
-      "push->coast 0.16s smootherstep"
+      "land->push 0.2s smootherstep"
     ],
     "bank": {
       "leftTurn": {
@@ -228,36 +228,35 @@
       }
     },
     "landing": {
-      "peakCompression": 0.242,
-      "kneeFlexL": 0.56,
-      "kneeFlexR": 1.896,
+      "peakCompression": 0.174,
+      "kneeFlexL": 0.522,
+      "kneeFlexR": 1.873,
       "settledCompression": 0
     },
     "sway": {
       "rail": {
-        "n": 20,
-        "range": 0.008869068615301212
+        "n": 28,
+        "range": 0.033544124815362335
       },
       "manual": {
         "n": 60,
-        "range": 0.23999718730336356
+        "range": 0.23999718769163275
       },
       "railProbe": {
         "hipZ": 0.194,
         "chestZ": 0.251,
         "chainGrind": {
-          "n": 20,
-          "range": 0.008869068615301212
+          "n": 28,
+          "range": 0.033544124815362335
         }
       },
-      "manualHipX": 0.151
+      "manualHipX": 0.157
     },
-    "motionEvents": 111,
+    "motionEvents": 115,
     "eventKinds": [
       "air_drift",
       "bail_impact",
       "board_detach",
-      "board_grab",
       "body_ground_hit",
       "catch",
       "enter:coast",
@@ -265,6 +264,7 @@
       "enter:crash_getup",
       "enter:crash_tumble",
       "enter:fall",
+      "enter:grind_5050",
       "enter:grind_snap",
       "enter:jump",
       "enter:land_heavy",
@@ -275,6 +275,8 @@
       "enter:trick_kickflip",
       "enter:turn_left",
       "enter:wall_left",
+      "enter:wall_right",
+      "grind_loop_scrape",
       "land_compress_max",
       "land_impact",
       "land_impact_heavy",
@@ -282,6 +284,7 @@
       "pop",
       "pop_anticipation",
       "pop_apex",
+      "push_foot_lift",
       "push_foot_plant",
       "rail_lock",
       "slide_scrape",
@@ -291,39 +294,42 @@
     ],
     "audioHandled": {
       "enter:push": 3,
-      "push_foot_plant": 2,
-      "enter:coast": 2,
-      "enter:coast_tuck": 5,
+      "push_foot_plant": 5,
+      "push_foot_lift": 3,
+      "enter:coast": 3,
+      "enter:powerslide": 2,
+      "slide_scrape": 2,
       "enter:jump": 8,
       "pop_anticipation": 8,
       "pop": 8,
       "pop_apex": 9,
       "enter:fall": 7,
       "air_drift": 7,
-      "land_impact_heavy": 10,
-      "enter:land_heavy": 5,
-      "land_compress_max": 5,
-      "land_recover": 4,
-      "enter:powerslide": 2,
-      "slide_scrape": 3,
-      "enter:trick_kickflip": 2,
-      "trick_flick": 2,
-      "enter:grind_snap": 2,
-      "rail_lock": 2,
-      "land_impact": 2,
-      "enter:land_soft": 1,
-      "enter:wall_left": 1,
-      "wall_drive_pump": 1,
-      "enter:manual_tail": 1,
-      "enter:turn_left": 1,
-      "catch": 1,
       "enter:crash_tumble": 1,
       "bail_impact": 1,
       "board_detach": 1,
       "body_ground_hit": 1,
       "slide_stop": 1,
       "enter:crash_getup": 1,
-      "board_grab": 1
+      "enter:trick_kickflip": 2,
+      "trick_flick": 2,
+      "catch": 2,
+      "land_impact_heavy": 8,
+      "enter:land_heavy": 4,
+      "land_compress_max": 5,
+      "land_recover": 4,
+      "enter:grind_snap": 2,
+      "rail_lock": 2,
+      "enter:grind_5050": 1,
+      "grind_loop_scrape": 1,
+      "land_impact": 2,
+      "enter:land_soft": 1,
+      "enter:wall_left": 1,
+      "wall_drive_pump": 2,
+      "enter:manual_tail": 1,
+      "enter:coast_tuck": 2,
+      "enter:turn_left": 1,
+      "enter:wall_right": 1
     },
     "audioUnknown": {},
     "binding": {
@@ -372,7 +378,7 @@
         ],
         "moved": 13,
         "nonFinite": 0,
-        "height": 1.75,
+        "height": 1.7951164004152462,
         "sole": 0,
         "sprayParent": "mixamorigRightHand",
         "vfxLParent": "mixamorigLeftHand"
@@ -390,7 +396,7 @@
         ],
         "moved": 13,
         "nonFinite": 0,
-        "height": 1.8000000000000003,
+        "height": 1.8464054404271104,
         "sole": 0,
         "sprayParent": "mixamorigRightHand",
         "vfxLParent": "mixamorigLeftHand"
@@ -408,7 +414,7 @@
         ],
         "moved": 13,
         "nonFinite": 0,
-        "height": 1.7000000000000002,
+        "height": 1.743827360403382,
         "sole": 0,
         "sprayParent": "RightHand",
         "vfxLParent": "LeftHand"
@@ -426,7 +432,7 @@
         ],
         "moved": 13,
         "nonFinite": 0,
-        "height": 1.7799999999999998,
+        "height": 1.8258898230963507,
         "sole": 0,
         "sprayParent": "mixamorigRightHand",
         "vfxLParent": "mixamorigLeftHand"
@@ -444,7 +450,7 @@
         ],
         "moved": 13,
         "nonFinite": 0,
-        "height": 1.75,
+        "height": 1.7951164004152462,
         "sole": 0,
         "sprayParent": "mixamorigRightHand",
         "vfxLParent": "mixamorigLeftHand"

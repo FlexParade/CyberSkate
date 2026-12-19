@@ -5,7 +5,7 @@
     {
       "name": "prewarmRiderCharacters prepares Chrom/Blaze/Talia/Volt in parallel",
       "ok": true,
-      "detail": "{\"chrom\":true,\"blaze\":true,\"volt\":true,\"talia\":true} in 238 ms"
+      "detail": "{\"chrom\":true,\"blaze\":true,\"volt\":true,\"talia\":true} in 255 ms"
     },
     {
       "name": "cached swaps do not re-fetch the Meshy GLBs and return distinct instances",
@@ -15,7 +15,7 @@
     {
       "name": "swaps are instant once pre-warmed (resolve within microtasks, < 50 ms each)",
       "ok": true,
-      "detail": "blaze 6.3ms, talia 4.7ms, volt 4.4ms, chrom 2.0ms"
+      "detail": "blaze 6.6ms, talia 4.7ms, volt 4.7ms, chrom 2.2ms"
     },
     {
       "name": "swap keeps the same MotionFluidityController, state and clip (no reset to idle)",
@@ -25,17 +25,17 @@
     {
       "name": "swap preserves sim momentum / heading / position",
       "ok": true,
-      "detail": "speed 0.08"
+      "detail": "speed 16.50"
     },
     {
       "name": "incoming Meshy model carries the live pose on the swap (not bind/T-pose, continuous with outgoing)",
       "ok": true,
-      "detail": "blaze Δ0.0000rad armBend 1.92; talia Δ0.0000rad armBend 1.92; volt Δ0.0000rad armBend 1.92; chrom Δ0.0000rad armBend 1.92"
+      "detail": "blaze Δ0.0000rad armBend 1.89; talia Δ0.0000rad armBend 1.89; volt Δ0.0000rad armBend 1.89; chrom Δ0.0000rad armBend 1.89"
     },
     {
       "name": "after the swap the next frame continues the animation without a pop",
       "ok": true,
-      "detail": "max channel delta next frame 0.252, state trick"
+      "detail": "max channel delta next frame 0.241, state trick"
     },
     {
       "name": "slow/un-cached swap: outgoing model stays attached while target streams",
@@ -55,17 +55,17 @@
     {
       "name": "kickflip enters trick_kickflip with a deep athletic tuck (knees high, hips compressed, arms flared)",
       "ok": true,
-      "detail": "min hipY 0.81, both-knee flex 2.04 rad, arm flare 1.00, chest twist 0.13"
+      "detail": "min hipY 0.69, both-knee flex 2.18 rad, arm flare 1.32, chest twist 0.19"
     },
     {
       "name": "board flip rotation is visible (>= 270° roll) and board stays visible; Meshy Chrom bound",
       "ok": true,
-      "detail": "max board roll 352°"
+      "detail": "max board roll 360°"
     },
     {
       "name": "kickflip pose drives the rigged Meshy skeleton (bones follow the tuck, finite)",
       "ok": true,
-      "detail": "11/11 bones rotated away from bind at end of sample"
+      "detail": "8/11 bones rotated away from bind at end of sample"
     },
     {
       "name": "jump 0.05-0.06, flip/trick 0.06-0.08, grind snap 0.06 spring, manual 0.12, land 0.07-0.08; cubic/spring only",
@@ -75,7 +75,7 @@
     {
       "name": "grind emits directional spark streaks while grinding and clears them on rail exit",
       "ok": true,
-      "detail": "88 streaks emitted, 41 live mid-grind, 0 after exit"
+      "detail": "88 streaks emitted, 39 live mid-grind, 0 after exit"
     },
     {
       "name": "neon trails keep their history across a rider swap (recolour, no clear)",
