@@ -1,0 +1,44 @@
+{
+  "district": "industrial",
+  "materials": [
+    "crew_volt_vandals_leader",
+    "crew_volt_vandals_member",
+    "deck_graphic",
+    "industrial_diamond_plate_steel",
+    "industrial_pipeline_steel",
+    "shared_grind_rail_steel",
+    "shared_grip_tape",
+    "shared_hazard_stripe_concrete",
+    "shared_skate_ramp_concrete"
+  ],
+  "fog": {
+    "color": "#2a2626",
+    "near": 20,
+    "far": 80
+  },
+  "sky": "skyboxes/industrial_sky_equirect.png",
+  "rivalCrew": "volt_vandals",
+  "lighting": [
+    {
+      "type": "SpotLight",
+      "color": "#3df0ff",
+      "intensity": 60,
+      "angle": 0.45,
+      "penumbra": 0.5,
+      "note": "overhead floodlights (cyan)"
+    },
+    {
+      "type": "SpotLight",
+      "color": "#ffb347",
+      "intensity": 50,
+      "angle": 0.5,
+      "penumbra": 0.5,
+      "note": "overhead floodlights (amber)"
+    }
+  ],
+  "hemisphere": {
+    "sky": "#7a8aa0",
+    "ground": "#1a1410",
+    "intensity": 0.9
+  }
+}

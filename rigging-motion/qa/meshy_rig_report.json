@@ -1,0 +1,196 @@
+{
+  "generatedAt": "2026-12-19T09:29:32.834Z",
+  "pipeline": "CyberSkate Pod 4 Meshy Auto-Rigging Pipeline v1.0",
+  "totalCharacters": 1,
+  "allPassed": true,
+  "cppSkinningTest": {
+    "available": false,
+    "passed": null,
+    "detail": "cyberskate_skinning_animation binary not built (skipped)"
+  },
+  "results": [
+    {
+      "character": "chrom",
+      "inPath": "/workspace/CyberSkate/rigging-motion/qa/_meshy_selftest_tmp/chrom_cli_in.glb",
+      "outPath": "/workspace/CyberSkate/rigging-motion/qa/_meshy_selftest_tmp/chrom_cli_out.glb",
+      "backupPath": null,
+      "syncedPaths": [],
+      "outputBytes": 32172,
+      "elapsedMs": 48,
+      "summary": {
+        "character": "chrom",
+        "mode": "case_a_static_autorrig",
+        "boneCount": 41,
+        "secondaryBones": 17,
+        "socketCount": 37,
+        "vertexCount": 312,
+        "primitiveCount": 1,
+        "materialCount": 1,
+        "textureCount": 1,
+        "imageCount": 1,
+        "normInfo": {
+          "originalBounds": {
+            "min": [
+              -0.4814999997615814,
+              -0.8500000238418579,
+              0.041999999433755875
+            ],
+            "max": [
+              1.281499981880188,
+              2.9124999046325684,
+              0.6439999938011169
+            ],
+            "size": [
+              1.7629999816417694,
+              3.7624999284744263,
+              0.6019999943673611
+            ],
+            "center": [
+              0.3999999910593033,
+              1.0312499403953552,
+              0.3429999966174364
+            ],
+            "totalVerts": 312
+          },
+          "normalizedBounds": {
+            "min": [
+              -0.4099999964237213,
+              0,
+              -0.15111111104488373
+            ],
+            "max": [
+              0.4099999964237213,
+              1.75,
+              0.12888889014720917
+            ],
+            "size": [
+              0.8199999928474426,
+              1.75,
+              0.2800000011920929
+            ],
+            "center": [
+              0,
+              0.875,
+              -0.01111111044883728
+            ],
+            "totalVerts": 312
+          },
+          "appliedRotationYDeg": 180,
+          "resolvedFacing": "+z",
+          "appliedScale": 0.4651162879116835
+        },
+        "fitInfo": {
+          "fitted": true,
+          "adjustments": {
+            "thighX": {
+              "from": 0.125,
+              "to": 0.11999999918043613
+            }
+          }
+        },
+        "remapInfo": null
+      },
+      "verification": {
+        "character": "chrom",
+        "passed": true,
+        "passCount": 16,
+        "failCount": 0,
+        "totalChecks": 16,
+        "checks": [
+          {
+            "name": "khronos_gltf_validator",
+            "pass": true,
+            "detail": "0 errors, 0 warnings"
+          },
+          {
+            "name": "core_bones_16",
+            "pass": true,
+            "detail": "missingCore=0"
+          },
+          {
+            "name": "canonical_bones_24",
+            "pass": true,
+            "detail": "nodes=79, skinJoints=41"
+          },
+          {
+            "name": "secondary_chains",
+            "pass": true,
+            "detail": "expected=17, missing=0"
+          },
+          {
+            "name": "sockets_34_all",
+            "pass": true,
+            "detail": "total=34, missing=0"
+          },
+          {
+            "name": "sockets_14_mandatory",
+            "pass": true,
+            "detail": "mandatory=14, missing=0"
+          },
+          {
+            "name": "socket_board_locked_offset",
+            "pass": true,
+            "detail": "translation=[0, 0, -0.06]"
+          },
+          {
+            "name": "webdemo_16_bone_contract",
+            "pass": true,
+            "detail": "required=16, missing=0"
+          },
+          {
+            "name": "sockets_neon_trails",
+            "pass": true,
+            "detail": "checked=10, missing=0"
+          },
+          {
+            "name": "ground_aligned_minY_0",
+            "pass": true,
+            "detail": "minY=0.0000m"
+          },
+          {
+            "name": "height_matches_spec",
+            "pass": true,
+            "detail": "actual=1.7500m, expected=1.7500m"
+          },
+          {
+            "name": "weights_normalized",
+            "pass": true,
+            "detail": "verts=312, badSum=0, nan=0"
+          },
+          {
+            "name": "joints_in_range_and_deform",
+            "pass": true,
+            "detail": "badJoints=0, rootOnly=0"
+          },
+          {
+            "name": "extreme_poses_no_nan_no_collapse",
+            "pass": true,
+            "detail": "poses=6, nanMats=0, nanVerts=0, collapsed=[]"
+          },
+          {
+            "name": "threejs_loader_and_skeleton",
+            "pass": true,
+            "detail": "skinnedMeshes=1, bones=41/41"
+          },
+          {
+            "name": "pbr_materials_textures_preserved",
+            "pass": true,
+            "detail": "materials=1, textures=1"
+          }
+        ],
+        "stats": {
+          "vertexCount": 312,
+          "primitiveCount": 1,
+          "boneCount": 41,
+          "socketCount": 37,
+          "materialCount": 1,
+          "textureCount": 1,
+          "heightM": 1.75,
+          "minY": 0,
+          "khronosErrors": 0,
+          "khronosWarnings": 0
+        }
+      }
+    }
+  ]
+}

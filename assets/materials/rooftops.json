@@ -1,0 +1,47 @@
+{
+  "district": "rooftops",
+  "materials": [
+    "crew_sky_reapers_leader",
+    "crew_sky_reapers_member",
+    "deck_graphic",
+    "rooftops_halfpipe_metal",
+    "rooftops_roof_membrane",
+    "shared_grind_rail_steel",
+    "shared_grip_tape",
+    "shared_hazard_stripe_concrete",
+    "shared_skate_ramp_concrete"
+  ],
+  "fog": {
+    "color": "#0c0d23",
+    "near": 40,
+    "far": 160
+  },
+  "sky": "skyboxes/rooftops_sky_equirect.png",
+  "rivalCrew": "sky_reapers",
+  "lighting": [
+    {
+      "type": "PointLight",
+      "color": "#ff3df0",
+      "intensity": 20,
+      "distance": 30
+    },
+    {
+      "type": "PointLight",
+      "color": "#3df0ff",
+      "intensity": 20,
+      "distance": 30
+    },
+    {
+      "type": "PointLight",
+      "color": "#ffb347",
+      "intensity": 8,
+      "distance": 12,
+      "note": "half-pipe amber edge"
+    }
+  ],
+  "hemisphere": {
+    "sky": "#6a5cff",
+    "ground": "#0c0d23",
+    "intensity": 0.9
+  }
+}

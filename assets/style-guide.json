@@ -1,0 +1,2189 @@
+{
+  "name": "CyberSkate Visual Style Guide",
+  "version": "1.2",
+  "owner": "Art & UI Director (Assets Pod)",
+  "date": "2026-12-11",
+  "northStar": "JSRF / Bomb Rush Cyberfunk: cel-shaded, ink-outlined, saturated neon street-punk (VISION_AND_SPECS v1.5)",
+  "sources": [
+    "CyberSkate-full-source.txt (WebDemo boot.ts/rider.ts/cyber-skate.tsx, Engine/Core/Renderer.cpp, Game/UI/HUD.cpp, Game/World/*)",
+    "assets/concepts/*.jpg (5 env/character + 4 rival crew sheets, rival v2)",
+    "docs/VISION_AND_SPECS.md v1.5 §2E"
+  ],
+  "globalPalette": {
+    "night_bg": {
+      "hex": "#10151f",
+      "rgb": [
+        16,
+        21,
+        31
+      ],
+      "linear": [
+        0.00518,
+        0.0075,
+        0.0137
+      ],
+      "threeHex": "0x10151f",
+      "note": "WebDemo clearColor/fog/background"
+    },
+    "ink": {
+      "hex": "#07090f",
+      "rgb": [
+        7,
+        9,
+        15
+      ],
+      "linear": [
+        0.00212,
+        0.00273,
+        0.00478
+      ],
+      "threeHex": "0x07090f",
+      "note": "rider.ts inverted-hull outline"
+    },
+    "neon_cyan": {
+      "hex": "#3df0ff",
+      "rgb": [
+        61,
+        240,
+        255
+      ],
+      "linear": [
+        0.04667,
+        0.87137,
+        1.0
+      ],
+      "threeHex": "0x3df0ff",
+      "note": "primary: grid, lane, rail emissive, neon PointLight"
+    },
+    "neon_magenta": {
+      "hex": "#ff3d8a",
+      "rgb": [
+        255,
+        61,
+        138
+      ],
+      "linear": [
+        1.0,
+        0.04667,
+        0.25415
+      ],
+      "threeHex": "0xff3d8a",
+      "note": "accent: mag light, ramp emissive, wheels"
+    },
+    "text": {
+      "hex": "#ececf4",
+      "rgb": [
+        236,
+        236,
+        244
+      ],
+      "linear": [
+        0.8388,
+        0.8388,
+        0.90466
+      ],
+      "threeHex": "0xececf4",
+      "note": "C++ renderer text 0xececf4"
+    },
+    "spark": {
+      "hex": "#fff2c4",
+      "rgb": [
+        255,
+        242,
+        196
+      ],
+      "linear": [
+        1.0,
+        0.88792,
+        0.55201
+      ],
+      "threeHex": "0xfff2c4",
+      "note": "grind sparks"
+    },
+    "rail_tint": {
+      "hex": "#9af6ff",
+      "rgb": [
+        154,
+        246,
+        255
+      ],
+      "linear": [
+        0.32314,
+        0.92158,
+        1.0
+      ],
+      "threeHex": "0x9af6ff",
+      "note": "rail base colour"
+    },
+    "mint": {
+      "hex": "#35f0c8",
+      "rgb": [
+        53,
+        240,
+        200
+      ],
+      "linear": [
+        0.0356,
+        0.87137,
+        0.57758
+      ],
+      "threeHex": "0x35f0c8",
+      "note": "C++ street left edge"
+    },
+    "pink": {
+      "hex": "#ff4d8d",
+      "rgb": [
+        255,
+        77,
+        141
+      ],
+      "linear": [
+        1.0,
+        0.07421,
+        0.26636
+      ],
+      "threeHex": "0xff4d8d",
+      "note": "C++ street right edge / wall stripe"
+    },
+    "green": {
+      "hex": "#3dff9a",
+      "rgb": [
+        61,
+        255,
+        154
+      ],
+      "linear": [
+        0.04667,
+        1.0,
+        0.32314
+      ],
+      "threeHex": "0x3dff9a",
+      "note": "C++ rider outline / board stripe"
+    }
+  },
+  "districts": {
+    "downtown": {
+      "displayName": "Neon Downtown / Neon District",
+      "zoneIds": [
+        "Downtown",
+        "DEMO_DOWNTOWN"
+      ],
+      "concept": "concepts/env_neon_downtown.jpg",
+      "mood": "Comic/cel-shaded, ink-outlined cyberpunk at twilight; rain-wet asphalt mirroring magenta + electric cyan; purple sky; dense kanji/katakana neon.",
+      "palette": {
+        "sky_zenith": {
+          "hex": "#08081c",
+          "rgb": [
+            8,
+            8,
+            28
+          ],
+          "linear": [
+            0.00243,
+            0.00243,
+            0.01161
+          ],
+          "threeHex": "0x08081c"
+        },
+        "sky_mid": {
+          "hex": "#411365",
+          "rgb": [
+            65,
+            19,
+            101
+          ],
+          "linear": [
+            0.05286,
+            0.00651,
+            0.13014
+          ],
+          "threeHex": "0x411365"
+        },
+        "sky_horizon": {
+          "hex": "#71259f",
+          "rgb": [
+            113,
+            37,
+            159
+          ],
+          "linear": [
+            0.16513,
+            0.0185,
+            0.3467
+          ],
+          "threeHex": "0x71259f"
+        },
+        "c_sky": {
+          "hex": "#1d103e",
+          "rgb": [
+            29,
+            16,
+            62
+          ],
+          "linear": [
+            0.01229,
+            0.00518,
+            0.04817
+          ],
+          "threeHex": "0x1d103e"
+        },
+        "asphalt": {
+          "hex": "#1b1e26",
+          "rgb": [
+            27,
+            30,
+            38
+          ],
+          "linear": [
+            0.01096,
+            0.01298,
+            0.01938
+          ],
+          "threeHex": "0x1b1e26"
+        },
+        "concrete": {
+          "hex": "#5d6168",
+          "rgb": [
+            93,
+            97,
+            104
+          ],
+          "linear": [
+            0.10946,
+            0.11954,
+            0.13843
+          ],
+          "threeHex": "0x5d6168"
+        },
+        "brick": {
+          "hex": "#6e2c22",
+          "rgb": [
+            110,
+            44,
+            34
+          ],
+          "linear": [
+            0.15593,
+            0.02519,
+            0.016
+          ],
+          "threeHex": "0x6e2c22"
+        },
+        "neon_cyan": {
+          "hex": "#3df0ff",
+          "rgb": [
+            61,
+            240,
+            255
+          ],
+          "linear": [
+            0.04667,
+            0.87137,
+            1.0
+          ],
+          "threeHex": "0x3df0ff"
+        },
+        "neon_magenta": {
+          "hex": "#ff3d8a",
+          "rgb": [
+            255,
+            61,
+            138
+          ],
+          "linear": [
+            1.0,
+            0.04667,
+            0.25415
+          ],
+          "threeHex": "0xff3d8a"
+        },
+        "violet_glow": {
+          "hex": "#b45cff",
+          "rgb": [
+            180,
+            92,
+            255
+          ],
+          "linear": [
+            0.45641,
+            0.10702,
+            1.0
+          ],
+          "threeHex": "0xb45cff"
+        },
+        "road_edge_mint": {
+          "hex": "#35f0c8",
+          "rgb": [
+            53,
+            240,
+            200
+          ],
+          "linear": [
+            0.0356,
+            0.87137,
+            0.57758
+          ],
+          "threeHex": "0x35f0c8"
+        },
+        "road_edge_pink": {
+          "hex": "#ff4d8d",
+          "rgb": [
+            255,
+            77,
+            141
+          ],
+          "linear": [
+            1.0,
+            0.07421,
+            0.26636
+          ],
+          "threeHex": "0xff4d8d"
+        }
+      },
+      "fog": {
+        "color": "#1d103e",
+        "near": 30,
+        "far": 120
+      },
+      "sky": "skyboxes/downtown_sky_equirect.png",
+      "rival": "neon_phantoms",
+      "signage": [
+        "サイバースケート CYBERSKATE",
+        "NEON DOWNTOWN",
+        "反逆者 REBEL",
+        "未来都市 FUTURE CITY",
+        "未来を滑れ SKATE THE FUTURE",
+        "東京 TOKYO",
+        "WELCOME TO NEON DISTRICT",
+        "DOWNTOWN RUN",
+        "TAKE BACK THE BLOCK"
+      ],
+      "graffiti": [
+        "WALL RIDE",
+        "SKATE OR DIE",
+        "NO RULES",
+        "BOOST!",
+        "Chrom",
+        "TAKE BACK THE BLOCK mural",
+        "PHANTOMS (rival)"
+      ],
+      "materials": [
+        "wet_asphalt",
+        "sidewalk_concrete",
+        "brick_wall",
+        "wallride_panel",
+        "building_facade"
+      ]
+    },
+    "harbor": {
+      "displayName": "Harbor District",
+      "zoneIds": [
+        "Harbor"
+      ],
+      "concept": "concepts/env_harbor_district.jpg",
+      "mood": "Golden-orange to magenta sunset; teal/rust/ochre/red container stacks; yellow cranes; wet piers; hazard curbs; teal & red quarter pipes.",
+      "palette": {
+        "sky_top": {
+          "hex": "#402e5d",
+          "rgb": [
+            64,
+            46,
+            93
+          ],
+          "linear": [
+            0.05127,
+            0.02732,
+            0.10946
+          ],
+          "threeHex": "0x402e5d"
+        },
+        "sky_mid": {
+          "hex": "#7a3b85",
+          "rgb": [
+            122,
+            59,
+            133
+          ],
+          "linear": [
+            0.19462,
+            0.04374,
+            0.23455
+          ],
+          "threeHex": "0x7a3b85"
+        },
+        "sunset_rose": {
+          "hex": "#d58674",
+          "rgb": [
+            213,
+            134,
+            116
+          ],
+          "linear": [
+            0.66539,
+            0.2384,
+            0.17465
+          ],
+          "threeHex": "0xd58674"
+        },
+        "sun_amber": {
+          "hex": "#ffb347",
+          "rgb": [
+            255,
+            179,
+            71
+          ],
+          "linear": [
+            1.0,
+            0.45079,
+            0.06301
+          ],
+          "threeHex": "0xffb347"
+        },
+        "container_teal": {
+          "hex": "#1f6f74",
+          "rgb": [
+            31,
+            111,
+            116
+          ],
+          "linear": [
+            0.0137,
+            0.15896,
+            0.17465
+          ],
+          "threeHex": "0x1f6f74"
+        },
+        "container_ochre": {
+          "hex": "#a8741c",
+          "rgb": [
+            168,
+            116,
+            28
+          ],
+          "linear": [
+            0.39157,
+            0.17465,
+            0.01161
+          ],
+          "threeHex": "0xa8741c"
+        },
+        "container_red": {
+          "hex": "#7a1a22",
+          "rgb": [
+            122,
+            26,
+            34
+          ],
+          "linear": [
+            0.19462,
+            0.01033,
+            0.016
+          ],
+          "threeHex": "0x7a1a22"
+        },
+        "rust": {
+          "hex": "#8a3b1c",
+          "rgb": [
+            138,
+            59,
+            28
+          ],
+          "linear": [
+            0.25415,
+            0.04374,
+            0.01161
+          ],
+          "threeHex": "0x8a3b1c"
+        },
+        "crane_yellow": {
+          "hex": "#f2c230",
+          "rgb": [
+            242,
+            194,
+            48
+          ],
+          "linear": [
+            0.88792,
+            0.53948,
+            0.02956
+          ],
+          "threeHex": "0xf2c230"
+        },
+        "wood": {
+          "hex": "#5a4a3c",
+          "rgb": [
+            90,
+            74,
+            60
+          ],
+          "linear": [
+            0.10224,
+            0.06848,
+            0.04519
+          ],
+          "threeHex": "0x5a4a3c"
+        },
+        "pier_cyan_sign": {
+          "hex": "#3df0ff",
+          "rgb": [
+            61,
+            240,
+            255
+          ],
+          "linear": [
+            0.04667,
+            0.87137,
+            1.0
+          ],
+          "threeHex": "0x3df0ff"
+        },
+        "dock_magenta": {
+          "hex": "#ff3d8a",
+          "rgb": [
+            255,
+            61,
+            138
+          ],
+          "linear": [
+            1.0,
+            0.04667,
+            0.25415
+          ],
+          "threeHex": "0xff3d8a"
+        },
+        "dock_orange": {
+          "hex": "#ff7a1a",
+          "rgb": [
+            255,
+            122,
+            26
+          ],
+          "linear": [
+            1.0,
+            0.19462,
+            0.01033
+          ],
+          "threeHex": "0xff7a1a"
+        }
+      },
+      "fog": {
+        "color": "#3a2440",
+        "near": 25,
+        "far": 90
+      },
+      "sky": "skyboxes/harbor_sky_equirect.png",
+      "rival": "iron_tide",
+      "signage": [
+        "PIER 07",
+        "03 →",
+        "02 →",
+        "HARBOR DISTRICT",
+        "DOWNTOWN ← (downtown_gate)",
+        "NO SKATING"
+      ],
+      "graffiti": [
+        "HARBOUR DISTRICT",
+        "REBIRTH",
+        "NO LIMITS",
+        "SK8 OR DIE",
+        "FLOW",
+        "RK",
+        "TS",
+        "88 / N20 stencils",
+        "IRON TIDE (rival)"
+      ],
+      "materials": [
+        "rusted_container (+ochre/red/rust)",
+        "dock_planks",
+        "skate_ramp_concrete harbor_teal/harbor_red",
+        "hazard_stripe_concrete"
+      ]
+    },
+    "nightmarket": {
+      "displayName": "Night Market Lot (WebDemo)",
+      "zoneIds": [
+        "WebDemo"
+      ],
+      "concept": "WebDemo/game/boot.ts (exact values)",
+      "mood": "Dark navy parking lot, cyan grid lines every 4 m, cyan + magenta point lights, low fog (28-70 m), ACES exposure 1.15.",
+      "palette": {
+        "bg": {
+          "hex": "#10151f",
+          "rgb": [
+            16,
+            21,
+            31
+          ],
+          "linear": [
+            0.00518,
+            0.0075,
+            0.0137
+          ],
+          "threeHex": "0x10151f"
+        },
+        "ground": {
+          "hex": "#242c3a",
+          "rgb": [
+            36,
+            44,
+            58
+          ],
+          "linear": [
+            0.01764,
+            0.02519,
+            0.04231
+          ],
+          "threeHex": "0x242c3a"
+        },
+        "building_a": {
+          "hex": "#1a2030",
+          "rgb": [
+            26,
+            32,
+            48
+          ],
+          "linear": [
+            0.01033,
+            0.01444,
+            0.02956
+          ],
+          "threeHex": "0x1a2030"
+        },
+        "building_b": {
+          "hex": "#243044",
+          "rgb": [
+            36,
+            48,
+            68
+          ],
+          "linear": [
+            0.01764,
+            0.02956,
+            0.05781
+          ],
+          "threeHex": "0x243044"
+        },
+        "ramp": {
+          "hex": "#1c2433",
+          "rgb": [
+            28,
+            36,
+            51
+          ],
+          "linear": [
+            0.01161,
+            0.01764,
+            0.0331
+          ],
+          "threeHex": "0x1c2433"
+        },
+        "post": {
+          "hex": "#243044",
+          "rgb": [
+            36,
+            48,
+            68
+          ],
+          "linear": [
+            0.01764,
+            0.02956,
+            0.05781
+          ],
+          "threeHex": "0x243044"
+        },
+        "neon_cyan": {
+          "hex": "#3df0ff",
+          "rgb": [
+            61,
+            240,
+            255
+          ],
+          "linear": [
+            0.04667,
+            0.87137,
+            1.0
+          ],
+          "threeHex": "0x3df0ff"
+        },
+        "neon_magenta": {
+          "hex": "#ff3d8a",
+          "rgb": [
+            255,
+            61,
+            138
+          ],
+          "linear": [
+            1.0,
+            0.04667,
+            0.25415
+          ],
+          "threeHex": "0xff3d8a"
+        },
+        "rail": {
+          "hex": "#9af6ff",
+          "rgb": [
+            154,
+            246,
+            255
+          ],
+          "linear": [
+            0.32314,
+            0.92158,
+            1.0
+          ],
+          "threeHex": "0x9af6ff"
+        },
+        "lantern_warm": {
+          "hex": "#ffd9a0",
+          "rgb": [
+            255,
+            217,
+            160
+          ],
+          "linear": [
+            1.0,
+            0.69387,
+            0.35153
+          ],
+          "threeHex": "0xffd9a0",
+          "note": "art addition"
+        },
+        "tarp_magenta": {
+          "hex": "#b02a64",
+          "rgb": [
+            176,
+            42,
+            100
+          ],
+          "linear": [
+            0.43415,
+            0.02315,
+            0.12744
+          ],
+          "threeHex": "0xb02a64",
+          "note": "art addition"
+        }
+      },
+      "fog": {
+        "color": "#10151f",
+        "near": 28,
+        "far": 70
+      },
+      "sky": "skyboxes/nightmarket_sky_equirect.png",
+      "rival": null,
+      "signage": [
+        "NIGHT MARKET LOT",
+        "Ride the lot",
+        "NOODLES OPEN 24H*",
+        "OPEN*",
+        "BOARDS & BLADES*"
+      ],
+      "graffiti": [
+        "RIDE THE LOT",
+        "JINX",
+        "Kira"
+      ],
+      "materials": [
+        "lot_grid_asphalt",
+        "cobblestone",
+        "stucco_wall",
+        "canopy_tarp"
+      ]
+    },
+    "industrial": {
+      "displayName": "Industrial Zone (CS-IND-07)",
+      "zoneIds": [
+        "Industrial"
+      ],
+      "concept": "concepts/env_industrial_zone.jpg",
+      "mood": "Dark steel & concrete; cyan + amber overhead floodlights; curved pipeline grind rails; yellow/black hazard stripes; steam vents; orange/lime wildstyle half-pipe.",
+      "palette": {
+        "steel_dark": {
+          "hex": "#2a2d33",
+          "rgb": [
+            42,
+            45,
+            51
+          ],
+          "linear": [
+            0.02315,
+            0.02624,
+            0.0331
+          ],
+          "threeHex": "0x2a2d33"
+        },
+        "concrete": {
+          "hex": "#5c5f63",
+          "rgb": [
+            92,
+            95,
+            99
+          ],
+          "linear": [
+            0.10702,
+            0.11444,
+            0.12477
+          ],
+          "threeHex": "0x5c5f63"
+        },
+        "smog_sky": {
+          "hex": "#343f51",
+          "rgb": [
+            52,
+            63,
+            81
+          ],
+          "linear": [
+            0.03434,
+            0.04971,
+            0.08228
+          ],
+          "threeHex": "0x343f51"
+        },
+        "dusk_orange": {
+          "hex": "#d0703a",
+          "rgb": [
+            208,
+            112,
+            58
+          ],
+          "linear": [
+            0.63076,
+            0.16203,
+            0.04231
+          ],
+          "threeHex": "0xd0703a"
+        },
+        "flood_cyan": {
+          "hex": "#3df0ff",
+          "rgb": [
+            61,
+            240,
+            255
+          ],
+          "linear": [
+            0.04667,
+            0.87137,
+            1.0
+          ],
+          "threeHex": "0x3df0ff"
+        },
+        "flood_amber": {
+          "hex": "#ffb347",
+          "rgb": [
+            255,
+            179,
+            71
+          ],
+          "linear": [
+            1.0,
+            0.45079,
+            0.06301
+          ],
+          "threeHex": "0xffb347"
+        },
+        "hazard_yellow": {
+          "hex": "#e8b51c",
+          "rgb": [
+            232,
+            181,
+            28
+          ],
+          "linear": [
+            0.80695,
+            0.46208,
+            0.01161
+          ],
+          "threeHex": "0xe8b51c"
+        },
+        "hazard_black": {
+          "hex": "#17181b",
+          "rgb": [
+            23,
+            24,
+            27
+          ],
+          "linear": [
+            0.00857,
+            0.00913,
+            0.01096
+          ],
+          "threeHex": "0x17181b"
+        },
+        "wild_orange": {
+          "hex": "#ff7a1a",
+          "rgb": [
+            255,
+            122,
+            26
+          ],
+          "linear": [
+            1.0,
+            0.19462,
+            0.01033
+          ],
+          "threeHex": "0xff7a1a"
+        },
+        "wild_lime": {
+          "hex": "#b6ff3d",
+          "rgb": [
+            182,
+            255,
+            61
+          ],
+          "linear": [
+            0.46778,
+            1.0,
+            0.04667
+          ],
+          "threeHex": "0xb6ff3d"
+        },
+        "steam": {
+          "hex": "#c8ccd4",
+          "rgb": [
+            200,
+            204,
+            212
+          ],
+          "linear": [
+            0.57758,
+            0.60383,
+            0.65837
+          ],
+          "threeHex": "0xc8ccd4"
+        }
+      },
+      "fog": {
+        "color": "#2a2626",
+        "near": 20,
+        "far": 80
+      },
+      "sky": "skyboxes/industrial_sky_equirect.png",
+      "rival": "volt_vandals",
+      "signage": [
+        "SECTOR 7",
+        "POWER PLANT B7-02",
+        "NO CORP JUST FLOW",
+        "INDUSTRIAL ZONE"
+      ],
+      "graffiti": [
+        "GRIND VOLT",
+        "PIPELINE RAIL",
+        "CS-07 wildstyle",
+        "CS-IND-07 stencil",
+        "VANDALS (rival)"
+      ],
+      "materials": [
+        "diamond_plate_steel",
+        "pipeline_steel",
+        "hazard_stripe_concrete",
+        "skate_ramp_concrete industrial_orange"
+      ]
+    },
+    "rooftops": {
+      "displayName": "Rooftops District",
+      "zoneIds": [
+        "Rooftops"
+      ],
+      "concept": "concepts/env_rooftops_district.jpg",
+      "mood": "Deep midnight indigo/violet skyline far below; magenta/cyan lit windows; neon 'Z' emblem; neon-edged half-pipe; water towers; hazard-striped ledges. 'Built for air. Made to flow.'",
+      "palette": {
+        "zenith": {
+          "hex": "#01031b",
+          "rgb": [
+            1,
+            3,
+            27
+          ],
+          "linear": [
+            0.0003,
+            0.00091,
+            0.01096
+          ],
+          "threeHex": "0x01031b"
+        },
+        "indigo": {
+          "hex": "#0f0d4d",
+          "rgb": [
+            15,
+            13,
+            77
+          ],
+          "linear": [
+            0.00478,
+            0.00402,
+            0.07421
+          ],
+          "threeHex": "0x0f0d4d"
+        },
+        "violet": {
+          "hex": "#350f63",
+          "rgb": [
+            53,
+            15,
+            99
+          ],
+          "linear": [
+            0.0356,
+            0.00478,
+            0.12477
+          ],
+          "threeHex": "0x350f63"
+        },
+        "horizon_violet": {
+          "hex": "#4b1974",
+          "rgb": [
+            75,
+            25,
+            116
+          ],
+          "linear": [
+            0.07036,
+            0.00972,
+            0.17465
+          ],
+          "threeHex": "0x4b1974"
+        },
+        "roof_tar": {
+          "hex": "#1b1d26",
+          "rgb": [
+            27,
+            29,
+            38
+          ],
+          "linear": [
+            0.01096,
+            0.01229,
+            0.01938
+          ],
+          "threeHex": "0x1b1d26"
+        },
+        "neon_magenta": {
+          "hex": "#ff3df0",
+          "rgb": [
+            255,
+            61,
+            240
+          ],
+          "linear": [
+            1.0,
+            0.04667,
+            0.87137
+          ],
+          "threeHex": "0xff3df0"
+        },
+        "neon_cyan": {
+          "hex": "#3df0ff",
+          "rgb": [
+            61,
+            240,
+            255
+          ],
+          "linear": [
+            0.04667,
+            0.87137,
+            1.0
+          ],
+          "threeHex": "0x3df0ff"
+        },
+        "edge_amber": {
+          "hex": "#ffb347",
+          "rgb": [
+            255,
+            179,
+            71
+          ],
+          "linear": [
+            1.0,
+            0.45079,
+            0.06301
+          ],
+          "threeHex": "0xffb347"
+        },
+        "window_warm": {
+          "hex": "#ffd9a0",
+          "rgb": [
+            255,
+            217,
+            160
+          ],
+          "linear": [
+            1.0,
+            0.69387,
+            0.35153
+          ],
+          "threeHex": "0xffd9a0"
+        },
+        "hazard_yellow": {
+          "hex": "#e8b51c",
+          "rgb": [
+            232,
+            181,
+            28
+          ],
+          "linear": [
+            0.80695,
+            0.46208,
+            0.01161
+          ],
+          "threeHex": "0xe8b51c"
+        }
+      },
+      "fog": {
+        "color": "#0c0d23",
+        "near": 40,
+        "far": 160
+      },
+      "sky": "skyboxes/rooftops_sky_equirect.png",
+      "rival": "sky_reapers",
+      "signage": [
+        "Z emblem",
+        "ROOFTOP PARADISE →",
+        "2048 FUTURE",
+        "BOOST ↑",
+        "NO LIMITS"
+      ],
+      "graffiti": [
+        "SKATE OR DIE",
+        "TAG THE SKY",
+        "NO GRAVITY",
+        "HIGH RISK HIGH REWARD",
+        "REAPERS (rival)"
+      ],
+      "materials": [
+        "roof_membrane",
+        "halfpipe_metal",
+        "hazard_stripe_concrete"
+      ]
+    }
+  },
+  "characters": {
+    "zeno": {
+      "id": "zeno",
+      "rosterNumber": 12,
+      "name": "ZENO",
+      "nameCJK": "杰诺",
+      "concept": "concepts/character_12_zeno.jpg",
+      "palette": {
+        "charcoal": {
+          "hex": "#23262e",
+          "rgb": [
+            35,
+            38,
+            46
+          ],
+          "linear": [
+            0.01681,
+            0.01938,
+            0.02732
+          ],
+          "threeHex": "0x23262e"
+        },
+        "crimson": {
+          "hex": "#d8113a",
+          "rgb": [
+            216,
+            17,
+            58
+          ],
+          "linear": [
+            0.68669,
+            0.00561,
+            0.04231
+          ],
+          "threeHex": "0xd8113a"
+        },
+        "neon_green": {
+          "hex": "#3ce66b",
+          "rgb": [
+            60,
+            230,
+            107
+          ],
+          "linear": [
+            0.04519,
+            0.7913,
+            0.14703
+          ],
+          "threeHex": "0x3ce66b"
+        },
+        "ice_cyan": {
+          "hex": "#9ee5f7",
+          "rgb": [
+            158,
+            229,
+            247
+          ],
+          "linear": [
+            0.34191,
+            0.78354,
+            0.93011
+          ],
+          "threeHex": "0x9ee5f7"
+        },
+        "crisp_white": {
+          "hex": "#f8fafc",
+          "rgb": [
+            248,
+            250,
+            252
+          ],
+          "linear": [
+            0.93869,
+            0.95597,
+            0.97345
+          ],
+          "threeHex": "0xf8fafc"
+        }
+      },
+      "look": {
+        "hair": "dreadlocks split half black/crimson (left) and half white (right)",
+        "eyes": "glowing ice-blue #9EE5F7 (emissive 1.5)",
+        "top": "black tank top with white '杰诺' chest print",
+        "pants": "black cargo pants, hanging crimson + neon-green straps",
+        "gloves": "black fingerless gloves with crimson/green accents",
+        "skates": "inline skates: black/crimson boot, glowing neon-green wheels (emissive #3CE66B 1.2)",
+        "board": "black deck, neon-green & crimson lightning bolts, tan edge -> textures/shared/deck_graphics/deck_zeno_bolt.png",
+        "tag": "graffiti/characters/zeno_tag.png|svg"
+      },
+      "assets": {
+        "portrait": "ui/characters/zeno_portrait.png",
+        "portraitSmall": "ui/characters/zeno_portrait_128.png",
+        "portraitSvg": "ui/characters/zeno_portrait.svg",
+        "palette": "ui/characters/zeno_palette.png",
+        "deck": "textures/shared/deck_graphics/deck_zeno_bolt.png",
+        "deckEmissive": "textures/shared/deck_graphics/deck_zeno_bolt_emissive.png",
+        "tag": "graffiti/characters/zeno_tag.png",
+        "tagSvg": "graffiti/characters/zeno_tag.svg"
+      },
+      "codeNote": "Add { \"zeno\", \"Zeno\", \"Assets/characters/zeno.glb\" } to Game/Player/CharacterRoster.h kRoster (currently 11 entries)."
+    },
+    "chrom": {
+      "nickname": "Neon Phantom",
+      "rider_ts": {
+        "skin": "#e4b08a",
+        "jacket": "#1c2838",
+        "jacketLit": "#12343c/emissive #3df0ff 0.85",
+        "pants": "#24182c",
+        "accent": "#5a1838/emissive #ff3d8a 0.55",
+        "hair": "#140c12",
+        "shoe": "#d8fbff/emissive #3df0ff 0.25",
+        "deck": "#141820/emissive #3df0ff 0.2",
+        "metal": "#8aa0b5",
+        "wheels": "#ff3d8a"
+      }
+    }
+  },
+  "rivalCrews": {
+    "neon_phantoms": {
+      "name": "Neon Phantoms",
+      "district": "downtown",
+      "concept": "concepts/rival_neon_phantoms.jpg",
+      "palette": {
+        "obsidian_black": "#14161A",
+        "electric_cyan": "#00D8FF",
+        "hot_magenta": "#FF0084",
+        "white": "#F8FAFC"
+      },
+      "motif": "Glowing hot-magenta Oni mask + geometric cyan/magenta crest",
+      "tag": "PHANTOMS",
+      "conceptVersion": "v1 (unchanged)",
+      "leaderLook": "Glowing hot-magenta Oni mask, magenta hair, long black coat with magenta lining, magenta-wheel skates",
+      "memberLook": "Black techwear with cyan LED piping, cyan-visor helmets, inline skates",
+      "squad": {
+        "size": 4,
+        "leader": "npc_rival_neon_phantoms_leader.glb",
+        "member": "npc_rival_neon_phantoms_member.glb (GPU-instanced x3)"
+      },
+      "celMaterialPreset": {
+        "shading": "toon (MeshToonMaterial + 3-step gradientMap) with inverted-hull ink outline #07090f, thickness 0.045 (rider.ts inked())",
+        "member": {
+          "primary": "#14161A",
+          "secondary": "#00D8FF",
+          "accent": "#FF0084",
+          "trim": "#F8FAFC",
+          "emissive": "#00D8FF",
+          "emissiveIntensity": 0.6
+        },
+        "leader": {
+          "primary": "#14161A",
+          "secondary": "#FF0084",
+          "accent": "#00D8FF",
+          "trim": "#F8FAFC",
+          "emissive": "#FF0084",
+          "emissiveIntensity": 0.9,
+          "note": "leader swaps secondary/accent for hero contrast"
+        }
+      },
+      "paletteDetail": {
+        "obsidian_black": {
+          "hex": "#14161a",
+          "rgb": [
+            20,
+            22,
+            26
+          ],
+          "linear": [
+            0.007,
+            0.00802,
+            0.01033
+          ],
+          "threeHex": "0x14161a"
+        },
+        "electric_cyan": {
+          "hex": "#00d8ff",
+          "rgb": [
+            0,
+            216,
+            255
+          ],
+          "linear": [
+            0.0,
+            0.68669,
+            1.0
+          ],
+          "threeHex": "0x00d8ff"
+        },
+        "hot_magenta": {
+          "hex": "#ff0084",
+          "rgb": [
+            255,
+            0,
+            132
+          ],
+          "linear": [
+            1.0,
+            0.0,
+            0.23074
+          ],
+          "threeHex": "0xff0084"
+        },
+        "white": {
+          "hex": "#f8fafc",
+          "rgb": [
+            248,
+            250,
+            252
+          ],
+          "linear": [
+            0.93869,
+            0.95597,
+            0.97345
+          ],
+          "threeHex": "0xf8fafc"
+        }
+      },
+      "assets": {
+        "badge": "ui/crews/crew_neon_phantoms_badge.png",
+        "badgeSmall": "ui/crews/crew_neon_phantoms_badge_128.png",
+        "badgeSvg": "ui/crews/crew_neon_phantoms_badge.svg",
+        "graffitiTag": "graffiti/crews/crew_tag_neon_phantoms.png",
+        "graffitiTagSvg": "graffiti/crews/crew_tag_neon_phantoms.svg",
+        "leaderPortrait": "ui/crews/crew_neon_phantoms_leader_portrait.png",
+        "leaderPortraitSmall": "ui/crews/crew_neon_phantoms_leader_portrait_128.png",
+        "leaderPortraitSvg": "ui/crews/crew_neon_phantoms_leader_portrait.svg"
+      }
+    },
+    "iron_tide": {
+      "name": "Iron Tide",
+      "district": "harbor",
+      "concept": "concepts/rival_iron_tide.jpg",
+      "subtitle": "Dockyard Heavies",
+      "palette": {
+        "hazard_yellow": "#F4C40F",
+        "crimson": "#9E1B24",
+        "deep_navy": "#1A2E5A",
+        "glowing_teal": "#00E5CC"
+      },
+      "emissiveAccent": {
+        "glowing_teal": "#00E5CC",
+        "teal_emissive_deep": "#00B4A2"
+      },
+      "conceptVersion": "v2",
+      "slogan": "DOCKYARD BOSSES. HEAVY TIDE. NO MERCY.",
+      "leaderLook": "Massive tattooed boss, braided ponytail, glowing teal cybernetic eye, heavy chrome cybernetic LEFT arm with glowing teal cables, crimson tattered coat with hazard stripes, mechanized glowing-teal turbine board",
+      "memberLook": "Navy work suits, yellow hazard-striped hoods, gas masks with teal visors, skateboards",
+      "motif": "Circular anchor emblem + yellow/black hazard stripes",
+      "tag": "IRON TIDE (slanted deep-navy)",
+      "squad": {
+        "size": 4,
+        "leader": "npc_rival_iron_tide_leader.glb",
+        "member": "npc_rival_iron_tide_member.glb (GPU-instanced x3)"
+      },
+      "celMaterialPreset": {
+        "shading": "toon (MeshToonMaterial + 3-step gradientMap) with inverted-hull ink outline #07090f, thickness 0.045 (rider.ts inked())",
+        "member": {
+          "primary": "#F4C40F",
+          "secondary": "#9E1B24",
+          "accent": "#1A2E5A",
+          "trim": "#00E5CC",
+          "emissive": "#00B4A2",
+          "emissiveIntensity": 0.6
+        },
+        "leader": {
+          "primary": "#F4C40F",
+          "secondary": "#1A2E5A",
+          "accent": "#9E1B24",
+          "trim": "#00E5CC",
+          "emissive": "#00E5CC",
+          "emissiveIntensity": 0.9,
+          "note": "leader swaps secondary/accent for hero contrast"
+        }
+      },
+      "paletteDetail": {
+        "hazard_yellow": {
+          "hex": "#f4c40f",
+          "rgb": [
+            244,
+            196,
+            15
+          ],
+          "linear": [
+            0.90466,
+            0.55201,
+            0.00478
+          ],
+          "threeHex": "0xf4c40f"
+        },
+        "crimson": {
+          "hex": "#9e1b24",
+          "rgb": [
+            158,
+            27,
+            36
+          ],
+          "linear": [
+            0.34191,
+            0.01096,
+            0.01764
+          ],
+          "threeHex": "0x9e1b24"
+        },
+        "deep_navy": {
+          "hex": "#1a2e5a",
+          "rgb": [
+            26,
+            46,
+            90
+          ],
+          "linear": [
+            0.01033,
+            0.02732,
+            0.10224
+          ],
+          "threeHex": "0x1a2e5a"
+        },
+        "glowing_teal": {
+          "hex": "#00e5cc",
+          "rgb": [
+            0,
+            229,
+            204
+          ],
+          "linear": [
+            0.0,
+            0.78354,
+            0.60383
+          ],
+          "threeHex": "0x00e5cc"
+        }
+      },
+      "assets": {
+        "badge": "ui/crews/crew_iron_tide_badge.png",
+        "badgeSmall": "ui/crews/crew_iron_tide_badge_128.png",
+        "badgeSvg": "ui/crews/crew_iron_tide_badge.svg",
+        "graffitiTag": "graffiti/crews/crew_tag_iron_tide.png",
+        "graffitiTagSvg": "graffiti/crews/crew_tag_iron_tide.svg",
+        "leaderPortrait": "ui/crews/crew_iron_tide_leader_portrait.png",
+        "leaderPortraitSmall": "ui/crews/crew_iron_tide_leader_portrait_128.png",
+        "leaderPortraitSvg": "ui/crews/crew_iron_tide_leader_portrait.svg"
+      }
+    },
+    "volt_vandals": {
+      "name": "Volt Vandals",
+      "district": "industrial",
+      "concept": "concepts/rival_volt_vandals.jpg",
+      "palette": {
+        "acid_lime": "#B8FF00",
+        "electric_orange": "#FF5E00",
+        "gunmetal_grey": "#6D7278",
+        "charcoal_black": "#17191C"
+      },
+      "motif": "Voltage/lightning X-square patch + twin black X marks",
+      "tag": "VANDALS (bold black over acid-lime drip splatter)",
+      "conceptVersion": "v2",
+      "leaderLook": "Unmasked electric prodigy: explosive spiky acid-lime hair, headphones, orange cropped bomber jacket, spinning glowing lime/orange arc-coil rings on wrists, glowing lime inline skates",
+      "memberLook": "Gunmetal jumpsuits, orange antenna helmets with lime visors, lime knee pads, lime-wheel inline skates",
+      "squad": {
+        "size": 4,
+        "leader": "npc_rival_volt_vandals_leader.glb",
+        "member": "npc_rival_volt_vandals_member.glb (GPU-instanced x3)"
+      },
+      "celMaterialPreset": {
+        "shading": "toon (MeshToonMaterial + 3-step gradientMap) with inverted-hull ink outline #07090f, thickness 0.045 (rider.ts inked())",
+        "member": {
+          "primary": "#B8FF00",
+          "secondary": "#FF5E00",
+          "accent": "#6D7278",
+          "trim": "#17191C",
+          "emissive": "#B8FF00",
+          "emissiveIntensity": 0.6
+        },
+        "leader": {
+          "primary": "#B8FF00",
+          "secondary": "#6D7278",
+          "accent": "#FF5E00",
+          "trim": "#17191C",
+          "emissive": "#B8FF00",
+          "emissiveIntensity": 0.9,
+          "note": "leader swaps secondary/accent for hero contrast"
+        }
+      },
+      "paletteDetail": {
+        "acid_lime": {
+          "hex": "#b8ff00",
+          "rgb": [
+            184,
+            255,
+            0
+          ],
+          "linear": [
+            0.47932,
+            1.0,
+            0.0
+          ],
+          "threeHex": "0xb8ff00"
+        },
+        "electric_orange": {
+          "hex": "#ff5e00",
+          "rgb": [
+            255,
+            94,
+            0
+          ],
+          "linear": [
+            1.0,
+            0.11193,
+            0.0
+          ],
+          "threeHex": "0xff5e00"
+        },
+        "gunmetal_grey": {
+          "hex": "#6d7278",
+          "rgb": [
+            109,
+            114,
+            120
+          ],
+          "linear": [
+            0.15293,
+            0.16827,
+            0.18782
+          ],
+          "threeHex": "0x6d7278"
+        },
+        "charcoal_black": {
+          "hex": "#17191c",
+          "rgb": [
+            23,
+            25,
+            28
+          ],
+          "linear": [
+            0.00857,
+            0.00972,
+            0.01161
+          ],
+          "threeHex": "0x17191c"
+        }
+      },
+      "assets": {
+        "badge": "ui/crews/crew_volt_vandals_badge.png",
+        "badgeSmall": "ui/crews/crew_volt_vandals_badge_128.png",
+        "badgeSvg": "ui/crews/crew_volt_vandals_badge.svg",
+        "graffitiTag": "graffiti/crews/crew_tag_volt_vandals.png",
+        "graffitiTagSvg": "graffiti/crews/crew_tag_volt_vandals.svg",
+        "leaderPortrait": "ui/crews/crew_volt_vandals_leader_portrait.png",
+        "leaderPortraitSmall": "ui/crews/crew_volt_vandals_leader_portrait_128.png",
+        "leaderPortraitSvg": "ui/crews/crew_volt_vandals_leader_portrait.svg"
+      }
+    },
+    "sky_reapers": {
+      "name": "Sky Reapers",
+      "district": "rooftops",
+      "concept": "concepts/rival_sky_reapers.jpg",
+      "palette": {
+        "royal_violet": "#5B2BE0",
+        "crisp_white": "#F8FAFC",
+        "metallic_gold": "#D4AF37",
+        "midnight_indigo": "#17154A"
+      },
+      "motif": "Winged crest / royal violet crown + gold trim",
+      "tag": "REAPERS (dripping royal violet + crown)",
+      "conceptVersion": "v2",
+      "leaderLook": "Long flowing silver-white hair, gold winged monocle/earpiece, crisp white & gold-trimmed flowing cape-coat, midnight indigo pants, gold-winged white/violet skates",
+      "memberLook": "White/violet armored suits with visored helmets and articulated mechanical white/violet/gold wings",
+      "squad": {
+        "size": 4,
+        "leader": "npc_rival_sky_reapers_leader.glb",
+        "member": "npc_rival_sky_reapers_member.glb (GPU-instanced x3)"
+      },
+      "celMaterialPreset": {
+        "shading": "toon (MeshToonMaterial + 3-step gradientMap) with inverted-hull ink outline #07090f, thickness 0.045 (rider.ts inked())",
+        "member": {
+          "primary": "#5B2BE0",
+          "secondary": "#F8FAFC",
+          "accent": "#D4AF37",
+          "trim": "#17154A",
+          "emissive": "#D4AF37",
+          "emissiveIntensity": 0.6
+        },
+        "leader": {
+          "primary": "#5B2BE0",
+          "secondary": "#D4AF37",
+          "accent": "#F8FAFC",
+          "trim": "#17154A",
+          "emissive": "#D4AF37",
+          "emissiveIntensity": 0.9,
+          "note": "leader swaps secondary/accent for hero contrast"
+        }
+      },
+      "paletteDetail": {
+        "royal_violet": {
+          "hex": "#5b2be0",
+          "rgb": [
+            91,
+            43,
+            224
+          ],
+          "linear": [
+            0.10462,
+            0.02416,
+            0.7454
+          ],
+          "threeHex": "0x5b2be0"
+        },
+        "crisp_white": {
+          "hex": "#f8fafc",
+          "rgb": [
+            248,
+            250,
+            252
+          ],
+          "linear": [
+            0.93869,
+            0.95597,
+            0.97345
+          ],
+          "threeHex": "0xf8fafc"
+        },
+        "metallic_gold": {
+          "hex": "#d4af37",
+          "rgb": [
+            212,
+            175,
+            55
+          ],
+          "linear": [
+            0.65837,
+            0.42869,
+            0.0382
+          ],
+          "threeHex": "0xd4af37"
+        },
+        "midnight_indigo": {
+          "hex": "#17154a",
+          "rgb": [
+            23,
+            21,
+            74
+          ],
+          "linear": [
+            0.00857,
+            0.0075,
+            0.06848
+          ],
+          "threeHex": "0x17154a"
+        }
+      },
+      "assets": {
+        "badge": "ui/crews/crew_sky_reapers_badge.png",
+        "badgeSmall": "ui/crews/crew_sky_reapers_badge_128.png",
+        "badgeSvg": "ui/crews/crew_sky_reapers_badge.svg",
+        "graffitiTag": "graffiti/crews/crew_tag_sky_reapers.png",
+        "graffitiTagSvg": "graffiti/crews/crew_tag_sky_reapers.svg",
+        "leaderPortrait": "ui/crews/crew_sky_reapers_leader_portrait.png",
+        "leaderPortraitSmall": "ui/crews/crew_sky_reapers_leader_portrait_128.png",
+        "leaderPortraitSvg": "ui/crews/crew_sky_reapers_leader_portrait.svg"
+      }
+    }
+  },
+  "rendering": {
+    "three": {
+      "outputColorSpace": "SRGBColorSpace",
+      "toneMapping": "ACESFilmicToneMapping",
+      "toneMappingExposure": 1.15,
+      "pixelRatioCap": {
+        "desktop": 1.5,
+        "mobile": 1.15
+      },
+      "celShading": "Characters: MeshToonMaterial + 3-step gradientMap (NearestFilter) + inverted-hull ink shell (MeshBasicMaterial #07090f, BackSide, scale 1+0.045..0.07) as rider.ts inked(). Environment: MeshStandardMaterial PBR + ink edges via outline pass optional.",
+      "bloom": "UnrealBloomPass strength 0.8, radius 0.4, threshold 0.85 (optional; signs designed to read without bloom)"
+    },
+    "cpp": {
+      "loader": "Engine/Assets/ModelLoader reads glTF pbrMetallicRoughness.baseColorFactor; TextureLoader is a stub (path non-empty). Use materials.json 'gltf' block (baseColorTexture, metallicRoughnessTexture = *_orm.png G/B, normalTexture, emissiveTexture/emissiveFactor).",
+      "softwareRenderer": "Renderer.cpp GDI/X11 fill colours map to district palettes (sky 0x070612, horizon 0x3a1848, ground 0x100e16, road 0x171a24)."
+    }
+  },
+  "pbrStandards": {
+    "workflow": "metal/rough (glTF 2.0)",
+    "normalConvention": "OpenGL +Y (green up) — Three.js & glTF default",
+    "colorSpaces": {
+      "basecolor": "sRGB",
+      "emissive": "sRGB",
+      "normal/roughness/metallic/orm/height": "linear"
+    },
+    "albedoRange": "dielectrics sRGB 30-240; nothing pure black except ink",
+    "roughness": {
+      "puddle": 0.05,
+      "polished rail": 0.15,
+      "steel": 0.3,
+      "painted": 0.55,
+      "concrete": 0.85,
+      "grip": 0.95
+    },
+    "orm": "R=AO, G=roughness, B=metallic",
+    "texelDensity": "512 px/m skateable surfaces (1024 px = 2 m tile); facades 128 px/m; rails 1024 px/m; signs/decals 256 px/m",
+    "tileRepeat": "texture.wrapS = wrapT = RepeatWrapping; repeat = meshSizeMeters / worldTileMeters",
+    "emissiveConventions": {
+      "trim": [
+        0.08,
+        0.15,
+        "ramp 0.08 / wall 0.12 untextured (boot.ts)"
+      ],
+      "accent": [
+        0.2,
+        0.55,
+        "deck 0.2, shoes 0.25, wheels 0.35, accent 0.55 (rider.ts)"
+      ],
+      "hero": [
+        0.85,
+        1.0,
+        "rail 0.85, jacketLit 0.85"
+      ],
+      "emissiveMapTextures": [
+        0.6,
+        2.0,
+        "use with *_emissive.png maps"
+      ],
+      "signage": [
+        2.5,
+        2.5,
+        "neon signs (1.6 with bloom threshold 0.85)"
+      ],
+      "eyes_wheels_fx": [
+        1.2,
+        1.5,
+        "Zeno eyes/wheels, Iron Tide teal cables"
+      ]
+    }
+  },
+  "typography": {
+    "display": {
+      "family": "Orbitron",
+      "file": "ui/fonts/Orbitron-Variable.ttf",
+      "weights": [
+        600,
+        800,
+        900
+      ],
+      "use": "score, logo, labels, signage"
+    },
+    "ui": {
+      "family": "Chakra Petch",
+      "files": [
+        "ui/fonts/ChakraPetch-Regular.ttf",
+        "ui/fonts/ChakraPetch-SemiBold.ttf",
+        "ui/fonts/ChakraPetch-Bold.ttf"
+      ],
+      "use": "body/help text, menus"
+    },
+    "cjk": {
+      "family": "Dela Gothic One",
+      "file": "ui/fonts/DelaGothicOne-Regular.ttf",
+      "use": "kana/kanji signage (simplified 诺 via Noto Sans CJK SC)"
+    },
+    "graffiti": {
+      "families": [
+        "Permanent Marker",
+        "Luckiest Guy",
+        "Sedgwick Ave"
+      ],
+      "files": [
+        "ui/fonts/PermanentMarker-Regular.ttf",
+        "ui/fonts/LuckiestGuy-Regular.ttf",
+        "ui/fonts/SedgwickAve-Regular.ttf"
+      ]
+    },
+    "tailwindMapping": "font-display -> Orbitron; default sans -> Chakra Petch"
+  },
+  "uiTokens": "see ui/ui-spec.json + ui/hud-theme.css",
+  "skyboxes": {
+    "downtown_sky": {
+      "district": "downtown",
+      "concept": "concepts/env_neon_downtown.jpg",
+      "fog": {
+        "color": "#1d103e",
+        "near": 30,
+        "far": 120
+      },
+      "toneMappingExposure": 1.15,
+      "hemisphere": {
+        "sky": "#b48cff",
+        "ground": "#1a0b2e",
+        "intensity": 1.1
+      },
+      "keyLights": [
+        {
+          "type": "PointLight",
+          "color": "#ff3d8a",
+          "intensity": 18,
+          "distance": 26
+        },
+        {
+          "type": "PointLight",
+          "color": "#3df0ff",
+          "intensity": 22,
+          "distance": 32
+        }
+      ],
+      "wetReflection": "envMapIntensity 1.4 on wet_asphalt; mirror magenta/cyan signage",
+      "equirect": "skyboxes/downtown_sky_equirect.png",
+      "equirectLowRes": "skyboxes/downtown_sky_equirect_512.png",
+      "gradientStops": [
+        {
+          "v": 0,
+          "color": "#08081c"
+        },
+        {
+          "v": 0.2,
+          "color": "#1d103e"
+        },
+        {
+          "v": 0.38,
+          "color": "#411365"
+        },
+        {
+          "v": 0.46,
+          "color": "#71259f"
+        },
+        {
+          "v": 0.5,
+          "color": "#a84ad0"
+        },
+        {
+          "v": 1,
+          "color": "#1d103e"
+        }
+      ],
+      "fogColor": "#1d103e"
+    },
+    "harbor_sky": {
+      "district": "harbor",
+      "concept": "concepts/env_harbor_district.jpg",
+      "fog": {
+        "color": "#3a2440",
+        "near": 25,
+        "far": 90
+      },
+      "toneMappingExposure": 1.1,
+      "hemisphere": {
+        "sky": "#ffb38a",
+        "ground": "#2a1a30",
+        "intensity": 1.2
+      },
+      "keyLights": [
+        {
+          "type": "DirectionalLight",
+          "color": "#ffb347",
+          "intensity": 1.8,
+          "note": "low sun at azimuth u=0.5, elevation ~4deg"
+        },
+        {
+          "type": "PointLight",
+          "color": "#3df0ff",
+          "intensity": 10,
+          "distance": 14,
+          "note": "PIER 07 sign"
+        }
+      ],
+      "water": "reflect sky; tint #1a2a4a, sun glint #ffd27a",
+      "equirect": "skyboxes/harbor_sky_equirect.png",
+      "equirectLowRes": "skyboxes/harbor_sky_equirect_512.png",
+      "gradientStops": [
+        {
+          "v": 0,
+          "color": "#251928"
+        },
+        {
+          "v": 0.16,
+          "color": "#402e5d"
+        },
+        {
+          "v": 0.28,
+          "color": "#5d346d"
+        },
+        {
+          "v": 0.36,
+          "color": "#7a3b85"
+        },
+        {
+          "v": 0.42,
+          "color": "#af5f69"
+        },
+        {
+          "v": 0.47,
+          "color": "#d58674"
+        },
+        {
+          "v": 0.5,
+          "color": "#ffb347"
+        },
+        {
+          "v": 1,
+          "color": "#251928"
+        }
+      ],
+      "fogColor": "#2a1a30"
+    },
+    "industrial_sky": {
+      "district": "industrial",
+      "concept": "concepts/env_industrial_zone.jpg (CS-IND-07)",
+      "fog": {
+        "color": "#2a2626",
+        "near": 20,
+        "far": 80
+      },
+      "toneMappingExposure": 1.1,
+      "hemisphere": {
+        "sky": "#7a8aa0",
+        "ground": "#1a1410",
+        "intensity": 0.9
+      },
+      "keyLights": [
+        {
+          "type": "SpotLight",
+          "color": "#3df0ff",
+          "intensity": 60,
+          "angle": 0.45,
+          "penumbra": 0.5,
+          "note": "overhead floodlights (cyan)"
+        },
+        {
+          "type": "SpotLight",
+          "color": "#ffb347",
+          "intensity": 50,
+          "angle": 0.5,
+          "penumbra": 0.5,
+          "note": "overhead floodlights (amber)"
+        }
+      ],
+      "fx": "steam vents: soft particle sprites #c8ccd4 alpha 0.35; volumetric cones optional",
+      "equirect": "skyboxes/industrial_sky_equirect.png",
+      "equirectLowRes": "skyboxes/industrial_sky_equirect_512.png",
+      "gradientStops": [
+        {
+          "v": 0,
+          "color": "#0b141a"
+        },
+        {
+          "v": 0.2,
+          "color": "#1b1c21"
+        },
+        {
+          "v": 0.34,
+          "color": "#343f51"
+        },
+        {
+          "v": 0.42,
+          "color": "#5b4858"
+        },
+        {
+          "v": 0.48,
+          "color": "#9a5a48"
+        },
+        {
+          "v": 0.5,
+          "color": "#d0703a"
+        },
+        {
+          "v": 1,
+          "color": "#1b1c21"
+        }
+      ],
+      "fogColor": "#1b1c21"
+    },
+    "rooftops_sky": {
+      "district": "rooftops",
+      "concept": "concepts/env_rooftops_district.jpg",
+      "fog": {
+        "color": "#0c0d23",
+        "near": 40,
+        "far": 160
+      },
+      "toneMappingExposure": 1.2,
+      "hemisphere": {
+        "sky": "#6a5cff",
+        "ground": "#0c0d23",
+        "intensity": 0.9
+      },
+      "keyLights": [
+        {
+          "type": "PointLight",
+          "color": "#ff3df0",
+          "intensity": 20,
+          "distance": 30
+        },
+        {
+          "type": "PointLight",
+          "color": "#3df0ff",
+          "intensity": 20,
+          "distance": 30
+        },
+        {
+          "type": "PointLight",
+          "color": "#ffb347",
+          "intensity": 8,
+          "distance": 12,
+          "note": "half-pipe amber edge"
+        }
+      ],
+      "note": "player is ~60 m up: skyline below horizon line; camera far plane >= 300",
+      "equirect": "skyboxes/rooftops_sky_equirect.png",
+      "equirectLowRes": "skyboxes/rooftops_sky_equirect_512.png",
+      "gradientStops": [
+        {
+          "v": 0,
+          "color": "#01031b"
+        },
+        {
+          "v": 0.15,
+          "color": "#03052d"
+        },
+        {
+          "v": 0.3,
+          "color": "#0f0d4d"
+        },
+        {
+          "v": 0.4,
+          "color": "#170846"
+        },
+        {
+          "v": 0.47,
+          "color": "#350f63"
+        },
+        {
+          "v": 0.5,
+          "color": "#4b1974"
+        },
+        {
+          "v": 1,
+          "color": "#03052d"
+        }
+      ],
+      "fogColor": "#0c0d23"
+    },
+    "nightmarket_sky": {
+      "district": "nightmarket",
+      "concept": "WebDemo/game/boot.ts (exact)",
+      "fog": {
+        "color": "#10151f",
+        "near": 28,
+        "far": 70
+      },
+      "clearColor": "#10151f",
+      "toneMapping": "ACESFilmic",
+      "toneMappingExposure": 1.15,
+      "hemisphere": {
+        "sky": "#d7f6ff",
+        "ground": "#241428",
+        "intensity": 1.35
+      },
+      "keyLights": [
+        {
+          "type": "DirectionalLight",
+          "color": "#fff1e0",
+          "intensity": 1.7,
+          "position": [
+            8,
+            18,
+            10
+          ]
+        },
+        {
+          "type": "PointLight",
+          "color": "#3df0ff",
+          "intensity": 22,
+          "distance": 32,
+          "decay": 2,
+          "position": [
+            0,
+            4,
+            -16
+          ]
+        },
+        {
+          "type": "PointLight",
+          "color": "#ff3d8a",
+          "intensity": 16,
+          "distance": 24,
+          "decay": 2,
+          "position": [
+            16,
+            3,
+            6
+          ]
+        },
+        {
+          "type": "PointLight",
+          "color": "#e8f6ff",
+          "intensity": 14,
+          "distance": 7,
+          "decay": 2,
+          "note": "riderLight follows player"
+        }
+      ],
+      "note": "fog far=70 hides the skybox mostly; use as scene.background only if fog is disabled or far>90",
+      "equirect": "skyboxes/nightmarket_sky_equirect.png",
+      "equirectLowRes": "skyboxes/nightmarket_sky_equirect_512.png",
+      "gradientStops": [
+        {
+          "v": 0,
+          "color": "#070a12"
+        },
+        {
+          "v": 0.3,
+          "color": "#0c1018"
+        },
+        {
+          "v": 0.45,
+          "color": "#10151f"
+        },
+        {
+          "v": 0.5,
+          "color": "#1a2030"
+        },
+        {
+          "v": 1,
+          "color": "#10151f"
+        }
+      ],
+      "fogColor": "#10151f"
+    }
+  },
+  "openQuestions": [
+    "'Neon Phantoms' rival crew vs Chrom's nickname 'Neon Phantom' — naming collision; crew_player_emblem uses phantom-mask motif (Player Crew, Neon District).",
+    "Shop names marked * (NOODLES, OPEN, BOARDS & BLADES, NO SKATING) are art-direction additions pending Game Director sign-off.",
+    "Concept sign 'JETSET RADIO!!!' (env_neon_downtown.jpg) intentionally NOT reproduced (third-party trademark)."
+  ]
+}

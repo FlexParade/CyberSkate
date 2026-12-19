@@ -1,0 +1,100 @@
+{
+  "id": "zeno",
+  "rosterNumber": 12,
+  "name": "ZENO",
+  "nameCJK": "杰诺",
+  "concept": "concepts/character_12_zeno.jpg",
+  "palette": {
+    "charcoal": {
+      "hex": "#23262e",
+      "rgb": [
+        35,
+        38,
+        46
+      ],
+      "linear": [
+        0.01681,
+        0.01938,
+        0.02732
+      ],
+      "threeHex": "0x23262e"
+    },
+    "crimson": {
+      "hex": "#d8113a",
+      "rgb": [
+        216,
+        17,
+        58
+      ],
+      "linear": [
+        0.68669,
+        0.00561,
+        0.04231
+      ],
+      "threeHex": "0xd8113a"
+    },
+    "neon_green": {
+      "hex": "#3ce66b",
+      "rgb": [
+        60,
+        230,
+        107
+      ],
+      "linear": [
+        0.04519,
+        0.7913,
+        0.14703
+      ],
+      "threeHex": "0x3ce66b"
+    },
+    "ice_cyan": {
+      "hex": "#9ee5f7",
+      "rgb": [
+        158,
+        229,
+        247
+      ],
+      "linear": [
+        0.34191,
+        0.78354,
+        0.93011
+      ],
+      "threeHex": "0x9ee5f7"
+    },
+    "crisp_white": {
+      "hex": "#f8fafc",
+      "rgb": [
+        248,
+        250,
+        252
+      ],
+      "linear": [
+        0.93869,
+        0.95597,
+        0.97345
+      ],
+      "threeHex": "0xf8fafc"
+    }
+  },
+  "look": {
+    "hair": "dreadlocks split half black/crimson (left) and half white (right)",
+    "eyes": "glowing ice-blue #9EE5F7 (emissive 1.5)",
+    "top": "black tank top with white '杰诺' chest print",
+    "pants": "black cargo pants, hanging crimson + neon-green straps",
+    "gloves": "black fingerless gloves with crimson/green accents",
+    "skates": "inline skates: black/crimson boot, glowing neon-green wheels (emissive #3CE66B 1.2)",
+    "board": "black deck, neon-green & crimson lightning bolts, tan edge -> textures/shared/deck_graphics/deck_zeno_bolt.png",
+    "tag": "graffiti/characters/zeno_tag.png|svg"
+  },
+  "assets": {
+    "portrait": "ui/characters/zeno_portrait.png",
+    "portraitSmall": "ui/characters/zeno_portrait_128.png",
+    "portraitSvg": "ui/characters/zeno_portrait.svg",
+    "palette": "ui/characters/zeno_palette.png",
+    "deck": "textures/shared/deck_graphics/deck_zeno_bolt.png",
+    "deckEmissive": "textures/shared/deck_graphics/deck_zeno_bolt_emissive.png",
+    "tag": "graffiti/characters/zeno_tag.png",
+    "tagSvg": "graffiti/characters/zeno_tag.svg"
+  },
+  "codeNote": "Add { \"zeno\", \"Zeno\", \"Assets/characters/zeno.glb\" } to Game/Player/CharacterRoster.h kRoster (currently 11 entries)."
+}

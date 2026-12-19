@@ -1,0 +1,5266 @@
+{
+  "$schema": "cyberskate.rig.skeleton-spec/1.0",
+  "version": "1.0.0",
+  "owner": "Rigging & Skeleton Lead (Pod 4)",
+  "generatedBy": "rigging-motion/scripts/build-spec.mjs",
+  "sources": [
+    "docs/VISION_AND_SPECS.md §3-4 (LOCKED contract)",
+    "docs/CHARACTER_ROSTER_SPECS.md (12 riders incl. Zeno, 6 gear classes)",
+    "WebDemo/game/rider.ts",
+    "Game/Animation/Skeleton.h, OutfitSlot.h, OutfitStack.txt",
+    "Game/Player/EquipmentType.h, EquipmentSlots.h, CharacterRoster.h",
+    "Game/Physics/RiderPhysics.h (RideGear, RideStance)",
+    "Engine/Assets/ModelLoader.cpp (glTF TRS, quaternion xyzw)"
+  ],
+  "coordinateSystem": {
+    "handedness": "right",
+    "up": "+Y",
+    "forward": "-Z",
+    "characterLeft": "-X",
+    "characterRight": "+X",
+    "units": "meters",
+    "quaternionOrder": "xyzw (glTF/Three.js)",
+    "eulerOrder": "XYZ (Three.js default)",
+    "angleUnitsInSpec": "degrees (limits) / quaternions (rest)"
+  },
+  "baseProportions": {
+    "character": "chrom",
+    "heightM": 1.75,
+    "headTopOffset": 0.34,
+    "ankleHeight": 0.06,
+    "restPose": "A-pose (arms 40° from straight down), legs straight, feet flat, facing -Z",
+    "bindPose": "identical to rest pose; inverseBindMatrices computed from this rest pose"
+  },
+  "skinning": {
+    "maxInfluences": 4,
+    "weightsNormalized": true,
+    "weightEpsilon": 0.001,
+    "nonDeformBones": [
+      "root"
+    ],
+    "gltf": {
+      "attributes": [
+        "JOINTS_0 (UNSIGNED_BYTE|UNSIGNED_SHORT)",
+        "WEIGHTS_0 (FLOAT)"
+      ],
+      "inverseBindMatrices": "required",
+      "skeletonRootNode": "root"
+    }
+  },
+  "coreBoneCount": 16,
+  "bones": [
+    {
+      "index": 0,
+      "name": "root",
+      "parent": null,
+      "parentIndex": -1,
+      "tier": "core",
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "length": 0.82,
+      "deform": false,
+      "region": "root",
+      "side": null,
+      "limits": null
+    },
+    {
+      "index": 1,
+      "name": "hips",
+      "parent": "root",
+      "parentIndex": 0,
+      "tier": "core",
+      "translation": [
+        0,
+        0.82,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "length": 0.13,
+      "deform": true,
+      "region": "torso",
+      "side": null,
+      "limits": {
+        "order": "XYZ",
+        "x": [
+          -70,
+          70
+        ],
+        "y": [
+          -90,
+          90
+        ],
+        "z": [
+          -60,
+          60
+        ],
+        "swingDeg": 75,
+        "twistDeg": 90
+      }
+    },
+    {
+      "index": 2,
+      "name": "chest",
+      "parent": "hips",
+      "parentIndex": 1,
+      "tier": "core",
+      "translation": [
+        0,
+        0.13,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "length": 0.46,
+      "deform": true,
+      "region": "torso",
+      "side": null,
+      "limits": {
+        "order": "XYZ",
+        "x": [
+          -45,
+          60
+        ],
+        "y": [
+          -60,
+          60
+        ],
+        "z": [
+          -40,
+          40
+        ],
+        "swingDeg": 60,
+        "twistDeg": 60
+      }
+    },
+    {
+      "index": 3,
+      "name": "head",
+      "parent": "chest",
+      "parentIndex": 2,
+      "tier": "core",
+      "translation": [
+        0,
+        0.46,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "length": 0.05,
+      "deform": true,
+      "region": "head",
+      "side": null,
+      "limits": {
+        "order": "XYZ",
+        "x": [
+          -50,
+          60
+        ],
+        "y": [
+          -80,
+          80
+        ],
+        "z": [
+          -40,
+          40
+        ],
+        "swingDeg": 60,
+        "twistDeg": 80
+      }
+    },
+    {
+      "index": 4,
+      "name": "armL",
+      "parent": "chest",
+      "parentIndex": 2,
+      "tier": "core",
+      "translation": [
+        -0.355,
+        0.31,
+        -0.03
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.34202,
+        0.939693
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "length": 0.31,
+      "deform": true,
+      "region": "arm",
+      "side": "L",
+      "limits": {
+        "order": "XYZ",
+        "x": [
+          -60,
+          170
+        ],
+        "y": [
+          -90,
+          90
+        ],
+        "z": [
+          -150,
+          30
+        ],
+        "swingDeg": 160,
+        "twistDeg": 90
+      }
+    },
+    {
+      "index": 5,
+      "name": "forearmL",
+      "parent": "armL",
+      "parentIndex": 4,
+      "tier": "core",
+      "translation": [
+        0,
+        -0.31,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "length": 0.275,
+      "deform": true,
+      "region": "arm",
+      "side": "L",
+      "limits": {
+        "order": "XYZ",
+        "x": [
+          0,
+          150
+        ],
+        "y": [
+          -80,
+          80
+        ],
+        "z": [
+          -5,
+          5
+        ],
+        "hinge": "x",
+        "twistDeg": 80
+      }
+    },
+    {
+      "index": 6,
+      "name": "handL",
+      "parent": "forearmL",
+      "parentIndex": 5,
+      "tier": "core",
+      "translation": [
+        0,
+        -0.275,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "length": 0.1,
+      "deform": true,
+      "region": "hand",
+      "side": "L",
+      "limits": {
+        "order": "XYZ",
+        "x": [
+          -70,
+          80
+        ],
+        "y": [
+          -25,
+          25
+        ],
+        "z": [
+          -35,
+          35
+        ],
+        "swingDeg": 80,
+        "twistDeg": 25
+      }
+    },
+    {
+      "index": 7,
+      "name": "armR",
+      "parent": "chest",
+      "parentIndex": 2,
+      "tier": "core",
+      "translation": [
+        0.355,
+        0.31,
+        -0.03
+      ],
+      "rotation": [
+        0,
+        0,
+        0.34202,
+        0.939693
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "length": 0.31,
+      "deform": true,
+      "region": "arm",
+      "side": "R",
+      "limits": {
+        "order": "XYZ",
+        "x": [
+          -60,
+          170
+        ],
+        "y": [
+          -90,
+          90
+        ],
+        "z": [
+          -30,
+          150
+        ],
+        "swingDeg": 160,
+        "twistDeg": 90
+      }
+    },
+    {
+      "index": 8,
+      "name": "forearmR",
+      "parent": "armR",
+      "parentIndex": 7,
+      "tier": "core",
+      "translation": [
+        0,
+        -0.31,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "length": 0.275,
+      "deform": true,
+      "region": "arm",
+      "side": "R",
+      "limits": {
+        "order": "XYZ",
+        "x": [
+          0,
+          150
+        ],
+        "y": [
+          -80,
+          80
+        ],
+        "z": [
+          -5,
+          5
+        ],
+        "hinge": "x",
+        "twistDeg": 80
+      }
+    },
+    {
+      "index": 9,
+      "name": "handR",
+      "parent": "forearmR",
+      "parentIndex": 8,
+      "tier": "core",
+      "translation": [
+        0,
+        -0.275,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "length": 0.1,
+      "deform": true,
+      "region": "hand",
+      "side": "R",
+      "limits": {
+        "order": "XYZ",
+        "x": [
+          -70,
+          80
+        ],
+        "y": [
+          -25,
+          25
+        ],
+        "z": [
+          -35,
+          35
+        ],
+        "swingDeg": 80,
+        "twistDeg": 25
+      }
+    },
+    {
+      "index": 10,
+      "name": "thighL",
+      "parent": "hips",
+      "parentIndex": 1,
+      "tier": "core",
+      "translation": [
+        -0.125,
+        -0.02,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "length": 0.385,
+      "deform": true,
+      "region": "leg",
+      "side": "L",
+      "limits": {
+        "order": "XYZ",
+        "x": [
+          -45,
+          125
+        ],
+        "y": [
+          -45,
+          45
+        ],
+        "z": [
+          -60,
+          30
+        ],
+        "swingDeg": 125,
+        "twistDeg": 45
+      }
+    },
+    {
+      "index": 11,
+      "name": "shinL",
+      "parent": "thighL",
+      "parentIndex": 10,
+      "tier": "core",
+      "translation": [
+        0,
+        -0.385,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "length": 0.355,
+      "deform": true,
+      "region": "leg",
+      "side": "L",
+      "limits": {
+        "order": "XYZ",
+        "x": [
+          -150,
+          0
+        ],
+        "y": [
+          -5,
+          5
+        ],
+        "z": [
+          -5,
+          5
+        ],
+        "hinge": "x"
+      }
+    },
+    {
+      "index": 12,
+      "name": "shoeL",
+      "parent": "shinL",
+      "parentIndex": 11,
+      "tier": "core",
+      "translation": [
+        0,
+        -0.355,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "length": 0.16,
+      "deform": true,
+      "region": "foot",
+      "side": "L",
+      "limits": {
+        "order": "XYZ",
+        "x": [
+          -50,
+          45
+        ],
+        "y": [
+          -25,
+          25
+        ],
+        "z": [
+          -30,
+          30
+        ],
+        "swingDeg": 50,
+        "twistDeg": 25
+      }
+    },
+    {
+      "index": 13,
+      "name": "thighR",
+      "parent": "hips",
+      "parentIndex": 1,
+      "tier": "core",
+      "translation": [
+        0.125,
+        -0.02,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "length": 0.385,
+      "deform": true,
+      "region": "leg",
+      "side": "R",
+      "limits": {
+        "order": "XYZ",
+        "x": [
+          -45,
+          125
+        ],
+        "y": [
+          -45,
+          45
+        ],
+        "z": [
+          -30,
+          60
+        ],
+        "swingDeg": 125,
+        "twistDeg": 45
+      }
+    },
+    {
+      "index": 14,
+      "name": "shinR",
+      "parent": "thighR",
+      "parentIndex": 13,
+      "tier": "core",
+      "translation": [
+        0,
+        -0.385,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "length": 0.355,
+      "deform": true,
+      "region": "leg",
+      "side": "R",
+      "limits": {
+        "order": "XYZ",
+        "x": [
+          -150,
+          0
+        ],
+        "y": [
+          -5,
+          5
+        ],
+        "z": [
+          -5,
+          5
+        ],
+        "hinge": "x"
+      }
+    },
+    {
+      "index": 15,
+      "name": "shoeR",
+      "parent": "shinR",
+      "parentIndex": 14,
+      "tier": "core",
+      "translation": [
+        0,
+        -0.355,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "length": 0.16,
+      "deform": true,
+      "region": "foot",
+      "side": "R",
+      "limits": {
+        "order": "XYZ",
+        "x": [
+          -50,
+          45
+        ],
+        "y": [
+          -25,
+          25
+        ],
+        "z": [
+          -30,
+          30
+        ],
+        "swingDeg": 50,
+        "twistDeg": 25
+      }
+    },
+    {
+      "index": 16,
+      "name": "forearmTwistL",
+      "parent": "forearmL",
+      "parentIndex": 5,
+      "tier": "extended",
+      "translation": [
+        0,
+        -0.1375,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "length": 0.1375,
+      "deform": true,
+      "region": "arm",
+      "side": "L",
+      "limits": {
+        "order": "XYZ",
+        "x": [
+          0,
+          0
+        ],
+        "y": [
+          -60,
+          60
+        ],
+        "z": [
+          0,
+          0
+        ],
+        "twistDeg": 60
+      },
+      "driver": {
+        "source": "handL",
+        "axis": "y",
+        "weight": 0.5
+      },
+      "helper": "twist"
+    },
+    {
+      "index": 17,
+      "name": "fingersL",
+      "parent": "handL",
+      "parentIndex": 6,
+      "tier": "extended",
+      "translation": [
+        0,
+        -0.09,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "length": 0.08,
+      "deform": true,
+      "region": "hand",
+      "side": "L",
+      "limits": {
+        "order": "XYZ",
+        "x": [
+          0,
+          100
+        ],
+        "y": [
+          0,
+          0
+        ],
+        "z": [
+          -10,
+          10
+        ],
+        "hinge": "x"
+      }
+    },
+    {
+      "index": 18,
+      "name": "thumbL",
+      "parent": "handL",
+      "parentIndex": 6,
+      "tier": "extended",
+      "translation": [
+        0.02,
+        -0.03,
+        -0.035
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "length": 0.05,
+      "deform": true,
+      "region": "hand",
+      "side": "L",
+      "limits": {
+        "order": "XYZ",
+        "x": [
+          -10,
+          60
+        ],
+        "y": [
+          -30,
+          30
+        ],
+        "z": [
+          -40,
+          20
+        ]
+      }
+    },
+    {
+      "index": 19,
+      "name": "toeL",
+      "parent": "shoeL",
+      "parentIndex": 12,
+      "tier": "extended",
+      "translation": [
+        0,
+        -0.04,
+        -0.12
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "length": 0.07,
+      "deform": true,
+      "region": "foot",
+      "side": "L",
+      "limits": {
+        "order": "XYZ",
+        "x": [
+          -30,
+          60
+        ],
+        "y": [
+          0,
+          0
+        ],
+        "z": [
+          0,
+          0
+        ],
+        "hinge": "x"
+      }
+    },
+    {
+      "index": 20,
+      "name": "forearmTwistR",
+      "parent": "forearmR",
+      "parentIndex": 8,
+      "tier": "extended",
+      "translation": [
+        0,
+        -0.1375,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "length": 0.1375,
+      "deform": true,
+      "region": "arm",
+      "side": "R",
+      "limits": {
+        "order": "XYZ",
+        "x": [
+          0,
+          0
+        ],
+        "y": [
+          -60,
+          60
+        ],
+        "z": [
+          0,
+          0
+        ],
+        "twistDeg": 60
+      },
+      "driver": {
+        "source": "handR",
+        "axis": "y",
+        "weight": 0.5
+      },
+      "helper": "twist"
+    },
+    {
+      "index": 21,
+      "name": "fingersR",
+      "parent": "handR",
+      "parentIndex": 9,
+      "tier": "extended",
+      "translation": [
+        0,
+        -0.09,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "length": 0.08,
+      "deform": true,
+      "region": "hand",
+      "side": "R",
+      "limits": {
+        "order": "XYZ",
+        "x": [
+          0,
+          100
+        ],
+        "y": [
+          0,
+          0
+        ],
+        "z": [
+          -10,
+          10
+        ],
+        "hinge": "x"
+      }
+    },
+    {
+      "index": 22,
+      "name": "thumbR",
+      "parent": "handR",
+      "parentIndex": 9,
+      "tier": "extended",
+      "translation": [
+        -0.02,
+        -0.03,
+        -0.035
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "length": 0.05,
+      "deform": true,
+      "region": "hand",
+      "side": "R",
+      "limits": {
+        "order": "XYZ",
+        "x": [
+          -10,
+          60
+        ],
+        "y": [
+          -30,
+          30
+        ],
+        "z": [
+          -20,
+          40
+        ]
+      }
+    },
+    {
+      "index": 23,
+      "name": "toeR",
+      "parent": "shoeR",
+      "parentIndex": 15,
+      "tier": "extended",
+      "translation": [
+        0,
+        -0.04,
+        -0.12
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "length": 0.07,
+      "deform": true,
+      "region": "foot",
+      "side": "R",
+      "limits": {
+        "order": "XYZ",
+        "x": [
+          -30,
+          60
+        ],
+        "y": [
+          0,
+          0
+        ],
+        "z": [
+          0,
+          0
+        ],
+        "hinge": "x"
+      }
+    }
+  ],
+  "ikChains": [
+    {
+      "name": "legL",
+      "root": "thighL",
+      "mid": "shinL",
+      "end": "shoeL",
+      "pole": [
+        0,
+        0,
+        -1
+      ],
+      "hinge": "x",
+      "note": "knee forward (-Z)"
+    },
+    {
+      "name": "legR",
+      "root": "thighR",
+      "mid": "shinR",
+      "end": "shoeR",
+      "pole": [
+        0,
+        0,
+        -1
+      ],
+      "hinge": "x"
+    },
+    {
+      "name": "armL",
+      "root": "armL",
+      "mid": "forearmL",
+      "end": "handL",
+      "pole": [
+        -0.3,
+        -0.2,
+        1
+      ],
+      "hinge": "x",
+      "note": "elbow back/out (+Z)"
+    },
+    {
+      "name": "armR",
+      "root": "armR",
+      "mid": "forearmR",
+      "end": "handR",
+      "pole": [
+        0.3,
+        -0.2,
+        1
+      ],
+      "hinge": "x"
+    }
+  ],
+  "sockets": [
+    {
+      "name": "socket_board",
+      "parent": "root",
+      "translation": [
+        0,
+        0,
+        -0.06
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "locked": true,
+      "use": "skateboard/cyber_board ride anchor; board_root snaps here (board origin = wheel contact, Y=0)"
+    },
+    {
+      "name": "socket_blade_L",
+      "parent": "shoeL",
+      "translation": [
+        0,
+        -0.06,
+        -0.05
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "locked": true,
+      "use": "inline_skates / grind_shoes / heelys left boot root (at sole)"
+    },
+    {
+      "name": "socket_blade_R",
+      "parent": "shoeR",
+      "translation": [
+        0,
+        -0.06,
+        -0.05
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "locked": true,
+      "use": "inline_skates / grind_shoes / heelys right boot root (at sole)"
+    },
+    {
+      "name": "socket_spraycan_R",
+      "parent": "handR",
+      "translation": [
+        0,
+        -0.07,
+        -0.02
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "locked": true,
+      "use": "spray can, nozzle along -Y of hand"
+    },
+    {
+      "name": "socket_hat",
+      "parent": "head",
+      "translation": [
+        0,
+        0.3,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "locked": true,
+      "use": "hats/helmets/witch hat brim; Y-up"
+    },
+    {
+      "name": "socket_jacket",
+      "parent": "chest",
+      "translation": [
+        0,
+        0.2,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "locked": true,
+      "use": "rigid jacket parts (collars, pads); skinned jackets use chest weights"
+    },
+    {
+      "name": "socket_accessory_back",
+      "parent": "chest",
+      "translation": [
+        0,
+        0.22,
+        0.16
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "locked": true,
+      "use": "backpack / tank / board-on-back / broom-on-back"
+    },
+    {
+      "name": "socket_vehicle",
+      "parent": "root",
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "locked": true,
+      "use": "motorcycle/ebike bike_root anchor (rider root == bike root while seated; rider hips -> seat via socket_seat)"
+    },
+    {
+      "name": "socket_broomstaff",
+      "parent": "root",
+      "translation": [
+        0,
+        0.76,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "locked": true,
+      "use": "Witch broomstaff saddle anchor while riding (straddle); carry/holster use socket_broom_carry/socket_broom_back"
+    },
+    {
+      "name": "socket_grind_L",
+      "parent": "shoeL",
+      "translation": [
+        0,
+        -0.06,
+        -0.03
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "locked": true,
+      "use": "grind contact (soap plate / soul plate / H-block) left — aligned to rail by footPlanting"
+    },
+    {
+      "name": "socket_grind_R",
+      "parent": "shoeR",
+      "translation": [
+        0,
+        -0.06,
+        -0.03
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "locked": true,
+      "use": "grind contact right"
+    },
+    {
+      "name": "socket_spraycan_L",
+      "parent": "handL",
+      "translation": [
+        0,
+        -0.07,
+        -0.02
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "socket_grip_L",
+      "parent": "handL",
+      "translation": [
+        0,
+        -0.085,
+        -0.01
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "use": "palm grip point: board grab, handlebar, broom"
+    },
+    {
+      "name": "socket_grip_R",
+      "parent": "handR",
+      "translation": [
+        0,
+        -0.085,
+        -0.01
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "use": "palm grip point: board grab, handlebar, broom"
+    },
+    {
+      "name": "socket_board_carry",
+      "parent": "handR",
+      "translation": [
+        0.04,
+        -0.09,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0.707107,
+        0.707107
+      ],
+      "use": "board carried at side (truck in hand)"
+    },
+    {
+      "name": "socket_board_back",
+      "parent": "chest",
+      "translation": [
+        0,
+        0.2,
+        0.2
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "use": "board strapped to back"
+    },
+    {
+      "name": "socket_broom_back",
+      "parent": "chest",
+      "translation": [
+        0,
+        0.22,
+        0.19
+      ],
+      "rotation": [
+        0,
+        0,
+        0.300706,
+        0.953717
+      ],
+      "use": "Witch broomstaff holstered diagonally"
+    },
+    {
+      "name": "socket_broom_carry",
+      "parent": "handR",
+      "translation": [
+        0,
+        -0.085,
+        -0.01
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "use": "Witch broomstaff carried in right hand"
+    },
+    {
+      "name": "socket_face",
+      "parent": "head",
+      "translation": [
+        0,
+        0.16,
+        -0.14
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "use": "visor/mask/glasses (Jinx, Vex, police)"
+    },
+    {
+      "name": "socket_headphones",
+      "parent": "head",
+      "translation": [
+        0,
+        0.2,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "use": "Luna cat-ear headphones"
+    },
+    {
+      "name": "socket_vfx_eyes",
+      "parent": "head",
+      "translation": [
+        0,
+        0.16,
+        -0.13
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "socket_vfx_hand_L",
+      "parent": "handL",
+      "translation": [
+        0,
+        -0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "locked": true,
+      "use": "v1.1 mandatory VFX socket"
+    },
+    {
+      "name": "socket_vfx_hand_R",
+      "parent": "handR",
+      "translation": [
+        0,
+        -0.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "locked": true,
+      "use": "v1.1 mandatory VFX socket"
+    },
+    {
+      "name": "socket_vfx_aura",
+      "parent": "chest",
+      "translation": [
+        0,
+        0.15,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "locked": true,
+      "use": "v1.1 mandatory VFX socket"
+    },
+    {
+      "name": "socket_wrist_L",
+      "parent": "forearmL",
+      "translation": [
+        0,
+        -0.26,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "use": "watch / cuff"
+    },
+    {
+      "name": "socket_hip_L",
+      "parent": "hips",
+      "translation": [
+        -0.17,
+        -0.02,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "socket_hip_R",
+      "parent": "hips",
+      "translation": [
+        0.17,
+        -0.02,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "use": "spray-can holster"
+    },
+    {
+      "name": "socket_knee_L",
+      "parent": "shinL",
+      "translation": [
+        0,
+        -0.02,
+        -0.06
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "socket_knee_R",
+      "parent": "shinR",
+      "translation": [
+        0,
+        -0.02,
+        -0.06
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "socket_seat",
+      "parent": "hips",
+      "translation": [
+        0,
+        -0.06,
+        0.02
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "use": "sit-bone contact; aligned to bike seat / broom saddle"
+    },
+    {
+      "name": "socket_camera_target",
+      "parent": "head",
+      "translation": [
+        0,
+        0.1,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "socket_police_badge",
+      "parent": "chest",
+      "translation": [
+        -0.1,
+        0.3,
+        -0.13
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "socket_police_radio",
+      "parent": "chest",
+      "translation": [
+        0.13,
+        0.36,
+        -0.1
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "socket_baton",
+      "parent": "hips",
+      "translation": [
+        0.18,
+        0,
+        0.04
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "secondaryChainTemplates": [
+    {
+      "id": "hair_ponytail_high",
+      "kind": "hair",
+      "description": "High ponytail (Kira, Inferno)",
+      "chains": [
+        {
+          "prefix": "hairTail",
+          "parent": "head",
+          "start": [
+            0,
+            0.3,
+            0.1
+          ],
+          "dir": [
+            0,
+            -0.35,
+            1
+          ],
+          "count": 4,
+          "segmentLength": 0.09,
+          "spring": {
+            "stiffness": 0.35,
+            "damping": 0.55,
+            "gravity": 0.6,
+            "drag": 0.35,
+            "maxAngleDeg": 55,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "chest",
+            "hips",
+            "head"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hair_twintails",
+      "kind": "hair",
+      "description": "Spiky twin tails (Jinx)",
+      "chains": [
+        {
+          "prefix": "hairTwinL",
+          "parent": "head",
+          "start": [
+            -0.13,
+            0.26,
+            0.05
+          ],
+          "dir": [
+            -0.4,
+            -1,
+            0.2
+          ],
+          "count": 3,
+          "segmentLength": 0.08,
+          "spring": {
+            "stiffness": 0.45,
+            "damping": 0.6,
+            "gravity": 0.5,
+            "drag": 0.3,
+            "maxAngleDeg": 45,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "chest",
+            "hips",
+            "head"
+          ]
+        },
+        {
+          "prefix": "hairTwinR",
+          "parent": "head",
+          "start": [
+            0.13,
+            0.26,
+            0.05
+          ],
+          "dir": [
+            0.4,
+            -1,
+            0.2
+          ],
+          "count": 3,
+          "segmentLength": 0.08,
+          "spring": {
+            "stiffness": 0.45,
+            "damping": 0.6,
+            "gravity": 0.5,
+            "drag": 0.3,
+            "maxAngleDeg": 45,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "chest",
+            "hips",
+            "head"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hair_spiky_fringe",
+      "kind": "hair",
+      "description": "Stiff spiky bangs (Razor, Volt, Chrom, Jinx)",
+      "chains": [
+        {
+          "prefix": "hairFringe",
+          "parent": "head",
+          "start": [
+            0,
+            0.3,
+            -0.12
+          ],
+          "dir": [
+            0,
+            0.3,
+            -1
+          ],
+          "count": 2,
+          "segmentLength": 0.05,
+          "spring": {
+            "stiffness": 0.85,
+            "damping": 0.7,
+            "gravity": 0.1,
+            "drag": 0.2,
+            "maxAngleDeg": 15,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "chest",
+            "hips",
+            "head"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hair_locs",
+      "kind": "hair",
+      "description": "Five shoulder-length locs with gold cuffs (Blaze)",
+      "chains": [
+        {
+          "prefix": "hairLocA",
+          "parent": "head",
+          "start": [
+            -0.112583,
+            0.22,
+            0.05
+          ],
+          "dir": [
+            -0.25980762113533157,
+            -1,
+            0.20000000000000007
+          ],
+          "count": 3,
+          "segmentLength": 0.08,
+          "spring": {
+            "stiffness": 0.4,
+            "damping": 0.55,
+            "gravity": 0.7,
+            "drag": 0.3,
+            "maxAngleDeg": 50,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "chest",
+            "hips",
+            "head"
+          ]
+        },
+        {
+          "prefix": "hairLocB",
+          "parent": "head",
+          "start": [
+            -0.065,
+            0.22,
+            0.086603
+          ],
+          "dir": [
+            -0.14999999999999997,
+            -1,
+            0.3464101615137755
+          ],
+          "count": 3,
+          "segmentLength": 0.08,
+          "spring": {
+            "stiffness": 0.4,
+            "damping": 0.55,
+            "gravity": 0.7,
+            "drag": 0.3,
+            "maxAngleDeg": 50,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "chest",
+            "hips",
+            "head"
+          ]
+        },
+        {
+          "prefix": "hairLocC",
+          "parent": "head",
+          "start": [
+            0,
+            0.22,
+            0.1
+          ],
+          "dir": [
+            0,
+            -1,
+            0.4
+          ],
+          "count": 3,
+          "segmentLength": 0.08,
+          "spring": {
+            "stiffness": 0.4,
+            "damping": 0.55,
+            "gravity": 0.7,
+            "drag": 0.3,
+            "maxAngleDeg": 50,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "chest",
+            "hips",
+            "head"
+          ]
+        },
+        {
+          "prefix": "hairLocD",
+          "parent": "head",
+          "start": [
+            0.065,
+            0.22,
+            0.086603
+          ],
+          "dir": [
+            0.14999999999999997,
+            -1,
+            0.3464101615137755
+          ],
+          "count": 3,
+          "segmentLength": 0.08,
+          "spring": {
+            "stiffness": 0.4,
+            "damping": 0.55,
+            "gravity": 0.7,
+            "drag": 0.3,
+            "maxAngleDeg": 50,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "chest",
+            "hips",
+            "head"
+          ]
+        },
+        {
+          "prefix": "hairLocE",
+          "parent": "head",
+          "start": [
+            0.112583,
+            0.22,
+            0.05
+          ],
+          "dir": [
+            0.25980762113533157,
+            -1,
+            0.20000000000000007
+          ],
+          "count": 3,
+          "segmentLength": 0.08,
+          "spring": {
+            "stiffness": 0.4,
+            "damping": 0.55,
+            "gravity": 0.7,
+            "drag": 0.3,
+            "maxAngleDeg": 50,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "chest",
+            "hips",
+            "head"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hair_braids",
+      "kind": "hair",
+      "description": "Two braids with gold cuffs (Talia)",
+      "chains": [
+        {
+          "prefix": "hairBraidL",
+          "parent": "head",
+          "start": [
+            -0.08,
+            0.16,
+            0.12
+          ],
+          "dir": [
+            -0.2,
+            -1,
+            0.35
+          ],
+          "count": 4,
+          "segmentLength": 0.08,
+          "spring": {
+            "stiffness": 0.4,
+            "damping": 0.6,
+            "gravity": 0.75,
+            "drag": 0.3,
+            "maxAngleDeg": 50,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "chest",
+            "hips",
+            "head"
+          ]
+        },
+        {
+          "prefix": "hairBraidR",
+          "parent": "head",
+          "start": [
+            0.08,
+            0.16,
+            0.12
+          ],
+          "dir": [
+            0.2,
+            -1,
+            0.35
+          ],
+          "count": 4,
+          "segmentLength": 0.08,
+          "spring": {
+            "stiffness": 0.4,
+            "damping": 0.6,
+            "gravity": 0.75,
+            "drag": 0.3,
+            "maxAngleDeg": 50,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "chest",
+            "hips",
+            "head"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hair_long_back",
+      "kind": "hair",
+      "description": "Long back hair under hat (Witch)",
+      "chains": [
+        {
+          "prefix": "hairBack",
+          "parent": "head",
+          "start": [
+            0,
+            0.2,
+            0.13
+          ],
+          "dir": [
+            0,
+            -1,
+            0.3
+          ],
+          "count": 3,
+          "segmentLength": 0.09,
+          "spring": {
+            "stiffness": 0.45,
+            "damping": 0.6,
+            "gravity": 0.65,
+            "drag": 0.3,
+            "maxAngleDeg": 45,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "chest",
+            "hips",
+            "head"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hair_wild_mane",
+      "kind": "hair",
+      "description": "Wild flowing side strands (Inferno)",
+      "chains": [
+        {
+          "prefix": "hairManeL",
+          "parent": "head",
+          "start": [
+            -0.12,
+            0.24,
+            0.08
+          ],
+          "dir": [
+            -0.5,
+            -0.4,
+            1
+          ],
+          "count": 2,
+          "segmentLength": 0.07,
+          "spring": {
+            "stiffness": 0.5,
+            "damping": 0.55,
+            "gravity": 0.4,
+            "drag": 0.35,
+            "maxAngleDeg": 40,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "chest",
+            "hips",
+            "head"
+          ]
+        },
+        {
+          "prefix": "hairManeR",
+          "parent": "head",
+          "start": [
+            0.12,
+            0.24,
+            0.08
+          ],
+          "dir": [
+            0.5,
+            -0.4,
+            1
+          ],
+          "count": 2,
+          "segmentLength": 0.07,
+          "spring": {
+            "stiffness": 0.5,
+            "damping": 0.55,
+            "gravity": 0.4,
+            "drag": 0.35,
+            "maxAngleDeg": 40,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "chest",
+            "hips",
+            "head"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hair_short_wavy",
+      "kind": "hair",
+      "description": "Short wavy bob bangs (Luna)",
+      "chains": [
+        {
+          "prefix": "hairBangs",
+          "parent": "head",
+          "start": [
+            0,
+            0.27,
+            -0.11
+          ],
+          "dir": [
+            0,
+            -0.6,
+            -1
+          ],
+          "count": 2,
+          "segmentLength": 0.045,
+          "spring": {
+            "stiffness": 0.7,
+            "damping": 0.7,
+            "gravity": 0.3,
+            "drag": 0.25,
+            "maxAngleDeg": 20,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "chest",
+            "hips",
+            "head"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hat_witch_tip",
+      "kind": "accessory",
+      "description": "Wide-brim witch hat cone tip (Witch) — brim is rigid via socket_hat",
+      "chains": [
+        {
+          "prefix": "hatTip",
+          "parent": "head",
+          "start": [
+            0,
+            0.42,
+            0.02
+          ],
+          "dir": [
+            0,
+            1,
+            0.45
+          ],
+          "count": 3,
+          "segmentLength": 0.09,
+          "spring": {
+            "stiffness": 0.55,
+            "damping": 0.6,
+            "gravity": 0.35,
+            "drag": 0.4,
+            "maxAngleDeg": 40,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "chest",
+            "hips",
+            "head"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "headphone_ears",
+      "kind": "accessory",
+      "description": "Cat-ear headphones wobble (Luna)",
+      "chains": [
+        {
+          "prefix": "catEarL",
+          "parent": "head",
+          "start": [
+            -0.1,
+            0.33,
+            0
+          ],
+          "dir": [
+            -0.3,
+            1,
+            0
+          ],
+          "count": 1,
+          "segmentLength": 0.05,
+          "spring": {
+            "stiffness": 0.9,
+            "damping": 0.8,
+            "gravity": 0.05,
+            "drag": 0.1,
+            "maxAngleDeg": 10,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "chest",
+            "hips",
+            "head"
+          ]
+        },
+        {
+          "prefix": "catEarR",
+          "parent": "head",
+          "start": [
+            0.1,
+            0.33,
+            0
+          ],
+          "dir": [
+            0.3,
+            1,
+            0
+          ],
+          "count": 1,
+          "segmentLength": 0.05,
+          "spring": {
+            "stiffness": 0.9,
+            "damping": 0.8,
+            "gravity": 0.05,
+            "drag": 0.1,
+            "maxAngleDeg": 10,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "chest",
+            "hips",
+            "head"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hood_back",
+      "kind": "cloth",
+      "description": "Down hood (Vex, Witch, Blaze, Jinx, Luna, Razor)",
+      "chains": [
+        {
+          "prefix": "hood",
+          "parent": "chest",
+          "start": [
+            0,
+            0.44,
+            0.12
+          ],
+          "dir": [
+            0,
+            -0.4,
+            1
+          ],
+          "count": 2,
+          "segmentLength": 0.08,
+          "spring": {
+            "stiffness": 0.6,
+            "damping": 0.65,
+            "gravity": 0.5,
+            "drag": 0.3,
+            "maxAngleDeg": 30,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "chest",
+            "hips",
+            "head"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coat_long",
+      "kind": "cloth",
+      "description": "Long open/high-collar coat (Witch, Volt, Chrom)",
+      "chains": [
+        {
+          "prefix": "coatBackL",
+          "parent": "hips",
+          "start": [
+            -0.09,
+            0.02,
+            0.13
+          ],
+          "dir": [
+            -0.15,
+            -1,
+            0.15
+          ],
+          "count": 4,
+          "segmentLength": 0.13,
+          "spring": {
+            "stiffness": 0.3,
+            "damping": 0.5,
+            "gravity": 0.8,
+            "drag": 0.45,
+            "maxAngleDeg": 70,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "thighL",
+            "thighR",
+            "shinL",
+            "shinR",
+            "hips"
+          ]
+        },
+        {
+          "prefix": "coatBackR",
+          "parent": "hips",
+          "start": [
+            0.09,
+            0.02,
+            0.13
+          ],
+          "dir": [
+            0.15,
+            -1,
+            0.15
+          ],
+          "count": 4,
+          "segmentLength": 0.13,
+          "spring": {
+            "stiffness": 0.3,
+            "damping": 0.5,
+            "gravity": 0.8,
+            "drag": 0.45,
+            "maxAngleDeg": 70,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "thighL",
+            "thighR",
+            "shinL",
+            "shinR",
+            "hips"
+          ]
+        },
+        {
+          "prefix": "coatFrontL",
+          "parent": "hips",
+          "start": [
+            -0.12,
+            0.02,
+            -0.12
+          ],
+          "dir": [
+            -0.1,
+            -1,
+            -0.12
+          ],
+          "count": 3,
+          "segmentLength": 0.13,
+          "spring": {
+            "stiffness": 0.35,
+            "damping": 0.5,
+            "gravity": 0.8,
+            "drag": 0.45,
+            "maxAngleDeg": 70,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "thighL",
+            "thighR",
+            "shinL",
+            "shinR",
+            "hips"
+          ]
+        },
+        {
+          "prefix": "coatFrontR",
+          "parent": "hips",
+          "start": [
+            0.12,
+            0.02,
+            -0.12
+          ],
+          "dir": [
+            0.1,
+            -1,
+            -0.12
+          ],
+          "count": 3,
+          "segmentLength": 0.13,
+          "spring": {
+            "stiffness": 0.35,
+            "damping": 0.5,
+            "gravity": 0.8,
+            "drag": 0.45,
+            "maxAngleDeg": 70,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "thighL",
+            "thighR",
+            "shinL",
+            "shinR",
+            "hips"
+          ]
+        },
+        {
+          "prefix": "coatCollar",
+          "parent": "chest",
+          "start": [
+            0,
+            0.42,
+            0.06
+          ],
+          "dir": [
+            0,
+            1,
+            0.3
+          ],
+          "count": 1,
+          "segmentLength": 0.08,
+          "spring": {
+            "stiffness": 0.9,
+            "damping": 0.8,
+            "gravity": 0.1,
+            "drag": 0.2,
+            "maxAngleDeg": 15,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "chest",
+            "hips",
+            "head"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coat_tails_split",
+      "kind": "cloth",
+      "description": "Long split white/teal/gold coat-tails (Kira)",
+      "chains": [
+        {
+          "prefix": "coatTailL",
+          "parent": "hips",
+          "start": [
+            -0.07,
+            0,
+            0.13
+          ],
+          "dir": [
+            -0.1,
+            -1,
+            0.25
+          ],
+          "count": 4,
+          "segmentLength": 0.12,
+          "spring": {
+            "stiffness": 0.25,
+            "damping": 0.45,
+            "gravity": 0.8,
+            "drag": 0.5,
+            "maxAngleDeg": 80,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "thighL",
+            "thighR",
+            "shinL",
+            "shinR",
+            "hips"
+          ]
+        },
+        {
+          "prefix": "coatTailR",
+          "parent": "hips",
+          "start": [
+            0.07,
+            0,
+            0.13
+          ],
+          "dir": [
+            0.1,
+            -1,
+            0.25
+          ],
+          "count": 4,
+          "segmentLength": 0.12,
+          "spring": {
+            "stiffness": 0.25,
+            "damping": 0.45,
+            "gravity": 0.8,
+            "drag": 0.5,
+            "maxAngleDeg": 80,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "thighL",
+            "thighR",
+            "shinL",
+            "shinR",
+            "hips"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "poncho_asymmetric",
+      "kind": "cloth",
+      "description": "Asymmetric tech poncho, long left drape (Vex)",
+      "chains": [
+        {
+          "prefix": "ponchoFront",
+          "parent": "chest",
+          "start": [
+            0,
+            0.25,
+            -0.15
+          ],
+          "dir": [
+            0,
+            -1,
+            -0.2
+          ],
+          "count": 3,
+          "segmentLength": 0.11,
+          "spring": {
+            "stiffness": 0.35,
+            "damping": 0.5,
+            "gravity": 0.75,
+            "drag": 0.45,
+            "maxAngleDeg": 60,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "chest",
+            "hips",
+            "head"
+          ]
+        },
+        {
+          "prefix": "ponchoBack",
+          "parent": "chest",
+          "start": [
+            0,
+            0.3,
+            0.15
+          ],
+          "dir": [
+            0,
+            -1,
+            0.2
+          ],
+          "count": 3,
+          "segmentLength": 0.11,
+          "spring": {
+            "stiffness": 0.35,
+            "damping": 0.5,
+            "gravity": 0.75,
+            "drag": 0.45,
+            "maxAngleDeg": 60,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "chest",
+            "hips",
+            "head"
+          ]
+        },
+        {
+          "prefix": "ponchoL",
+          "parent": "chest",
+          "start": [
+            -0.25,
+            0.32,
+            0
+          ],
+          "dir": [
+            -0.6,
+            -1,
+            0
+          ],
+          "count": 4,
+          "segmentLength": 0.11,
+          "spring": {
+            "stiffness": 0.3,
+            "damping": 0.5,
+            "gravity": 0.75,
+            "drag": 0.45,
+            "maxAngleDeg": 70,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "chest",
+            "hips",
+            "head"
+          ]
+        },
+        {
+          "prefix": "ponchoR",
+          "parent": "chest",
+          "start": [
+            0.25,
+            0.32,
+            0
+          ],
+          "dir": [
+            0.6,
+            -1,
+            0
+          ],
+          "count": 2,
+          "segmentLength": 0.11,
+          "spring": {
+            "stiffness": 0.4,
+            "damping": 0.5,
+            "gravity": 0.75,
+            "drag": 0.45,
+            "maxAngleDeg": 55,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "chest",
+            "hips",
+            "head"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cape_tattered",
+      "kind": "cloth",
+      "description": "Tattered crimson cape + scarf tail (Inferno)",
+      "chains": [
+        {
+          "prefix": "capeL",
+          "parent": "chest",
+          "start": [
+            -0.14,
+            0.38,
+            0.13
+          ],
+          "dir": [
+            -0.15,
+            -1,
+            0.2
+          ],
+          "count": 4,
+          "segmentLength": 0.14,
+          "spring": {
+            "stiffness": 0.2,
+            "damping": 0.4,
+            "gravity": 0.85,
+            "drag": 0.55,
+            "maxAngleDeg": 85,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "chest",
+            "hips",
+            "head"
+          ]
+        },
+        {
+          "prefix": "capeC",
+          "parent": "chest",
+          "start": [
+            0,
+            0.38,
+            0.14
+          ],
+          "dir": [
+            0,
+            -1,
+            0.2
+          ],
+          "count": 4,
+          "segmentLength": 0.14,
+          "spring": {
+            "stiffness": 0.2,
+            "damping": 0.4,
+            "gravity": 0.85,
+            "drag": 0.55,
+            "maxAngleDeg": 85,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "chest",
+            "hips",
+            "head"
+          ]
+        },
+        {
+          "prefix": "capeR",
+          "parent": "chest",
+          "start": [
+            0.14,
+            0.38,
+            0.13
+          ],
+          "dir": [
+            0.15,
+            -1,
+            0.2
+          ],
+          "count": 4,
+          "segmentLength": 0.14,
+          "spring": {
+            "stiffness": 0.2,
+            "damping": 0.4,
+            "gravity": 0.85,
+            "drag": 0.55,
+            "maxAngleDeg": 85,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "chest",
+            "hips",
+            "head"
+          ]
+        },
+        {
+          "prefix": "scarfTail",
+          "parent": "chest",
+          "start": [
+            0.06,
+            0.42,
+            0.08
+          ],
+          "dir": [
+            0.3,
+            -0.3,
+            1
+          ],
+          "count": 3,
+          "segmentLength": 0.1,
+          "spring": {
+            "stiffness": 0.2,
+            "damping": 0.4,
+            "gravity": 0.5,
+            "drag": 0.6,
+            "maxAngleDeg": 85,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "chest",
+            "hips",
+            "head"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "skirt_pleated",
+      "kind": "cloth",
+      "description": "Lavender pleated skirt ring, 6 chains (Luna)",
+      "chains": [
+        {
+          "prefix": "skirtF",
+          "parent": "hips",
+          "start": [
+            0,
+            -0.02,
+            -0.12
+          ],
+          "dir": [
+            4.286263797015736e-17,
+            -1,
+            -0.35
+          ],
+          "count": 2,
+          "segmentLength": 0.11,
+          "spring": {
+            "stiffness": 0.5,
+            "damping": 0.6,
+            "gravity": 0.7,
+            "drag": 0.35,
+            "maxAngleDeg": 50,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "thighL",
+            "thighR",
+            "shinL",
+            "shinR",
+            "hips"
+          ]
+        },
+        {
+          "prefix": "skirtFL",
+          "parent": "hips",
+          "start": [
+            -0.129904,
+            -0.02,
+            -0.06
+          ],
+          "dir": [
+            -0.30310889132455343,
+            -1,
+            -0.17500000000000016
+          ],
+          "count": 2,
+          "segmentLength": 0.11,
+          "spring": {
+            "stiffness": 0.5,
+            "damping": 0.6,
+            "gravity": 0.7,
+            "drag": 0.35,
+            "maxAngleDeg": 50,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "thighL",
+            "thighR",
+            "shinL",
+            "shinR",
+            "hips"
+          ]
+        },
+        {
+          "prefix": "skirtBL",
+          "parent": "hips",
+          "start": [
+            -0.129904,
+            -0.02,
+            0.06
+          ],
+          "dir": [
+            -0.3031088913245535,
+            -1,
+            0.17500000000000002
+          ],
+          "count": 2,
+          "segmentLength": 0.11,
+          "spring": {
+            "stiffness": 0.5,
+            "damping": 0.6,
+            "gravity": 0.7,
+            "drag": 0.35,
+            "maxAngleDeg": 50,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "thighL",
+            "thighR",
+            "shinL",
+            "shinR",
+            "hips"
+          ]
+        },
+        {
+          "prefix": "skirtB",
+          "parent": "hips",
+          "start": [
+            0,
+            -0.02,
+            0.12
+          ],
+          "dir": [
+            0,
+            -1,
+            0.35
+          ],
+          "count": 2,
+          "segmentLength": 0.11,
+          "spring": {
+            "stiffness": 0.5,
+            "damping": 0.6,
+            "gravity": 0.7,
+            "drag": 0.35,
+            "maxAngleDeg": 50,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "thighL",
+            "thighR",
+            "shinL",
+            "shinR",
+            "hips"
+          ]
+        },
+        {
+          "prefix": "skirtBR",
+          "parent": "hips",
+          "start": [
+            0.129904,
+            -0.02,
+            0.06
+          ],
+          "dir": [
+            0.3031088913245535,
+            -1,
+            0.17500000000000002
+          ],
+          "count": 2,
+          "segmentLength": 0.11,
+          "spring": {
+            "stiffness": 0.5,
+            "damping": 0.6,
+            "gravity": 0.7,
+            "drag": 0.35,
+            "maxAngleDeg": 50,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "thighL",
+            "thighR",
+            "shinL",
+            "shinR",
+            "hips"
+          ]
+        },
+        {
+          "prefix": "skirtFR",
+          "parent": "hips",
+          "start": [
+            0.129904,
+            -0.02,
+            -0.06
+          ],
+          "dir": [
+            0.30310889132455354,
+            -1,
+            -0.1749999999999999
+          ],
+          "count": 2,
+          "segmentLength": 0.11,
+          "spring": {
+            "stiffness": 0.5,
+            "damping": 0.6,
+            "gravity": 0.7,
+            "drag": 0.35,
+            "maxAngleDeg": 50,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "thighL",
+            "thighR",
+            "shinL",
+            "shinR",
+            "hips"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chains_wallet",
+      "kind": "accessory",
+      "description": "Hanging jean chains (Razor)",
+      "chains": [
+        {
+          "prefix": "chainL",
+          "parent": "hips",
+          "start": [
+            -0.16,
+            -0.03,
+            0.03
+          ],
+          "dir": [
+            -0.1,
+            -1,
+            0.3
+          ],
+          "count": 3,
+          "segmentLength": 0.06,
+          "spring": {
+            "stiffness": 0.15,
+            "damping": 0.35,
+            "gravity": 1,
+            "drag": 0.2,
+            "maxAngleDeg": 80,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "thighL",
+            "thighR",
+            "shinL",
+            "shinR",
+            "hips"
+          ]
+        },
+        {
+          "prefix": "chainR",
+          "parent": "hips",
+          "start": [
+            0.16,
+            -0.03,
+            0.03
+          ],
+          "dir": [
+            0.1,
+            -1,
+            0.3
+          ],
+          "count": 3,
+          "segmentLength": 0.06,
+          "spring": {
+            "stiffness": 0.15,
+            "damping": 0.35,
+            "gravity": 1,
+            "drag": 0.2,
+            "maxAngleDeg": 80,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "thighL",
+            "thighR",
+            "shinL",
+            "shinR",
+            "hips"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chains_necklace",
+      "kind": "accessory",
+      "description": "Silver neck chains (Blaze)",
+      "chains": [
+        {
+          "prefix": "chainNeck",
+          "parent": "chest",
+          "start": [
+            0,
+            0.38,
+            -0.1
+          ],
+          "dir": [
+            0,
+            -1,
+            -0.25
+          ],
+          "count": 2,
+          "segmentLength": 0.07,
+          "spring": {
+            "stiffness": 0.3,
+            "damping": 0.45,
+            "gravity": 0.9,
+            "drag": 0.2,
+            "maxAngleDeg": 45,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "chest",
+            "hips",
+            "head"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hoodie_oversized_hem",
+      "kind": "cloth",
+      "description": "Oversized hoodie hem flap (Luna)",
+      "chains": [
+        {
+          "prefix": "hoodieHemF",
+          "parent": "hips",
+          "start": [
+            0,
+            0.1,
+            -0.15
+          ],
+          "dir": [
+            0,
+            -1,
+            -0.15
+          ],
+          "count": 1,
+          "segmentLength": 0.08,
+          "spring": {
+            "stiffness": 0.55,
+            "damping": 0.6,
+            "gravity": 0.6,
+            "drag": 0.3,
+            "maxAngleDeg": 30,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "thighL",
+            "thighR",
+            "shinL",
+            "shinR",
+            "hips"
+          ]
+        },
+        {
+          "prefix": "hoodieHemB",
+          "parent": "hips",
+          "start": [
+            0,
+            0.1,
+            0.15
+          ],
+          "dir": [
+            0,
+            -1,
+            0.15
+          ],
+          "count": 1,
+          "segmentLength": 0.08,
+          "spring": {
+            "stiffness": 0.55,
+            "damping": 0.6,
+            "gravity": 0.6,
+            "drag": 0.3,
+            "maxAngleDeg": 30,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "thighL",
+            "thighR",
+            "shinL",
+            "shinR",
+            "hips"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "puffer_hood_drawstrings",
+      "kind": "accessory",
+      "description": "Hood drawstrings (Blaze puffer, Jinx hoodie)",
+      "chains": [
+        {
+          "prefix": "drawstringL",
+          "parent": "chest",
+          "start": [
+            -0.05,
+            0.38,
+            -0.13
+          ],
+          "dir": [
+            0,
+            -1,
+            -0.1
+          ],
+          "count": 2,
+          "segmentLength": 0.05,
+          "spring": {
+            "stiffness": 0.2,
+            "damping": 0.4,
+            "gravity": 1,
+            "drag": 0.2,
+            "maxAngleDeg": 70,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "chest",
+            "hips",
+            "head"
+          ]
+        },
+        {
+          "prefix": "drawstringR",
+          "parent": "chest",
+          "start": [
+            0.05,
+            0.38,
+            -0.13
+          ],
+          "dir": [
+            0,
+            -1,
+            -0.1
+          ],
+          "count": 2,
+          "segmentLength": 0.05,
+          "spring": {
+            "stiffness": 0.2,
+            "damping": 0.4,
+            "gravity": 1,
+            "drag": 0.2,
+            "maxAngleDeg": 70,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "chest",
+            "hips",
+            "head"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hair_locs_split_shoulder",
+      "kind": "hair",
+      "description": "Split-dyed shoulder-length locs: L = platinum-white set, R = black-red set (Zeno) — material split follows the L/R bone sets",
+      "chains": [
+        {
+          "prefix": "hairLocLA",
+          "parent": "head",
+          "start": [
+            -0.137873,
+            0.2,
+            0.017365
+          ],
+          "dir": [
+            -0.34468271355427277,
+            -1,
+            0.060776862183425644
+          ],
+          "count": 3,
+          "segmentLength": 0.085,
+          "spring": {
+            "stiffness": 0.38,
+            "damping": 0.55,
+            "gravity": 0.75,
+            "drag": 0.3,
+            "maxAngleDeg": 55,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "chest",
+            "hips",
+            "head"
+          ]
+        },
+        {
+          "prefix": "hairLocLB",
+          "parent": "head",
+          "start": [
+            -0.107246,
+            0.2,
+            0.064279
+          ],
+          "dir": [
+            -0.2681155550916423,
+            -1,
+            0.22497566339028877
+          ],
+          "count": 3,
+          "segmentLength": 0.085,
+          "spring": {
+            "stiffness": 0.38,
+            "damping": 0.55,
+            "gravity": 0.75,
+            "drag": 0.3,
+            "maxAngleDeg": 55,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "chest",
+            "hips",
+            "head"
+          ]
+        },
+        {
+          "prefix": "hairLocLC",
+          "parent": "head",
+          "start": [
+            -0.047883,
+            0.2,
+            0.093969
+          ],
+          "dir": [
+            -0.11970705016398404,
+            -1,
+            0.3288924172750679
+          ],
+          "count": 3,
+          "segmentLength": 0.085,
+          "spring": {
+            "stiffness": 0.38,
+            "damping": 0.55,
+            "gravity": 0.75,
+            "drag": 0.3,
+            "maxAngleDeg": 55,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "chest",
+            "hips",
+            "head"
+          ]
+        },
+        {
+          "prefix": "hairLocRA",
+          "parent": "head",
+          "start": [
+            0.137873,
+            0.2,
+            0.017365
+          ],
+          "dir": [
+            0.34468271355427277,
+            -1,
+            0.060776862183425644
+          ],
+          "count": 3,
+          "segmentLength": 0.085,
+          "spring": {
+            "stiffness": 0.38,
+            "damping": 0.55,
+            "gravity": 0.75,
+            "drag": 0.3,
+            "maxAngleDeg": 55,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "chest",
+            "hips",
+            "head"
+          ]
+        },
+        {
+          "prefix": "hairLocRB",
+          "parent": "head",
+          "start": [
+            0.107246,
+            0.2,
+            0.064279
+          ],
+          "dir": [
+            0.2681155550916423,
+            -1,
+            0.22497566339028877
+          ],
+          "count": 3,
+          "segmentLength": 0.085,
+          "spring": {
+            "stiffness": 0.38,
+            "damping": 0.55,
+            "gravity": 0.75,
+            "drag": 0.3,
+            "maxAngleDeg": 55,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "chest",
+            "hips",
+            "head"
+          ]
+        },
+        {
+          "prefix": "hairLocRC",
+          "parent": "head",
+          "start": [
+            0.047883,
+            0.2,
+            0.093969
+          ],
+          "dir": [
+            0.11970705016398404,
+            -1,
+            0.3288924172750679
+          ],
+          "count": 3,
+          "segmentLength": 0.085,
+          "spring": {
+            "stiffness": 0.38,
+            "damping": 0.55,
+            "gravity": 0.75,
+            "drag": 0.3,
+            "maxAngleDeg": 55,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "chest",
+            "hips",
+            "head"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cargo_straps",
+      "kind": "accessory",
+      "description": "Dangling cargo-pant tech straps (Zeno)",
+      "chains": [
+        {
+          "prefix": "strapL",
+          "parent": "hips",
+          "start": [
+            -0.17,
+            -0.06,
+            -0.02
+          ],
+          "dir": [
+            -0.1,
+            -1,
+            0
+          ],
+          "count": 2,
+          "segmentLength": 0.07,
+          "spring": {
+            "stiffness": 0.25,
+            "damping": 0.45,
+            "gravity": 0.9,
+            "drag": 0.25,
+            "maxAngleDeg": 60,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "thighL",
+            "thighR",
+            "shinL",
+            "shinR",
+            "hips"
+          ]
+        },
+        {
+          "prefix": "strapR",
+          "parent": "hips",
+          "start": [
+            0.17,
+            -0.06,
+            -0.02
+          ],
+          "dir": [
+            0.1,
+            -1,
+            0
+          ],
+          "count": 2,
+          "segmentLength": 0.07,
+          "spring": {
+            "stiffness": 0.25,
+            "damping": 0.45,
+            "gravity": 0.9,
+            "drag": 0.25,
+            "maxAngleDeg": 60,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "thighL",
+            "thighR",
+            "shinL",
+            "shinR",
+            "hips"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vest_hem",
+      "kind": "cloth",
+      "description": "Studded/armored vest back hem (Razor, Inferno)",
+      "chains": [
+        {
+          "prefix": "vestHemB",
+          "parent": "chest",
+          "start": [
+            0,
+            0.02,
+            0.14
+          ],
+          "dir": [
+            0,
+            -1,
+            0.2
+          ],
+          "count": 1,
+          "segmentLength": 0.08,
+          "spring": {
+            "stiffness": 0.6,
+            "damping": 0.6,
+            "gravity": 0.5,
+            "drag": 0.3,
+            "maxAngleDeg": 25,
+            "windInfluence": 0.3
+          },
+          "colliders": [
+            "chest",
+            "hips",
+            "head"
+          ]
+        }
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "id": "chrom",
+      "name": "Chrom",
+      "archetype": "hero_balanced",
+      "glb": "Assets/characters/chrom.glb",
+      "proportions": {
+        "heightM": 1.75,
+        "shoulderWidth": 1,
+        "hipWidth": 1,
+        "armLength": 1,
+        "legLength": 1,
+        "headScale": 1
+      },
+      "secondaryChains": [
+        "hair_spiky_fringe",
+        "coat_long"
+      ],
+      "gear": [
+        "inline_skates",
+        "cyber_board",
+        "motorcycle"
+      ],
+      "vfxSockets": [],
+      "notes": "Hero reference rig = base proportions. Knee guards via socket_knee_L/R. Nose bandage = skin."
+    },
+    {
+      "id": "jinx",
+      "name": "Jinx",
+      "archetype": "petite_agile",
+      "glb": "Assets/characters/jinx.glb",
+      "proportions": {
+        "heightM": 1.6,
+        "shoulderWidth": 0.92,
+        "hipWidth": 0.98,
+        "armLength": 0.98,
+        "legLength": 1.02,
+        "headScale": 1.06
+      },
+      "secondaryChains": [
+        "hair_twintails",
+        "hair_spiky_fringe",
+        "hood_back",
+        "puffer_hood_drawstrings"
+      ],
+      "gear": [
+        "inline_skates"
+      ],
+      "vfxSockets": [
+        "socket_face"
+      ],
+      "notes": "Visor on socket_face; cropped hoodie hood chain."
+    },
+    {
+      "id": "razor",
+      "name": "Razor",
+      "archetype": "athletic_broad",
+      "glb": "Assets/characters/razor.glb",
+      "proportions": {
+        "heightM": 1.8,
+        "shoulderWidth": 1.08,
+        "hipWidth": 1,
+        "armLength": 1.02,
+        "legLength": 1,
+        "headScale": 0.98
+      },
+      "secondaryChains": [
+        "hair_spiky_fringe",
+        "hood_back",
+        "chains_wallet",
+        "vest_hem"
+      ],
+      "gear": [
+        "skateboard",
+        "grind_shoes"
+      ],
+      "vfxSockets": [],
+      "notes": "Red/black skate boots (grind_shoes profile for boot grinds)."
+    },
+    {
+      "id": "vex",
+      "name": "Vex",
+      "archetype": "lanky_masked",
+      "glb": "Assets/characters/vex.glb",
+      "proportions": {
+        "heightM": 1.78,
+        "shoulderWidth": 1,
+        "hipWidth": 0.96,
+        "armLength": 1.05,
+        "legLength": 1.04,
+        "headScale": 0.97
+      },
+      "secondaryChains": [
+        "hood_back",
+        "poncho_asymmetric"
+      ],
+      "gear": [
+        "cyber_board"
+      ],
+      "vfxSockets": [
+        "socket_face",
+        "socket_vfx_eyes"
+      ],
+      "notes": "Mask on socket_face; glowing cyan eyes VFX."
+    },
+    {
+      "id": "witch",
+      "name": "Witch",
+      "archetype": "slender_longlegged",
+      "glb": "Assets/characters/witch.glb",
+      "proportions": {
+        "heightM": 1.7,
+        "shoulderWidth": 0.94,
+        "hipWidth": 1.02,
+        "armLength": 0.98,
+        "legLength": 1.05,
+        "headScale": 1
+      },
+      "secondaryChains": [
+        "hair_long_back",
+        "hat_witch_tip",
+        "hood_back",
+        "coat_long"
+      ],
+      "gear": [
+        "skateboard",
+        "inline_skates",
+        "broomstaff"
+      ],
+      "vfxSockets": [],
+      "notes": "Broom-tail skateboard uses skateboard rig + boardBristles chain; riding broomstaff."
+    },
+    {
+      "id": "kira",
+      "name": "Kira",
+      "archetype": "athletic_compact",
+      "glb": "Assets/characters/kira.glb",
+      "proportions": {
+        "heightM": 1.66,
+        "shoulderWidth": 0.94,
+        "hipWidth": 1,
+        "armLength": 0.98,
+        "legLength": 1.04,
+        "headScale": 1.03
+      },
+      "secondaryChains": [
+        "hair_ponytail_high",
+        "coat_tails_split"
+      ],
+      "gear": [
+        "skateboard",
+        "inline_skates"
+      ],
+      "vfxSockets": [],
+      "notes": "Gold ribbon on ponytail root (hairTail01)."
+    },
+    {
+      "id": "volt",
+      "name": "Volt",
+      "archetype": "tall_lean",
+      "glb": "Assets/characters/volt.glb",
+      "proportions": {
+        "heightM": 1.82,
+        "shoulderWidth": 1.02,
+        "hipWidth": 0.98,
+        "armLength": 1.03,
+        "legLength": 1.03,
+        "headScale": 0.97
+      },
+      "secondaryChains": [
+        "hair_spiky_fringe",
+        "coat_long"
+      ],
+      "gear": [
+        "inline_skates",
+        "skateboard",
+        "motorcycle"
+      ],
+      "vfxSockets": [
+        "socket_vfx_hand_L",
+        "socket_vfx_hand_R"
+      ],
+      "notes": "Glowing glove cuffs (wrist VFX on hand sockets)."
+    },
+    {
+      "id": "blaze",
+      "name": "Blaze",
+      "archetype": "broad_power",
+      "glb": "Assets/characters/blaze.glb",
+      "proportions": {
+        "heightM": 1.8,
+        "shoulderWidth": 1.1,
+        "hipWidth": 1.02,
+        "armLength": 1.02,
+        "legLength": 0.98,
+        "headScale": 0.98
+      },
+      "secondaryChains": [
+        "hair_locs",
+        "hood_back",
+        "chains_necklace",
+        "puffer_hood_drawstrings"
+      ],
+      "gear": [
+        "inline_skates",
+        "skateboard",
+        "ebike"
+      ],
+      "vfxSockets": [
+        "socket_vfx_hand_L",
+        "socket_vfx_hand_R"
+      ],
+      "notes": "Golden lightning hand VFX."
+    },
+    {
+      "id": "talia",
+      "name": "Talia",
+      "archetype": "athletic_balanced",
+      "glb": "Assets/characters/talia.glb",
+      "proportions": {
+        "heightM": 1.7,
+        "shoulderWidth": 0.96,
+        "hipWidth": 1.02,
+        "armLength": 1,
+        "legLength": 1.02,
+        "headScale": 1
+      },
+      "secondaryChains": [
+        "hair_braids"
+      ],
+      "gear": [
+        "inline_skates",
+        "skateboard",
+        "motorcycle",
+        "ebike",
+        "grind_shoes"
+      ],
+      "vfxSockets": [
+        "socket_vfx_aura",
+        "socket_wrist_L"
+      ],
+      "notes": "Silver watch on socket_wrist_L; electric blue aura."
+    },
+    {
+      "id": "inferno",
+      "name": "Inferno",
+      "archetype": "athletic_armored",
+      "glb": "Assets/characters/inferno.glb",
+      "proportions": {
+        "heightM": 1.78,
+        "shoulderWidth": 1.06,
+        "hipWidth": 1,
+        "armLength": 1.02,
+        "legLength": 1.01,
+        "headScale": 0.99
+      },
+      "secondaryChains": [
+        "hair_ponytail_high",
+        "hair_wild_mane",
+        "cape_tattered",
+        "vest_hem"
+      ],
+      "gear": [
+        "inline_skates",
+        "skateboard",
+        "motorcycle"
+      ],
+      "vfxSockets": [
+        "socket_vfx_aura",
+        "socket_vfx_eyes",
+        "socket_vfx_hand_L",
+        "socket_vfx_hand_R"
+      ],
+      "notes": "Armored knee guards via socket_knee_L/R; fiery aura."
+    },
+    {
+      "id": "luna",
+      "name": "Luna",
+      "archetype": "petite_youthful",
+      "glb": "Assets/characters/luna.glb",
+      "proportions": {
+        "heightM": 1.58,
+        "shoulderWidth": 0.9,
+        "hipWidth": 0.98,
+        "armLength": 0.96,
+        "legLength": 0.98,
+        "headScale": 1.08
+      },
+      "secondaryChains": [
+        "hair_short_wavy",
+        "headphone_ears",
+        "hood_back",
+        "hoodie_oversized_hem",
+        "skirt_pleated"
+      ],
+      "gear": [
+        "inline_skates"
+      ],
+      "vfxSockets": [
+        "socket_headphones"
+      ],
+      "notes": "Cat-ear headphones on socket_headphones + catEar chains."
+    },
+    {
+      "id": "zeno",
+      "name": "Zeno (杰诺)",
+      "archetype": "muscular_athletic",
+      "glb": "Assets/characters/zeno.glb",
+      "proportions": {
+        "heightM": 1.83,
+        "shoulderWidth": 1.12,
+        "hipWidth": 1.02,
+        "armLength": 1.03,
+        "legLength": 1,
+        "headScale": 0.97
+      },
+      "secondaryChains": [
+        "hair_locs_split_shoulder",
+        "cargo_straps"
+      ],
+      "gear": [
+        "inline_skates",
+        "skateboard"
+      ],
+      "vfxSockets": [
+        "socket_vfx_eyes"
+      ],
+      "notes": "Character #12. Muscular build (wider shoulders/chest proxy); sleeveless tank = no cloth chain; glowing ice-blue eyes VFX; no weapon socket needed."
+    }
+  ],
+  "npcVariants": [
+    {
+      "id": "npc_police_enforcer",
+      "basis": "core+extended",
+      "proportions": {
+        "heightM": 1.84,
+        "shoulderWidth": 1.14,
+        "hipWidth": 1.04,
+        "armLength": 1,
+        "legLength": 0.98,
+        "headScale": 0.95
+      },
+      "secondaryChains": [],
+      "sockets": [
+        "socket_police_badge",
+        "socket_police_radio",
+        "socket_baton",
+        "socket_face"
+      ],
+      "clips": [
+        "npc_idle",
+        "npc_walk",
+        "police_chase_run"
+      ],
+      "notes": "Heavier gait; visor on socket_face. No cloth sim (perf budget ≤6k tris)."
+    },
+    {
+      "id": "npc_rival_skater",
+      "basis": "core+extended",
+      "proportions": {
+        "heightM": 1.76,
+        "shoulderWidth": 1,
+        "hipWidth": 1,
+        "armLength": 1,
+        "legLength": 1,
+        "headScale": 1
+      },
+      "secondaryChains": [
+        "hood_back"
+      ],
+      "sockets": [
+        "socket_board",
+        "socket_spraycan_R",
+        "socket_hat"
+      ],
+      "clips": [
+        "npc_idle",
+        "push_skate",
+        "cruise"
+      ],
+      "notes": "Shares rider gear profiles (skateboard/inline_skates)."
+    },
+    {
+      "id": "npc_civilian",
+      "basis": "core",
+      "proportions": {
+        "heightM": 1.72,
+        "shoulderWidth": 1,
+        "hipWidth": 1,
+        "armLength": 1,
+        "legLength": 1,
+        "headScale": 1
+      },
+      "secondaryChains": [],
+      "sockets": [
+        "socket_hat",
+        "socket_accessory_back"
+      ],
+      "clips": [
+        "npc_idle",
+        "npc_walk",
+        "npc_panic_run"
+      ],
+      "notes": "Core 16 only; extended tier optional (LOD)."
+    }
+  ],
+  "gearClasses": [
+    "inline_skates",
+    "skateboard",
+    "cyber_board",
+    "motorcycle",
+    "grind_shoes",
+    "broomstaff"
+  ],
+  "gearVariants": {
+    "ebike": "motorcycle",
+    "heelys": "grind_shoes"
+  },
+  "equipmentTypeMap": {
+    "Skateboard": "skateboard",
+    "InlineSkates": "inline_skates",
+    "Heelys": "grind_shoes",
+    "Shoes": "grind_shoes",
+    "Clothing": null,
+    "CyberBoard": "cyber_board",
+    "Motorcycle": "motorcycle",
+    "EBike": "ebike",
+    "Broomstaff": "broomstaff"
+  },
+  "gearRigs": {
+    "skateboard": {
+      "glb": "gear_skateboard_<id>.glb",
+      "origin": "deck centre bottom at wheel contact, Y=0",
+      "bones": [
+        {
+          "name": "board_root",
+          "parent": null,
+          "t": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "deck",
+          "parent": "board_root",
+          "t": [
+            0,
+            0.09,
+            0
+          ],
+          "flipPivot": true
+        },
+        {
+          "name": "deck_nose",
+          "parent": "deck",
+          "t": [
+            0,
+            0.025,
+            -0.47
+          ]
+        },
+        {
+          "name": "deck_tail",
+          "parent": "deck",
+          "t": [
+            0,
+            0.025,
+            0.47
+          ]
+        },
+        {
+          "name": "truck_f",
+          "parent": "deck",
+          "t": [
+            0,
+            -0.03,
+            -0.24
+          ]
+        },
+        {
+          "name": "truck_b",
+          "parent": "deck",
+          "t": [
+            0,
+            -0.03,
+            0.24
+          ]
+        },
+        {
+          "name": "wheel_fl",
+          "parent": "truck_f",
+          "t": [
+            -0.11,
+            -0.025,
+            0
+          ]
+        },
+        {
+          "name": "wheel_fr",
+          "parent": "truck_f",
+          "t": [
+            0.11,
+            -0.025,
+            0
+          ]
+        },
+        {
+          "name": "wheel_bl",
+          "parent": "truck_b",
+          "t": [
+            -0.11,
+            -0.025,
+            0
+          ]
+        },
+        {
+          "name": "wheel_br",
+          "parent": "truck_b",
+          "t": [
+            0.11,
+            -0.025,
+            0
+          ]
+        }
+      ],
+      "optionalChains": [
+        {
+          "prefix": "boardBristles",
+          "parent": "deck_tail",
+          "count": 2,
+          "segmentLength": 0.08,
+          "for": "witch broom-tail skateboard"
+        }
+      ],
+      "contacts": {
+        "deckTopY": 0.115,
+        "wheelRadius": 0.045,
+        "wheelbase": 0.48,
+        "track": 0.22,
+        "grindPoints": [
+          "truck_f",
+          "truck_b"
+        ]
+      }
+    },
+    "cyber_board": {
+      "glb": "gear_cyberboard_<id>.glb",
+      "origin": "deck centre bottom at hover/ground contact, Y=0",
+      "bones": [
+        {
+          "name": "board_root",
+          "parent": null,
+          "t": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "deck",
+          "parent": "board_root",
+          "t": [
+            0,
+            0.2,
+            0
+          ],
+          "flipPivot": true
+        },
+        {
+          "name": "deck_nose",
+          "parent": "deck",
+          "t": [
+            0,
+            0.025,
+            -0.5
+          ]
+        },
+        {
+          "name": "deck_tail",
+          "parent": "deck",
+          "t": [
+            0,
+            0.025,
+            0.5
+          ]
+        },
+        {
+          "name": "thruster_fl",
+          "parent": "deck",
+          "t": [
+            -0.13,
+            -0.03,
+            -0.3
+          ]
+        },
+        {
+          "name": "thruster_fr",
+          "parent": "deck",
+          "t": [
+            0.13,
+            -0.03,
+            -0.3
+          ]
+        },
+        {
+          "name": "thruster_bl",
+          "parent": "deck",
+          "t": [
+            -0.13,
+            -0.03,
+            0.3
+          ]
+        },
+        {
+          "name": "thruster_br",
+          "parent": "deck",
+          "t": [
+            0.13,
+            -0.03,
+            0.3
+          ]
+        },
+        {
+          "name": "fin_l",
+          "parent": "deck",
+          "t": [
+            -0.17,
+            0,
+            0.1
+          ]
+        },
+        {
+          "name": "fin_r",
+          "parent": "deck",
+          "t": [
+            0.17,
+            0,
+            0.1
+          ]
+        },
+        {
+          "name": "wheel_1",
+          "parent": "deck",
+          "t": [
+            0,
+            -0.15,
+            -0.36
+          ]
+        },
+        {
+          "name": "wheel_2",
+          "parent": "deck",
+          "t": [
+            0,
+            -0.15,
+            -0.12
+          ]
+        },
+        {
+          "name": "wheel_3",
+          "parent": "deck",
+          "t": [
+            0,
+            -0.15,
+            0.12
+          ]
+        },
+        {
+          "name": "wheel_4",
+          "parent": "deck",
+          "t": [
+            0,
+            -0.15,
+            0.36
+          ]
+        }
+      ],
+      "contacts": {
+        "deckTopY": 0.225,
+        "hoverHeight": 0.2,
+        "hoverBobAmp": 0.012,
+        "wheelRadius": 0.05,
+        "grindPoints": [
+          "wheel_1",
+          "wheel_4"
+        ],
+        "note": "multi-wheel variant (Chrom) uses wheel_1..4 in grind/landing; hover variant (Vex) hides wheels"
+      }
+    },
+    "inline_skates": {
+      "glb": "gear_inline_skates.glb",
+      "origin": "per skate: boot root at sole centre (attaches to socket_blade_L/R)",
+      "bones": [
+        {
+          "name": "skate_l_root",
+          "parent": null,
+          "t": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "skate_l_boot",
+          "parent": "skate_l_root",
+          "t": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "skate_l_cuff",
+          "parent": "skate_l_boot",
+          "t": [
+            0,
+            0.16,
+            0.03
+          ],
+          "driver": {
+            "source": "shinL",
+            "mode": "copyRotation",
+            "weight": 0.6
+          }
+        },
+        {
+          "name": "skate_l_frame",
+          "parent": "skate_l_root",
+          "t": [
+            0,
+            -0.04,
+            0
+          ]
+        },
+        {
+          "name": "skate_l_wheel_1",
+          "parent": "skate_l_frame",
+          "t": [
+            0,
+            -0.035,
+            -0.135
+          ]
+        },
+        {
+          "name": "skate_l_wheel_2",
+          "parent": "skate_l_frame",
+          "t": [
+            0,
+            -0.035,
+            -0.045
+          ]
+        },
+        {
+          "name": "skate_l_wheel_3",
+          "parent": "skate_l_frame",
+          "t": [
+            0,
+            -0.035,
+            0.045
+          ]
+        },
+        {
+          "name": "skate_l_wheel_4",
+          "parent": "skate_l_frame",
+          "t": [
+            0,
+            -0.035,
+            0.135
+          ]
+        },
+        {
+          "name": "skate_l_soulplate",
+          "parent": "skate_l_frame",
+          "t": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "skate_r_root",
+          "parent": null,
+          "t": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "skate_r_boot",
+          "parent": "skate_r_root",
+          "t": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "skate_r_cuff",
+          "parent": "skate_r_boot",
+          "t": [
+            0,
+            0.16,
+            0.03
+          ],
+          "driver": {
+            "source": "shinR",
+            "mode": "copyRotation",
+            "weight": 0.6
+          }
+        },
+        {
+          "name": "skate_r_frame",
+          "parent": "skate_r_root",
+          "t": [
+            0,
+            -0.04,
+            0
+          ]
+        },
+        {
+          "name": "skate_r_wheel_1",
+          "parent": "skate_r_frame",
+          "t": [
+            0,
+            -0.035,
+            -0.135
+          ]
+        },
+        {
+          "name": "skate_r_wheel_2",
+          "parent": "skate_r_frame",
+          "t": [
+            0,
+            -0.035,
+            -0.045
+          ]
+        },
+        {
+          "name": "skate_r_wheel_3",
+          "parent": "skate_r_frame",
+          "t": [
+            0,
+            -0.035,
+            0.045
+          ]
+        },
+        {
+          "name": "skate_r_wheel_4",
+          "parent": "skate_r_frame",
+          "t": [
+            0,
+            -0.035,
+            0.135
+          ]
+        },
+        {
+          "name": "skate_r_soulplate",
+          "parent": "skate_r_frame",
+          "t": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "contacts": {
+        "soleLift": 0.111,
+        "wheelRadius": 0.036,
+        "frameLength": 0.27,
+        "grindPoints": [
+          "skate_l_soulplate",
+          "skate_r_soulplate"
+        ],
+        "note": "rider root raised by soleLift (wheels+frame); hips stay ~0.82+0.11"
+      }
+    },
+    "grind_shoes": {
+      "glb": "gear_grind_shoes_<id>.glb",
+      "origin": "per shoe: sole centre (attaches to socket_blade_L/R)",
+      "bones": [
+        {
+          "name": "gshoe_l_root",
+          "parent": null,
+          "t": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "gshoe_l_plate",
+          "parent": "gshoe_l_root",
+          "t": [
+            0,
+            0.005,
+            0
+          ]
+        },
+        {
+          "name": "gshoe_l_heelwheel",
+          "parent": "gshoe_l_root",
+          "t": [
+            0,
+            0.02,
+            0.09
+          ]
+        },
+        {
+          "name": "gshoe_r_root",
+          "parent": null,
+          "t": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "gshoe_r_plate",
+          "parent": "gshoe_r_root",
+          "t": [
+            0,
+            0.005,
+            0
+          ]
+        },
+        {
+          "name": "gshoe_r_heelwheel",
+          "parent": "gshoe_r_root",
+          "t": [
+            0,
+            0.02,
+            0.09
+          ]
+        }
+      ],
+      "contacts": {
+        "soleLift": 0.015,
+        "plateHalfLength": 0.045,
+        "grindPoints": [
+          "gshoe_l_plate",
+          "gshoe_r_plate"
+        ],
+        "note": "soap/grind plate at arch; heelys variant rolls on gshoe_*_heelwheel"
+      }
+    },
+    "motorcycle": {
+      "glb": "gear_motorcycle_<id>.glb",
+      "origin": "between wheel contacts, Y=0",
+      "bones": [
+        {
+          "name": "bike_root",
+          "parent": null,
+          "t": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "frame",
+          "parent": "bike_root",
+          "t": [
+            0,
+            0.55,
+            0
+          ],
+          "leanPivotY": 0
+        },
+        {
+          "name": "fork",
+          "parent": "frame",
+          "t": [
+            0,
+            0.25,
+            -0.55
+          ]
+        },
+        {
+          "name": "handlebar",
+          "parent": "fork",
+          "t": [
+            0,
+            0.22,
+            0.05
+          ]
+        },
+        {
+          "name": "grip_l",
+          "parent": "handlebar",
+          "t": [
+            -0.34,
+            0.02,
+            0.06
+          ]
+        },
+        {
+          "name": "grip_r",
+          "parent": "handlebar",
+          "t": [
+            0.34,
+            0.02,
+            0.06
+          ]
+        },
+        {
+          "name": "wheel_front",
+          "parent": "fork",
+          "t": [
+            0,
+            -0.47,
+            -0.18
+          ]
+        },
+        {
+          "name": "swingarm",
+          "parent": "frame",
+          "t": [
+            0,
+            -0.12,
+            0.25
+          ]
+        },
+        {
+          "name": "wheel_rear",
+          "parent": "swingarm",
+          "t": [
+            0,
+            -0.1,
+            0.45
+          ]
+        },
+        {
+          "name": "seat",
+          "parent": "frame",
+          "t": [
+            0,
+            0.27,
+            0.22
+          ]
+        },
+        {
+          "name": "peg_l",
+          "parent": "frame",
+          "t": [
+            -0.2,
+            -0.2,
+            0.18
+          ]
+        },
+        {
+          "name": "peg_r",
+          "parent": "frame",
+          "t": [
+            0.2,
+            -0.2,
+            0.18
+          ]
+        },
+        {
+          "name": "kickstand",
+          "parent": "frame",
+          "t": [
+            -0.15,
+            -0.3,
+            0.1
+          ]
+        }
+      ],
+      "contacts": {
+        "wheelRadius": 0.33,
+        "seatHeight": 0.82,
+        "maxLeanDeg": 50
+      }
+    },
+    "ebike": {
+      "variantOf": "motorcycle",
+      "glb": "gear_ebike_<id>.glb",
+      "origin": "between wheel contacts, Y=0",
+      "bones": [
+        {
+          "name": "bike_root",
+          "parent": null,
+          "t": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "frame",
+          "parent": "bike_root",
+          "t": [
+            0,
+            0.45,
+            0
+          ]
+        },
+        {
+          "name": "fork",
+          "parent": "frame",
+          "t": [
+            0,
+            0.25,
+            -0.45
+          ]
+        },
+        {
+          "name": "handlebar",
+          "parent": "fork",
+          "t": [
+            0,
+            0.2,
+            0.03
+          ]
+        },
+        {
+          "name": "grip_l",
+          "parent": "handlebar",
+          "t": [
+            -0.3,
+            0.02,
+            0.05
+          ]
+        },
+        {
+          "name": "grip_r",
+          "parent": "handlebar",
+          "t": [
+            0.3,
+            0.02,
+            0.05
+          ]
+        },
+        {
+          "name": "wheel_front",
+          "parent": "fork",
+          "t": [
+            0,
+            -0.39,
+            -0.12
+          ]
+        },
+        {
+          "name": "swingarm",
+          "parent": "frame",
+          "t": [
+            0,
+            -0.1,
+            0.2
+          ]
+        },
+        {
+          "name": "wheel_rear",
+          "parent": "swingarm",
+          "t": [
+            0,
+            -0.06,
+            0.32
+          ]
+        },
+        {
+          "name": "seat",
+          "parent": "frame",
+          "t": [
+            0,
+            0.33,
+            0.18
+          ]
+        },
+        {
+          "name": "crank",
+          "parent": "frame",
+          "t": [
+            0,
+            -0.17,
+            0.02
+          ]
+        },
+        {
+          "name": "pedal_l",
+          "parent": "crank",
+          "t": [
+            -0.12,
+            -0.17,
+            0
+          ]
+        },
+        {
+          "name": "pedal_r",
+          "parent": "crank",
+          "t": [
+            0.12,
+            0.17,
+            0
+          ]
+        },
+        {
+          "name": "peg_l",
+          "parent": "frame",
+          "t": [
+            -0.12,
+            -0.34,
+            0.05
+          ]
+        },
+        {
+          "name": "peg_r",
+          "parent": "frame",
+          "t": [
+            0.12,
+            -0.34,
+            0.05
+          ]
+        },
+        {
+          "name": "kickstand",
+          "parent": "frame",
+          "t": [
+            -0.12,
+            -0.25,
+            0.1
+          ]
+        }
+      ],
+      "contacts": {
+        "wheelRadius": 0.3,
+        "seatHeight": 0.78,
+        "maxLeanDeg": 45,
+        "note": "BMX-style (Blaze/Talia). Feet on pedals (crank-driven) or pegs (stunt)."
+      }
+    },
+    "broomstaff": {
+      "glb": "gear_broomstaff_witch.glb",
+      "origin": "staff centre, Y=0 when ridden at saddle height via socket_seat",
+      "bones": [
+        {
+          "name": "broom_root",
+          "parent": null,
+          "t": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "staff",
+          "parent": "broom_root",
+          "t": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "staff_tip",
+          "parent": "staff",
+          "t": [
+            0,
+            0.03,
+            -0.85
+          ]
+        },
+        {
+          "name": "grip_front",
+          "parent": "staff",
+          "t": [
+            0,
+            0.02,
+            -0.55
+          ]
+        },
+        {
+          "name": "grip_rear",
+          "parent": "staff",
+          "t": [
+            0,
+            0.02,
+            -0.32
+          ]
+        },
+        {
+          "name": "saddle",
+          "parent": "staff",
+          "t": [
+            0,
+            0.02,
+            0
+          ]
+        },
+        {
+          "name": "footrest_l",
+          "parent": "staff",
+          "t": [
+            -0.14,
+            -0.42,
+            0.05
+          ]
+        },
+        {
+          "name": "footrest_r",
+          "parent": "staff",
+          "t": [
+            0.14,
+            -0.42,
+            0.05
+          ]
+        },
+        {
+          "name": "bristles_root",
+          "parent": "staff",
+          "t": [
+            0,
+            0,
+            0.55
+          ]
+        },
+        {
+          "name": "bristles_01",
+          "parent": "bristles_root",
+          "t": [
+            0,
+            0,
+            0.12
+          ],
+          "secondary": true
+        },
+        {
+          "name": "bristles_02",
+          "parent": "bristles_01",
+          "t": [
+            0,
+            0,
+            0.12
+          ],
+          "secondary": true
+        },
+        {
+          "name": "bristles_03",
+          "parent": "bristles_02",
+          "t": [
+            0,
+            0,
+            0.12
+          ],
+          "secondary": true
+        }
+      ],
+      "contacts": {
+        "rideHeight": 1.1,
+        "note": "rider sits on saddle (socket_seat ↔ saddle); bristles spring chain stiffness 0.3 damping 0.5"
+      }
+    }
+  },
+  "gearProfiles": {
+    "skateboard": {
+      "attach": "socket_board",
+      "rootLift": 0.115,
+      "mode": "stand",
+      "stances": {
+        "regular": {
+          "frontFoot": "L",
+          "feet": {
+            "L": [
+              0,
+              0.115,
+              -0.17
+            ],
+            "R": [
+              0,
+              0.115,
+              0.2
+            ]
+          },
+          "bodyYawDeg": -75,
+          "footYawDeg": {
+            "L": -80,
+            "R": -95
+          },
+          "note": "left foot toward nose (-Z); rider faces +X (toe edge = +X)"
+        },
+        "goofy": {
+          "frontFoot": "R",
+          "feet": {
+            "R": [
+              0,
+              0.115,
+              -0.17
+            ],
+            "L": [
+              0,
+              0.115,
+              0.2
+            ]
+          },
+          "bodyYawDeg": 75,
+          "footYawDeg": {
+            "R": 80,
+            "L": 95
+          },
+          "note": "right foot toward nose; rider faces -X (toe edge = -X)"
+        },
+        "demo_forward": {
+          "frontFoot": "R",
+          "feet": {
+            "L": [
+              -0.1,
+              0.115,
+              0.07
+            ],
+            "R": [
+              0.1,
+              0.115,
+              -0.07
+            ]
+          },
+          "bodyYawDeg": 0,
+          "footYawDeg": {
+            "L": 0,
+            "R": 0
+          },
+          "note": "rider.ts parity (rider faces along board)"
+        }
+      },
+      "states": [
+        "ride",
+        "push",
+        "ollie_crouch",
+        "ollie_pop",
+        "air",
+        "grab",
+        "grind_5050",
+        "grind_boardslide",
+        "wallride",
+        "manual",
+        "land",
+        "bail",
+        "carry",
+        "back"
+      ],
+      "handTargets": {
+        "grab_indy": "deck (toe-edge mid)",
+        "grab_melon": "deck (heel-edge mid)",
+        "grab_nose": "deck_nose",
+        "grab_tail": "deck_tail"
+      },
+      "poleHints": {
+        "knee": "toward board nose + outward",
+        "elbow": "back/outward"
+      }
+    },
+    "cyber_board": {
+      "inherits": "skateboard",
+      "attach": "socket_board",
+      "rootLift": 0.225,
+      "mode": "stand",
+      "hover": true,
+      "notes": "same stances as skateboard with deckTop 0.225 and hover bob; grind uses wheel_1/wheel_4"
+    },
+    "inline_skates": {
+      "attach": [
+        "socket_blade_L",
+        "socket_blade_R"
+      ],
+      "rootLift": 0.111,
+      "mode": "stride",
+      "stride": {
+        "pushAngleDeg": 40,
+        "strideWidth": 0.24,
+        "strideLength": 0.42,
+        "liftHeight": 0.08
+      },
+      "grind": [
+        "soul",
+        "royale",
+        "unity",
+        "frontside"
+      ],
+      "states": [
+        "ride",
+        "stride",
+        "carve",
+        "ollie_crouch",
+        "ollie_pop",
+        "air",
+        "grind_soul",
+        "grind_royale",
+        "wallride",
+        "land",
+        "bail"
+      ]
+    },
+    "grind_shoes": {
+      "attach": [
+        "socket_blade_L",
+        "socket_blade_R"
+      ],
+      "rootLift": 0.015,
+      "mode": "walk_run",
+      "grind": [
+        "soap_plate"
+      ],
+      "plateAlign": "plate long axis perpendicular to rail, plate centre on rail top",
+      "states": [
+        "walk",
+        "run",
+        "grind_soap",
+        "heel_roll",
+        "land",
+        "bail"
+      ]
+    },
+    "motorcycle": {
+      "attach": "seat",
+      "mode": "seated",
+      "hipsTarget": "seat",
+      "hands": {
+        "L": "grip_l",
+        "R": "grip_r"
+      },
+      "feet": {
+        "L": "peg_l",
+        "R": "peg_r"
+      },
+      "leanFollow": 1.1,
+      "counterTorsoDeg": 8,
+      "poleHints": {
+        "knee": "forward+outward (grip tank)",
+        "elbow": "outward+down"
+      },
+      "states": [
+        "ride",
+        "lean",
+        "wheelie",
+        "brake",
+        "dismount",
+        "bail"
+      ]
+    },
+    "ebike": {
+      "inherits": "motorcycle",
+      "attach": "seat",
+      "mode": "seated_pedal",
+      "hipsTarget": "seat",
+      "hands": {
+        "L": "grip_l",
+        "R": "grip_r"
+      },
+      "feet": {
+        "L": "pedal_l",
+        "R": "pedal_r"
+      },
+      "altFeet": {
+        "L": "peg_l",
+        "R": "peg_r"
+      },
+      "states": [
+        "ride",
+        "pedal",
+        "stand_pedal",
+        "lean",
+        "bunnyhop",
+        "bail"
+      ]
+    },
+    "broomstaff": {
+      "attach": "saddle",
+      "mode": "straddle",
+      "hipsTarget": "saddle",
+      "hands": {
+        "L": "grip_front",
+        "R": "grip_rear"
+      },
+      "feet": {
+        "L": "footrest_l",
+        "R": "footrest_r"
+      },
+      "carry": "socket_broom_carry",
+      "holster": "socket_broom_back",
+      "states": [
+        "ride",
+        "bank",
+        "dive",
+        "carry",
+        "back",
+        "bail"
+      ]
+    }
+  },
+  "ragdoll": {
+    "handoff": "On bail: socketManager detaches gear (state 'detached'), foot/hand IK weights blend to 0 over 0.08 s, then physics takes core bones below.",
+    "bodies": [
+      {
+        "bone": "hips",
+        "shape": "capsule",
+        "radius": 0.13,
+        "length": 0.18,
+        "axis": "-Y"
+      },
+      {
+        "bone": "chest",
+        "shape": "capsule",
+        "radius": 0.15,
+        "length": 0.3,
+        "axis": "-Y"
+      },
+      {
+        "bone": "head",
+        "shape": "capsule",
+        "radius": 0.12,
+        "length": 0.12,
+        "axis": "-Y"
+      },
+      {
+        "bone": "armL",
+        "shape": "capsule",
+        "radius": 0.05,
+        "length": 0.25,
+        "axis": "-Y"
+      },
+      {
+        "bone": "forearmL",
+        "shape": "capsule",
+        "radius": 0.045,
+        "length": 0.23,
+        "axis": "-Y"
+      },
+      {
+        "bone": "armR",
+        "shape": "capsule",
+        "radius": 0.05,
+        "length": 0.25,
+        "axis": "-Y"
+      },
+      {
+        "bone": "forearmR",
+        "shape": "capsule",
+        "radius": 0.045,
+        "length": 0.23,
+        "axis": "-Y"
+      },
+      {
+        "bone": "thighL",
+        "shape": "capsule",
+        "radius": 0.075,
+        "length": 0.3,
+        "axis": "-Y"
+      },
+      {
+        "bone": "shinL",
+        "shape": "capsule",
+        "radius": 0.06,
+        "length": 0.3,
+        "axis": "-Y"
+      },
+      {
+        "bone": "thighR",
+        "shape": "capsule",
+        "radius": 0.075,
+        "length": 0.3,
+        "axis": "-Y"
+      },
+      {
+        "bone": "shinR",
+        "shape": "capsule",
+        "radius": 0.06,
+        "length": 0.3,
+        "axis": "-Y"
+      }
+    ]
+  },
+  "demoMapping": {
+    "note": "rider.ts builds its rig facing +Z and rotates root by yaw+PI. Canonical assets face -Z (VISION_AND_SPECS). Rotating by PI swaps sides: rider.ts 'armL' sits at local -X which is anatomical RIGHT once facing -Z. Convert demo Euler (x,y,z) -> canonical (-x, y, -z) and swap L<->R names. With -Z-facing GLBs, boot.ts must use rotation.y = sim.yaw (no +PI).",
+    "boneMap": {
+      "root": "root",
+      "hips": "hips",
+      "chest": "chest",
+      "head": "head",
+      "armL": "armR",
+      "armR": "armL",
+      "forearmL": "forearmR",
+      "forearmR": "forearmL",
+      "thighL": "thighR",
+      "thighR": "thighL",
+      "shinL": "shinR",
+      "shinR": "shinL",
+      "shoeL": "shoeR",
+      "shoeR": "shoeL",
+      "board": "socket_board"
+    },
+    "eulerSign": [
+      -1,
+      1,
+      -1
+    ],
+    "hipYOffset": "rider.ts hips rest 0.9 m above ground-root while on board (soles at 0.12); canonical hips 0.82 above soles + gear rootLift"
+  },
+  "aliases": {
+    "mixamo": {
+      "mixamorig:Hips": "hips",
+      "mixamorig:Spine2": "chest",
+      "mixamorig:Head": "head",
+      "mixamorig:LeftArm": "armL",
+      "mixamorig:LeftForeArm": "forearmL",
+      "mixamorig:LeftHand": "handL",
+      "mixamorig:RightArm": "armR",
+      "mixamorig:RightForeArm": "forearmR",
+      "mixamorig:RightHand": "handR",
+      "mixamorig:LeftUpLeg": "thighL",
+      "mixamorig:LeftLeg": "shinL",
+      "mixamorig:LeftFoot": "shoeL",
+      "mixamorig:RightUpLeg": "thighR",
+      "mixamorig:RightLeg": "shinR",
+      "mixamorig:RightFoot": "shoeR"
+    },
+    "blender": {
+      "pelvis": "hips",
+      "spine_03": "chest",
+      "upper_arm.L": "armL",
+      "forearm.L": "forearmL",
+      "hand.L": "handL",
+      "upper_arm.R": "armR",
+      "forearm.R": "forearmR",
+      "hand.R": "handR",
+      "thigh.L": "thighL",
+      "shin.L": "shinL",
+      "foot.L": "shoeL",
+      "thigh.R": "thighR",
+      "shin.R": "shinR",
+      "foot.R": "shoeR"
+    },
+    "snake": {
+      "arm_l": "armL",
+      "forearm_l": "forearmL",
+      "hand_l": "handL",
+      "arm_r": "armR",
+      "forearm_r": "forearmR",
+      "hand_r": "handR",
+      "thigh_l": "thighL",
+      "shin_l": "shinL",
+      "shoe_l": "shoeL",
+      "thigh_r": "thighR",
+      "shin_r": "shinR",
+      "shoe_r": "shoeR"
+    }
+  }
+}

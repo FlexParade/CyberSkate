@@ -1,0 +1,70 @@
+{
+  "district": "nightmarket",
+  "materials": [
+    "deck_graphic",
+    "nightmarket_canopy_tarp",
+    "nightmarket_cobblestone",
+    "nightmarket_lot_grid_asphalt",
+    "nightmarket_stucco_wall",
+    "shared_grind_rail_steel",
+    "shared_grip_tape",
+    "shared_hazard_stripe_concrete",
+    "shared_skate_ramp_concrete"
+  ],
+  "fog": {
+    "color": "#10151f",
+    "near": 28,
+    "far": 70
+  },
+  "sky": "skyboxes/nightmarket_sky_equirect.png",
+  "rivalCrew": null,
+  "lighting": [
+    {
+      "type": "DirectionalLight",
+      "color": "#fff1e0",
+      "intensity": 1.7,
+      "position": [
+        8,
+        18,
+        10
+      ]
+    },
+    {
+      "type": "PointLight",
+      "color": "#3df0ff",
+      "intensity": 22,
+      "distance": 32,
+      "decay": 2,
+      "position": [
+        0,
+        4,
+        -16
+      ]
+    },
+    {
+      "type": "PointLight",
+      "color": "#ff3d8a",
+      "intensity": 16,
+      "distance": 24,
+      "decay": 2,
+      "position": [
+        16,
+        3,
+        6
+      ]
+    },
+    {
+      "type": "PointLight",
+      "color": "#e8f6ff",
+      "intensity": 14,
+      "distance": 7,
+      "decay": 2,
+      "note": "riderLight follows player"
+    }
+  ],
+  "hemisphere": {
+    "sky": "#d7f6ff",
+    "ground": "#241428",
+    "intensity": 1.35
+  }
+}

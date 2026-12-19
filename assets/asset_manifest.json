@@ -1,0 +1,4757 @@
+{
+  "name": "CyberSkate Asset Manifest (Assets Pod)",
+  "version": "1.2",
+  "generated": "2026-12-11",
+  "basePath": "/workspace/CyberSkate/assets/",
+  "audioManifest": "audio/audio-manifest.json",
+  "materialsManifest": "materials.json",
+  "owners": {
+    "visual": "Art & UI Director (be30c8e0-b1ca-47fc-ba2c-ac6706839460)",
+    "audio": "Audio Director (16a4915e-ab5f-41e3-a5b5-bc2579a70253)"
+  },
+  "visual": {
+    "manifest": "visual-manifest.json",
+    "totalFiles": 548,
+    "counts": {
+      "graffiti": 67,
+      "spec": 12,
+      "signage": 151,
+      "skybox": 11,
+      "texture": 132,
+      "ui": 166,
+      "font": 9
+    },
+    "styleGuide": "style-guide.json",
+    "materials": "materials/materials.json",
+    "districtPresets": {
+      "downtown": "materials/downtown.json",
+      "harbor": "materials/harbor.json",
+      "nightmarket": "materials/nightmarket.json",
+      "industrial": "materials/industrial.json",
+      "rooftops": "materials/rooftops.json",
+      "shared": "materials/shared.json",
+      "characters": "materials/characters.json"
+    },
+    "uiSpec": "ui/ui-spec.json",
+    "hudTheme": "ui/hud-theme.css",
+    "signage": "signage/signage-manifest.json",
+    "graffiti": "graffiti/graffiti-manifest.json",
+    "skyboxes": "skyboxes/skybox-spec.json",
+    "rivalCrews": "ui/crews/rival-crews.json",
+    "zeno": "ui/characters/zeno.json",
+    "decks": "textures/shared/deck_graphics/decks.json"
+  },
+  "audio": {
+    "manifest": "audio/audio-manifest.json",
+    "name": "CyberSkate Audio Manifest",
+    "version": "1.0.0",
+    "runtime": "audio/CyberSkateAudio.js"
+  },
+  "districts": {
+    "downtown": {
+      "displayName": "Neon Downtown / Neon District",
+      "zoneIds": [
+        "Downtown",
+        "DEMO_DOWNTOWN"
+      ],
+      "concept": "concepts/env_neon_downtown.jpg",
+      "sky": "skyboxes/downtown_sky_equirect.png",
+      "materialPreset": "materials/downtown.json",
+      "rivalCrew": "neon_phantoms",
+      "signage": [
+        "signage/downtown/sign_cyberskate_kana_albedo.png",
+        "signage/downtown/sign_neon_downtown_albedo.png",
+        "signage/downtown/sign_rebel_albedo.png",
+        "signage/downtown/sign_future_city_albedo.png",
+        "signage/downtown/sign_skate_the_future_albedo.png",
+        "signage/downtown/sign_tokyo_albedo.png",
+        "signage/downtown/sign_welcome_neon_district_albedo.png",
+        "signage/downtown/sign_downtown_run_albedo.png",
+        "signage/downtown/sign_take_back_the_block_albedo.png",
+        "signage/downtown/sign_harbor_gate_albedo.png"
+      ],
+      "graffiti": [
+        "graffiti/downtown/gfx_wall_ride.png",
+        "graffiti/downtown/gfx_skate_or_die_downtown.png",
+        "graffiti/downtown/gfx_no_rules.png",
+        "graffiti/downtown/gfx_boost.png",
+        "graffiti/downtown/gfx_chrom_tag.png",
+        "graffiti/downtown/gfx_take_back_the_block_mural.png",
+        "graffiti/crews/crew_tag_neon_phantoms.png",
+        "graffiti/crews/crew_player_emblem.png"
+      ]
+    },
+    "harbor": {
+      "displayName": "Harbor District",
+      "zoneIds": [
+        "Harbor"
+      ],
+      "concept": "concepts/env_harbor_district.jpg",
+      "sky": "skyboxes/harbor_sky_equirect.png",
+      "materialPreset": "materials/harbor.json",
+      "rivalCrew": "iron_tide",
+      "signage": [
+        "signage/harbor/sign_pier_07_albedo.png",
+        "signage/harbor/sign_dock_03_arrow_albedo.png",
+        "signage/harbor/sign_dock_02_arrow_albedo.png",
+        "signage/harbor/sign_harbor_district_albedo.png",
+        "signage/harbor/sign_downtown_gate_albedo.png",
+        "signage/harbor/sign_harbor_no_skating_albedo.png"
+      ],
+      "graffiti": [
+        "graffiti/harbor/gfx_harbour_district.png",
+        "graffiti/harbor/gfx_rebirth.png",
+        "graffiti/harbor/gfx_no_limits_harbor.png",
+        "graffiti/harbor/gfx_sk8_or_die.png",
+        "graffiti/harbor/gfx_flow.png",
+        "graffiti/harbor/gfx_rk.png",
+        "graffiti/harbor/gfx_ts.png",
+        "graffiti/crews/crew_tag_iron_tide.png",
+        "graffiti/stencils/stencil_container_88.png",
+        "graffiti/stencils/stencil_container_n20.png",
+        "graffiti/stencils/stencil_cs_ind_07.png"
+      ]
+    },
+    "nightmarket": {
+      "displayName": "Night Market Lot (WebDemo)",
+      "zoneIds": [
+        "WebDemo"
+      ],
+      "concept": "WebDemo/game/boot.ts (exact values)",
+      "sky": "skyboxes/nightmarket_sky_equirect.png",
+      "materialPreset": "materials/nightmarket.json",
+      "rivalCrew": null,
+      "signage": [
+        "signage/nightmarket/sign_night_market_lot_albedo.png",
+        "signage/nightmarket/sign_ride_the_lot_albedo.png",
+        "signage/nightmarket/sign_market_noodles_albedo.png",
+        "signage/nightmarket/sign_market_open_albedo.png",
+        "signage/nightmarket/sign_boards_and_blades_albedo.png"
+      ],
+      "graffiti": [
+        "graffiti/nightmarket/gfx_ride_the_lot.png",
+        "graffiti/nightmarket/gfx_jinx_throwup.png",
+        "graffiti/nightmarket/gfx_kira_tag.png"
+      ]
+    },
+    "industrial": {
+      "displayName": "Industrial Zone (CS-IND-07)",
+      "zoneIds": [
+        "Industrial"
+      ],
+      "concept": "concepts/env_industrial_zone.jpg",
+      "sky": "skyboxes/industrial_sky_equirect.png",
+      "materialPreset": "materials/industrial.json",
+      "rivalCrew": "volt_vandals",
+      "signage": [
+        "signage/industrial/sign_sector_7_albedo.png",
+        "signage/industrial/sign_power_plant_b7_02_albedo.png",
+        "signage/industrial/sign_no_corp_just_flow_albedo.png",
+        "signage/industrial/sign_industrial_zone_albedo.png"
+      ],
+      "graffiti": [
+        "graffiti/industrial/gfx_grind_volt.png",
+        "graffiti/industrial/gfx_pipeline_rail.png",
+        "graffiti/industrial/gfx_wildstyle_orange_lime.png",
+        "graffiti/crews/crew_tag_volt_vandals.png",
+        "graffiti/crews/crew_rival_emblem.png"
+      ]
+    },
+    "rooftops": {
+      "displayName": "Rooftops District",
+      "zoneIds": [
+        "Rooftops"
+      ],
+      "concept": "concepts/env_rooftops_district.jpg",
+      "sky": "skyboxes/rooftops_sky_equirect.png",
+      "materialPreset": "materials/rooftops.json",
+      "rivalCrew": "sky_reapers",
+      "signage": [
+        "signage/rooftops/sign_z_emblem_albedo.png",
+        "signage/rooftops/sign_rooftop_paradise_albedo.png",
+        "signage/rooftops/sign_2048_future_albedo.png",
+        "signage/rooftops/sign_boost_up_albedo.png",
+        "signage/rooftops/sign_no_limits_albedo.png"
+      ],
+      "graffiti": [
+        "graffiti/rooftops/gfx_skate_or_die_rooftops.png",
+        "graffiti/rooftops/gfx_tag_the_sky.png",
+        "graffiti/rooftops/gfx_no_gravity.png",
+        "graffiti/rooftops/gfx_high_risk_high_reward.png",
+        "graffiti/crews/crew_tag_sky_reapers.png"
+      ]
+    }
+  },
+  "factions": {
+    "neon_phantoms": {
+      "name": "Neon Phantoms",
+      "district": "downtown",
+      "palette": {
+        "obsidian_black": "#14161A",
+        "electric_cyan": "#00D8FF",
+        "hot_magenta": "#FF0084",
+        "white": "#F8FAFC"
+      },
+      "emissiveAccent": null,
+      "motif": "Glowing hot-magenta Oni mask + geometric cyan/magenta crest",
+      "squad": {
+        "size": 4,
+        "leader": "models/npcs/npc_rival_neon_phantoms_leader.glb",
+        "member": "models/npcs/npc_rival_neon_phantoms_member.glb (GPU-instanced x3)"
+      },
+      "assets": {
+        "badge": "ui/crews/crew_neon_phantoms_badge.png",
+        "badgeSmall": "ui/crews/crew_neon_phantoms_badge_128.png",
+        "badgeSvg": "ui/crews/crew_neon_phantoms_badge.svg",
+        "graffitiTag": "graffiti/crews/crew_tag_neon_phantoms.png",
+        "graffitiTagSvg": "graffiti/crews/crew_tag_neon_phantoms.svg",
+        "leaderPortrait": "ui/crews/crew_neon_phantoms_leader_portrait.png",
+        "leaderPortraitSmall": "ui/crews/crew_neon_phantoms_leader_portrait_128.png",
+        "leaderPortraitSvg": "ui/crews/crew_neon_phantoms_leader_portrait.svg"
+      },
+      "materials": [
+        "crew_neon_phantoms_leader",
+        "crew_neon_phantoms_member"
+      ],
+      "concept": "concepts/rival_neon_phantoms.jpg",
+      "conceptVersion": "v1 (unchanged)"
+    },
+    "iron_tide": {
+      "name": "Iron Tide",
+      "district": "harbor",
+      "palette": {
+        "hazard_yellow": "#F4C40F",
+        "crimson": "#9E1B24",
+        "deep_navy": "#1A2E5A",
+        "glowing_teal": "#00E5CC"
+      },
+      "emissiveAccent": {
+        "glowing_teal": "#00E5CC",
+        "teal_emissive_deep": "#00B4A2"
+      },
+      "motif": "Circular anchor emblem + yellow/black hazard stripes",
+      "squad": {
+        "size": 4,
+        "leader": "models/npcs/npc_rival_iron_tide_leader.glb",
+        "member": "models/npcs/npc_rival_iron_tide_member.glb (GPU-instanced x3)"
+      },
+      "assets": {
+        "badge": "ui/crews/crew_iron_tide_badge.png",
+        "badgeSmall": "ui/crews/crew_iron_tide_badge_128.png",
+        "badgeSvg": "ui/crews/crew_iron_tide_badge.svg",
+        "graffitiTag": "graffiti/crews/crew_tag_iron_tide.png",
+        "graffitiTagSvg": "graffiti/crews/crew_tag_iron_tide.svg",
+        "leaderPortrait": "ui/crews/crew_iron_tide_leader_portrait.png",
+        "leaderPortraitSmall": "ui/crews/crew_iron_tide_leader_portrait_128.png",
+        "leaderPortraitSvg": "ui/crews/crew_iron_tide_leader_portrait.svg"
+      },
+      "materials": [
+        "crew_iron_tide_leader",
+        "crew_iron_tide_member"
+      ],
+      "concept": "concepts/rival_iron_tide.jpg",
+      "conceptVersion": "v2"
+    },
+    "volt_vandals": {
+      "name": "Volt Vandals",
+      "district": "industrial",
+      "palette": {
+        "acid_lime": "#B8FF00",
+        "electric_orange": "#FF5E00",
+        "gunmetal_grey": "#6D7278",
+        "charcoal_black": "#17191C"
+      },
+      "emissiveAccent": null,
+      "motif": "Voltage/lightning X-square patch + twin black X marks",
+      "squad": {
+        "size": 4,
+        "leader": "models/npcs/npc_rival_volt_vandals_leader.glb",
+        "member": "models/npcs/npc_rival_volt_vandals_member.glb (GPU-instanced x3)"
+      },
+      "assets": {
+        "badge": "ui/crews/crew_volt_vandals_badge.png",
+        "badgeSmall": "ui/crews/crew_volt_vandals_badge_128.png",
+        "badgeSvg": "ui/crews/crew_volt_vandals_badge.svg",
+        "graffitiTag": "graffiti/crews/crew_tag_volt_vandals.png",
+        "graffitiTagSvg": "graffiti/crews/crew_tag_volt_vandals.svg",
+        "leaderPortrait": "ui/crews/crew_volt_vandals_leader_portrait.png",
+        "leaderPortraitSmall": "ui/crews/crew_volt_vandals_leader_portrait_128.png",
+        "leaderPortraitSvg": "ui/crews/crew_volt_vandals_leader_portrait.svg"
+      },
+      "materials": [
+        "crew_volt_vandals_leader",
+        "crew_volt_vandals_member"
+      ],
+      "concept": "concepts/rival_volt_vandals.jpg",
+      "conceptVersion": "v2"
+    },
+    "sky_reapers": {
+      "name": "Sky Reapers",
+      "district": "rooftops",
+      "palette": {
+        "royal_violet": "#5B2BE0",
+        "crisp_white": "#F8FAFC",
+        "metallic_gold": "#D4AF37",
+        "midnight_indigo": "#17154A"
+      },
+      "emissiveAccent": null,
+      "motif": "Winged crest / royal violet crown + gold trim",
+      "squad": {
+        "size": 4,
+        "leader": "models/npcs/npc_rival_sky_reapers_leader.glb",
+        "member": "models/npcs/npc_rival_sky_reapers_member.glb (GPU-instanced x3)"
+      },
+      "assets": {
+        "badge": "ui/crews/crew_sky_reapers_badge.png",
+        "badgeSmall": "ui/crews/crew_sky_reapers_badge_128.png",
+        "badgeSvg": "ui/crews/crew_sky_reapers_badge.svg",
+        "graffitiTag": "graffiti/crews/crew_tag_sky_reapers.png",
+        "graffitiTagSvg": "graffiti/crews/crew_tag_sky_reapers.svg",
+        "leaderPortrait": "ui/crews/crew_sky_reapers_leader_portrait.png",
+        "leaderPortraitSmall": "ui/crews/crew_sky_reapers_leader_portrait_128.png",
+        "leaderPortraitSvg": "ui/crews/crew_sky_reapers_leader_portrait.svg"
+      },
+      "materials": [
+        "crew_sky_reapers_leader",
+        "crew_sky_reapers_member"
+      ],
+      "concept": "concepts/rival_sky_reapers.jpg",
+      "conceptVersion": "v2"
+    }
+  },
+  "characters": {
+    "zeno": {
+      "rosterNumber": 12,
+      "assets": {
+        "portrait": "ui/characters/zeno_portrait.png",
+        "portraitSmall": "ui/characters/zeno_portrait_128.png",
+        "portraitSvg": "ui/characters/zeno_portrait.svg",
+        "palette": "ui/characters/zeno_palette.png",
+        "deck": "textures/shared/deck_graphics/deck_zeno_bolt.png",
+        "deckEmissive": "textures/shared/deck_graphics/deck_zeno_bolt_emissive.png",
+        "tag": "graffiti/characters/zeno_tag.png",
+        "tagSvg": "graffiti/characters/zeno_tag.svg"
+      },
+      "material": "char_zeno"
+    }
+  },
+  "concepts": [
+    "concepts/character_12_zeno.jpg",
+    "concepts/env_harbor_district.jpg",
+    "concepts/env_industrial_zone.jpg",
+    "concepts/env_neon_downtown.jpg",
+    "concepts/env_rooftops_district.jpg",
+    "concepts/rival_05_metro_ghosts.jpg",
+    "concepts/rival_06_chrome_vipers.jpg",
+    "concepts/rival_07_solar_kings.jpg",
+    "concepts/rival_08_frost_bite.jpg",
+    "concepts/rival_09_crimson_shoguns.jpg",
+    "concepts/rival_10_pixel_punkz.jpg",
+    "concepts/rival_11_venom_drift.jpg",
+    "concepts/rival_12_starlight_divas.jpg",
+    "concepts/rival_13_rust_jackals.jpg",
+    "concepts/rival_14_bass_breakers.jpg",
+    "concepts/rival_15_cyber_monks.jpg",
+    "concepts/rival_16_apex_predators.jpg",
+    "concepts/rival_17_glitch_witches.jpg",
+    "concepts/rival_18_night_owls.jpg",
+    "concepts/rival_19_turbo_kitsune.jpg",
+    "concepts/rival_20_zero_gravity.jpg",
+    "concepts/rival_iron_tide.jpg",
+    "concepts/rival_neon_phantoms.jpg",
+    "concepts/rival_sky_reapers.jpg",
+    "concepts/rival_volt_vandals.jpg"
+  ],
+  "files": [
+    {
+      "path": "graffiti/characters/zeno_tag.png",
+      "category": "graffiti",
+      "district": "characters",
+      "width": 1024,
+      "height": 640,
+      "format": "png"
+    },
+    {
+      "path": "graffiti/characters/zeno_tag.svg",
+      "category": "graffiti",
+      "district": "characters",
+      "width": 1024,
+      "height": 640,
+      "format": "svg"
+    },
+    {
+      "path": "graffiti/crews/crew_player_emblem.png",
+      "category": "graffiti",
+      "district": "downtown",
+      "width": 512,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "graffiti/crews/crew_player_emblem.svg",
+      "category": "graffiti",
+      "district": "downtown",
+      "width": 512,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "graffiti/crews/crew_rival_emblem.png",
+      "category": "graffiti",
+      "district": "industrial",
+      "width": 512,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "graffiti/crews/crew_rival_emblem.svg",
+      "category": "graffiti",
+      "district": "industrial",
+      "width": 512,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "graffiti/crews/crew_tag_iron_tide.png",
+      "category": "graffiti",
+      "district": "harbor",
+      "width": 1024,
+      "height": 640,
+      "format": "png"
+    },
+    {
+      "path": "graffiti/crews/crew_tag_iron_tide.svg",
+      "category": "graffiti",
+      "district": "harbor",
+      "width": 1024,
+      "height": 640,
+      "format": "svg"
+    },
+    {
+      "path": "graffiti/crews/crew_tag_neon_phantoms.png",
+      "category": "graffiti",
+      "district": "downtown",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "graffiti/crews/crew_tag_neon_phantoms.svg",
+      "category": "graffiti",
+      "district": "downtown",
+      "width": 1024,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "graffiti/crews/crew_tag_sky_reapers.png",
+      "category": "graffiti",
+      "district": "rooftops",
+      "width": 1024,
+      "height": 640,
+      "format": "png"
+    },
+    {
+      "path": "graffiti/crews/crew_tag_sky_reapers.svg",
+      "category": "graffiti",
+      "district": "rooftops",
+      "width": 1024,
+      "height": 640,
+      "format": "svg"
+    },
+    {
+      "path": "graffiti/crews/crew_tag_volt_vandals.png",
+      "category": "graffiti",
+      "district": "industrial",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "graffiti/crews/crew_tag_volt_vandals.svg",
+      "category": "graffiti",
+      "district": "industrial",
+      "width": 1024,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "graffiti/downtown/gfx_boost.png",
+      "category": "graffiti",
+      "district": "downtown",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "graffiti/downtown/gfx_boost.svg",
+      "category": "graffiti",
+      "district": "downtown",
+      "width": 1024,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "graffiti/downtown/gfx_chrom_tag.png",
+      "category": "graffiti",
+      "district": "downtown",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "graffiti/downtown/gfx_chrom_tag.svg",
+      "category": "graffiti",
+      "district": "downtown",
+      "width": 1024,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "graffiti/downtown/gfx_no_rules.png",
+      "category": "graffiti",
+      "district": "downtown",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "graffiti/downtown/gfx_no_rules.svg",
+      "category": "graffiti",
+      "district": "downtown",
+      "width": 1024,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "graffiti/downtown/gfx_skate_or_die_downtown.png",
+      "category": "graffiti",
+      "district": "downtown",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "graffiti/downtown/gfx_skate_or_die_downtown.svg",
+      "category": "graffiti",
+      "district": "downtown",
+      "width": 1024,
+      "height": 1024,
+      "format": "svg"
+    },
+    {
+      "path": "graffiti/downtown/gfx_take_back_the_block_mural.png",
+      "category": "graffiti",
+      "district": "downtown",
+      "width": 2048,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "graffiti/downtown/gfx_take_back_the_block_mural.svg",
+      "category": "graffiti",
+      "district": "downtown",
+      "width": 2048,
+      "height": 1024,
+      "format": "svg"
+    },
+    {
+      "path": "graffiti/downtown/gfx_wall_ride.png",
+      "category": "graffiti",
+      "district": "downtown",
+      "width": 1024,
+      "height": 768,
+      "format": "png"
+    },
+    {
+      "path": "graffiti/downtown/gfx_wall_ride.svg",
+      "category": "graffiti",
+      "district": "downtown",
+      "width": 1024,
+      "height": 768,
+      "format": "svg"
+    },
+    {
+      "path": "graffiti/graffiti-manifest.json",
+      "category": "graffiti",
+      "district": "all",
+      "width": null,
+      "height": null,
+      "format": "json"
+    },
+    {
+      "path": "graffiti/harbor/gfx_flow.png",
+      "category": "graffiti",
+      "district": "harbor",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "graffiti/harbor/gfx_flow.svg",
+      "category": "graffiti",
+      "district": "harbor",
+      "width": 1024,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "graffiti/harbor/gfx_harbour_district.png",
+      "category": "graffiti",
+      "district": "harbor",
+      "width": 1024,
+      "height": 768,
+      "format": "png"
+    },
+    {
+      "path": "graffiti/harbor/gfx_harbour_district.svg",
+      "category": "graffiti",
+      "district": "harbor",
+      "width": 1024,
+      "height": 768,
+      "format": "svg"
+    },
+    {
+      "path": "graffiti/harbor/gfx_no_limits_harbor.png",
+      "category": "graffiti",
+      "district": "harbor",
+      "width": 1024,
+      "height": 768,
+      "format": "png"
+    },
+    {
+      "path": "graffiti/harbor/gfx_no_limits_harbor.svg",
+      "category": "graffiti",
+      "district": "harbor",
+      "width": 1024,
+      "height": 768,
+      "format": "svg"
+    },
+    {
+      "path": "graffiti/harbor/gfx_rebirth.png",
+      "category": "graffiti",
+      "district": "harbor",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "graffiti/harbor/gfx_rebirth.svg",
+      "category": "graffiti",
+      "district": "harbor",
+      "width": 1024,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "graffiti/harbor/gfx_rk.png",
+      "category": "graffiti",
+      "district": "harbor",
+      "width": 512,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "graffiti/harbor/gfx_rk.svg",
+      "category": "graffiti",
+      "district": "harbor",
+      "width": 512,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "graffiti/harbor/gfx_sk8_or_die.png",
+      "category": "graffiti",
+      "district": "harbor",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "graffiti/harbor/gfx_sk8_or_die.svg",
+      "category": "graffiti",
+      "district": "harbor",
+      "width": 1024,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "graffiti/harbor/gfx_ts.png",
+      "category": "graffiti",
+      "district": "harbor",
+      "width": 512,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "graffiti/harbor/gfx_ts.svg",
+      "category": "graffiti",
+      "district": "harbor",
+      "width": 512,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "graffiti/industrial/gfx_grind_volt.png",
+      "category": "graffiti",
+      "district": "industrial",
+      "width": 1024,
+      "height": 768,
+      "format": "png"
+    },
+    {
+      "path": "graffiti/industrial/gfx_grind_volt.svg",
+      "category": "graffiti",
+      "district": "industrial",
+      "width": 1024,
+      "height": 768,
+      "format": "svg"
+    },
+    {
+      "path": "graffiti/industrial/gfx_pipeline_rail.png",
+      "category": "graffiti",
+      "district": "industrial",
+      "width": 1024,
+      "height": 768,
+      "format": "png"
+    },
+    {
+      "path": "graffiti/industrial/gfx_pipeline_rail.svg",
+      "category": "graffiti",
+      "district": "industrial",
+      "width": 1024,
+      "height": 768,
+      "format": "svg"
+    },
+    {
+      "path": "graffiti/industrial/gfx_wildstyle_orange_lime.png",
+      "category": "graffiti",
+      "district": "industrial",
+      "width": 2048,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "graffiti/industrial/gfx_wildstyle_orange_lime.svg",
+      "category": "graffiti",
+      "district": "industrial",
+      "width": 2048,
+      "height": 1024,
+      "format": "svg"
+    },
+    {
+      "path": "graffiti/nightmarket/gfx_jinx_throwup.png",
+      "category": "graffiti",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "graffiti/nightmarket/gfx_jinx_throwup.svg",
+      "category": "graffiti",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "graffiti/nightmarket/gfx_kira_tag.png",
+      "category": "graffiti",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "graffiti/nightmarket/gfx_kira_tag.svg",
+      "category": "graffiti",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "graffiti/nightmarket/gfx_ride_the_lot.png",
+      "category": "graffiti",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 768,
+      "format": "png"
+    },
+    {
+      "path": "graffiti/nightmarket/gfx_ride_the_lot.svg",
+      "category": "graffiti",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 768,
+      "format": "svg"
+    },
+    {
+      "path": "graffiti/rooftops/gfx_high_risk_high_reward.png",
+      "category": "graffiti",
+      "district": "rooftops",
+      "width": 768,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "graffiti/rooftops/gfx_high_risk_high_reward.svg",
+      "category": "graffiti",
+      "district": "rooftops",
+      "width": 768,
+      "height": 1024,
+      "format": "svg"
+    },
+    {
+      "path": "graffiti/rooftops/gfx_no_gravity.png",
+      "category": "graffiti",
+      "district": "rooftops",
+      "width": 1024,
+      "height": 768,
+      "format": "png"
+    },
+    {
+      "path": "graffiti/rooftops/gfx_no_gravity.svg",
+      "category": "graffiti",
+      "district": "rooftops",
+      "width": 1024,
+      "height": 768,
+      "format": "svg"
+    },
+    {
+      "path": "graffiti/rooftops/gfx_skate_or_die_rooftops.png",
+      "category": "graffiti",
+      "district": "rooftops",
+      "width": 1024,
+      "height": 768,
+      "format": "png"
+    },
+    {
+      "path": "graffiti/rooftops/gfx_skate_or_die_rooftops.svg",
+      "category": "graffiti",
+      "district": "rooftops",
+      "width": 1024,
+      "height": 768,
+      "format": "svg"
+    },
+    {
+      "path": "graffiti/rooftops/gfx_tag_the_sky.png",
+      "category": "graffiti",
+      "district": "rooftops",
+      "width": 768,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "graffiti/rooftops/gfx_tag_the_sky.svg",
+      "category": "graffiti",
+      "district": "rooftops",
+      "width": 768,
+      "height": 1024,
+      "format": "svg"
+    },
+    {
+      "path": "graffiti/stencils/stencil_container_88.png",
+      "category": "graffiti",
+      "district": "harbor",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "graffiti/stencils/stencil_container_88.svg",
+      "category": "graffiti",
+      "district": "harbor",
+      "width": 1024,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "graffiti/stencils/stencil_container_n20.png",
+      "category": "graffiti",
+      "district": "harbor",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "graffiti/stencils/stencil_container_n20.svg",
+      "category": "graffiti",
+      "district": "harbor",
+      "width": 1024,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "graffiti/stencils/stencil_cs_ind_07.png",
+      "category": "graffiti",
+      "district": "harbor",
+      "width": 1024,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "path": "graffiti/stencils/stencil_cs_ind_07.svg",
+      "category": "graffiti",
+      "district": "harbor",
+      "width": 1024,
+      "height": 256,
+      "format": "svg"
+    },
+    {
+      "path": "materials/characters.json",
+      "category": "spec",
+      "district": "all",
+      "width": null,
+      "height": null,
+      "format": "json"
+    },
+    {
+      "path": "materials/downtown.json",
+      "category": "spec",
+      "district": "all",
+      "width": null,
+      "height": null,
+      "format": "json"
+    },
+    {
+      "path": "materials/harbor.json",
+      "category": "spec",
+      "district": "all",
+      "width": null,
+      "height": null,
+      "format": "json"
+    },
+    {
+      "path": "materials/industrial.json",
+      "category": "spec",
+      "district": "all",
+      "width": null,
+      "height": null,
+      "format": "json"
+    },
+    {
+      "path": "materials/loader-snippet.md",
+      "category": "spec",
+      "district": "all",
+      "width": null,
+      "height": null,
+      "format": "md"
+    },
+    {
+      "path": "materials/materials.json",
+      "category": "spec",
+      "district": "all",
+      "width": null,
+      "height": null,
+      "format": "json"
+    },
+    {
+      "path": "materials/nightmarket.json",
+      "category": "spec",
+      "district": "all",
+      "width": null,
+      "height": null,
+      "format": "json"
+    },
+    {
+      "path": "materials/rooftops.json",
+      "category": "spec",
+      "district": "all",
+      "width": null,
+      "height": null,
+      "format": "json"
+    },
+    {
+      "path": "materials/shared.json",
+      "category": "spec",
+      "district": "all",
+      "width": null,
+      "height": null,
+      "format": "json"
+    },
+    {
+      "path": "signage/downtown/sign_cyberskate_kana.svg",
+      "category": "signage",
+      "district": "downtown",
+      "width": 1024,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "signage/downtown/sign_cyberskate_kana_albedo.png",
+      "category": "signage",
+      "district": "downtown",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/downtown/sign_cyberskate_kana_emissive.png",
+      "category": "signage",
+      "district": "downtown",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/downtown/sign_cyberskate_kana_emissive.svg",
+      "category": "signage",
+      "district": "downtown",
+      "width": 1024,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "signage/downtown/sign_cyberskate_kana_preview.png",
+      "category": "signage",
+      "district": "downtown",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/downtown/sign_downtown_run.svg",
+      "category": "signage",
+      "district": "downtown",
+      "width": 1024,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "signage/downtown/sign_downtown_run_albedo.png",
+      "category": "signage",
+      "district": "downtown",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/downtown/sign_downtown_run_emissive.png",
+      "category": "signage",
+      "district": "downtown",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/downtown/sign_downtown_run_emissive.svg",
+      "category": "signage",
+      "district": "downtown",
+      "width": 1024,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "signage/downtown/sign_downtown_run_preview.png",
+      "category": "signage",
+      "district": "downtown",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/downtown/sign_future_city.svg",
+      "category": "signage",
+      "district": "downtown",
+      "width": 1024,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "signage/downtown/sign_future_city_albedo.png",
+      "category": "signage",
+      "district": "downtown",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/downtown/sign_future_city_emissive.png",
+      "category": "signage",
+      "district": "downtown",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/downtown/sign_future_city_emissive.svg",
+      "category": "signage",
+      "district": "downtown",
+      "width": 1024,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "signage/downtown/sign_future_city_preview.png",
+      "category": "signage",
+      "district": "downtown",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/downtown/sign_harbor_gate.svg",
+      "category": "signage",
+      "district": "downtown",
+      "width": 1024,
+      "height": 384,
+      "format": "svg"
+    },
+    {
+      "path": "signage/downtown/sign_harbor_gate_albedo.png",
+      "category": "signage",
+      "district": "downtown",
+      "width": 1024,
+      "height": 384,
+      "format": "png"
+    },
+    {
+      "path": "signage/downtown/sign_harbor_gate_emissive.png",
+      "category": "signage",
+      "district": "downtown",
+      "width": 1024,
+      "height": 384,
+      "format": "png"
+    },
+    {
+      "path": "signage/downtown/sign_harbor_gate_emissive.svg",
+      "category": "signage",
+      "district": "downtown",
+      "width": 1024,
+      "height": 384,
+      "format": "svg"
+    },
+    {
+      "path": "signage/downtown/sign_harbor_gate_preview.png",
+      "category": "signage",
+      "district": "downtown",
+      "width": 1024,
+      "height": 384,
+      "format": "png"
+    },
+    {
+      "path": "signage/downtown/sign_neon_downtown.svg",
+      "category": "signage",
+      "district": "downtown",
+      "width": 1024,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "signage/downtown/sign_neon_downtown_albedo.png",
+      "category": "signage",
+      "district": "downtown",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/downtown/sign_neon_downtown_emissive.png",
+      "category": "signage",
+      "district": "downtown",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/downtown/sign_neon_downtown_emissive.svg",
+      "category": "signage",
+      "district": "downtown",
+      "width": 1024,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "signage/downtown/sign_neon_downtown_preview.png",
+      "category": "signage",
+      "district": "downtown",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/downtown/sign_rebel.svg",
+      "category": "signage",
+      "district": "downtown",
+      "width": 512,
+      "height": 1024,
+      "format": "svg"
+    },
+    {
+      "path": "signage/downtown/sign_rebel_albedo.png",
+      "category": "signage",
+      "district": "downtown",
+      "width": 512,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "signage/downtown/sign_rebel_emissive.png",
+      "category": "signage",
+      "district": "downtown",
+      "width": 512,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "signage/downtown/sign_rebel_emissive.svg",
+      "category": "signage",
+      "district": "downtown",
+      "width": 512,
+      "height": 1024,
+      "format": "svg"
+    },
+    {
+      "path": "signage/downtown/sign_rebel_preview.png",
+      "category": "signage",
+      "district": "downtown",
+      "width": 512,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "signage/downtown/sign_skate_the_future.svg",
+      "category": "signage",
+      "district": "downtown",
+      "width": 512,
+      "height": 1024,
+      "format": "svg"
+    },
+    {
+      "path": "signage/downtown/sign_skate_the_future_albedo.png",
+      "category": "signage",
+      "district": "downtown",
+      "width": 512,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "signage/downtown/sign_skate_the_future_emissive.png",
+      "category": "signage",
+      "district": "downtown",
+      "width": 512,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "signage/downtown/sign_skate_the_future_emissive.svg",
+      "category": "signage",
+      "district": "downtown",
+      "width": 512,
+      "height": 1024,
+      "format": "svg"
+    },
+    {
+      "path": "signage/downtown/sign_skate_the_future_preview.png",
+      "category": "signage",
+      "district": "downtown",
+      "width": 512,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "signage/downtown/sign_take_back_the_block.svg",
+      "category": "signage",
+      "district": "downtown",
+      "width": 1024,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "signage/downtown/sign_take_back_the_block_albedo.png",
+      "category": "signage",
+      "district": "downtown",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/downtown/sign_take_back_the_block_emissive.png",
+      "category": "signage",
+      "district": "downtown",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/downtown/sign_take_back_the_block_emissive.svg",
+      "category": "signage",
+      "district": "downtown",
+      "width": 1024,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "signage/downtown/sign_take_back_the_block_preview.png",
+      "category": "signage",
+      "district": "downtown",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/downtown/sign_tokyo.svg",
+      "category": "signage",
+      "district": "downtown",
+      "width": 512,
+      "height": 1024,
+      "format": "svg"
+    },
+    {
+      "path": "signage/downtown/sign_tokyo_albedo.png",
+      "category": "signage",
+      "district": "downtown",
+      "width": 512,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "signage/downtown/sign_tokyo_emissive.png",
+      "category": "signage",
+      "district": "downtown",
+      "width": 512,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "signage/downtown/sign_tokyo_emissive.svg",
+      "category": "signage",
+      "district": "downtown",
+      "width": 512,
+      "height": 1024,
+      "format": "svg"
+    },
+    {
+      "path": "signage/downtown/sign_tokyo_preview.png",
+      "category": "signage",
+      "district": "downtown",
+      "width": 512,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "signage/downtown/sign_welcome_neon_district.svg",
+      "category": "signage",
+      "district": "downtown",
+      "width": 1024,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "signage/downtown/sign_welcome_neon_district_albedo.png",
+      "category": "signage",
+      "district": "downtown",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/downtown/sign_welcome_neon_district_emissive.png",
+      "category": "signage",
+      "district": "downtown",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/downtown/sign_welcome_neon_district_emissive.svg",
+      "category": "signage",
+      "district": "downtown",
+      "width": 1024,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "signage/downtown/sign_welcome_neon_district_preview.png",
+      "category": "signage",
+      "district": "downtown",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/harbor/sign_dock_02_arrow.svg",
+      "category": "signage",
+      "district": "harbor",
+      "width": 1024,
+      "height": 384,
+      "format": "svg"
+    },
+    {
+      "path": "signage/harbor/sign_dock_02_arrow_albedo.png",
+      "category": "signage",
+      "district": "harbor",
+      "width": 1024,
+      "height": 384,
+      "format": "png"
+    },
+    {
+      "path": "signage/harbor/sign_dock_02_arrow_emissive.png",
+      "category": "signage",
+      "district": "harbor",
+      "width": 1024,
+      "height": 384,
+      "format": "png"
+    },
+    {
+      "path": "signage/harbor/sign_dock_02_arrow_emissive.svg",
+      "category": "signage",
+      "district": "harbor",
+      "width": 1024,
+      "height": 384,
+      "format": "svg"
+    },
+    {
+      "path": "signage/harbor/sign_dock_02_arrow_preview.png",
+      "category": "signage",
+      "district": "harbor",
+      "width": 1024,
+      "height": 384,
+      "format": "png"
+    },
+    {
+      "path": "signage/harbor/sign_dock_03_arrow.svg",
+      "category": "signage",
+      "district": "harbor",
+      "width": 1024,
+      "height": 384,
+      "format": "svg"
+    },
+    {
+      "path": "signage/harbor/sign_dock_03_arrow_albedo.png",
+      "category": "signage",
+      "district": "harbor",
+      "width": 1024,
+      "height": 384,
+      "format": "png"
+    },
+    {
+      "path": "signage/harbor/sign_dock_03_arrow_emissive.png",
+      "category": "signage",
+      "district": "harbor",
+      "width": 1024,
+      "height": 384,
+      "format": "png"
+    },
+    {
+      "path": "signage/harbor/sign_dock_03_arrow_emissive.svg",
+      "category": "signage",
+      "district": "harbor",
+      "width": 1024,
+      "height": 384,
+      "format": "svg"
+    },
+    {
+      "path": "signage/harbor/sign_dock_03_arrow_preview.png",
+      "category": "signage",
+      "district": "harbor",
+      "width": 1024,
+      "height": 384,
+      "format": "png"
+    },
+    {
+      "path": "signage/harbor/sign_downtown_gate.svg",
+      "category": "signage",
+      "district": "harbor",
+      "width": 1024,
+      "height": 384,
+      "format": "svg"
+    },
+    {
+      "path": "signage/harbor/sign_downtown_gate_albedo.png",
+      "category": "signage",
+      "district": "harbor",
+      "width": 1024,
+      "height": 384,
+      "format": "png"
+    },
+    {
+      "path": "signage/harbor/sign_downtown_gate_emissive.png",
+      "category": "signage",
+      "district": "harbor",
+      "width": 1024,
+      "height": 384,
+      "format": "png"
+    },
+    {
+      "path": "signage/harbor/sign_downtown_gate_emissive.svg",
+      "category": "signage",
+      "district": "harbor",
+      "width": 1024,
+      "height": 384,
+      "format": "svg"
+    },
+    {
+      "path": "signage/harbor/sign_downtown_gate_preview.png",
+      "category": "signage",
+      "district": "harbor",
+      "width": 1024,
+      "height": 384,
+      "format": "png"
+    },
+    {
+      "path": "signage/harbor/sign_harbor_district.svg",
+      "category": "signage",
+      "district": "harbor",
+      "width": 1024,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "signage/harbor/sign_harbor_district_albedo.png",
+      "category": "signage",
+      "district": "harbor",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/harbor/sign_harbor_district_emissive.png",
+      "category": "signage",
+      "district": "harbor",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/harbor/sign_harbor_district_emissive.svg",
+      "category": "signage",
+      "district": "harbor",
+      "width": 1024,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "signage/harbor/sign_harbor_district_preview.png",
+      "category": "signage",
+      "district": "harbor",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/harbor/sign_harbor_no_skating.svg",
+      "category": "signage",
+      "district": "harbor",
+      "width": 512,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "signage/harbor/sign_harbor_no_skating_albedo.png",
+      "category": "signage",
+      "district": "harbor",
+      "width": 512,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/harbor/sign_harbor_no_skating_emissive.png",
+      "category": "signage",
+      "district": "harbor",
+      "width": 512,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/harbor/sign_harbor_no_skating_emissive.svg",
+      "category": "signage",
+      "district": "harbor",
+      "width": 512,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "signage/harbor/sign_harbor_no_skating_preview.png",
+      "category": "signage",
+      "district": "harbor",
+      "width": 512,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/harbor/sign_pier_07.svg",
+      "category": "signage",
+      "district": "harbor",
+      "width": 512,
+      "height": 1024,
+      "format": "svg"
+    },
+    {
+      "path": "signage/harbor/sign_pier_07_albedo.png",
+      "category": "signage",
+      "district": "harbor",
+      "width": 512,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "signage/harbor/sign_pier_07_emissive.png",
+      "category": "signage",
+      "district": "harbor",
+      "width": 512,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "signage/harbor/sign_pier_07_emissive.svg",
+      "category": "signage",
+      "district": "harbor",
+      "width": 512,
+      "height": 1024,
+      "format": "svg"
+    },
+    {
+      "path": "signage/harbor/sign_pier_07_preview.png",
+      "category": "signage",
+      "district": "harbor",
+      "width": 512,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "signage/industrial/sign_industrial_zone.svg",
+      "category": "signage",
+      "district": "industrial",
+      "width": 1024,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "signage/industrial/sign_industrial_zone_albedo.png",
+      "category": "signage",
+      "district": "industrial",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/industrial/sign_industrial_zone_emissive.png",
+      "category": "signage",
+      "district": "industrial",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/industrial/sign_industrial_zone_emissive.svg",
+      "category": "signage",
+      "district": "industrial",
+      "width": 1024,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "signage/industrial/sign_industrial_zone_preview.png",
+      "category": "signage",
+      "district": "industrial",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/industrial/sign_no_corp_just_flow.svg",
+      "category": "signage",
+      "district": "industrial",
+      "width": 512,
+      "height": 1024,
+      "format": "svg"
+    },
+    {
+      "path": "signage/industrial/sign_no_corp_just_flow_albedo.png",
+      "category": "signage",
+      "district": "industrial",
+      "width": 512,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "signage/industrial/sign_no_corp_just_flow_emissive.png",
+      "category": "signage",
+      "district": "industrial",
+      "width": 512,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "signage/industrial/sign_no_corp_just_flow_emissive.svg",
+      "category": "signage",
+      "district": "industrial",
+      "width": 512,
+      "height": 1024,
+      "format": "svg"
+    },
+    {
+      "path": "signage/industrial/sign_no_corp_just_flow_preview.png",
+      "category": "signage",
+      "district": "industrial",
+      "width": 512,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "signage/industrial/sign_power_plant_b7_02.svg",
+      "category": "signage",
+      "district": "industrial",
+      "width": 1024,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "signage/industrial/sign_power_plant_b7_02_albedo.png",
+      "category": "signage",
+      "district": "industrial",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/industrial/sign_power_plant_b7_02_emissive.png",
+      "category": "signage",
+      "district": "industrial",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/industrial/sign_power_plant_b7_02_emissive.svg",
+      "category": "signage",
+      "district": "industrial",
+      "width": 1024,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "signage/industrial/sign_power_plant_b7_02_preview.png",
+      "category": "signage",
+      "district": "industrial",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/industrial/sign_sector_7.svg",
+      "category": "signage",
+      "district": "industrial",
+      "width": 512,
+      "height": 1024,
+      "format": "svg"
+    },
+    {
+      "path": "signage/industrial/sign_sector_7_albedo.png",
+      "category": "signage",
+      "district": "industrial",
+      "width": 512,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "signage/industrial/sign_sector_7_emissive.png",
+      "category": "signage",
+      "district": "industrial",
+      "width": 512,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "signage/industrial/sign_sector_7_emissive.svg",
+      "category": "signage",
+      "district": "industrial",
+      "width": 512,
+      "height": 1024,
+      "format": "svg"
+    },
+    {
+      "path": "signage/industrial/sign_sector_7_preview.png",
+      "category": "signage",
+      "district": "industrial",
+      "width": 512,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "signage/nightmarket/sign_boards_and_blades.svg",
+      "category": "signage",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "signage/nightmarket/sign_boards_and_blades_albedo.png",
+      "category": "signage",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/nightmarket/sign_boards_and_blades_emissive.png",
+      "category": "signage",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/nightmarket/sign_boards_and_blades_emissive.svg",
+      "category": "signage",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "signage/nightmarket/sign_boards_and_blades_preview.png",
+      "category": "signage",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/nightmarket/sign_market_noodles.svg",
+      "category": "signage",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "signage/nightmarket/sign_market_noodles_albedo.png",
+      "category": "signage",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/nightmarket/sign_market_noodles_emissive.png",
+      "category": "signage",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/nightmarket/sign_market_noodles_emissive.svg",
+      "category": "signage",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "signage/nightmarket/sign_market_noodles_preview.png",
+      "category": "signage",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/nightmarket/sign_market_open.svg",
+      "category": "signage",
+      "district": "nightmarket",
+      "width": 512,
+      "height": 256,
+      "format": "svg"
+    },
+    {
+      "path": "signage/nightmarket/sign_market_open_albedo.png",
+      "category": "signage",
+      "district": "nightmarket",
+      "width": 512,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "path": "signage/nightmarket/sign_market_open_emissive.png",
+      "category": "signage",
+      "district": "nightmarket",
+      "width": 512,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "path": "signage/nightmarket/sign_market_open_emissive.svg",
+      "category": "signage",
+      "district": "nightmarket",
+      "width": 512,
+      "height": 256,
+      "format": "svg"
+    },
+    {
+      "path": "signage/nightmarket/sign_market_open_preview.png",
+      "category": "signage",
+      "district": "nightmarket",
+      "width": 512,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "path": "signage/nightmarket/sign_night_market_lot.svg",
+      "category": "signage",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "signage/nightmarket/sign_night_market_lot_albedo.png",
+      "category": "signage",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/nightmarket/sign_night_market_lot_emissive.png",
+      "category": "signage",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/nightmarket/sign_night_market_lot_emissive.svg",
+      "category": "signage",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "signage/nightmarket/sign_night_market_lot_preview.png",
+      "category": "signage",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/nightmarket/sign_ride_the_lot.svg",
+      "category": "signage",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 256,
+      "format": "svg"
+    },
+    {
+      "path": "signage/nightmarket/sign_ride_the_lot_albedo.png",
+      "category": "signage",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "path": "signage/nightmarket/sign_ride_the_lot_emissive.png",
+      "category": "signage",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "path": "signage/nightmarket/sign_ride_the_lot_emissive.svg",
+      "category": "signage",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 256,
+      "format": "svg"
+    },
+    {
+      "path": "signage/nightmarket/sign_ride_the_lot_preview.png",
+      "category": "signage",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "path": "signage/rooftops/sign_2048_future.svg",
+      "category": "signage",
+      "district": "rooftops",
+      "width": 512,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "signage/rooftops/sign_2048_future_albedo.png",
+      "category": "signage",
+      "district": "rooftops",
+      "width": 512,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/rooftops/sign_2048_future_emissive.png",
+      "category": "signage",
+      "district": "rooftops",
+      "width": 512,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/rooftops/sign_2048_future_emissive.svg",
+      "category": "signage",
+      "district": "rooftops",
+      "width": 512,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "signage/rooftops/sign_2048_future_preview.png",
+      "category": "signage",
+      "district": "rooftops",
+      "width": 512,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/rooftops/sign_boost_up.svg",
+      "category": "signage",
+      "district": "rooftops",
+      "width": 1024,
+      "height": 384,
+      "format": "svg"
+    },
+    {
+      "path": "signage/rooftops/sign_boost_up_albedo.png",
+      "category": "signage",
+      "district": "rooftops",
+      "width": 1024,
+      "height": 384,
+      "format": "png"
+    },
+    {
+      "path": "signage/rooftops/sign_boost_up_emissive.png",
+      "category": "signage",
+      "district": "rooftops",
+      "width": 1024,
+      "height": 384,
+      "format": "png"
+    },
+    {
+      "path": "signage/rooftops/sign_boost_up_emissive.svg",
+      "category": "signage",
+      "district": "rooftops",
+      "width": 1024,
+      "height": 384,
+      "format": "svg"
+    },
+    {
+      "path": "signage/rooftops/sign_boost_up_preview.png",
+      "category": "signage",
+      "district": "rooftops",
+      "width": 1024,
+      "height": 384,
+      "format": "png"
+    },
+    {
+      "path": "signage/rooftops/sign_no_limits.svg",
+      "category": "signage",
+      "district": "rooftops",
+      "width": 1024,
+      "height": 256,
+      "format": "svg"
+    },
+    {
+      "path": "signage/rooftops/sign_no_limits_albedo.png",
+      "category": "signage",
+      "district": "rooftops",
+      "width": 1024,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "path": "signage/rooftops/sign_no_limits_emissive.png",
+      "category": "signage",
+      "district": "rooftops",
+      "width": 1024,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "path": "signage/rooftops/sign_no_limits_emissive.svg",
+      "category": "signage",
+      "district": "rooftops",
+      "width": 1024,
+      "height": 256,
+      "format": "svg"
+    },
+    {
+      "path": "signage/rooftops/sign_no_limits_preview.png",
+      "category": "signage",
+      "district": "rooftops",
+      "width": 1024,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "path": "signage/rooftops/sign_rooftop_paradise.svg",
+      "category": "signage",
+      "district": "rooftops",
+      "width": 1024,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "signage/rooftops/sign_rooftop_paradise_albedo.png",
+      "category": "signage",
+      "district": "rooftops",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/rooftops/sign_rooftop_paradise_emissive.png",
+      "category": "signage",
+      "district": "rooftops",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/rooftops/sign_rooftop_paradise_emissive.svg",
+      "category": "signage",
+      "district": "rooftops",
+      "width": 1024,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "signage/rooftops/sign_rooftop_paradise_preview.png",
+      "category": "signage",
+      "district": "rooftops",
+      "width": 1024,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/rooftops/sign_z_emblem.svg",
+      "category": "signage",
+      "district": "rooftops",
+      "width": 512,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "signage/rooftops/sign_z_emblem_albedo.png",
+      "category": "signage",
+      "district": "rooftops",
+      "width": 512,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/rooftops/sign_z_emblem_emissive.png",
+      "category": "signage",
+      "district": "rooftops",
+      "width": 512,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/rooftops/sign_z_emblem_emissive.svg",
+      "category": "signage",
+      "district": "rooftops",
+      "width": 512,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "signage/rooftops/sign_z_emblem_preview.png",
+      "category": "signage",
+      "district": "rooftops",
+      "width": 512,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "signage/signage-manifest.json",
+      "category": "signage",
+      "district": "all",
+      "width": null,
+      "height": null,
+      "format": "json"
+    },
+    {
+      "path": "skyboxes/downtown_sky_equirect.png",
+      "category": "skybox",
+      "district": "downtown",
+      "width": 2048,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "skyboxes/downtown_sky_equirect_512.png",
+      "category": "skybox",
+      "district": "downtown",
+      "width": 512,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "path": "skyboxes/harbor_sky_equirect.png",
+      "category": "skybox",
+      "district": "harbor",
+      "width": 2048,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "skyboxes/harbor_sky_equirect_512.png",
+      "category": "skybox",
+      "district": "harbor",
+      "width": 512,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "path": "skyboxes/industrial_sky_equirect.png",
+      "category": "skybox",
+      "district": "industrial",
+      "width": 2048,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "skyboxes/industrial_sky_equirect_512.png",
+      "category": "skybox",
+      "district": "industrial",
+      "width": 512,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "path": "skyboxes/nightmarket_sky_equirect.png",
+      "category": "skybox",
+      "district": "nightmarket",
+      "width": 2048,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "skyboxes/nightmarket_sky_equirect_512.png",
+      "category": "skybox",
+      "district": "nightmarket",
+      "width": 512,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "path": "skyboxes/rooftops_sky_equirect.png",
+      "category": "skybox",
+      "district": "rooftops",
+      "width": 2048,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "skyboxes/rooftops_sky_equirect_512.png",
+      "category": "skybox",
+      "district": "rooftops",
+      "width": 512,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "path": "skyboxes/skybox-spec.json",
+      "category": "skybox",
+      "district": "all",
+      "width": null,
+      "height": null,
+      "format": "json"
+    },
+    {
+      "path": "style-guide.json",
+      "category": "spec",
+      "district": "all",
+      "width": null,
+      "height": null,
+      "format": "json"
+    },
+    {
+      "path": "textures/downtown/brick_wall/brick_wall_basecolor.png",
+      "category": "texture",
+      "district": "downtown",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/downtown/brick_wall/brick_wall_height.png",
+      "category": "texture",
+      "district": "downtown",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/downtown/brick_wall/brick_wall_normal.png",
+      "category": "texture",
+      "district": "downtown",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/downtown/brick_wall/brick_wall_orm.png",
+      "category": "texture",
+      "district": "downtown",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/downtown/brick_wall/brick_wall_roughness.png",
+      "category": "texture",
+      "district": "downtown",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/downtown/building_facade/building_facade_basecolor.png",
+      "category": "texture",
+      "district": "downtown",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/downtown/building_facade/building_facade_emissive.png",
+      "category": "texture",
+      "district": "downtown",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/downtown/building_facade/building_facade_height.png",
+      "category": "texture",
+      "district": "downtown",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/downtown/building_facade/building_facade_metallic.png",
+      "category": "texture",
+      "district": "downtown",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/downtown/building_facade/building_facade_normal.png",
+      "category": "texture",
+      "district": "downtown",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/downtown/building_facade/building_facade_orm.png",
+      "category": "texture",
+      "district": "downtown",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/downtown/building_facade/building_facade_roughness.png",
+      "category": "texture",
+      "district": "downtown",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/downtown/sidewalk_concrete/sidewalk_concrete_basecolor.png",
+      "category": "texture",
+      "district": "downtown",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/downtown/sidewalk_concrete/sidewalk_concrete_height.png",
+      "category": "texture",
+      "district": "downtown",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/downtown/sidewalk_concrete/sidewalk_concrete_normal.png",
+      "category": "texture",
+      "district": "downtown",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/downtown/sidewalk_concrete/sidewalk_concrete_orm.png",
+      "category": "texture",
+      "district": "downtown",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/downtown/sidewalk_concrete/sidewalk_concrete_roughness.png",
+      "category": "texture",
+      "district": "downtown",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/downtown/wallride_panel/wallride_panel_basecolor.png",
+      "category": "texture",
+      "district": "downtown",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/downtown/wallride_panel/wallride_panel_emissive.png",
+      "category": "texture",
+      "district": "downtown",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/downtown/wallride_panel/wallride_panel_height.png",
+      "category": "texture",
+      "district": "downtown",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/downtown/wallride_panel/wallride_panel_metallic.png",
+      "category": "texture",
+      "district": "downtown",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/downtown/wallride_panel/wallride_panel_normal.png",
+      "category": "texture",
+      "district": "downtown",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/downtown/wallride_panel/wallride_panel_orm.png",
+      "category": "texture",
+      "district": "downtown",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/downtown/wallride_panel/wallride_panel_roughness.png",
+      "category": "texture",
+      "district": "downtown",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/downtown/wet_asphalt/wet_asphalt_basecolor.png",
+      "category": "texture",
+      "district": "downtown",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/downtown/wet_asphalt/wet_asphalt_height.png",
+      "category": "texture",
+      "district": "downtown",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/downtown/wet_asphalt/wet_asphalt_normal.png",
+      "category": "texture",
+      "district": "downtown",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/downtown/wet_asphalt/wet_asphalt_orm.png",
+      "category": "texture",
+      "district": "downtown",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/downtown/wet_asphalt/wet_asphalt_roughness.png",
+      "category": "texture",
+      "district": "downtown",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/harbor/dock_planks/dock_planks_basecolor.png",
+      "category": "texture",
+      "district": "harbor",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/harbor/dock_planks/dock_planks_height.png",
+      "category": "texture",
+      "district": "harbor",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/harbor/dock_planks/dock_planks_metallic.png",
+      "category": "texture",
+      "district": "harbor",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/harbor/dock_planks/dock_planks_normal.png",
+      "category": "texture",
+      "district": "harbor",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/harbor/dock_planks/dock_planks_orm.png",
+      "category": "texture",
+      "district": "harbor",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/harbor/dock_planks/dock_planks_roughness.png",
+      "category": "texture",
+      "district": "harbor",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/harbor/rusted_container/rusted_container_basecolor.png",
+      "category": "texture",
+      "district": "harbor",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/harbor/rusted_container/rusted_container_basecolor_ochre.png",
+      "category": "texture",
+      "district": "harbor",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/harbor/rusted_container/rusted_container_basecolor_red.png",
+      "category": "texture",
+      "district": "harbor",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/harbor/rusted_container/rusted_container_basecolor_rust.png",
+      "category": "texture",
+      "district": "harbor",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/harbor/rusted_container/rusted_container_height.png",
+      "category": "texture",
+      "district": "harbor",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/harbor/rusted_container/rusted_container_metallic.png",
+      "category": "texture",
+      "district": "harbor",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/harbor/rusted_container/rusted_container_normal.png",
+      "category": "texture",
+      "district": "harbor",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/harbor/rusted_container/rusted_container_orm.png",
+      "category": "texture",
+      "district": "harbor",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/harbor/rusted_container/rusted_container_roughness.png",
+      "category": "texture",
+      "district": "harbor",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/industrial/diamond_plate_steel/diamond_plate_steel_basecolor.png",
+      "category": "texture",
+      "district": "industrial",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/industrial/diamond_plate_steel/diamond_plate_steel_height.png",
+      "category": "texture",
+      "district": "industrial",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/industrial/diamond_plate_steel/diamond_plate_steel_metallic.png",
+      "category": "texture",
+      "district": "industrial",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/industrial/diamond_plate_steel/diamond_plate_steel_normal.png",
+      "category": "texture",
+      "district": "industrial",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/industrial/diamond_plate_steel/diamond_plate_steel_orm.png",
+      "category": "texture",
+      "district": "industrial",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/industrial/diamond_plate_steel/diamond_plate_steel_roughness.png",
+      "category": "texture",
+      "district": "industrial",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/industrial/pipeline_steel/pipeline_steel_basecolor.png",
+      "category": "texture",
+      "district": "industrial",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/industrial/pipeline_steel/pipeline_steel_height.png",
+      "category": "texture",
+      "district": "industrial",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/industrial/pipeline_steel/pipeline_steel_metallic.png",
+      "category": "texture",
+      "district": "industrial",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/industrial/pipeline_steel/pipeline_steel_normal.png",
+      "category": "texture",
+      "district": "industrial",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/industrial/pipeline_steel/pipeline_steel_orm.png",
+      "category": "texture",
+      "district": "industrial",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/industrial/pipeline_steel/pipeline_steel_roughness.png",
+      "category": "texture",
+      "district": "industrial",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/nightmarket/canopy_tarp/canopy_tarp_basecolor.png",
+      "category": "texture",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/nightmarket/canopy_tarp/canopy_tarp_basecolor_alt.png",
+      "category": "texture",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/nightmarket/canopy_tarp/canopy_tarp_height.png",
+      "category": "texture",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/nightmarket/canopy_tarp/canopy_tarp_normal.png",
+      "category": "texture",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/nightmarket/canopy_tarp/canopy_tarp_orm.png",
+      "category": "texture",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/nightmarket/canopy_tarp/canopy_tarp_roughness.png",
+      "category": "texture",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/nightmarket/cobblestone/cobblestone_basecolor.png",
+      "category": "texture",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/nightmarket/cobblestone/cobblestone_height.png",
+      "category": "texture",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/nightmarket/cobblestone/cobblestone_normal.png",
+      "category": "texture",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/nightmarket/cobblestone/cobblestone_orm.png",
+      "category": "texture",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/nightmarket/cobblestone/cobblestone_roughness.png",
+      "category": "texture",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/nightmarket/lot_grid_asphalt/lot_grid_asphalt_basecolor.png",
+      "category": "texture",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/nightmarket/lot_grid_asphalt/lot_grid_asphalt_emissive.png",
+      "category": "texture",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/nightmarket/lot_grid_asphalt/lot_grid_asphalt_height.png",
+      "category": "texture",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/nightmarket/lot_grid_asphalt/lot_grid_asphalt_normal.png",
+      "category": "texture",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/nightmarket/lot_grid_asphalt/lot_grid_asphalt_orm.png",
+      "category": "texture",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/nightmarket/lot_grid_asphalt/lot_grid_asphalt_roughness.png",
+      "category": "texture",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/nightmarket/stucco_wall/stucco_wall_basecolor.png",
+      "category": "texture",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/nightmarket/stucco_wall/stucco_wall_height.png",
+      "category": "texture",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/nightmarket/stucco_wall/stucco_wall_normal.png",
+      "category": "texture",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/nightmarket/stucco_wall/stucco_wall_orm.png",
+      "category": "texture",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/nightmarket/stucco_wall/stucco_wall_roughness.png",
+      "category": "texture",
+      "district": "nightmarket",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/rooftops/halfpipe_metal/halfpipe_metal_basecolor.png",
+      "category": "texture",
+      "district": "rooftops",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/rooftops/halfpipe_metal/halfpipe_metal_emissive.png",
+      "category": "texture",
+      "district": "rooftops",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/rooftops/halfpipe_metal/halfpipe_metal_height.png",
+      "category": "texture",
+      "district": "rooftops",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/rooftops/halfpipe_metal/halfpipe_metal_metallic.png",
+      "category": "texture",
+      "district": "rooftops",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/rooftops/halfpipe_metal/halfpipe_metal_normal.png",
+      "category": "texture",
+      "district": "rooftops",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/rooftops/halfpipe_metal/halfpipe_metal_orm.png",
+      "category": "texture",
+      "district": "rooftops",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/rooftops/halfpipe_metal/halfpipe_metal_roughness.png",
+      "category": "texture",
+      "district": "rooftops",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/rooftops/roof_membrane/roof_membrane_basecolor.png",
+      "category": "texture",
+      "district": "rooftops",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/rooftops/roof_membrane/roof_membrane_height.png",
+      "category": "texture",
+      "district": "rooftops",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/rooftops/roof_membrane/roof_membrane_normal.png",
+      "category": "texture",
+      "district": "rooftops",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/rooftops/roof_membrane/roof_membrane_orm.png",
+      "category": "texture",
+      "district": "rooftops",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/rooftops/roof_membrane/roof_membrane_roughness.png",
+      "category": "texture",
+      "district": "rooftops",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/shared/deck_graphics/deck_cyberskate.png",
+      "category": "texture",
+      "district": "shared",
+      "width": 2048,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "textures/shared/deck_graphics/deck_cyberskate.svg",
+      "category": "texture",
+      "district": "shared",
+      "width": 2048,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "textures/shared/deck_graphics/deck_cyberskate_emissive.png",
+      "category": "texture",
+      "district": "shared",
+      "width": 2048,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "textures/shared/deck_graphics/deck_harbor.png",
+      "category": "texture",
+      "district": "shared",
+      "width": 2048,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "textures/shared/deck_graphics/deck_harbor.svg",
+      "category": "texture",
+      "district": "shared",
+      "width": 2048,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "textures/shared/deck_graphics/deck_neon_phantom.png",
+      "category": "texture",
+      "district": "shared",
+      "width": 2048,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "textures/shared/deck_graphics/deck_neon_phantom.svg",
+      "category": "texture",
+      "district": "shared",
+      "width": 2048,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "textures/shared/deck_graphics/deck_neon_phantom_emissive.png",
+      "category": "texture",
+      "district": "shared",
+      "width": 2048,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "textures/shared/deck_graphics/deck_night_market.png",
+      "category": "texture",
+      "district": "shared",
+      "width": 2048,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "textures/shared/deck_graphics/deck_night_market.svg",
+      "category": "texture",
+      "district": "shared",
+      "width": 2048,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "textures/shared/deck_graphics/deck_night_market_emissive.png",
+      "category": "texture",
+      "district": "shared",
+      "width": 2048,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "textures/shared/deck_graphics/deck_zeno_bolt.png",
+      "category": "texture",
+      "district": "shared",
+      "width": 2048,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "textures/shared/deck_graphics/deck_zeno_bolt.svg",
+      "category": "texture",
+      "district": "shared",
+      "width": 2048,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "textures/shared/deck_graphics/deck_zeno_bolt_emissive.png",
+      "category": "texture",
+      "district": "shared",
+      "width": 2048,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "textures/shared/deck_graphics/decks.json",
+      "category": "texture",
+      "district": "shared",
+      "width": null,
+      "height": null,
+      "format": "json"
+    },
+    {
+      "path": "textures/shared/grind_rail_steel/grind_rail_steel_basecolor.png",
+      "category": "texture",
+      "district": "shared",
+      "width": 512,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "textures/shared/grind_rail_steel/grind_rail_steel_emissive.png",
+      "category": "texture",
+      "district": "shared",
+      "width": 512,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "textures/shared/grind_rail_steel/grind_rail_steel_height.png",
+      "category": "texture",
+      "district": "shared",
+      "width": 512,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "textures/shared/grind_rail_steel/grind_rail_steel_metallic.png",
+      "category": "texture",
+      "district": "shared",
+      "width": 512,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "textures/shared/grind_rail_steel/grind_rail_steel_normal.png",
+      "category": "texture",
+      "district": "shared",
+      "width": 512,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "textures/shared/grind_rail_steel/grind_rail_steel_orm.png",
+      "category": "texture",
+      "district": "shared",
+      "width": 512,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "textures/shared/grind_rail_steel/grind_rail_steel_roughness.png",
+      "category": "texture",
+      "district": "shared",
+      "width": 512,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "textures/shared/grip_tape/grip_tape_basecolor.png",
+      "category": "texture",
+      "district": "shared",
+      "width": 512,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "textures/shared/grip_tape/grip_tape_height.png",
+      "category": "texture",
+      "district": "shared",
+      "width": 512,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "textures/shared/grip_tape/grip_tape_normal.png",
+      "category": "texture",
+      "district": "shared",
+      "width": 512,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "textures/shared/grip_tape/grip_tape_orm.png",
+      "category": "texture",
+      "district": "shared",
+      "width": 512,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "textures/shared/grip_tape/grip_tape_roughness.png",
+      "category": "texture",
+      "district": "shared",
+      "width": 512,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "textures/shared/hazard_stripe_concrete/hazard_stripe_concrete_basecolor.png",
+      "category": "texture",
+      "district": "shared",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/shared/hazard_stripe_concrete/hazard_stripe_concrete_height.png",
+      "category": "texture",
+      "district": "shared",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/shared/hazard_stripe_concrete/hazard_stripe_concrete_normal.png",
+      "category": "texture",
+      "district": "shared",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/shared/hazard_stripe_concrete/hazard_stripe_concrete_orm.png",
+      "category": "texture",
+      "district": "shared",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/shared/hazard_stripe_concrete/hazard_stripe_concrete_roughness.png",
+      "category": "texture",
+      "district": "shared",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/shared/skate_ramp_concrete/skate_ramp_concrete_basecolor.png",
+      "category": "texture",
+      "district": "shared",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/shared/skate_ramp_concrete/skate_ramp_concrete_basecolor_alt.png",
+      "category": "texture",
+      "district": "shared",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/shared/skate_ramp_concrete/skate_ramp_concrete_basecolor_harbor_red.png",
+      "category": "texture",
+      "district": "shared",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/shared/skate_ramp_concrete/skate_ramp_concrete_basecolor_harbor_teal.png",
+      "category": "texture",
+      "district": "shared",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/shared/skate_ramp_concrete/skate_ramp_concrete_basecolor_industrial_orange.png",
+      "category": "texture",
+      "district": "shared",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/shared/skate_ramp_concrete/skate_ramp_concrete_emissive.png",
+      "category": "texture",
+      "district": "shared",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/shared/skate_ramp_concrete/skate_ramp_concrete_height.png",
+      "category": "texture",
+      "district": "shared",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/shared/skate_ramp_concrete/skate_ramp_concrete_normal.png",
+      "category": "texture",
+      "district": "shared",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/shared/skate_ramp_concrete/skate_ramp_concrete_orm.png",
+      "category": "texture",
+      "district": "shared",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "textures/shared/skate_ramp_concrete/skate_ramp_concrete_roughness.png",
+      "category": "texture",
+      "district": "shared",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "ui/characters/zeno.json",
+      "category": "ui",
+      "district": "characters",
+      "width": null,
+      "height": null,
+      "format": "json"
+    },
+    {
+      "path": "ui/characters/zeno_palette.png",
+      "category": "ui",
+      "district": "characters",
+      "width": 1000,
+      "height": 272,
+      "format": "png"
+    },
+    {
+      "path": "ui/characters/zeno_palette.svg",
+      "category": "ui",
+      "district": "characters",
+      "width": 1000,
+      "height": 272,
+      "format": "svg"
+    },
+    {
+      "path": "ui/characters/zeno_portrait.png",
+      "category": "ui",
+      "district": "characters",
+      "width": 512,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "ui/characters/zeno_portrait.svg",
+      "category": "ui",
+      "district": "characters",
+      "width": 512,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "ui/characters/zeno_portrait_128.png",
+      "category": "ui",
+      "district": "characters",
+      "width": 128,
+      "height": 128,
+      "format": "png"
+    },
+    {
+      "path": "ui/crews/crew_iron_tide_badge.png",
+      "category": "ui",
+      "district": "harbor",
+      "width": 512,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "ui/crews/crew_iron_tide_badge.svg",
+      "category": "ui",
+      "district": "harbor",
+      "width": 512,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "ui/crews/crew_iron_tide_badge_128.png",
+      "category": "ui",
+      "district": "harbor",
+      "width": 128,
+      "height": 128,
+      "format": "png"
+    },
+    {
+      "path": "ui/crews/crew_iron_tide_leader_portrait.png",
+      "category": "ui",
+      "district": "harbor",
+      "width": 512,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "ui/crews/crew_iron_tide_leader_portrait.svg",
+      "category": "ui",
+      "district": "harbor",
+      "width": 512,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "ui/crews/crew_iron_tide_leader_portrait_128.png",
+      "category": "ui",
+      "district": "harbor",
+      "width": 128,
+      "height": 128,
+      "format": "png"
+    },
+    {
+      "path": "ui/crews/crew_neon_phantoms_badge.png",
+      "category": "ui",
+      "district": "downtown",
+      "width": 512,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "ui/crews/crew_neon_phantoms_badge.svg",
+      "category": "ui",
+      "district": "downtown",
+      "width": 512,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "ui/crews/crew_neon_phantoms_badge_128.png",
+      "category": "ui",
+      "district": "downtown",
+      "width": 128,
+      "height": 128,
+      "format": "png"
+    },
+    {
+      "path": "ui/crews/crew_neon_phantoms_leader_portrait.png",
+      "category": "ui",
+      "district": "downtown",
+      "width": 512,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "ui/crews/crew_neon_phantoms_leader_portrait.svg",
+      "category": "ui",
+      "district": "downtown",
+      "width": 512,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "ui/crews/crew_neon_phantoms_leader_portrait_128.png",
+      "category": "ui",
+      "district": "downtown",
+      "width": 128,
+      "height": 128,
+      "format": "png"
+    },
+    {
+      "path": "ui/crews/crew_sky_reapers_badge.png",
+      "category": "ui",
+      "district": "rooftops",
+      "width": 512,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "ui/crews/crew_sky_reapers_badge.svg",
+      "category": "ui",
+      "district": "rooftops",
+      "width": 512,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "ui/crews/crew_sky_reapers_badge_128.png",
+      "category": "ui",
+      "district": "rooftops",
+      "width": 128,
+      "height": 128,
+      "format": "png"
+    },
+    {
+      "path": "ui/crews/crew_sky_reapers_leader_portrait.png",
+      "category": "ui",
+      "district": "rooftops",
+      "width": 512,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "ui/crews/crew_sky_reapers_leader_portrait.svg",
+      "category": "ui",
+      "district": "rooftops",
+      "width": 512,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "ui/crews/crew_sky_reapers_leader_portrait_128.png",
+      "category": "ui",
+      "district": "rooftops",
+      "width": 128,
+      "height": 128,
+      "format": "png"
+    },
+    {
+      "path": "ui/crews/crew_volt_vandals_badge.png",
+      "category": "ui",
+      "district": "industrial",
+      "width": 512,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "ui/crews/crew_volt_vandals_badge.svg",
+      "category": "ui",
+      "district": "industrial",
+      "width": 512,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "ui/crews/crew_volt_vandals_badge_128.png",
+      "category": "ui",
+      "district": "industrial",
+      "width": 128,
+      "height": 128,
+      "format": "png"
+    },
+    {
+      "path": "ui/crews/crew_volt_vandals_leader_portrait.png",
+      "category": "ui",
+      "district": "industrial",
+      "width": 512,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "ui/crews/crew_volt_vandals_leader_portrait.svg",
+      "category": "ui",
+      "district": "industrial",
+      "width": 512,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "ui/crews/crew_volt_vandals_leader_portrait_128.png",
+      "category": "ui",
+      "district": "industrial",
+      "width": 128,
+      "height": 128,
+      "format": "png"
+    },
+    {
+      "path": "ui/crews/rival-crews.json",
+      "category": "ui",
+      "district": "all",
+      "width": null,
+      "height": null,
+      "format": "json"
+    },
+    {
+      "path": "ui/fonts/ChakraPetch-Bold.ttf",
+      "category": "font",
+      "district": "global",
+      "width": null,
+      "height": null,
+      "format": "ttf"
+    },
+    {
+      "path": "ui/fonts/ChakraPetch-Regular.ttf",
+      "category": "font",
+      "district": "global",
+      "width": null,
+      "height": null,
+      "format": "ttf"
+    },
+    {
+      "path": "ui/fonts/ChakraPetch-SemiBold.ttf",
+      "category": "font",
+      "district": "global",
+      "width": null,
+      "height": null,
+      "format": "ttf"
+    },
+    {
+      "path": "ui/fonts/DelaGothicOne-Regular.ttf",
+      "category": "font",
+      "district": "global",
+      "width": null,
+      "height": null,
+      "format": "ttf"
+    },
+    {
+      "path": "ui/fonts/LICENSES.md",
+      "category": "font",
+      "district": "global",
+      "width": null,
+      "height": null,
+      "format": "md"
+    },
+    {
+      "path": "ui/fonts/LuckiestGuy-Regular.ttf",
+      "category": "font",
+      "district": "global",
+      "width": null,
+      "height": null,
+      "format": "ttf"
+    },
+    {
+      "path": "ui/fonts/Orbitron-Variable.ttf",
+      "category": "font",
+      "district": "global",
+      "width": null,
+      "height": null,
+      "format": "ttf"
+    },
+    {
+      "path": "ui/fonts/PermanentMarker-Regular.ttf",
+      "category": "font",
+      "district": "global",
+      "width": null,
+      "height": null,
+      "format": "ttf"
+    },
+    {
+      "path": "ui/fonts/SedgwickAve-Regular.ttf",
+      "category": "font",
+      "district": "global",
+      "width": null,
+      "height": null,
+      "format": "ttf"
+    },
+    {
+      "path": "ui/hud-theme.css",
+      "category": "spec",
+      "district": "all",
+      "width": null,
+      "height": null,
+      "format": "css"
+    },
+    {
+      "path": "ui/hud/hud_boost_bar_fill.png",
+      "category": "ui",
+      "district": "global",
+      "width": 448,
+      "height": 48,
+      "format": "png"
+    },
+    {
+      "path": "ui/hud/hud_boost_bar_fill.svg",
+      "category": "ui",
+      "district": "global",
+      "width": 448,
+      "height": 48,
+      "format": "svg"
+    },
+    {
+      "path": "ui/hud/hud_boost_bar_fill@2x.png",
+      "category": "ui",
+      "district": "global",
+      "width": 896,
+      "height": 96,
+      "format": "png"
+    },
+    {
+      "path": "ui/hud/hud_boost_bar_frame.png",
+      "category": "ui",
+      "district": "global",
+      "width": 448,
+      "height": 48,
+      "format": "png"
+    },
+    {
+      "path": "ui/hud/hud_boost_bar_frame.svg",
+      "category": "ui",
+      "district": "global",
+      "width": 448,
+      "height": 48,
+      "format": "svg"
+    },
+    {
+      "path": "ui/hud/hud_boost_bar_frame@2x.png",
+      "category": "ui",
+      "district": "global",
+      "width": 896,
+      "height": 96,
+      "format": "png"
+    },
+    {
+      "path": "ui/hud/hud_combo_badge.png",
+      "category": "ui",
+      "district": "global",
+      "width": 384,
+      "height": 192,
+      "format": "png"
+    },
+    {
+      "path": "ui/hud/hud_combo_badge.svg",
+      "category": "ui",
+      "district": "global",
+      "width": 384,
+      "height": 192,
+      "format": "svg"
+    },
+    {
+      "path": "ui/hud/hud_combo_badge@2x.png",
+      "category": "ui",
+      "district": "global",
+      "width": 768,
+      "height": 384,
+      "format": "png"
+    },
+    {
+      "path": "ui/hud/hud_health_bar_frame.png",
+      "category": "ui",
+      "district": "global",
+      "width": 448,
+      "height": 64,
+      "format": "png"
+    },
+    {
+      "path": "ui/hud/hud_health_bar_frame.svg",
+      "category": "ui",
+      "district": "global",
+      "width": 448,
+      "height": 64,
+      "format": "svg"
+    },
+    {
+      "path": "ui/hud/hud_health_bar_frame@2x.png",
+      "category": "ui",
+      "district": "global",
+      "width": 896,
+      "height": 128,
+      "format": "png"
+    },
+    {
+      "path": "ui/hud/hud_heat_level_0_none.png",
+      "category": "ui",
+      "district": "global",
+      "width": 128,
+      "height": 128,
+      "format": "png"
+    },
+    {
+      "path": "ui/hud/hud_heat_level_0_none.svg",
+      "category": "ui",
+      "district": "global",
+      "width": 128,
+      "height": 128,
+      "format": "svg"
+    },
+    {
+      "path": "ui/hud/hud_heat_level_0_none@2x.png",
+      "category": "ui",
+      "district": "global",
+      "width": 256,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "path": "ui/hud/hud_heat_level_1_suspicious.png",
+      "category": "ui",
+      "district": "global",
+      "width": 128,
+      "height": 128,
+      "format": "png"
+    },
+    {
+      "path": "ui/hud/hud_heat_level_1_suspicious.svg",
+      "category": "ui",
+      "district": "global",
+      "width": 128,
+      "height": 128,
+      "format": "svg"
+    },
+    {
+      "path": "ui/hud/hud_heat_level_1_suspicious@2x.png",
+      "category": "ui",
+      "district": "global",
+      "width": 256,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "path": "ui/hud/hud_heat_level_2_wanted.png",
+      "category": "ui",
+      "district": "global",
+      "width": 128,
+      "height": 128,
+      "format": "png"
+    },
+    {
+      "path": "ui/hud/hud_heat_level_2_wanted.svg",
+      "category": "ui",
+      "district": "global",
+      "width": 128,
+      "height": 128,
+      "format": "svg"
+    },
+    {
+      "path": "ui/hud/hud_heat_level_2_wanted@2x.png",
+      "category": "ui",
+      "district": "global",
+      "width": 256,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "path": "ui/hud/hud_heat_level_3_pursuit.png",
+      "category": "ui",
+      "district": "global",
+      "width": 128,
+      "height": 128,
+      "format": "png"
+    },
+    {
+      "path": "ui/hud/hud_heat_level_3_pursuit.svg",
+      "category": "ui",
+      "district": "global",
+      "width": 128,
+      "height": 128,
+      "format": "svg"
+    },
+    {
+      "path": "ui/hud/hud_heat_level_3_pursuit@2x.png",
+      "category": "ui",
+      "district": "global",
+      "width": 256,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "path": "ui/hud/hud_heat_level_4_citywide.png",
+      "category": "ui",
+      "district": "global",
+      "width": 128,
+      "height": 128,
+      "format": "png"
+    },
+    {
+      "path": "ui/hud/hud_heat_level_4_citywide.svg",
+      "category": "ui",
+      "district": "global",
+      "width": 128,
+      "height": 128,
+      "format": "svg"
+    },
+    {
+      "path": "ui/hud/hud_heat_level_4_citywide@2x.png",
+      "category": "ui",
+      "district": "global",
+      "width": 256,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "path": "ui/hud/hud_paint_tank_frame.png",
+      "category": "ui",
+      "district": "global",
+      "width": 448,
+      "height": 64,
+      "format": "png"
+    },
+    {
+      "path": "ui/hud/hud_paint_tank_frame.svg",
+      "category": "ui",
+      "district": "global",
+      "width": 448,
+      "height": 64,
+      "format": "svg"
+    },
+    {
+      "path": "ui/hud/hud_paint_tank_frame@2x.png",
+      "category": "ui",
+      "district": "global",
+      "width": 896,
+      "height": 128,
+      "format": "png"
+    },
+    {
+      "path": "ui/hud/hud_speed_arc_fill.png",
+      "category": "ui",
+      "district": "global",
+      "width": 512,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "ui/hud/hud_speed_arc_fill.svg",
+      "category": "ui",
+      "district": "global",
+      "width": 512,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "ui/hud/hud_speed_arc_fill@2x.png",
+      "category": "ui",
+      "district": "global",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "ui/hud/hud_speed_arc_frame.png",
+      "category": "ui",
+      "district": "global",
+      "width": 512,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "ui/hud/hud_speed_arc_frame.svg",
+      "category": "ui",
+      "district": "global",
+      "width": 512,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "ui/hud/hud_speed_arc_frame@2x.png",
+      "category": "ui",
+      "district": "global",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "ui/hud/hud_stamina_bar_frame.png",
+      "category": "ui",
+      "district": "global",
+      "width": 448,
+      "height": 64,
+      "format": "png"
+    },
+    {
+      "path": "ui/hud/hud_stamina_bar_frame.svg",
+      "category": "ui",
+      "district": "global",
+      "width": 448,
+      "height": 64,
+      "format": "svg"
+    },
+    {
+      "path": "ui/hud/hud_stamina_bar_frame@2x.png",
+      "category": "ui",
+      "district": "global",
+      "width": 896,
+      "height": 128,
+      "format": "png"
+    },
+    {
+      "path": "ui/hud/hud_trick_banner.png",
+      "category": "ui",
+      "district": "global",
+      "width": 1280,
+      "height": 160,
+      "format": "png"
+    },
+    {
+      "path": "ui/hud/hud_trick_banner.svg",
+      "category": "ui",
+      "district": "global",
+      "width": 1280,
+      "height": 160,
+      "format": "svg"
+    },
+    {
+      "path": "ui/hud/territory_contested.png",
+      "category": "ui",
+      "district": "global",
+      "width": 320,
+      "height": 96,
+      "format": "png"
+    },
+    {
+      "path": "ui/hud/territory_contested.svg",
+      "category": "ui",
+      "district": "global",
+      "width": 320,
+      "height": 96,
+      "format": "svg"
+    },
+    {
+      "path": "ui/hud/territory_contested@2x.png",
+      "category": "ui",
+      "district": "global",
+      "width": 640,
+      "height": 192,
+      "format": "png"
+    },
+    {
+      "path": "ui/hud/territory_player_owned.png",
+      "category": "ui",
+      "district": "global",
+      "width": 320,
+      "height": 96,
+      "format": "png"
+    },
+    {
+      "path": "ui/hud/territory_player_owned.svg",
+      "category": "ui",
+      "district": "global",
+      "width": 320,
+      "height": 96,
+      "format": "svg"
+    },
+    {
+      "path": "ui/hud/territory_player_owned@2x.png",
+      "category": "ui",
+      "district": "global",
+      "width": 640,
+      "height": 192,
+      "format": "png"
+    },
+    {
+      "path": "ui/hud/territory_rival_owned.png",
+      "category": "ui",
+      "district": "global",
+      "width": 320,
+      "height": 96,
+      "format": "png"
+    },
+    {
+      "path": "ui/hud/territory_rival_owned.svg",
+      "category": "ui",
+      "district": "global",
+      "width": 320,
+      "height": 96,
+      "format": "svg"
+    },
+    {
+      "path": "ui/hud/territory_rival_owned@2x.png",
+      "category": "ui",
+      "district": "global",
+      "width": 640,
+      "height": 192,
+      "format": "png"
+    },
+    {
+      "path": "ui/hud/territory_untagged.png",
+      "category": "ui",
+      "district": "global",
+      "width": 320,
+      "height": 96,
+      "format": "png"
+    },
+    {
+      "path": "ui/hud/territory_untagged.svg",
+      "category": "ui",
+      "district": "global",
+      "width": 320,
+      "height": 96,
+      "format": "svg"
+    },
+    {
+      "path": "ui/hud/territory_untagged@2x.png",
+      "category": "ui",
+      "district": "global",
+      "width": 640,
+      "height": 192,
+      "format": "png"
+    },
+    {
+      "path": "ui/icons/button_pause.png",
+      "category": "ui",
+      "district": "global",
+      "width": 128,
+      "height": 128,
+      "format": "png"
+    },
+    {
+      "path": "ui/icons/button_pause.svg",
+      "category": "ui",
+      "district": "global",
+      "width": 128,
+      "height": 128,
+      "format": "svg"
+    },
+    {
+      "path": "ui/icons/button_pause@2x.png",
+      "category": "ui",
+      "district": "global",
+      "width": 256,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "path": "ui/icons/button_play.png",
+      "category": "ui",
+      "district": "global",
+      "width": 128,
+      "height": 128,
+      "format": "png"
+    },
+    {
+      "path": "ui/icons/button_play.svg",
+      "category": "ui",
+      "district": "global",
+      "width": 128,
+      "height": 128,
+      "format": "svg"
+    },
+    {
+      "path": "ui/icons/button_play@2x.png",
+      "category": "ui",
+      "district": "global",
+      "width": 256,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "path": "ui/icons/gear_blades.png",
+      "category": "ui",
+      "district": "global",
+      "width": 128,
+      "height": 128,
+      "format": "png"
+    },
+    {
+      "path": "ui/icons/gear_blades.svg",
+      "category": "ui",
+      "district": "global",
+      "width": 128,
+      "height": 128,
+      "format": "svg"
+    },
+    {
+      "path": "ui/icons/gear_blades@2x.png",
+      "category": "ui",
+      "district": "global",
+      "width": 256,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "path": "ui/icons/gear_board.png",
+      "category": "ui",
+      "district": "global",
+      "width": 128,
+      "height": 128,
+      "format": "png"
+    },
+    {
+      "path": "ui/icons/gear_board.svg",
+      "category": "ui",
+      "district": "global",
+      "width": 128,
+      "height": 128,
+      "format": "svg"
+    },
+    {
+      "path": "ui/icons/gear_board@2x.png",
+      "category": "ui",
+      "district": "global",
+      "width": 256,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "path": "ui/icons/icon_graffiti_count.png",
+      "category": "ui",
+      "district": "global",
+      "width": 128,
+      "height": 128,
+      "format": "png"
+    },
+    {
+      "path": "ui/icons/icon_graffiti_count.svg",
+      "category": "ui",
+      "district": "global",
+      "width": 128,
+      "height": 128,
+      "format": "svg"
+    },
+    {
+      "path": "ui/icons/icon_graffiti_count@2x.png",
+      "category": "ui",
+      "district": "global",
+      "width": 256,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "path": "ui/icons/icon_police_siren.png",
+      "category": "ui",
+      "district": "global",
+      "width": 128,
+      "height": 128,
+      "format": "png"
+    },
+    {
+      "path": "ui/icons/icon_police_siren.svg",
+      "category": "ui",
+      "district": "global",
+      "width": 128,
+      "height": 128,
+      "format": "svg"
+    },
+    {
+      "path": "ui/icons/icon_police_siren@2x.png",
+      "category": "ui",
+      "district": "global",
+      "width": 256,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "path": "ui/icons/icon_spray_can.png",
+      "category": "ui",
+      "district": "global",
+      "width": 128,
+      "height": 128,
+      "format": "png"
+    },
+    {
+      "path": "ui/icons/icon_spray_can.svg",
+      "category": "ui",
+      "district": "global",
+      "width": 128,
+      "height": 128,
+      "format": "svg"
+    },
+    {
+      "path": "ui/icons/icon_spray_can@2x.png",
+      "category": "ui",
+      "district": "global",
+      "width": 256,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "path": "ui/icons/icon_tag_progress_ring.png",
+      "category": "ui",
+      "district": "global",
+      "width": 128,
+      "height": 128,
+      "format": "png"
+    },
+    {
+      "path": "ui/icons/icon_tag_progress_ring.svg",
+      "category": "ui",
+      "district": "global",
+      "width": 128,
+      "height": 128,
+      "format": "svg"
+    },
+    {
+      "path": "ui/icons/icon_tag_progress_ring@2x.png",
+      "category": "ui",
+      "district": "global",
+      "width": 256,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "path": "ui/icons/stance_regular.png",
+      "category": "ui",
+      "district": "global",
+      "width": 128,
+      "height": 128,
+      "format": "png"
+    },
+    {
+      "path": "ui/icons/stance_regular.svg",
+      "category": "ui",
+      "district": "global",
+      "width": 128,
+      "height": 128,
+      "format": "svg"
+    },
+    {
+      "path": "ui/icons/stance_regular@2x.png",
+      "category": "ui",
+      "district": "global",
+      "width": 256,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "path": "ui/icons/stance_switch.png",
+      "category": "ui",
+      "district": "global",
+      "width": 128,
+      "height": 128,
+      "format": "png"
+    },
+    {
+      "path": "ui/icons/stance_switch.svg",
+      "category": "ui",
+      "district": "global",
+      "width": 128,
+      "height": 128,
+      "format": "svg"
+    },
+    {
+      "path": "ui/icons/stance_switch@2x.png",
+      "category": "ui",
+      "district": "global",
+      "width": 256,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "path": "ui/icons/state_air.png",
+      "category": "ui",
+      "district": "global",
+      "width": 128,
+      "height": 128,
+      "format": "png"
+    },
+    {
+      "path": "ui/icons/state_air.svg",
+      "category": "ui",
+      "district": "global",
+      "width": 128,
+      "height": 128,
+      "format": "svg"
+    },
+    {
+      "path": "ui/icons/state_air@2x.png",
+      "category": "ui",
+      "district": "global",
+      "width": 256,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "path": "ui/icons/state_bail.png",
+      "category": "ui",
+      "district": "global",
+      "width": 128,
+      "height": 128,
+      "format": "png"
+    },
+    {
+      "path": "ui/icons/state_bail.svg",
+      "category": "ui",
+      "district": "global",
+      "width": 128,
+      "height": 128,
+      "format": "svg"
+    },
+    {
+      "path": "ui/icons/state_bail@2x.png",
+      "category": "ui",
+      "district": "global",
+      "width": 256,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "path": "ui/icons/state_carve.png",
+      "category": "ui",
+      "district": "global",
+      "width": 128,
+      "height": 128,
+      "format": "png"
+    },
+    {
+      "path": "ui/icons/state_carve.svg",
+      "category": "ui",
+      "district": "global",
+      "width": 128,
+      "height": 128,
+      "format": "svg"
+    },
+    {
+      "path": "ui/icons/state_carve@2x.png",
+      "category": "ui",
+      "district": "global",
+      "width": 256,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "path": "ui/icons/state_grind.png",
+      "category": "ui",
+      "district": "global",
+      "width": 128,
+      "height": 128,
+      "format": "png"
+    },
+    {
+      "path": "ui/icons/state_grind.svg",
+      "category": "ui",
+      "district": "global",
+      "width": 128,
+      "height": 128,
+      "format": "svg"
+    },
+    {
+      "path": "ui/icons/state_grind@2x.png",
+      "category": "ui",
+      "district": "global",
+      "width": 256,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "path": "ui/icons/state_manual.png",
+      "category": "ui",
+      "district": "global",
+      "width": 128,
+      "height": 128,
+      "format": "png"
+    },
+    {
+      "path": "ui/icons/state_manual.svg",
+      "category": "ui",
+      "district": "global",
+      "width": 128,
+      "height": 128,
+      "format": "svg"
+    },
+    {
+      "path": "ui/icons/state_manual@2x.png",
+      "category": "ui",
+      "district": "global",
+      "width": 256,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "path": "ui/icons/state_skate.png",
+      "category": "ui",
+      "district": "global",
+      "width": 128,
+      "height": 128,
+      "format": "png"
+    },
+    {
+      "path": "ui/icons/state_skate.svg",
+      "category": "ui",
+      "district": "global",
+      "width": 128,
+      "height": 128,
+      "format": "svg"
+    },
+    {
+      "path": "ui/icons/state_skate@2x.png",
+      "category": "ui",
+      "district": "global",
+      "width": 256,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "path": "ui/icons/state_wall.png",
+      "category": "ui",
+      "district": "global",
+      "width": 128,
+      "height": 128,
+      "format": "png"
+    },
+    {
+      "path": "ui/icons/state_wall.svg",
+      "category": "ui",
+      "district": "global",
+      "width": 128,
+      "height": 128,
+      "format": "svg"
+    },
+    {
+      "path": "ui/icons/state_wall@2x.png",
+      "category": "ui",
+      "district": "global",
+      "width": 256,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "path": "ui/logo/logo_icon.png",
+      "category": "ui",
+      "district": "global",
+      "width": 512,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "ui/logo/logo_icon.svg",
+      "category": "ui",
+      "district": "global",
+      "width": 512,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "ui/logo/logo_wordmark.png",
+      "category": "ui",
+      "district": "global",
+      "width": 1024,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "path": "ui/logo/logo_wordmark.svg",
+      "category": "ui",
+      "district": "global",
+      "width": 1024,
+      "height": 256,
+      "format": "svg"
+    },
+    {
+      "path": "ui/logo/logo_wordmark@2x.png",
+      "category": "ui",
+      "district": "global",
+      "width": 2048,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "ui/markers/marker_graffiti_spot.png",
+      "category": "ui",
+      "district": "global",
+      "width": 96,
+      "height": 128,
+      "format": "png"
+    },
+    {
+      "path": "ui/markers/marker_graffiti_spot.svg",
+      "category": "ui",
+      "district": "global",
+      "width": 96,
+      "height": 128,
+      "format": "svg"
+    },
+    {
+      "path": "ui/markers/marker_graffiti_spot@2x.png",
+      "category": "ui",
+      "district": "global",
+      "width": 192,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "path": "ui/markers/marker_mission.png",
+      "category": "ui",
+      "district": "global",
+      "width": 96,
+      "height": 128,
+      "format": "png"
+    },
+    {
+      "path": "ui/markers/marker_mission.svg",
+      "category": "ui",
+      "district": "global",
+      "width": 96,
+      "height": 128,
+      "format": "svg"
+    },
+    {
+      "path": "ui/markers/marker_mission@2x.png",
+      "category": "ui",
+      "district": "global",
+      "width": 192,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "path": "ui/markers/marker_police.png",
+      "category": "ui",
+      "district": "global",
+      "width": 96,
+      "height": 128,
+      "format": "png"
+    },
+    {
+      "path": "ui/markers/marker_police.svg",
+      "category": "ui",
+      "district": "global",
+      "width": 96,
+      "height": 128,
+      "format": "svg"
+    },
+    {
+      "path": "ui/markers/marker_police@2x.png",
+      "category": "ui",
+      "district": "global",
+      "width": 192,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "path": "ui/markers/marker_race_finish.png",
+      "category": "ui",
+      "district": "global",
+      "width": 96,
+      "height": 128,
+      "format": "png"
+    },
+    {
+      "path": "ui/markers/marker_race_finish.svg",
+      "category": "ui",
+      "district": "global",
+      "width": 96,
+      "height": 128,
+      "format": "svg"
+    },
+    {
+      "path": "ui/markers/marker_race_finish@2x.png",
+      "category": "ui",
+      "district": "global",
+      "width": 192,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "path": "ui/markers/marker_rival.png",
+      "category": "ui",
+      "district": "global",
+      "width": 96,
+      "height": 128,
+      "format": "png"
+    },
+    {
+      "path": "ui/markers/marker_rival.svg",
+      "category": "ui",
+      "district": "global",
+      "width": 96,
+      "height": 128,
+      "format": "svg"
+    },
+    {
+      "path": "ui/markers/marker_rival@2x.png",
+      "category": "ui",
+      "district": "global",
+      "width": 192,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "path": "ui/markers/marker_zone_gate.png",
+      "category": "ui",
+      "district": "global",
+      "width": 96,
+      "height": 128,
+      "format": "png"
+    },
+    {
+      "path": "ui/markers/marker_zone_gate.svg",
+      "category": "ui",
+      "district": "global",
+      "width": 96,
+      "height": 128,
+      "format": "svg"
+    },
+    {
+      "path": "ui/markers/marker_zone_gate@2x.png",
+      "category": "ui",
+      "district": "global",
+      "width": 192,
+      "height": 256,
+      "format": "png"
+    },
+    {
+      "path": "ui/minimap/minimap_frame.png",
+      "category": "ui",
+      "district": "global",
+      "width": 512,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "ui/minimap/minimap_frame.svg",
+      "category": "ui",
+      "district": "global",
+      "width": 512,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "ui/minimap/minimap_frame@2x.png",
+      "category": "ui",
+      "district": "global",
+      "width": 1024,
+      "height": 1024,
+      "format": "png"
+    },
+    {
+      "path": "ui/minimap/minimap_mask.png",
+      "category": "ui",
+      "district": "global",
+      "width": 512,
+      "height": 512,
+      "format": "png"
+    },
+    {
+      "path": "ui/minimap/minimap_mask.svg",
+      "category": "ui",
+      "district": "global",
+      "width": 512,
+      "height": 512,
+      "format": "svg"
+    },
+    {
+      "path": "ui/minimap/minimap_player_arrow.png",
+      "category": "ui",
+      "district": "global",
+      "width": 64,
+      "height": 64,
+      "format": "png"
+    },
+    {
+      "path": "ui/minimap/minimap_player_arrow.svg",
+      "category": "ui",
+      "district": "global",
+      "width": 64,
+      "height": 64,
+      "format": "svg"
+    },
+    {
+      "path": "ui/minimap/minimap_player_arrow@2x.png",
+      "category": "ui",
+      "district": "global",
+      "width": 128,
+      "height": 128,
+      "format": "png"
+    },
+    {
+      "path": "ui/ui-spec.json",
+      "category": "spec",
+      "district": "all",
+      "width": null,
+      "height": null,
+      "format": "json"
+    },
+    {
+      "path": "audio/audio-manifest.json",
+      "category": "audio",
+      "format": "json",
+      "note": "audio cue index — see that file"
+    }
+  ]
+}
