@@ -5,7 +5,7 @@
     {
       "name": "prewarmRiderCharacters prepares Chrom/Blaze/Talia/Volt in parallel",
       "ok": true,
-      "detail": "{\"chrom\":true,\"blaze\":true,\"volt\":true,\"talia\":true} in 255 ms"
+      "detail": "{\"chrom\":true,\"blaze\":true,\"volt\":true,\"talia\":true} in 227 ms"
     },
     {
       "name": "cached swaps do not re-fetch the Meshy GLBs and return distinct instances",
@@ -15,7 +15,7 @@
     {
       "name": "swaps are instant once pre-warmed (resolve within microtasks, < 50 ms each)",
       "ok": true,
-      "detail": "blaze 6.6ms, talia 4.7ms, volt 4.7ms, chrom 2.2ms"
+      "detail": "blaze 5.7ms, talia 4.4ms, volt 4.7ms, chrom 1.6ms"
     },
     {
       "name": "swap keeps the same MotionFluidityController, state and clip (no reset to idle)",
@@ -25,7 +25,7 @@
     {
       "name": "swap preserves sim momentum / heading / position",
       "ok": true,
-      "detail": "speed 16.50"
+      "detail": "speed 15.50"
     },
     {
       "name": "incoming Meshy model carries the live pose on the swap (not bind/T-pose, continuous with outgoing)",
