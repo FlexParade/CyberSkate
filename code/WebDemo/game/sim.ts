@@ -1,31 +1,39 @@
 import {
   Ev,
   GameplaySession,
-  selectFlip,
-  selectGrab,
+  selectAirChainTrick,
+  selectBoostTrick,
   selectGrind,
+  selectGroundTrick,
+  selectRailTrick,
+  selectWallTrick,
   type GameplayEvent,
   type RiderMode,
 } from "./gameplay/index.ts";
 
+/**
+ * JSRF / ReJet-tuned skating physics (fixed 60 Hz simulation).
+ * Progressive S-curve acceleration (~2.5s 0->cruise), smooth speed-dependent carving,
+ * damped angular velocity, and ReJet Mode-3 trailing tether camera constants.
+ */
 export const PHYSICS = {
-  gravity: 24,
-  acceleration: 34,
-  airAcceleration: 6,
-  friction: 1.7,
-  maxSpeed: 22,
-  boostSpeed: 32,
-  jumpForce: 10,
-  followDistance: 4.15,
-  followHeight: 1.62,
-  followSpeed: 11,
-  lookAheadDistance: 1.05,
-  speedZoom: 0.04,
+  gravity: 22,
+  acceleration: 9.8,
+  airAcceleration: 4.2,
+  friction: 2.6,
+  maxSpeed: 16.5,
+  boostSpeed: 24.5,
+  jumpForce: 10.6,
+  followDistance: 4.6,
+  followHeight: 1.75,
+  followSpeed: 6.2,
+  lookAheadDistance: 1.35,
+  speedZoom: 0.055,
   collisionPadding: 0.3,
   grindRadius: 1.35,
-  grindSpeed: 14,
-  turnRate: 9.4,
-  airTurn: 4.6,
+  grindSpeed: 14.5,
+  turnRate: 3.8,
+  airTurn: 3.2,
   comboDuration: 5,
   rampGravity: 9.8,
 } as const;
@@ -52,10 +60,12 @@ export type Sim = {
   y: number;
   z: number;
   yaw: number;
+  yawVel: number;
   speed: number;
   vx: number;
   vz: number;
   slip: number;
+  braking: boolean;
   vy: number;
   mode: Mode;
   rail: number;
@@ -91,6 +101,15 @@ export type Sim = {
   wasJump: boolean;
   wasBoost: boolean;
   wasTrick: boolean;
+  /** JSRF 3-step rhythmic trick chain state (ground, air, rail, boost dash). */
+  trickChain: number;
+  trickChainTimer: number;
+  groundTrickTimer: number;
+  groundTrickName: string;
+  railTrickTimer: number;
+  airTrickCount: number;
+  airTrickCooldown: number;
+  boostDashCooldown: number;
   gear: "board" | "blades";
   stance: "regular" | "switch";
   /** M4 gear-class physics multipliers (game/loadout.ts GEAR[cls].tune); absent = 1 */
@@ -140,10 +159,12 @@ export function createSim(): Sim {
     y: 0,
     z: 4,
     yaw: 0,
+    yawVel: 0,
     speed: 0,
     vx: 0,
     vz: 0,
     slip: 0,
+    braking: false,
     vy: 0,
     mode: "ground",
     rail: -1,
@@ -178,6 +199,14 @@ export function createSim(): Sim {
     wasJump: false,
     wasBoost: false,
     wasTrick: false,
+    trickChain: 0,
+    trickChainTimer: 0,
+    groundTrickTimer: 0,
+    groundTrickName: "",
+    railTrickTimer: 0,
+    airTrickCount: 0,
+    airTrickCooldown: 0,
+    boostDashCooldown: 0,
     gear: "board",
     stance: "regular",
     session: new GameplaySession(),
@@ -225,6 +254,8 @@ function syncCombo(sim: Sim) {
 }
 function linkTrick(sim: Sim, base: number, difficulty: number, name: string) {
   sim.session.addTrick(name, base, difficulty);
+  sim.trickName = name;
+  sim.trickFlash = Math.max(sim.trickFlash, 1.15);
   syncCombo(sim);
 }
 function bailCombo(sim: Sim, alreadyReported = false) {
@@ -233,6 +264,11 @@ function bailCombo(sim: Sim, alreadyReported = false) {
   sim.pendingBase = 0;
   sim.flip = 0;
   sim.spin = 0;
+  sim.airTrickCount = 0;
+  sim.groundTrickTimer = 0;
+  sim.groundTrickName = "";
+  sim.railTrickTimer = 0;
+  sim.trickChain = 0;
   sim.trickName = "BAIL";
   sim.trickFlash = 1.2;
   sim.speed *= 0.35;
@@ -278,14 +314,21 @@ function closestRail(x: number, y: number, z: number) {
 function yawFromDir(dx: number, dz: number) {
   return Math.atan2(-dx, -dz);
 }
-function faceWish(sim: Sim, wishX: number, wishZ: number, rate: number, dt: number) {
+/** Smooth JSRF-style damped angular steering (no instant snap). */
+function faceWishSmooth(sim: Sim, wishX: number, wishZ: number, maxRate: number, dt: number) {
   const mag = Math.hypot(wishX, wishZ);
-  if (mag < 0.12) return 0;
-  const target = yawFromDir(wishX / mag, wishZ / mag);
-  const diff = wrap(target - sim.yaw);
-  const step = clamp(diff, -rate * dt, rate * dt);
-  sim.yaw = wrap(sim.yaw + step);
-  return step / dt;
+  let targetRate = 0;
+  if (mag >= 0.12) {
+    const target = yawFromDir(wishX / mag, wishZ / mag);
+    const diff = wrap(target - sim.yaw);
+    // Proportional target angular velocity capped smoothly by maxRate
+    targetRate = clamp(diff * 5.2, -maxRate, maxRate);
+  }
+  const resp = 1 - Math.exp(-12 * dt);
+  sim.yawVel += (targetRate - sim.yawVel) * resp;
+  if (Math.abs(sim.yawVel) < 1e-4 && targetRate === 0) sim.yawVel = 0;
+  sim.yaw = wrap(sim.yaw + sim.yawVel * dt);
+  return sim.yawVel;
 }
 function onRamp(sim: Sim, fx: number, fz: number, dt: number): boolean {
   for (let i = 0; i < RAMPS.length; i++) {
@@ -307,7 +350,7 @@ function onRamp(sim: Sim, fx: number, fz: number, dt: number): boolean {
     sim.y = h;
     const slope = Math.atan2(ramp.height, ramp.length);
     const goingUp = fx * ux + fz * uz;
-    sim.vy = Math.sin(slope) * sim.speed * (goingUp > 0 ? 1.7 : 0.3);
+    sim.vy = Math.sin(slope) * sim.speed * (goingUp > 0 ? 1.65 : 0.3);
     const push = Math.sin(slope) * PHYSICS.rampGravity * (goingUp > 0 ? -1 : 1.4);
     sim.speed = clamp(sim.speed + push * dt, 0, sim.boosting ? PHYSICS.boostSpeed : PHYSICS.maxSpeed);
     sim.mode = "ground";
@@ -334,7 +377,10 @@ function attachGrind(sim: Sim, index: number, t: number, steer = 0) {
   sim.railDir = dx * f.x + dz * f.z >= 0 ? 1 : -1;
   sim.mode = "grind";
   sim.manual = false;
+  sim.braking = false;
   sim.vy = 0;
+  sim.yawVel = 0;
+  sim.airTrickCount = 0;
   sim.speed = Math.max(sim.speed, PHYSICS.grindSpeed);
   railPoint(rail, t);
   sim.x = scratch.x;
@@ -346,7 +392,7 @@ function attachGrind(sim: Sim, index: number, t: number, steer = 0) {
   sim.fx = "spark";
 }
 function tryWall(sim: Sim) {
-  if (sim.speed < 7 || sim.y > 3.2) return false;
+  if (sim.speed < 6.5 || sim.y > 3.2) return false;
   for (let i = 0; i < WALLS.length; i++) {
     const wall = WALLS[i];
     const f = headingForward(wall.yaw);
@@ -366,7 +412,10 @@ function tryWall(sim: Sim) {
     sim.wallDir = vel.x * f.x + vel.z * f.z >= 0 ? 1 : -1;
     sim.wallTimer = 1.25;
     sim.manual = false;
+    sim.braking = false;
     sim.vy = 0;
+    sim.yawVel = 0;
+    sim.airTrickCount = 0;
     bankPending(sim);
     linkTrick(sim, 400, 2, "WALL");
     sim.fx = "spark";
@@ -387,51 +436,107 @@ function stepPhysics(
 ) {
   sim.fx = "";
   sim.slip = 0;
-  if (sim.trickFlash > 0 && !sim.comboActive) sim.trickFlash -= dt;
+  sim.braking = false;
+  if (sim.trickFlash > 0 && !sim.comboActive) sim.trickFlash = Math.max(0, sim.trickFlash - dt);
+  if (sim.trickChainTimer > 0) {
+    sim.trickChainTimer = Math.max(0, sim.trickChainTimer - dt);
+    if (sim.trickChainTimer === 0) sim.trickChain = 0;
+  }
+  if (sim.groundTrickTimer > 0) {
+    sim.groundTrickTimer = Math.max(0, sim.groundTrickTimer - dt);
+    if (sim.groundTrickTimer === 0) sim.groundTrickName = "";
+  }
+  if (sim.railTrickTimer > 0) sim.railTrickTimer = Math.max(0, sim.railTrickTimer - dt);
+  if (sim.airTrickCooldown > 0) sim.airTrickCooldown = Math.max(0, sim.airTrickCooldown - dt);
+  if (sim.boostDashCooldown > 0) sim.boostDashCooldown = Math.max(0, sim.boostDashCooldown - dt);
+
   const blades = sim.gear === "blades";
   const switched = !blades && sim.stance === "switch";
   if (switched) steer = -steer;
-  const accel = (blades
-    ? PHYSICS.acceleration * 1.45
-    : switched
-      ? PHYSICS.acceleration * 0.65
-      : PHYSICS.acceleration) * (sim.gearTune?.accel ?? 1);
-  const drag = blades ? PHYSICS.friction * 0.28 : switched ? PHYSICS.friction * 1.35 : PHYSICS.friction;
   const tune = sim.gearTune;
-  const turnMul = (blades ? 1.4 : 1) * (tune?.turn ?? 1);
-  const jumpMul = (blades ? 0.62 : switched ? 0.88 : 1) * (tune?.jump ?? 1);
+  const accelBase =
+    (blades
+      ? PHYSICS.acceleration * 1.08
+      : switched
+        ? PHYSICS.acceleration * 0.78
+        : PHYSICS.acceleration) * (tune?.accel ?? 1);
+  const drag = blades ? PHYSICS.friction * 0.65 : switched ? PHYSICS.friction * 1.2 : PHYSICS.friction;
+  const turnMul = (blades ? 1.08 : 1) * (tune?.turn ?? 1);
+  const jumpMul = (blades ? 0.96 : switched ? 0.9 : 1) * (tune?.jump ?? 1);
+
   const trickEdge = trick && !sim.wasTrick;
   sim.wasTrick = trick;
-  if (trickEdge && sim.mode === "air" && !sim.pending) {
-    // trick = flip, trick + grind = grab (blades always grab)
-    const t = grind || blades ? selectGrab(steer, boost, blades) : selectFlip(steer, boost);
+  const jumpEdge = jump && !sim.wasJump;
+  sim.wasJump = jump;
+  const boostEdge = boost && !sim.wasBoost;
+  sim.wasBoost = boost;
+
+  // JSRF 3-step air trick chain (up to 3 tricks per jump)
+  if (trickEdge && sim.mode === "air" && sim.airTrickCooldown <= 0 && sim.airTrickCount < 3) {
+    if (sim.pending) bankPending(sim);
+    const t = selectAirChainTrick(sim.airTrickCount, steer, boost, grind, blades);
     sim.pending = t.name;
     sim.pendingBase = t.baseScore;
     sim.flip = 0.01;
+    sim.airTrickCount += 1;
+    sim.airTrickCooldown = 0.28;
+    sim.trickName = t.name;
+    sim.trickFlash = 1.1;
     sim.fx = "jump";
   }
-  if (sim.flip > 0 && sim.flip < 1) sim.flip = Math.min(1, sim.flip + dt * 2.8);
-  const jumpEdge = jump && !sim.wasJump;
-  sim.wasJump = jump;
-  sim.wasBoost = boost;
+  if (sim.flip > 0 && sim.flip < 1) sim.flip = Math.min(1, sim.flip + dt * 2.6);
+
   const camF = headingForward(camYaw);
   const camR = headingRight(camYaw);
   const wishX = camF.x * throttle - camR.x * steer;
   const wishZ = camF.z * throttle - camR.z * steer;
-  const pushing = Math.hypot(wishX, wishZ) > 0.12;
-  if (boost && sim.boost > 0.02 && sim.mode !== "grind") {
+  const wishMag = Math.hypot(wishX, wishZ);
+  const pushing = wishMag > 0.12;
+
+  if (boost && sim.boost > 0.02) {
     sim.boosting = true;
-    sim.boost = Math.max(0, sim.boost - dt * 0.42);
+    sim.boost = Math.max(0, sim.boost - dt * 0.36);
   } else {
     sim.boosting = false;
-    sim.boost = Math.min(1, sim.boost + dt * 0.16);
+    sim.boost = Math.min(1, sim.boost + dt * 0.18);
   }
+
+  // JSRF Boost Dash trick when kicking into boost at speed on ground
+  if (
+    boostEdge &&
+    sim.boosting &&
+    sim.mode === "ground" &&
+    sim.speed > 5.5 &&
+    sim.boostDashCooldown <= 0
+  ) {
+    const bt = selectBoostTrick();
+    linkTrick(sim, bt.baseScore, bt.difficulty, bt.name);
+    sim.groundTrickName = bt.name;
+    sim.groundTrickTimer = 0.38;
+    sim.boostDashCooldown = 2.0;
+    sim.fx = "jump";
+  }
+
   if (sim.railCooldown > 0) sim.railCooldown = Math.max(0, sim.railCooldown - dt);
+
   if (sim.mode === "grind") {
     const rail = RAILS[sim.rail];
     const len = Math.hypot(rail.bx - rail.ax, rail.by - rail.ay, rail.bz - rail.az) || 1;
+    const maxRailSpeed = PHYSICS.boostSpeed * (tune?.speed ?? 1);
     sim.speed = Math.max(sim.speed, PHYSICS.grindSpeed);
-    if (sim.boosting) sim.speed = Math.min(PHYSICS.boostSpeed, sim.speed + 10 * dt);
+    if (sim.boosting) sim.speed = Math.min(maxRailSpeed, sim.speed + 9.5 * dt);
+
+    // JSRF rail trick swap (press Trick on rail for style change + speed kick + combo link)
+    if (trickEdge && sim.railTrickTimer <= 0.06) {
+      const rt = selectRailTrick(sim.trickChain, steer, blades);
+      sim.trickChain = (sim.trickChain + 1) % 3;
+      sim.trickChainTimer = 1.8;
+      sim.railTrickTimer = 0.42;
+      sim.speed = Math.min(maxRailSpeed, sim.speed + 1.6);
+      linkTrick(sim, rt.baseScore, rt.difficulty, rt.name);
+      sim.fx = "spark";
+    }
+
     sim.railT += (sim.railDir * sim.speed * dt) / len;
     if (jumpEdge || sim.railT <= 0 || sim.railT >= 1) {
       sim.railT = clamp(sim.railT, 0, 1);
@@ -442,8 +547,9 @@ function stepPhysics(
       sim.mode = "air";
       sim.lastRail = sim.rail;
       sim.railCooldown = RAIL_REATTACH_COOLDOWN;
-      sim.vy = jumpEdge ? PHYSICS.jumpForce * 0.9 * jumpMul : 6.5;
+      sim.vy = jumpEdge ? PHYSICS.jumpForce * 0.92 * jumpMul : 6.5;
       sim.spin = 0;
+      sim.airTrickCount = 0;
       if (!jumpEdge) linkTrick(sim, 150, 1.2, "TRANSFER");
       sim.fx = "jump";
       syncVel(sim);
@@ -462,21 +568,30 @@ function stepPhysics(
     syncVel(sim);
     return;
   }
+
   if (sim.mode === "wall") {
     const wall = WALLS[sim.wall];
     const f = headingForward(wall.yaw);
     const r = headingRight(wall.yaw);
     sim.wallTimer -= dt;
-    sim.speed = Math.max(sim.speed, 12);
+    sim.speed = Math.max(sim.speed, 11.5);
+    if (trickEdge && sim.railTrickTimer <= 0.06) {
+      const wt = selectWallTrick();
+      sim.railTrickTimer = 0.45;
+      linkTrick(sim, wt.baseScore, wt.difficulty, wt.name);
+      sim.fx = "spark";
+    }
     sim.wallT += sim.wallDir * sim.speed * dt;
-    sim.y += 1.6 * dt;
+    sim.y += 1.5 * dt;
     const past = Math.abs(sim.wallT) > wall.length * 0.5 - 0.3;
     if (jumpEdge || sim.wallTimer <= 0 || past || sim.y > wall.height - 0.15) {
       sim.mode = "air";
-      sim.vy = 6;
+      sim.vy = jumpEdge ? 7.2 : 6;
       sim.x += r.x * sim.wallSide * 0.4;
       sim.z += r.z * sim.wallSide * 0.4;
       sim.spin = 0;
+      sim.airTrickCount = 0;
+      if (jumpEdge) linkTrick(sim, 300, 1.5, "WALLIE");
       sim.fx = "jump";
       sim.yaw = yawFromDir(f.x * sim.wallDir, f.z * sim.wallDir);
       syncVel(sim);
@@ -490,31 +605,40 @@ function stepPhysics(
     syncVel(sim);
     return;
   }
+
+  // Smooth speed-dependent carving turn rate (nimble at low speed, wide sweeping arcs at cruise)
   const prevYaw = sim.yaw;
-  const speedBlend = 1 - clamp(sim.speed / PHYSICS.maxSpeed, 0, 1);
-  const turn = sim.mode === "air" ? PHYSICS.airTurn : PHYSICS.turnRate * turnMul * (0.62 + 0.5 * speedBlend);
-  const yawRate = faceWish(sim, pushing ? wishX : 0, pushing ? wishZ : 0, turn, dt);
+  const speedFrac = clamp(sim.speed / PHYSICS.maxSpeed, 0, 1);
+  const turn =
+    sim.mode === "air"
+      ? PHYSICS.airTurn
+      : PHYSICS.turnRate * turnMul * (0.48 + 0.52 * Math.pow(1 - speedFrac, 1.2));
+  const yawRate = faceWishSmooth(sim, pushing ? wishX : 0, pushing ? wishZ : 0, turn, dt);
   if (sim.mode === "air") sim.spin += wrap(sim.yaw - prevYaw);
-  const cap = (sim.boosting ? PHYSICS.boostSpeed : PHYSICS.maxSpeed) * (tune?.speed ?? 1);
+
+  const baseCap = PHYSICS.maxSpeed * (tune?.speed ?? 1);
+  const boostCap = PHYSICS.boostSpeed * (tune?.speed ?? 1);
   const facing = headingForward(sim.yaw);
-  const wishMag = Math.hypot(wishX, wishZ);
+
   if (sim.mode === "air") {
     sim.vy -= PHYSICS.gravity * dt;
-    if (pushing) sim.speed = Math.min(cap, sim.speed + PHYSICS.airAcceleration * dt);
-    const k = 1 - Math.exp(-2.2 * dt);
+    if (pushing) sim.speed = Math.min(sim.boosting ? boostCap : baseCap, sim.speed + PHYSICS.airAcceleration * dt);
+    const k = 1 - Math.exp(-2.4 * dt);
     sim.vx += (facing.x * sim.speed - sim.vx) * k;
     sim.vz += (facing.z * sim.speed - sim.vz) * k;
     const mag = Math.hypot(sim.vx, sim.vz) || 1;
     sim.vx = (sim.vx / mag) * sim.speed;
     sim.vz = (sim.vz / mag) * sim.speed;
   } else if (!pushing) {
-    sim.speed = Math.max(0, sim.speed - drag * dt);
+    // Smooth coast glide (inline skates glide longer than boards)
+    const coastDrag = drag * (0.55 + 0.45 * clamp(sim.speed / baseCap, 0, 1));
+    sim.speed = Math.max(0, sim.speed - coastDrag * dt);
     const mag = Math.hypot(sim.vx, sim.vz);
     if (mag > 0.08) {
       sim.vx = (sim.vx / mag) * sim.speed;
       sim.vz = (sim.vz / mag) * sim.speed;
       const coast = yawFromDir(sim.vx, sim.vz);
-      sim.yaw = wrap(sim.yaw + clamp(wrap(coast - sim.yaw), -1.5 * dt, 1.5 * dt));
+      sim.yaw = wrap(sim.yaw + clamp(wrap(coast - sim.yaw), -1.4 * dt, 1.4 * dt));
     } else {
       sim.vx = 0;
       sim.vz = 0;
@@ -522,25 +646,65 @@ function stepPhysics(
   } else {
     const facingDot = (wishX * facing.x + wishZ * facing.z) / wishMag;
     if (facingDot < -0.25) {
-      sim.speed = Math.max(0, sim.speed - 16 * dt);
+      // Smooth hockey-stop / T-stop braking
+      sim.braking = sim.speed > 2.0;
+      sim.speed = Math.max(0, sim.speed - 11.5 * dt);
     } else {
-      sim.speed = Math.min(cap, sim.speed + accel * dt * Math.min(1, wishMag));
-      if (sim.boosting) sim.speed = Math.min(cap, sim.speed + 14 * dt);
+      // JSRF progressive S-curve acceleration: gentle initial push -> strong mid-stride -> smooth cruise taper
+      const frac = clamp(sim.speed / Math.max(1, baseCap), 0, 1);
+      const launchT = clamp(frac / 0.35, 0, 1);
+      const launchSmooth = launchT * launchT * (3 - 2 * launchT);
+      const curve = (0.58 + 0.48 * launchSmooth) * (1 - 0.62 * Math.pow(frac, 1.25));
+      if (sim.boosting) {
+        const bFrac = clamp((sim.speed - baseCap) / Math.max(1, boostCap - baseCap), 0, 1);
+        const boostAccel = 13.5 * (1 - 0.52 * bFrac);
+        sim.speed = Math.min(boostCap, sim.speed + (accelBase * curve + boostAccel) * dt * Math.min(1, wishMag));
+      } else if (sim.speed > baseCap) {
+        // Smooth bleed back down to cruise speed after boost ends (never hard-clamp)
+        sim.speed = Math.max(baseCap, sim.speed - 4.5 * dt);
+      } else {
+        sim.speed = Math.min(baseCap, sim.speed + accelBase * curve * dt * Math.min(1, wishMag));
+      }
     }
-    const slip = clamp(Math.abs(yawRate) / 5, 0, 1);
+    const slip = clamp(Math.abs(yawRate) / 3.4, 0, 1);
     sim.slip = slip;
-    const align = 16 - slip * 12;
+    const align = 10 - slip * 5.5;
     const k = 1 - Math.exp(-align * dt);
     sim.vx += (facing.x * sim.speed - sim.vx) * k;
     sim.vz += (facing.z * sim.speed - sim.vz) * k;
     const mag = Math.hypot(sim.vx, sim.vz) || 1;
-    const kept = Math.max(0, sim.speed - slip * 3.2 * dt);
+    const kept = Math.max(0, sim.speed - slip * 1.9 * dt);
     sim.vx = (sim.vx / mag) * kept;
     sim.vz = (sim.vz / mag) * kept;
     sim.speed = kept;
-    if (slip > 0.5 && sim.speed > 8) sim.fx = "spark";
+    if (slip > 0.65 && sim.speed > 7.5) sim.fx = "spark";
   }
-  sim.pushing = pushing && sim.mode === "ground" && sim.speed < 12 && !sim.boosting && sim.slip < 0.35;
+
+  // JSRF 3-step ground trick chain (press Trick while skating on ground!)
+  if (
+    trickEdge &&
+    sim.mode === "ground" &&
+    sim.speed > 2.5 &&
+    sim.groundTrickTimer <= 0.08
+  ) {
+    const gt = selectGroundTrick(sim.trickChain, blades);
+    sim.trickChain = (sim.trickChain + 1) % 3;
+    sim.trickChainTimer = 1.65;
+    sim.groundTrickTimer = 0.46;
+    sim.groundTrickName = gt.name;
+    linkTrick(sim, gt.baseScore, gt.difficulty, gt.name);
+    sim.fx = "jump";
+  }
+
+  // Pushing/striding state: active when accelerating on ground without braking or hard carve
+  sim.pushing =
+    pushing &&
+    sim.mode === "ground" &&
+    !sim.braking &&
+    !sim.boosting &&
+    sim.speed < baseCap * 0.94 &&
+    sim.slip < 0.45;
+
   sim.x += sim.vx * dt;
   sim.z += sim.vz * dt;
   sim.y += sim.vy * dt;
@@ -562,7 +726,7 @@ function stepPhysics(
       return;
     }
   }
-  if ((sim.mode === "air" || sim.speed > 8) && tryWall(sim)) return;
+  if ((sim.mode === "air" || sim.speed > 7.5) && tryWall(sim)) return;
   const ridingRamp = onRamp(sim, sim.vx, sim.vz, dt);
   if (!ridingRamp && sim.y <= 0) {
     const wasAir = sim.mode === "air";
@@ -579,6 +743,7 @@ function stepPhysics(
         sim.pendingBase = 0;
         sim.flip = 0;
         sim.popped = false;
+        sim.airTrickCount = 0;
         syncCombo(sim);
       }
       sim.fx = sim.fx === "bail" ? "bail" : "land";
@@ -587,11 +752,12 @@ function stepPhysics(
   } else if (!ridingRamp && sim.y > 0.12 && sim.mode !== "air") {
     sim.mode = "air";
     sim.spin = 0;
+    sim.airTrickCount = 0;
   }
   if (!grind) sim.manualLock = false;
-  sim.manual = grind && !sim.manualLock && sim.mode === "ground" && sim.speed > 6;
+  sim.manual = grind && !sim.manualLock && sim.mode === "ground" && sim.speed > 5.5;
   if (sim.manual) {
-    sim.speed = Math.max(0, sim.speed - 1.2 * dt);
+    sim.speed = Math.max(0, sim.speed - 1.1 * dt);
     const mag = Math.hypot(sim.vx, sim.vz) || 1;
     sim.vx = (sim.vx / mag) * sim.speed;
     sim.vz = (sim.vz / mag) * sim.speed;
@@ -599,11 +765,14 @@ function stepPhysics(
   if (sim.mode === "ground" && jumpEdge) {
     sim.mode = "air";
     sim.manual = false;
+    sim.braking = false;
     sim.vy = PHYSICS.jumpForce * jumpMul + Math.min(sim.speed, 16) * 0.08;
     sim.spin = 0;
     sim.flip = 0;
     sim.pending = "";
     sim.pendingBase = 0;
+    sim.airTrickCount = 0;
+    sim.airTrickCooldown = 0;
     sim.popped = true;
     sim.fx = "jump";
   }
@@ -643,8 +812,10 @@ export function step(
     sim.vy = 0;
     sim.vz = 0;
     sim.speed = 0;
+    sim.yawVel = 0;
     sim.mode = "ground";
     sim.manual = false;
+    sim.braking = false;
     sim.trickName = "BUSTED";
     sim.trickFlash = 1.6;
   }

@@ -95,6 +95,9 @@ export type MotionInput = {
   wheelie?: boolean;
   braking?: boolean;
   pedaling?: boolean;
+  /** Active JSRF ground trick timer (> 0 plays trick pose while rolling). */
+  groundTrickTimer?: number;
+  groundTrickName?: string;
   /** Yaw (rad, + = left) towards the next rail / corner for look-ahead. */
   lookAheadYaw?: number;
   maxSpeed?: number;
@@ -289,14 +292,16 @@ export class MotionFluidityController {
       return "fall";
     }
     if (inp.manual) return "manual";
+    if ((inp.groundTrickTimer ?? 0) > 0.05 && inp.speed > 1.5) return "trick";
     if (inp.onFoot) return inp.onFoot;
     if (inp.action && inp.speed < 1 && finishedOneShot !== inp.action) return inp.action;
-    if (inp.gear !== "blades" && (inp.slip ?? 0) > 0.5 && inp.speed > 8) return "powerslide";
-    if (inp.gear === "blades" && inp.speed > 0.8) return "stride";
-    if (inp.pushing) return "push";
-    const carveOn = this.hyst.carve ? Math.abs(lean) > 0.3 : Math.abs(lean) > 0.45;
-    this.hyst.carve = carveOn && inp.speed > 4;
+    if (inp.braking || ((inp.slip ?? 0) > 0.46 && inp.speed > 6.0)) return "powerslide";
+    const carveOn = this.hyst.carve ? Math.abs(lean) > 0.28 : Math.abs(lean) > 0.38;
+    this.hyst.carve = carveOn && inp.speed > 3.2;
     if (this.hyst.carve) return "carve";
+    if (inp.boosting && inp.speed > 5) return "coast";
+    if (inp.gear === "blades" && inp.pushing && inp.speed > 0.5) return "stride";
+    if (inp.pushing) return "push";
     if (inp.speed > 0.8) return "coast";
     void maxS;
     return "idle";
@@ -312,7 +317,7 @@ export class MotionFluidityController {
         return this.hyst.tuck ? "coast_tuck" : "coast";
       }
       case "carve": return lean >= 0 ? "turn_left" : "turn_right";
-      case "trick": return trickClipFor(inp.pending || this.lastPending);
+      case "trick": return trickClipFor(inp.pending || inp.groundTrickName || this.lastPending);
       case "grind": {
         const b = this.balanceValue(inp);
         const enter = 0.6, exit = 0.4;
@@ -421,7 +426,7 @@ export class MotionFluidityController {
     }
 
     // cadence (speed-scaled stride / push / pedal)
-    const rate = CADENCE_STATES.has(this.state) ? clamp(0.75 + 0.75 * (speed / maxS), 0.75, 1.5) : 1;
+    const rate = CADENCE_STATES.has(this.state) ? clamp(0.68 + 0.92 * (speed / maxS), 0.68, 1.55) : 1;
     this.stack.top.rate = rate;
     this.stack.advance(dt);
 
@@ -468,8 +473,8 @@ export class MotionFluidityController {
     o[I["chest.z"]] -= BANK_SIGN * bank * 0.25;
     o[I["head.z"]] -= BANK_SIGN * bank * 0.1;
     o[I["board.z"]] += BANK_SIGN * bank * 0.3;
-    if (ground) {
-      o[I["hipY"]] -= 0.08 * ab;
+    if (ground && st !== "powerslide") {
+      o[I["hipY"]] -= 0.065 * ab;
       o[I["shinL"]] += 0.25 * ab; o[I["shinR"]] += 0.25 * ab;
       o[I["thighL.x"]] -= 0.12 * ab; o[I["thighR.x"]] -= 0.12 * ab;
     }

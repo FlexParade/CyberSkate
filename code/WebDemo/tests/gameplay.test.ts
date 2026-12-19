@@ -23,7 +23,7 @@ import {
   selectGrind,
   type GameplayEvent,
 } from "../game/gameplay/index.ts";
-import { RAILS, WALLS, createSim, step, type Sim } from "../game/sim.ts";
+import { PHYSICS, RAILS, WALLS, createSim, step, type Sim } from "../game/sim.ts";
 import { runScenario } from "./scenarioRunner.ts";
 import {
   FACTIONS,
@@ -83,11 +83,11 @@ function laneSim(): Sim {
 
 // ---------------------------------------------------------------- rider physics
 test("rider accelerates, caps at max speed, coasts down", () => {
-  const sim = createSim();
-  ride(sim, 30, { throttle: 1 });
-  assert.ok(sim.speed > 5, `speed ${sim.speed}`);
+  const sim = laneSim();
+  ride(sim, 45, { throttle: 1 });
+  assert.ok(sim.speed > 4, `speed ${sim.speed}`);
   ride(sim, 240, { throttle: 1 });
-  assert.ok(sim.speed <= 22.0001, "maxSpeed cap");
+  assert.ok(sim.speed <= PHYSICS.maxSpeed + 0.0001, "maxSpeed cap");
   const fast = sim.speed;
   ride(sim, 60);
   assert.ok(sim.speed < fast, "friction slows when not pushing");
@@ -95,9 +95,79 @@ test("rider accelerates, caps at max speed, coasts down", () => {
 
 test("boost raises the cap and drains the meter", () => {
   const sim = laneSim();
-  ride(sim, 70, { throttle: 1, boost: true });
-  assert.ok(sim.speed > 22, `boost speed ${sim.speed}`);
+  ride(sim, 100, { throttle: 1, boost: true });
+  assert.ok(sim.speed > PHYSICS.maxSpeed, `boost speed ${sim.speed}`);
   assert.ok(sim.boost < 1);
+});
+
+test("JSRF/ReJet smooth acceleration curve: progressive ramp from 0 to cruise (no instant snap)", () => {
+  const sim = laneSim();
+  sim.gear = "blades";
+  let t50 = -1;
+  let t90 = -1;
+  for (let i = 1; i <= 300; i++) {
+    step(sim, 1, 0, false, false, false, false, 0, 1 / 60);
+    const t = i / 60;
+    if (t50 < 0 && sim.speed >= PHYSICS.maxSpeed * 0.5) t50 = t;
+    if (t90 < 0 && sim.speed >= PHYSICS.maxSpeed * 0.9) t90 = t;
+  }
+  assert.ok(t50 >= 0.7 && t50 <= 1.5, `expected smooth 0->50% ramp (~1.0s), got ${t50.toFixed(2)}s`);
+  assert.ok(t90 >= 1.6 && t90 <= 3.2, `expected smooth 0->90% ramp (~2.1s), got ${t90.toFixed(2)}s`);
+});
+
+test("JSRF/ReJet smooth speed-dependent carving (no >500 deg/s twitch snap)", () => {
+  const sim = laneSim();
+  sim.gear = "blades";
+  ride(sim, 150, { throttle: 1 });
+  const prevYaw = sim.yaw;
+  step(sim, 1, 1, false, false, false, false, 0, 1 / 60);
+  const firstFrameRate = Math.abs(sim.yaw - prevYaw) * 60;
+  assert.ok(firstFrameRate < 2.0, `first-frame yaw rate should ramp smoothly, got ${firstFrameRate.toFixed(2)} rad/s`);
+  let maxRate = 0;
+  for (let i = 0; i < 30; i++) {
+    const y0 = sim.yaw;
+    step(sim, 1, 1, false, false, false, false, 0, 1 / 60);
+    maxRate = Math.max(maxRate, Math.abs(sim.yaw - y0) * 60);
+  }
+  assert.ok(maxRate <= 3.0, `cruise carve yaw rate should stay smooth (<=3.0 rad/s), got ${maxRate.toFixed(2)}`);
+});
+
+test("JSRF/ReJet 3-step ground, air, boost & rail trick chains", () => {
+  const sim = laneSim();
+  sim.gear = "blades";
+  ride(sim, 60, { throttle: 1 });
+  // Ground 3-step chain
+  const g1 = ride(sim, 1, { throttle: 1, trick: true });
+  assert.ok(g1.some((e) => e.type === "TRICK" && e.id === "UNITY SPIN"));
+  ride(sim, 26, { throttle: 1 });
+  const g2 = ride(sim, 1, { throttle: 1, trick: true });
+  assert.ok(g2.some((e) => e.type === "TRICK" && e.id === "CROSSOVER HOP"));
+  ride(sim, 26, { throttle: 1 });
+  const g3 = ride(sim, 1, { throttle: 1, trick: true });
+  assert.ok(g3.some((e) => e.type === "TRICK" && e.id === "CYBER 360"));
+  // Boost Dash trick
+  const bEv = ride(sim, 1, { throttle: 1, boost: true });
+  assert.ok(bEv.some((e) => e.type === "TRICK" && e.id === "BOOST DASH"));
+  // Air 3-step chain
+  ride(sim, 1, { throttle: 1, jump: true });
+  ride(sim, 1, { throttle: 1, trick: true });
+  assert.equal(sim.pending, "MUTE GRAB");
+  ride(sim, 18, { throttle: 1 });
+  ride(sim, 1, { throttle: 1, trick: true });
+  assert.equal(sim.pending, "MISTY FLIP");
+  // Rail grind trick swap
+  const railSim = createSim();
+  railSim.gear = "blades";
+  const rail = RAILS[0];
+  railSim.x = rail.ax;
+  railSim.z = rail.az - 2;
+  railSim.y = rail.ay;
+  railSim.yaw = 0;
+  railSim.speed = 14;
+  ride(railSim, 2, { throttle: 1, grind: true });
+  assert.equal(railSim.mode, "grind");
+  const rEv = ride(railSim, 1, { throttle: 1, grind: true, trick: true });
+  assert.ok(rEv.some((e) => e.type === "TRICK" && e.id === "UFO GRIND"));
 });
 
 test("ollie: jump edge launches, gravity lands, OLLIE scores into combo", () => {
@@ -203,7 +273,7 @@ test("wall ride attaches next to a wall and exits into the air", () => {
 test("manual balance: holding grind at speed starts a manual that is lost without correction", () => {
   const sim = laneSim();
   sim.z = 40;
-  ride(sim, 15, { throttle: 1 });
+  ride(sim, 55, { throttle: 1 });
   const ev = ride(sim, 170, { throttle: 0.4, grind: true });
   assert.ok(types(ev).includes("MANUAL_START"));
   assert.ok(types(ev).includes("BAIL"), "uncorrected manual should bail");
@@ -526,7 +596,7 @@ test("roster: 12 riders incl. Zeno, gear switching stays within each rider's gea
   for (const gear of simGears(zeno)) {
     const sim = laneSim();
     sim.gear = gear;
-    ride(sim, 30, { throttle: 1 });
+    ride(sim, 45, { throttle: 1 });
     assert.ok(sim.speed > 4, `${gear} rides`);
   }
 });

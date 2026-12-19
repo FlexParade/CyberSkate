@@ -115,6 +115,7 @@ try {
   console.log("2. swap continuity on real Meshy rigs (through RiderLoadout, as boot.ts does)");
   const rig = rider.createRider();
   const sim = createSim();
+  sim.x = 30; sim.z = 35; // clear east lane (no ramps/rails/pedestrians)
   const tick = makeDriver(rig, sim);
   const loadout = new loadoutMod.RiderLoadout(rig);
   await loadout.apply(roster.findRider("chrom"), "cyber_board", true);
@@ -248,6 +249,7 @@ try {
   console.log("5. kickflip: dynamic tuck + visible board flip");
   const krig = rider.createRider();
   const ksim = createSim();
+  ksim.x = 30; ksim.z = 35;
   const ktick = makeDriver(krig, ksim);
   rider.setRiderMotionCharacter(krig, "chrom");
   await assets.attachRiderModel(krig, "chrom");

@@ -572,15 +572,7 @@ export function mountGame(opts: Mount) {
         sim.y + PHYSICS.followHeight,
         sim.z - f.z * dist + rz * 0.42,
       );
-      if (desired.y < 0.35 + PHYSICS.collisionPadding) desired.y = 0.35 + PHYSICS.collisionPadding;
-      const k = 1 - Math.exp(-PHYSICS.followSpeed * dt);
-      camPos.lerp(desired, k);
-      if (!reduceMotion && shake > 0) {
-        camPos.x += (Math.random() - 0.5) * shake;
-        camPos.y += (Math.random() - 0.5) * shake;
-        shake *= Math.max(0, 1 - 4 * dt);
-      }
-      // Right stick camera orbit: yaw/pitch offsets around the rider, gentle auto-recenter when released, R3 resets.
+      // Right stick camera orbit (ReJet Alpha 9 style): yaw/pitch offsets around the rider, gentle auto-recenter, R3 resets.
       if (pad.active) {
         if (pad.cameraReset) {
           orbitYaw = 0;
@@ -607,19 +599,28 @@ export function mountGame(opts: Mount) {
         desired.z = sim.z - ox * sy + oz * cy;
         desired.y = Math.max(0.35 + PHYSICS.collisionPadding, desired.y + orbitPitch * 3.2);
       }
+      if (desired.y < 0.35 + PHYSICS.collisionPadding) desired.y = 0.35 + PHYSICS.collisionPadding;
+      const k = 1 - Math.exp(-PHYSICS.followSpeed * dt);
+      camPos.lerp(desired, k);
+      if (!reduceMotion && shake > 0) {
+        camPos.x += (Math.random() - 0.5) * shake;
+        camPos.y += (Math.random() - 0.5) * shake;
+        shake *= Math.max(0, 1 - 4 * dt);
+      }
       camera.position.copy(camPos);
-      look.set(sim.x + f.x * lead, sim.y + 0.92, sim.z + f.z * lead);
+      look.set(sim.x + f.x * lead, sim.y + 0.96, sim.z + f.z * lead);
       if (orbitPitch !== 0) look.y -= orbitPitch * 1.2;
       camera.lookAt(look);
-      const fov = 50 + sim.speed * 0.16;
-      if (Math.abs(camera.fov - fov) > 0.35) {
-        camera.fov = fov;
+      const targetFov = 50 + Math.min(sim.speed / PHYSICS.maxSpeed, 1.35) * 7.5 + (sim.boosting ? 4.5 : 0);
+      const nextFov = camera.fov + (targetFov - camera.fov) * (1 - Math.exp(-5.5 * dt));
+      if (Math.abs(camera.fov - nextFov) > 0.08) {
+        camera.fov = nextFov;
         camera.updateProjectionMatrix();
       }
     }
     const yawRate = dt > 0 ? wrapAngle(sim.yaw - prevYaw) / dt : 0;
     prevYaw = sim.yaw;
-    lean += (Math.max(-1, Math.min(1, yawRate / 3.2)) - lean) * Math.min(1, 10 * dt);
+    lean += (Math.max(-1, Math.min(1, yawRate / 2.2)) - lean) * Math.min(1, 9 * dt);
     rider.root.position.set(sim.x, sim.y, sim.z);
     rider.root.rotation.set(0, sim.yaw + Math.PI, 0);
     sim.gearTune = GEAR[gearClass].tune;

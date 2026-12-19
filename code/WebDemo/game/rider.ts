@@ -274,8 +274,10 @@ export function poseRider(rig: RiderRig, sim: Sim, lean: number, dt: number): Mo
       balance: activeBalance,
       action: spraying ? "spray" : null,
       wheelie: sim.manual,
-      braking: sim.slip > 0.45 && sim.speed > 4,
+      braking: sim.braking || (sim.slip > 0.58 && sim.speed > 5),
       pedaling: sim.pushing && sim.speed < 12,
+      groundTrickTimer: sim.groundTrickTimer,
+      groundTrickName: sim.groundTrickName,
       ...rig.motionExtra,
     }),
   );

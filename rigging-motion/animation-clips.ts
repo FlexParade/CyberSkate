@@ -472,12 +472,12 @@ export const CLIP_DEFS: ClipDef[] = [
     covers: ["rider.ts:stride", "gear:blades", "VISION 4B:rhythmic inline stride"],
     author: (u) => {
       const w = TAU * u, s = Math.sin(w);
-      const pL = 0.5 + 0.5 * s, pR = 0.5 - 0.5 * s; // push extension per leg
-      return P(0.72 - 0.03 * Math.cos(2 * w), [-0.12, s * 0.18, s * 0.12], [0.32, -s * 0.22, -s * 0.06], [-0.18, s * 0.04, s * 0.03],
-        [-0.55 - s * 0.75, 0.2, -0.35 - 0.1 * s], [-0.55 + s * 0.75, -0.2, 0.35 - 0.1 * s],
-        [-1.0 - 0.35 * pL, 0, 0], [-1.0 - 0.35 * pR, 0, 0],
-        [-0.95 + s * 0.7, 0, -0.1 - 0.25 * pL], [-0.95 - s * 0.7, 0, 0.1 + 0.25 * pR],
-        1.25 - 0.45 * pL, 1.25 - 0.45 * pR, Z, 0.02);
+      const pL = 0.5 + 0.5 * s, pR = 0.5 - 0.5 * s; // alternating JSRF lateral skate push-off
+      return P(0.69 - 0.038 * Math.cos(2 * w), [-0.14, s * 0.22, s * 0.15], [0.36, -s * 0.28, -s * 0.08], [-0.2, s * 0.06, s * 0.04],
+        [-0.5 - s * 0.92, 0.22, -0.38 - 0.14 * s], [-0.5 + s * 0.92, -0.22, 0.38 - 0.14 * s],
+        [-1.15 - 0.35 * pL, 0, 0], [-1.15 - 0.35 * pR, 0, 0],
+        [-0.95 + s * 0.82, 0, -0.12 - 0.28 * pL], [-0.95 - s * 0.82, 0, 0.12 + 0.28 * pR],
+        1.32 - 0.52 * pL, 1.32 - 0.52 * pR, Z, 0.02);
     },
   }),
   clip({
@@ -501,10 +501,11 @@ export const CLIP_DEFS: ClipDef[] = [
     contacts: [{ foot: "L", start: 0, end: 1.2, target: "board", ik: true }, { foot: "R", start: 0, end: 1.2, target: "board", ik: true }],
     covers: ["CharacterAnimations:Sprint", "PlayerState::Boost"],
     author: (u) => {
-      const b = Math.sin(TAU * u) * 0.012;
-      return P(0.6 + b, [-0.1, 0, 0], [0.55, 0, 0], [-0.35, 0, 0],
-        [-0.2, 0.1, -0.25], [-0.2, -0.1, 0.25], [-1.6, 0, 0], [-1.6, 0, 0],
-        [-1.35, 0, -0.18], [-0.75, 0, 0.16], 1.75, 1.3, Z, 0.09);
+      // JSRF Boost Dash aero tuck: low crouched hips, torso forward, arms swept back behind hips
+      const b = Math.sin(TAU * u) * 0.014;
+      return P(0.58 + b, [-0.14, 0, 0], [0.62, 0, 0], [-0.42, 0, 0],
+        [0.42, 0.15, -0.32], [0.42, -0.15, 0.32], [-0.65, 0, 0], [-0.65, 0, 0],
+        [-1.38, 0, -0.18], [-0.82, 0, 0.16], 1.78, 1.35, Z, 0.09);
     },
   }),
   clip({
@@ -573,7 +574,22 @@ export const CLIP_DEFS: ClipDef[] = [
     P(0.92, [-0.15, 0.5, 0], [0.15, -0.6, 0], [0.2, 0.6, 0], [-1.2, 0.3, -1.1], [-1.2, -0.3, 1.1], [-0.4, 0, 0], [-0.4, 0, 0], [-1.4, 0, 0.08], [-1.2, 0, -0.08], 1.7, 1.55, [-0.1, 0, 0], 0.16),
     withPose(TRICK_CATCH, { chest: [0.15, 0.3, 0], head: [0.25, -0.3, 0] }),
     ["TrickDatabase:360 Spin", "TrickType::Spin", "CharacterAnimations:Spin", "sim:360", "sim:180"]),
-  trickClip("trick_special", "signature", [0, 1, 0],
+  trickClip("trick_unity", "unity", [0, 1, 0],
+    P(0.84, [-0.16, 0.65, 0.08], [0.22, -0.75, -0.06], [0.15, 0.5, 0],
+      [-1.4, 0.55, -0.85], [-1.0, -0.55, 0.95], [-1.1, 0, 0], [-0.95, 0, 0],
+      [-1.35, 0.25, -0.14], [-1.05, -0.25, 0.14], 1.65, 1.4, [0, 0.2, 0], 0.14),
+    TRICK_CATCH, ["sim:UNITY SPIN", "sim:TAIL SPIN", "sim:FLATSPIN"]),
+  trickClip("trick_misty", "misty", [1, 0, 1],
+    P(0.88, [-0.42, 0.35, 0.22], [0.45, -0.45, -0.18], [0.2, 0.25, 0],
+      [-2.1, 0.35, -1.05], [-1.85, -0.35, 1.15], [-0.8, 0, 0], [-0.8, 0, 0],
+      [-1.95, 0.15, -0.24], [-1.85, -0.15, 0.24], 2.2, 2.1, [-0.35, 0.2, 0.15], 0.22),
+    TRICK_CATCH, ["sim:MISTY FLIP", "sim:BIO 540", "sim:TOKYO FLIP", "sim:CYBER 360", "sim:WALL FLIP"]),
+  trickClip("trick_jetstream", "jetstream", [0, 1, 0],
+    P(0.92, [-0.18, 0, 0], [0.48, 0, 0], [-0.32, 0, 0],
+      [0.35, 0.25, -1.35], [0.35, -0.25, 1.35], [-0.3, 0, 0], [-0.3, 0, 0],
+      [-1.65, 0, -0.28], [-1.65, 0, 0.28], 1.95, 1.95, [0, 0, 0], 0.22),
+    TRICK_CATCH, ["sim:JET STREAM", "sim:BOOST DASH"]),
+    trickClip("trick_special", "signature", [0, 1, 0],
     P(0.95, [-0.1, 0, 0], [-0.4, 0, 0], [-0.3, 0, 0], [-2.8, 0.6, -1.2], [-2.8, -0.6, 1.2], [-0.2, 0, 0], [-0.2, 0, 0], [-1.9, 0, 0.3], [-1.9, 0, -0.3], 2.2, 2.2, [0, 0, 0], 0.24),
     TRICK_CATCH, ["TrickType::Special", "SignatureTrick(moveName)"], [{ t: 0.2, name: "signature_pose" }]),
 
@@ -989,12 +1005,15 @@ export function sampleClip(clipData: BakedClip, t: number, out: number[] = new A
 /** rider.ts `pending` trick string → trick clip id. */
 export function trickClipFor(pending: string): string {
   const p = pending.toUpperCase();
+  if (p.includes("JET STREAM") || p.includes("BOOST DASH")) return "trick_jetstream";
+  if (p.includes("MISTY") || p.includes("BIO") || p.includes("TOKYO") || p.includes("CYBER 360") || p.includes("WALL FLIP")) return "trick_misty";
+  if (p.includes("UNITY") || p.includes("TAIL SPIN") || p.includes("FLATSPIN")) return "trick_unity";
   if (p.includes("LASER")) return "trick_laserflip";
   if (p.includes("360 FLIP") || p.includes("TRE")) return "trick_360flip";
   if (p.includes("HEEL")) return "trick_heelflip";
   if (p.includes("SHUV")) return "trick_shuvit";
-  if (p.includes("GRAB")) return "trick_grab";
-  if (p.includes("SPIN") || p === "360" || p === "180") return "trick_spin360";
+  if (p.includes("GRAB") || p.includes("JAPAN") || p.includes("MELON") || p.includes("INDY") || p.includes("METHOD") || p.includes("STALEFISH")) return "trick_grab";
+  if (p.includes("SPIN") || p.includes("CROSSOVER") || p === "360" || p === "180") return "trick_spin360";
   if (p.includes("SPECIAL") || p.includes("SIGNATURE")) return "trick_special";
   return "trick_kickflip";
 }
