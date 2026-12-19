@@ -1,0 +1,10 @@
+Xbox / PlayStation
+Left Stick ----------- Move / Skate Direction
+Right Stick ------------ Camera
+A / X ----- Jump
+X / Square ---------- Trick
+Y / Triangle ------------ Grind
+B / Circle ----------- Spray Tag
+LB / L1 ------- Switch Trick Set
+RB / R1 ------- Style Modifier
+Start / Options --------------- Pause

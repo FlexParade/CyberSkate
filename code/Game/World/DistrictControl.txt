@@ -1,0 +1,11 @@
+NEON DISTRICT
+Walls: ████████
+Owned By:
+Player Crew
+INDUSTRIAL ZONE
+Walls: ██
+Owned By:
+Rival Crew
+DOWNTOWN
+Walls: ████
+Contested Area

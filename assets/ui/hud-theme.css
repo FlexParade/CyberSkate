@@ -1,0 +1,54 @@
+:root {
+  --cs-bg: #10151f;
+  --cs-fg: #ececf4;
+  --cs-primary: #3df0ff;
+  --cs-accent: #ff3d8a;
+  --cs-muted: #8d93a8;
+  --cs-surface: #1a2030;
+  --cs-border: #2c3446;
+  --cs-danger: #ff4438;
+  --cs-warning: #ffb347;
+  --cs-success: #3dff9a;
+  --cs-heat1: #ffd23d;
+  --cs-heat2: #ffb347;
+  --cs-heat3: #ff4438;
+  --cs-rival: #ff7a1a;
+  --cs-ink: #07090f;
+  --cs-crew-neon-phantoms: #00D8FF;
+  --cs-crew-iron-tide: #F4C40F;
+  --cs-crew-volt-vandals: #FF5E00;
+  --cs-crew-sky-reapers: #F8FAFC;
+  --cs-font-display: "Orbitron", "Chakra Petch", system-ui, sans-serif;
+  --cs-font-body: "Chakra Petch", system-ui, sans-serif;
+  --cs-font-cjk: "Dela Gothic One", "Noto Sans JP", sans-serif;
+  --cs-radius-card: 1rem; --cs-radius-btn: 0.75rem; --cs-glow: 0 0 12px color-mix(in srgb, var(--cs-primary) 60%, transparent);
+}
+@font-face { font-family: "Orbitron"; src: url("./fonts/Orbitron-Variable.ttf") format("truetype"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Chakra Petch"; src: url("./fonts/ChakraPetch-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Chakra Petch"; src: url("./fonts/ChakraPetch-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Chakra Petch"; src: url("./fonts/ChakraPetch-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Dela Gothic One"; src: url("./fonts/DelaGothicOne-Regular.ttf") format("truetype"); font-display: swap; }
+.cs-hud { color: var(--cs-fg); font-family: var(--cs-font-body); pointer-events: none; }
+.cs-label { font-family: var(--cs-font-display); font-size: .75rem; letter-spacing: .1em; color: var(--cs-primary); }
+.cs-score { font-family: var(--cs-font-display); font-weight: 900; font-size: 1.875rem; line-height: 1; text-shadow: var(--cs-glow); }
+.cs-mult { font-family: var(--cs-font-display); font-weight: 800; font-size: 1.5rem; color: var(--cs-accent); text-shadow: 0 0 10px var(--cs-accent); }
+.cs-mult.pop { animation: cs-pop 180ms cubic-bezier(.2,1.6,.4,1); }
+.cs-state { font-family: var(--cs-font-display); font-size: .875rem; letter-spacing: .05em; color: var(--cs-primary); }
+.cs-muted { color: var(--cs-muted); font-size: .875rem; }
+.cs-boost { width: 7rem; height: .375rem; border-radius: 9999px; background: var(--cs-surface); overflow: hidden; }
+.cs-boost > i { display: block; height: 100%; background: linear-gradient(90deg, var(--cs-primary), #9af6ff); transform-origin: left; box-shadow: var(--cs-glow); }
+.cs-trick { font-family: var(--cs-font-display); font-size: 1.25rem; letter-spacing: .04em; color: var(--cs-accent); text-align: center;
+  background: url("./hud/hud_trick_banner.png") center/100% 100% no-repeat; padding: .5rem 2rem; }
+.cs-card { border: 1px solid var(--cs-border); background: color-mix(in srgb, var(--cs-surface) 95%, transparent); border-radius: var(--cs-radius-card); padding: 1.25rem; }
+.cs-btn { height: 3.5rem; border-radius: var(--cs-radius-btn); background: var(--cs-primary); color: var(--cs-bg); font-family: var(--cs-font-display); font-size: 1.125rem; }
+.cs-heat { width: 56px; height: 56px; background-size: contain; }
+.cs-heat[data-level="0"] { background-image: url("./hud/hud_heat_level_0_none.png"); }
+.cs-heat[data-level="1"] { background-image: url("./hud/hud_heat_level_1_suspicious.png"); }
+.cs-heat[data-level="2"] { background-image: url("./hud/hud_heat_level_2_wanted.png"); }
+.cs-heat[data-level="3"] { background-image: url("./hud/hud_heat_level_3_pursuit.png"); animation: cs-pulse 1.2s infinite; }
+.cs-heat[data-level="4"] { background-image: url("./hud/hud_heat_level_4_citywide.png"); animation: cs-pulse .8s infinite; }
+.cs-speed { width: 160px; height: 160px; background: url("./hud/hud_speed_arc_frame.png") center/contain no-repeat; }
+.cs-minimap { width: 180px; height: 180px; background: url("./minimap/minimap_frame.png") center/contain no-repeat; }
+@keyframes cs-pop { 50% { transform: scale(1.18); } }
+@keyframes cs-pulse { 50% { filter: drop-shadow(0 0 10px var(--cs-danger)); transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .cs-mult.pop, .cs-heat { animation: none !important; } }

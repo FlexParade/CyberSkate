@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build output (GitHub Pages bundle is published from the gh-pages branch)
+dist/
+**/dist/
+code/build/
+code/build-cmake/
+.vite/
+**/.vite/
+.tanstack/
+**/.tanstack/
+.cache/
+**/.cache/
+*.tsbuildinfo
+
+# Logs / temp
+*.log
+logs/
+*.tmp
+*.bak
+*~
+
+# Python
+__pycache__/
+**/__pycache__/
+*.pyc
+meshy/tools/pylib/
+
+# Raw, unoptimized Meshy generation outputs (some > 50 MB; GitHub rejects > 100 MB).
+# Optimized/rigged deliverables live in models/meshy and models/characters.
+meshy/outputs/
+meshy/inputs_backup_prev_rivals/
+
+# Local working backups / QA scratch
+lge3-backup/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Secrets
+.env
+.env.*

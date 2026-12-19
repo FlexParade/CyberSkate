@@ -1,0 +1,2 @@
+
+#include "PoliceAI.h"     namespace CyberSkate {     PoliceAI::PoliceAI() {       chasing = false;       chaseLevel = 0.0f;   }       void PoliceAI::DetectPlayer() {   }       void PoliceAI::BeginChase() {       chasing = true;       chaseLevel = 1.0f;   }       void PoliceAI::EndChase() {       chasing = false;       chaseLevel = 0.0f;   }       void PoliceAI::IncreaseUnits() {       chaseLevel += 1.0f;   }       void PoliceAI::IncreaseAlert() {       chasing = true;       chaseLevel += 1.0f;   }     }  

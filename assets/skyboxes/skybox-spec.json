@@ -1,0 +1,360 @@
+{
+  "version": 1,
+  "projection": "equirectangular 2:1, seamless in U, horizon at v=0.5",
+  "three": "tex = loader.load(path); tex.mapping = THREE.EquirectangularReflectionMapping; tex.colorSpace = THREE.SRGBColorSpace; scene.background = tex; (optionally scene.environment = pmrem.fromEquirectangular(tex).texture)",
+  "cpp": "Engine renderer has no sky pass yet: use gradientStops for the X11/GDI fill() horizon bands (Renderer.cpp currently 0x070612 / 0x3a1848 / 0x100e16)",
+  "shaderGradient": "fragment: mix stops by vDir.y -> v = acos(dir.y)/PI; add horizon glow; see style-guide.json lighting",
+  "skies": {
+    "downtown_sky": {
+      "district": "downtown",
+      "concept": "concepts/env_neon_downtown.jpg",
+      "fog": {
+        "color": "#1d103e",
+        "near": 30,
+        "far": 120
+      },
+      "toneMappingExposure": 1.15,
+      "hemisphere": {
+        "sky": "#b48cff",
+        "ground": "#1a0b2e",
+        "intensity": 1.1
+      },
+      "keyLights": [
+        {
+          "type": "PointLight",
+          "color": "#ff3d8a",
+          "intensity": 18,
+          "distance": 26
+        },
+        {
+          "type": "PointLight",
+          "color": "#3df0ff",
+          "intensity": 22,
+          "distance": 32
+        }
+      ],
+      "wetReflection": "envMapIntensity 1.4 on wet_asphalt; mirror magenta/cyan signage",
+      "equirect": "skyboxes/downtown_sky_equirect.png",
+      "equirectLowRes": "skyboxes/downtown_sky_equirect_512.png",
+      "gradientStops": [
+        {
+          "v": 0,
+          "color": "#08081c"
+        },
+        {
+          "v": 0.2,
+          "color": "#1d103e"
+        },
+        {
+          "v": 0.38,
+          "color": "#411365"
+        },
+        {
+          "v": 0.46,
+          "color": "#71259f"
+        },
+        {
+          "v": 0.5,
+          "color": "#a84ad0"
+        },
+        {
+          "v": 1,
+          "color": "#1d103e"
+        }
+      ],
+      "fogColor": "#1d103e"
+    },
+    "harbor_sky": {
+      "district": "harbor",
+      "concept": "concepts/env_harbor_district.jpg",
+      "fog": {
+        "color": "#3a2440",
+        "near": 25,
+        "far": 90
+      },
+      "toneMappingExposure": 1.1,
+      "hemisphere": {
+        "sky": "#ffb38a",
+        "ground": "#2a1a30",
+        "intensity": 1.2
+      },
+      "keyLights": [
+        {
+          "type": "DirectionalLight",
+          "color": "#ffb347",
+          "intensity": 1.8,
+          "note": "low sun at azimuth u=0.5, elevation ~4deg"
+        },
+        {
+          "type": "PointLight",
+          "color": "#3df0ff",
+          "intensity": 10,
+          "distance": 14,
+          "note": "PIER 07 sign"
+        }
+      ],
+      "water": "reflect sky; tint #1a2a4a, sun glint #ffd27a",
+      "equirect": "skyboxes/harbor_sky_equirect.png",
+      "equirectLowRes": "skyboxes/harbor_sky_equirect_512.png",
+      "gradientStops": [
+        {
+          "v": 0,
+          "color": "#251928"
+        },
+        {
+          "v": 0.16,
+          "color": "#402e5d"
+        },
+        {
+          "v": 0.28,
+          "color": "#5d346d"
+        },
+        {
+          "v": 0.36,
+          "color": "#7a3b85"
+        },
+        {
+          "v": 0.42,
+          "color": "#af5f69"
+        },
+        {
+          "v": 0.47,
+          "color": "#d58674"
+        },
+        {
+          "v": 0.5,
+          "color": "#ffb347"
+        },
+        {
+          "v": 1,
+          "color": "#251928"
+        }
+      ],
+      "fogColor": "#2a1a30"
+    },
+    "industrial_sky": {
+      "district": "industrial",
+      "concept": "concepts/env_industrial_zone.jpg (CS-IND-07)",
+      "fog": {
+        "color": "#2a2626",
+        "near": 20,
+        "far": 80
+      },
+      "toneMappingExposure": 1.1,
+      "hemisphere": {
+        "sky": "#7a8aa0",
+        "ground": "#1a1410",
+        "intensity": 0.9
+      },
+      "keyLights": [
+        {
+          "type": "SpotLight",
+          "color": "#3df0ff",
+          "intensity": 60,
+          "angle": 0.45,
+          "penumbra": 0.5,
+          "note": "overhead floodlights (cyan)"
+        },
+        {
+          "type": "SpotLight",
+          "color": "#ffb347",
+          "intensity": 50,
+          "angle": 0.5,
+          "penumbra": 0.5,
+          "note": "overhead floodlights (amber)"
+        }
+      ],
+      "fx": "steam vents: soft particle sprites #c8ccd4 alpha 0.35; volumetric cones optional",
+      "equirect": "skyboxes/industrial_sky_equirect.png",
+      "equirectLowRes": "skyboxes/industrial_sky_equirect_512.png",
+      "gradientStops": [
+        {
+          "v": 0,
+          "color": "#0b141a"
+        },
+        {
+          "v": 0.2,
+          "color": "#1b1c21"
+        },
+        {
+          "v": 0.34,
+          "color": "#343f51"
+        },
+        {
+          "v": 0.42,
+          "color": "#5b4858"
+        },
+        {
+          "v": 0.48,
+          "color": "#9a5a48"
+        },
+        {
+          "v": 0.5,
+          "color": "#d0703a"
+        },
+        {
+          "v": 1,
+          "color": "#1b1c21"
+        }
+      ],
+      "fogColor": "#1b1c21"
+    },
+    "rooftops_sky": {
+      "district": "rooftops",
+      "concept": "concepts/env_rooftops_district.jpg",
+      "fog": {
+        "color": "#0c0d23",
+        "near": 40,
+        "far": 160
+      },
+      "toneMappingExposure": 1.2,
+      "hemisphere": {
+        "sky": "#6a5cff",
+        "ground": "#0c0d23",
+        "intensity": 0.9
+      },
+      "keyLights": [
+        {
+          "type": "PointLight",
+          "color": "#ff3df0",
+          "intensity": 20,
+          "distance": 30
+        },
+        {
+          "type": "PointLight",
+          "color": "#3df0ff",
+          "intensity": 20,
+          "distance": 30
+        },
+        {
+          "type": "PointLight",
+          "color": "#ffb347",
+          "intensity": 8,
+          "distance": 12,
+          "note": "half-pipe amber edge"
+        }
+      ],
+      "note": "player is ~60 m up: skyline below horizon line; camera far plane >= 300",
+      "equirect": "skyboxes/rooftops_sky_equirect.png",
+      "equirectLowRes": "skyboxes/rooftops_sky_equirect_512.png",
+      "gradientStops": [
+        {
+          "v": 0,
+          "color": "#01031b"
+        },
+        {
+          "v": 0.15,
+          "color": "#03052d"
+        },
+        {
+          "v": 0.3,
+          "color": "#0f0d4d"
+        },
+        {
+          "v": 0.4,
+          "color": "#170846"
+        },
+        {
+          "v": 0.47,
+          "color": "#350f63"
+        },
+        {
+          "v": 0.5,
+          "color": "#4b1974"
+        },
+        {
+          "v": 1,
+          "color": "#03052d"
+        }
+      ],
+      "fogColor": "#0c0d23"
+    },
+    "nightmarket_sky": {
+      "district": "nightmarket",
+      "concept": "WebDemo/game/boot.ts (exact)",
+      "fog": {
+        "color": "#10151f",
+        "near": 28,
+        "far": 70
+      },
+      "clearColor": "#10151f",
+      "toneMapping": "ACESFilmic",
+      "toneMappingExposure": 1.15,
+      "hemisphere": {
+        "sky": "#d7f6ff",
+        "ground": "#241428",
+        "intensity": 1.35
+      },
+      "keyLights": [
+        {
+          "type": "DirectionalLight",
+          "color": "#fff1e0",
+          "intensity": 1.7,
+          "position": [
+            8,
+            18,
+            10
+          ]
+        },
+        {
+          "type": "PointLight",
+          "color": "#3df0ff",
+          "intensity": 22,
+          "distance": 32,
+          "decay": 2,
+          "position": [
+            0,
+            4,
+            -16
+          ]
+        },
+        {
+          "type": "PointLight",
+          "color": "#ff3d8a",
+          "intensity": 16,
+          "distance": 24,
+          "decay": 2,
+          "position": [
+            16,
+            3,
+            6
+          ]
+        },
+        {
+          "type": "PointLight",
+          "color": "#e8f6ff",
+          "intensity": 14,
+          "distance": 7,
+          "decay": 2,
+          "note": "riderLight follows player"
+        }
+      ],
+      "note": "fog far=70 hides the skybox mostly; use as scene.background only if fog is disabled or far>90",
+      "equirect": "skyboxes/nightmarket_sky_equirect.png",
+      "equirectLowRes": "skyboxes/nightmarket_sky_equirect_512.png",
+      "gradientStops": [
+        {
+          "v": 0,
+          "color": "#070a12"
+        },
+        {
+          "v": 0.3,
+          "color": "#0c1018"
+        },
+        {
+          "v": 0.45,
+          "color": "#10151f"
+        },
+        {
+          "v": 0.5,
+          "color": "#1a2030"
+        },
+        {
+          "v": 1,
+          "color": "#10151f"
+        }
+      ],
+      "fogColor": "#10151f"
+    }
+  }
+}

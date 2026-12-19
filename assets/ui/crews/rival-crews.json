@@ -1,0 +1,218 @@
+{
+  "version": 1,
+  "source": "docs/VISION_AND_SPECS.md v1.5 \u00a72E",
+  "squadRule": "1 leader + 3 identical instanced members",
+  "namingNote": "Rival 'Neon Phantoms' collides with Chrom's nickname 'Neon Phantom' (CharacterDatabase.cpp) \u2014 flagged for Game Director.",
+  "crews": {
+    "neon_phantoms": {
+      "name": "Neon Phantoms",
+      "district": "downtown",
+      "concept": "concepts/rival_neon_phantoms.jpg",
+      "palette": {
+        "obsidian_black": "#14161A",
+        "electric_cyan": "#00D8FF",
+        "hot_magenta": "#FF0084",
+        "white": "#F8FAFC"
+      },
+      "motif": "Glowing hot-magenta Oni mask + geometric cyan/magenta crest",
+      "tag": "PHANTOMS",
+      "conceptVersion": "v1 (unchanged)",
+      "leaderLook": "Glowing hot-magenta Oni mask, magenta hair, long black coat with magenta lining, magenta-wheel skates",
+      "memberLook": "Black techwear with cyan LED piping, cyan-visor helmets, inline skates",
+      "assets": {
+        "badge": "ui/crews/crew_neon_phantoms_badge.png",
+        "badgeSmall": "ui/crews/crew_neon_phantoms_badge_128.png",
+        "badgeSvg": "ui/crews/crew_neon_phantoms_badge.svg",
+        "graffitiTag": "graffiti/crews/crew_tag_neon_phantoms.png",
+        "graffitiTagSvg": "graffiti/crews/crew_tag_neon_phantoms.svg",
+        "leaderPortrait": "ui/crews/crew_neon_phantoms_leader_portrait.png",
+        "leaderPortraitSmall": "ui/crews/crew_neon_phantoms_leader_portrait_128.png",
+        "leaderPortraitSvg": "ui/crews/crew_neon_phantoms_leader_portrait.svg"
+      },
+      "squad": {
+        "size": 4,
+        "leader": "npc_rival_neon_phantoms_leader.glb",
+        "member": "npc_rival_neon_phantoms_member.glb (GPU-instanced x3)"
+      },
+      "celMaterialPreset": {
+        "shading": "toon (MeshToonMaterial + 3-step gradientMap) with inverted-hull ink outline #07090f, thickness 0.045 (rider.ts inked())",
+        "member": {
+          "primary": "#14161A",
+          "secondary": "#00D8FF",
+          "accent": "#FF0084",
+          "trim": "#F8FAFC",
+          "emissive": "#00D8FF",
+          "emissiveIntensity": 0.6
+        },
+        "leader": {
+          "primary": "#14161A",
+          "secondary": "#FF0084",
+          "accent": "#00D8FF",
+          "trim": "#F8FAFC",
+          "emissive": "#FF0084",
+          "emissiveIntensity": 0.9,
+          "note": "leader swaps secondary/accent for hero contrast"
+        }
+      }
+    },
+    "iron_tide": {
+      "name": "Iron Tide",
+      "district": "harbor",
+      "concept": "concepts/rival_iron_tide.jpg",
+      "subtitle": "Dockyard Heavies",
+      "palette": {
+        "hazard_yellow": "#F4C40F",
+        "crimson": "#9E1B24",
+        "deep_navy": "#1A2E5A",
+        "glowing_teal": "#00E5CC"
+      },
+      "emissiveAccent": {
+        "glowing_teal": "#00E5CC",
+        "teal_emissive_deep": "#00B4A2"
+      },
+      "conceptVersion": "v2",
+      "slogan": "DOCKYARD BOSSES. HEAVY TIDE. NO MERCY.",
+      "leaderLook": "Massive tattooed boss, braided ponytail, glowing teal cybernetic eye, heavy chrome cybernetic LEFT arm with glowing teal cables, crimson tattered coat with hazard stripes, mechanized glowing-teal turbine board",
+      "memberLook": "Navy work suits, yellow hazard-striped hoods, gas masks with teal visors, skateboards",
+      "motif": "Circular anchor emblem + yellow/black hazard stripes",
+      "tag": "IRON TIDE (slanted deep-navy)",
+      "assets": {
+        "badge": "ui/crews/crew_iron_tide_badge.png",
+        "badgeSmall": "ui/crews/crew_iron_tide_badge_128.png",
+        "badgeSvg": "ui/crews/crew_iron_tide_badge.svg",
+        "graffitiTag": "graffiti/crews/crew_tag_iron_tide.png",
+        "graffitiTagSvg": "graffiti/crews/crew_tag_iron_tide.svg",
+        "leaderPortrait": "ui/crews/crew_iron_tide_leader_portrait.png",
+        "leaderPortraitSmall": "ui/crews/crew_iron_tide_leader_portrait_128.png",
+        "leaderPortraitSvg": "ui/crews/crew_iron_tide_leader_portrait.svg"
+      },
+      "squad": {
+        "size": 4,
+        "leader": "npc_rival_iron_tide_leader.glb",
+        "member": "npc_rival_iron_tide_member.glb (GPU-instanced x3)"
+      },
+      "celMaterialPreset": {
+        "shading": "toon (MeshToonMaterial + 3-step gradientMap) with inverted-hull ink outline #07090f, thickness 0.045 (rider.ts inked())",
+        "member": {
+          "primary": "#F4C40F",
+          "secondary": "#9E1B24",
+          "accent": "#1A2E5A",
+          "trim": "#00E5CC",
+          "emissive": "#00B4A2",
+          "emissiveIntensity": 0.6
+        },
+        "leader": {
+          "primary": "#F4C40F",
+          "secondary": "#1A2E5A",
+          "accent": "#9E1B24",
+          "trim": "#00E5CC",
+          "emissive": "#00E5CC",
+          "emissiveIntensity": 0.9,
+          "note": "leader swaps secondary/accent for hero contrast"
+        }
+      }
+    },
+    "volt_vandals": {
+      "name": "Volt Vandals",
+      "district": "industrial",
+      "concept": "concepts/rival_volt_vandals.jpg",
+      "palette": {
+        "acid_lime": "#B8FF00",
+        "electric_orange": "#FF5E00",
+        "gunmetal_grey": "#6D7278",
+        "charcoal_black": "#17191C"
+      },
+      "motif": "Voltage/lightning X-square patch + twin black X marks",
+      "tag": "VANDALS (bold black over acid-lime drip splatter)",
+      "conceptVersion": "v2",
+      "leaderLook": "Unmasked electric prodigy: explosive spiky acid-lime hair, headphones, orange cropped bomber jacket, spinning glowing lime/orange arc-coil rings on wrists, glowing lime inline skates",
+      "memberLook": "Gunmetal jumpsuits, orange antenna helmets with lime visors, lime knee pads, lime-wheel inline skates",
+      "assets": {
+        "badge": "ui/crews/crew_volt_vandals_badge.png",
+        "badgeSmall": "ui/crews/crew_volt_vandals_badge_128.png",
+        "badgeSvg": "ui/crews/crew_volt_vandals_badge.svg",
+        "graffitiTag": "graffiti/crews/crew_tag_volt_vandals.png",
+        "graffitiTagSvg": "graffiti/crews/crew_tag_volt_vandals.svg",
+        "leaderPortrait": "ui/crews/crew_volt_vandals_leader_portrait.png",
+        "leaderPortraitSmall": "ui/crews/crew_volt_vandals_leader_portrait_128.png",
+        "leaderPortraitSvg": "ui/crews/crew_volt_vandals_leader_portrait.svg"
+      },
+      "squad": {
+        "size": 4,
+        "leader": "npc_rival_volt_vandals_leader.glb",
+        "member": "npc_rival_volt_vandals_member.glb (GPU-instanced x3)"
+      },
+      "celMaterialPreset": {
+        "shading": "toon (MeshToonMaterial + 3-step gradientMap) with inverted-hull ink outline #07090f, thickness 0.045 (rider.ts inked())",
+        "member": {
+          "primary": "#B8FF00",
+          "secondary": "#FF5E00",
+          "accent": "#6D7278",
+          "trim": "#17191C",
+          "emissive": "#B8FF00",
+          "emissiveIntensity": 0.6
+        },
+        "leader": {
+          "primary": "#B8FF00",
+          "secondary": "#6D7278",
+          "accent": "#FF5E00",
+          "trim": "#17191C",
+          "emissive": "#B8FF00",
+          "emissiveIntensity": 0.9,
+          "note": "leader swaps secondary/accent for hero contrast"
+        }
+      }
+    },
+    "sky_reapers": {
+      "name": "Sky Reapers",
+      "district": "rooftops",
+      "concept": "concepts/rival_sky_reapers.jpg",
+      "palette": {
+        "royal_violet": "#5B2BE0",
+        "crisp_white": "#F8FAFC",
+        "metallic_gold": "#D4AF37",
+        "midnight_indigo": "#17154A"
+      },
+      "motif": "Winged crest / royal violet crown + gold trim",
+      "tag": "REAPERS (dripping royal violet + crown)",
+      "conceptVersion": "v2",
+      "leaderLook": "Long flowing silver-white hair, gold winged monocle/earpiece, crisp white & gold-trimmed flowing cape-coat, midnight indigo pants, gold-winged white/violet skates",
+      "memberLook": "White/violet armored suits with visored helmets and articulated mechanical white/violet/gold wings",
+      "assets": {
+        "badge": "ui/crews/crew_sky_reapers_badge.png",
+        "badgeSmall": "ui/crews/crew_sky_reapers_badge_128.png",
+        "badgeSvg": "ui/crews/crew_sky_reapers_badge.svg",
+        "graffitiTag": "graffiti/crews/crew_tag_sky_reapers.png",
+        "graffitiTagSvg": "graffiti/crews/crew_tag_sky_reapers.svg",
+        "leaderPortrait": "ui/crews/crew_sky_reapers_leader_portrait.png",
+        "leaderPortraitSmall": "ui/crews/crew_sky_reapers_leader_portrait_128.png",
+        "leaderPortraitSvg": "ui/crews/crew_sky_reapers_leader_portrait.svg"
+      },
+      "squad": {
+        "size": 4,
+        "leader": "npc_rival_sky_reapers_leader.glb",
+        "member": "npc_rival_sky_reapers_member.glb (GPU-instanced x3)"
+      },
+      "celMaterialPreset": {
+        "shading": "toon (MeshToonMaterial + 3-step gradientMap) with inverted-hull ink outline #07090f, thickness 0.045 (rider.ts inked())",
+        "member": {
+          "primary": "#5B2BE0",
+          "secondary": "#F8FAFC",
+          "accent": "#D4AF37",
+          "trim": "#17154A",
+          "emissive": "#D4AF37",
+          "emissiveIntensity": 0.6
+        },
+        "leader": {
+          "primary": "#5B2BE0",
+          "secondary": "#D4AF37",
+          "accent": "#F8FAFC",
+          "trim": "#17154A",
+          "emissive": "#D4AF37",
+          "emissiveIntensity": 0.9,
+          "note": "leader swaps secondary/accent for hero contrast"
+        }
+      }
+    }
+  }
+}

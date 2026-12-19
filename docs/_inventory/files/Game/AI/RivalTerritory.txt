@@ -1,0 +1,2 @@
+
+Player Enters Territory           |           v   Check Reputation           |   +----------------+   |                |   Friendly      Hostile   |                |   Observe       Challenge                   |                   v             Rival Mission  

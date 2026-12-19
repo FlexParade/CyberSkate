@@ -1,0 +1,66 @@
+[
+  {
+    "id": "deck_zeno_bolt",
+    "files": {
+      "basecolor": "textures/shared/deck_graphics/deck_zeno_bolt.png",
+      "svg": "textures/shared/deck_graphics/deck_zeno_bolt.svg",
+      "emissive": "textures/shared/deck_graphics/deck_zeno_bolt_emissive.png"
+    },
+    "width": 2048,
+    "height": 512,
+    "uv": "deck bottom: U = nose(0)->tail(1), V = left->right rail; grip_tape on top face",
+    "source": "concepts/character_12_zeno.jpg \u2014 black deck, neon-green & crimson lightning bolts, tan edge",
+    "character": "zeno"
+  },
+  {
+    "id": "deck_neon_phantom",
+    "files": {
+      "basecolor": "textures/shared/deck_graphics/deck_neon_phantom.png",
+      "svg": "textures/shared/deck_graphics/deck_neon_phantom.svg",
+      "emissive": "textures/shared/deck_graphics/deck_neon_phantom_emissive.png"
+    },
+    "width": 2048,
+    "height": 512,
+    "uv": "deck bottom: U = nose(0)->tail(1), V = left->right rail; grip_tape on top face",
+    "source": "CharacterDatabase CHROM 'Neon Phantom'; rider deckMat 0x141820 emissive 0x3df0ff 0.2",
+    "character": "chrom"
+  },
+  {
+    "id": "deck_night_market",
+    "files": {
+      "basecolor": "textures/shared/deck_graphics/deck_night_market.png",
+      "svg": "textures/shared/deck_graphics/deck_night_market.svg",
+      "emissive": "textures/shared/deck_graphics/deck_night_market_emissive.png"
+    },
+    "width": 2048,
+    "height": 512,
+    "uv": "deck bottom: U = nose(0)->tail(1), V = left->right rail; grip_tape on top face",
+    "source": "WebDemo Night Market Lot palette",
+    "character": null
+  },
+  {
+    "id": "deck_harbor",
+    "files": {
+      "basecolor": "textures/shared/deck_graphics/deck_harbor.png",
+      "svg": "textures/shared/deck_graphics/deck_harbor.svg"
+    },
+    "width": 2048,
+    "height": 512,
+    "uv": "deck bottom: U = nose(0)->tail(1), V = left->right rail; grip_tape on top face",
+    "source": "concepts/env_harbor_district.jpg sunset + container colourways",
+    "character": null
+  },
+  {
+    "id": "deck_cyberskate",
+    "files": {
+      "basecolor": "textures/shared/deck_graphics/deck_cyberskate.png",
+      "svg": "textures/shared/deck_graphics/deck_cyberskate.svg",
+      "emissive": "textures/shared/deck_graphics/deck_cyberskate_emissive.png"
+    },
+    "width": 2048,
+    "height": 512,
+    "uv": "deck bottom: U = nose(0)->tail(1), V = left->right rail; grip_tape on top face",
+    "source": "Title wordmark",
+    "character": null
+  }
+]

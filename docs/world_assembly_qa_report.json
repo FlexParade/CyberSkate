@@ -1,0 +1,4647 @@
+{
+  "schema": "cyberskate.world_assembly_qa/1",
+  "generated": "2026-12-11T22:12:36.777Z",
+  "generatedLocal": "12/11/2026, 5:12:36 PM ET",
+  "tool": "code/tools/verify_world_assembly.mjs",
+  "three": "0.170.0",
+  "threeDir": "/workspace/CyberSkate/code/WebDemo/node_modules/three",
+  "budget": {
+    "drawCalls": 150,
+    "groundTolM": 0.02
+  },
+  "checks": {
+    "manifestAndLod": {
+      "pods": [
+        "pod3-environment",
+        "pod3-props-unique",
+        "pod3-npcs"
+      ],
+      "counts": {
+        "entries": 74,
+        "glbFiles": 162,
+        "glbValid": 162,
+        "lod0": 74,
+        "lod1": 74,
+        "lod2": 14,
+        "triMismatch": 0,
+        "missingOccluder": 62,
+        "groundPass": 74,
+        "groundElevated": 0,
+        "groundFail": 0
+      },
+      "crossManifest": [
+        {
+          "pod": "pod3-environment",
+          "podManifest": "environment/manifest.json",
+          "entriesInModelManifest": 53,
+          "entriesInPodManifest": 53,
+          "missingFromPodManifest": [],
+          "notInModelManifest": []
+        },
+        {
+          "pod": "pod3-props-unique",
+          "podManifest": "props/manifest.json",
+          "entriesInModelManifest": 9,
+          "entriesInPodManifest": 9,
+          "missingFromPodManifest": [],
+          "notInModelManifest": []
+        },
+        {
+          "pod": "pod3-npcs",
+          "podManifest": "npcs/manifest.json",
+          "entriesInModelManifest": 12,
+          "entriesInPodManifest": 12,
+          "missingFromPodManifest": [],
+          "notInModelManifest": []
+        }
+      ],
+      "ok": false,
+      "assets": [
+        {
+          "id": "downtown_tower_a",
+          "pod": "pod3-environment",
+          "instancing_group": "static_downtown_buildings",
+          "tri_count": 844,
+          "occluder": null,
+          "lodCount": 3,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/downtown_tower_a.glb",
+              "bytes": 68052,
+              "ok": true,
+              "manifestTris": 844,
+              "glbTris": 844,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/downtown_tower_a_lod1.glb",
+              "bytes": 54528,
+              "ok": true,
+              "manifestTris": 652,
+              "glbTris": 652,
+              "minY": 0
+            },
+            {
+              "level": 2,
+              "path": "environment/glb/downtown_tower_a_lod2.glb",
+              "bytes": 24596,
+              "ok": true,
+              "manifestTris": 276,
+              "glbTris": 276,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "downtown_tower_b",
+          "pod": "pod3-environment",
+          "instancing_group": "static_downtown_buildings",
+          "tri_count": 820,
+          "occluder": null,
+          "lodCount": 3,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/downtown_tower_b.glb",
+              "bytes": 64868,
+              "ok": true,
+              "manifestTris": 820,
+              "glbTris": 820,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/downtown_tower_b_lod1.glb",
+              "bytes": 58448,
+              "ok": true,
+              "manifestTris": 724,
+              "glbTris": 724,
+              "minY": 0
+            },
+            {
+              "level": 2,
+              "path": "environment/glb/downtown_tower_b_lod2.glb",
+              "bytes": 24588,
+              "ok": true,
+              "manifestTris": 276,
+              "glbTris": 276,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "downtown_midrise_plaza",
+          "pod": "pod3-environment",
+          "instancing_group": "static_downtown_buildings",
+          "tri_count": 396,
+          "occluder": null,
+          "lodCount": 3,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/downtown_midrise_plaza.glb",
+              "bytes": 39280,
+              "ok": true,
+              "manifestTris": 396,
+              "glbTris": 396,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/downtown_midrise_plaza_lod1.glb",
+              "bytes": 35216,
+              "ok": true,
+              "manifestTris": 372,
+              "glbTris": 372,
+              "minY": 0
+            },
+            {
+              "level": 2,
+              "path": "environment/glb/downtown_midrise_plaza_lod2.glb",
+              "bytes": 26684,
+              "ok": true,
+              "manifestTris": 276,
+              "glbTris": 276,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "downtown_street_tile",
+          "pod": "pod3-environment",
+          "instancing_group": "inst_streets_atlas",
+          "tri_count": 220,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/downtown_street_tile.glb",
+              "bytes": 21084,
+              "ok": true,
+              "manifestTris": 220,
+              "glbTris": 220,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/downtown_street_tile_lod1.glb",
+              "bytes": 18740,
+              "ok": true,
+              "manifestTris": 188,
+              "glbTris": 188,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "downtown_plaza_stairs_ledge",
+          "pod": "pod3-environment",
+          "instancing_group": "skate_downtown_skateables",
+          "tri_count": 572,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/downtown_plaza_stairs_ledge.glb",
+              "bytes": 29712,
+              "ok": true,
+              "manifestTris": 572,
+              "glbTris": 572,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/downtown_plaza_stairs_ledge_lod1.glb",
+              "bytes": 19232,
+              "ok": true,
+              "manifestTris": 332,
+              "glbTris": 332,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "downtown_skybridge_segment",
+          "pod": "pod3-environment",
+          "instancing_group": "static_downtown_structures",
+          "tri_count": 308,
+          "occluder": null,
+          "lodCount": 3,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/downtown_skybridge_segment.glb",
+              "bytes": 26708,
+              "ok": true,
+              "manifestTris": 308,
+              "glbTris": 308,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/downtown_skybridge_segment_lod1.glb",
+              "bytes": 24036,
+              "ok": true,
+              "manifestTris": 268,
+              "glbTris": 268,
+              "minY": 0
+            },
+            {
+              "level": 2,
+              "path": "environment/glb/downtown_skybridge_segment_lod2.glb",
+              "bytes": 23424,
+              "ok": true,
+              "manifestTris": 252,
+              "glbTris": 252,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "downtown_neon_arch",
+          "pod": "pod3-environment",
+          "instancing_group": "static_downtown_structures",
+          "tri_count": 1068,
+          "occluder": null,
+          "lodCount": 3,
+          "ok": false,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/downtown_neon_arch.glb",
+              "bytes": 41140,
+              "ok": true,
+              "manifestTris": 1068,
+              "glbTris": 1068,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/downtown_neon_arch_lod1.glb",
+              "bytes": 29104,
+              "ok": true,
+              "manifestTris": 594,
+              "glbTris": 594,
+              "minY": 0
+            },
+            {
+              "level": 2,
+              "path": "environment/glb/downtown_neon_arch_lod2.glb",
+              "bytes": 11236,
+              "ok": true,
+              "manifestTris": 300,
+              "glbTris": 300,
+              "minY": 5.9941
+            }
+          ],
+          "issues": [
+            "LOD2 min.y 5.9941 drifts from LOD0 0 (pivot mismatch)"
+          ]
+        },
+        {
+          "id": "downtown_monorail_segment",
+          "pod": "pod3-environment",
+          "instancing_group": "static_downtown_structures",
+          "tri_count": 168,
+          "occluder": null,
+          "lodCount": 3,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/downtown_monorail_segment.glb",
+              "bytes": 17740,
+              "ok": true,
+              "manifestTris": 168,
+              "glbTris": 168,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/downtown_monorail_segment_lod1.glb",
+              "bytes": 13444,
+              "ok": true,
+              "manifestTris": 144,
+              "glbTris": 144,
+              "minY": 0
+            },
+            {
+              "level": 2,
+              "path": "environment/glb/downtown_monorail_segment_lod2.glb",
+              "bytes": 11760,
+              "ok": true,
+              "manifestTris": 120,
+              "glbTris": 120,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "harbor_container_20ft",
+          "pod": "pod3-environment",
+          "instancing_group": "inst_containers_atlas",
+          "tri_count": 732,
+          "occluder": null,
+          "lodCount": 3,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/harbor_container_20ft.glb",
+              "bytes": 55968,
+              "ok": true,
+              "manifestTris": 732,
+              "glbTris": 732,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/harbor_container_20ft_lod1.glb",
+              "bytes": 18700,
+              "ok": true,
+              "manifestTris": 204,
+              "glbTris": 204,
+              "minY": 0
+            },
+            {
+              "level": 2,
+              "path": "environment/glb/harbor_container_20ft_lod2.glb",
+              "bytes": 9640,
+              "ok": true,
+              "manifestTris": 60,
+              "glbTris": 60,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "harbor_container_40ft",
+          "pod": "pod3-environment",
+          "instancing_group": "inst_containers_atlas",
+          "tri_count": 1260,
+          "occluder": null,
+          "lodCount": 3,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/harbor_container_40ft.glb",
+              "bytes": 92936,
+              "ok": true,
+              "manifestTris": 1260,
+              "glbTris": 1260,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/harbor_container_40ft_lod1.glb",
+              "bytes": 18700,
+              "ok": true,
+              "manifestTris": 204,
+              "glbTris": 204,
+              "minY": 0
+            },
+            {
+              "level": 2,
+              "path": "environment/glb/harbor_container_40ft_lod2.glb",
+              "bytes": 13000,
+              "ok": true,
+              "manifestTris": 108,
+              "glbTris": 108,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "harbor_container_skate_stack",
+          "pod": "pod3-environment",
+          "instancing_group": "static_harbor_structures",
+          "tri_count": 3324,
+          "occluder": null,
+          "lodCount": 3,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/harbor_container_skate_stack.glb",
+              "bytes": 236780,
+              "ok": true,
+              "manifestTris": 3324,
+              "glbTris": 3324,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/harbor_container_skate_stack_lod1.glb",
+              "bytes": 49152,
+              "ok": true,
+              "manifestTris": 652,
+              "glbTris": 652,
+              "minY": 0
+            },
+            {
+              "level": 2,
+              "path": "environment/glb/harbor_container_skate_stack_lod2.glb",
+              "bytes": 20744,
+              "ok": true,
+              "manifestTris": 212,
+              "glbTris": 212,
+              "minY": 0.0067
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "harbor_dock_pier",
+          "pod": "pod3-environment",
+          "instancing_group": "static_harbor_structures",
+          "tri_count": 2388,
+          "occluder": null,
+          "lodCount": 3,
+          "ok": false,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/harbor_dock_pier.glb",
+              "bytes": 133080,
+              "ok": true,
+              "manifestTris": 2388,
+              "glbTris": 2388,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/harbor_dock_pier_lod1.glb",
+              "bytes": 65676,
+              "ok": true,
+              "manifestTris": 900,
+              "glbTris": 900,
+              "minY": 1.65
+            },
+            {
+              "level": 2,
+              "path": "environment/glb/harbor_dock_pier_lod2.glb",
+              "bytes": 5152,
+              "ok": true,
+              "manifestTris": 36,
+              "glbTris": 36,
+              "minY": 2
+            }
+          ],
+          "issues": [
+            "LOD1 min.y 1.65 drifts from LOD0 0 (pivot mismatch)",
+            "LOD2 min.y 2 drifts from LOD0 0 (pivot mismatch)"
+          ]
+        },
+        {
+          "id": "harbor_warehouse_facade",
+          "pod": "pod3-environment",
+          "instancing_group": "static_harbor_buildings",
+          "tri_count": 1488,
+          "occluder": null,
+          "lodCount": 3,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/harbor_warehouse_facade.glb",
+              "bytes": 117616,
+              "ok": true,
+              "manifestTris": 1488,
+              "glbTris": 1488,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/harbor_warehouse_facade_lod1.glb",
+              "bytes": 59580,
+              "ok": true,
+              "manifestTris": 720,
+              "glbTris": 720,
+              "minY": 0
+            },
+            {
+              "level": 2,
+              "path": "environment/glb/harbor_warehouse_facade_lod2.glb",
+              "bytes": 24280,
+              "ok": true,
+              "manifestTris": 216,
+              "glbTris": 216,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "harbor_gantry_crane",
+          "pod": "pod3-environment",
+          "instancing_group": "static_harbor_structures",
+          "tri_count": 656,
+          "occluder": null,
+          "lodCount": 3,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/harbor_gantry_crane.glb",
+              "bytes": 48476,
+              "ok": true,
+              "manifestTris": 656,
+              "glbTris": 656,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/harbor_gantry_crane_lod1.glb",
+              "bytes": 25304,
+              "ok": true,
+              "manifestTris": 328,
+              "glbTris": 328,
+              "minY": 0
+            },
+            {
+              "level": 2,
+              "path": "environment/glb/harbor_gantry_crane_lod2.glb",
+              "bytes": 16112,
+              "ok": true,
+              "manifestTris": 216,
+              "glbTris": 216,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "harbor_seawall_barrier",
+          "pod": "pod3-environment",
+          "instancing_group": "inst_streets_atlas",
+          "tri_count": 204,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/harbor_seawall_barrier.glb",
+              "bytes": 19784,
+              "ok": true,
+              "manifestTris": 204,
+              "glbTris": 204,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/harbor_seawall_barrier_lod1.glb",
+              "bytes": 18136,
+              "ok": true,
+              "manifestTris": 188,
+              "glbTris": 188,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "harbor_cargo_crates",
+          "pod": "pod3-environment",
+          "instancing_group": "inst_props_atlas",
+          "tri_count": 380,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/harbor_cargo_crates.glb",
+              "bytes": 26632,
+              "ok": true,
+              "manifestTris": 380,
+              "glbTris": 380,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/harbor_cargo_crates_lod1.glb",
+              "bytes": 21128,
+              "ok": true,
+              "manifestTris": 268,
+              "glbTris": 268,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "harbor_container_quarter_pipe",
+          "pod": "pod3-environment",
+          "instancing_group": "skate_harbor_skateables",
+          "tri_count": 1384,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/harbor_container_quarter_pipe.glb",
+              "bytes": 101768,
+              "ok": true,
+              "manifestTris": 1384,
+              "glbTris": 1384,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/harbor_container_quarter_pipe_lod1.glb",
+              "bytes": 21240,
+              "ok": true,
+              "manifestTris": 256,
+              "glbTris": 256,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "harbor_pier_flatbar",
+          "pod": "pod3-environment",
+          "instancing_group": "skate_harbor_skateables",
+          "tri_count": 84,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/harbor_pier_flatbar.glb",
+              "bytes": 8616,
+              "ok": true,
+              "manifestTris": 84,
+              "glbTris": 84,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/harbor_pier_flatbar_lod1.glb",
+              "bytes": 5660,
+              "ok": true,
+              "manifestTris": 48,
+              "glbTris": 48,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "harbor_pier07_sign",
+          "pod": "pod3-environment",
+          "instancing_group": "inst_props_atlas",
+          "tri_count": 228,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/harbor_pier07_sign.glb",
+              "bytes": 17740,
+              "ok": true,
+              "manifestTris": 228,
+              "glbTris": 228,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/harbor_pier07_sign_lod1.glb",
+              "bytes": 14168,
+              "ok": true,
+              "manifestTris": 144,
+              "glbTris": 144,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "industrial_pipeline_rail",
+          "pod": "pod3-environment",
+          "instancing_group": "skate_industrial_skateables",
+          "tri_count": 1268,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/industrial_pipeline_rail.glb",
+              "bytes": 54492,
+              "ok": true,
+              "manifestTris": 1268,
+              "glbTris": 1268,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/industrial_pipeline_rail_lod1.glb",
+              "bytes": 28620,
+              "ok": true,
+              "manifestTris": 502,
+              "glbTris": 502,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "industrial_halfpipe_bowl",
+          "pod": "pod3-environment",
+          "instancing_group": "skate_industrial_skateables",
+          "tri_count": 844,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/industrial_halfpipe_bowl.glb",
+              "bytes": 64828,
+              "ok": true,
+              "manifestTris": 844,
+              "glbTris": 844,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/industrial_halfpipe_bowl_lod1.glb",
+              "bytes": 11772,
+              "ok": true,
+              "manifestTris": 148,
+              "glbTris": 148,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "industrial_floodlight_tower",
+          "pod": "pod3-environment",
+          "instancing_group": "inst_props_atlas",
+          "tri_count": 824,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/industrial_floodlight_tower.glb",
+              "bytes": 40396,
+              "ok": true,
+              "manifestTris": 824,
+              "glbTris": 824,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/industrial_floodlight_tower_lod1.glb",
+              "bytes": 19848,
+              "ok": true,
+              "manifestTris": 348,
+              "glbTris": 348,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "industrial_catwalk_overpass",
+          "pod": "pod3-environment",
+          "instancing_group": "static_industrial_structures",
+          "tri_count": 1400,
+          "occluder": null,
+          "lodCount": 3,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/industrial_catwalk_overpass.glb",
+              "bytes": 77616,
+              "ok": true,
+              "manifestTris": 1400,
+              "glbTris": 1400,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/industrial_catwalk_overpass_lod1.glb",
+              "bytes": 55520,
+              "ok": true,
+              "manifestTris": 856,
+              "glbTris": 856,
+              "minY": 0
+            },
+            {
+              "level": 2,
+              "path": "environment/glb/industrial_catwalk_overpass_lod2.glb",
+              "bytes": 22056,
+              "ok": true,
+              "manifestTris": 228,
+              "glbTris": 228,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "rooftop_neon_vert_ramp",
+          "pod": "pod3-environment",
+          "instancing_group": "skate_rooftops_skateables",
+          "tri_count": 936,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/rooftop_neon_vert_ramp.glb",
+              "bytes": 40856,
+              "ok": true,
+              "manifestTris": 936,
+              "glbTris": 936,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/rooftop_neon_vert_ramp_lod1.glb",
+              "bytes": 21764,
+              "ok": true,
+              "manifestTris": 348,
+              "glbTris": 348,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "rooftop_steel_kicker",
+          "pod": "pod3-environment",
+          "instancing_group": "skate_rooftops_skateables",
+          "tri_count": 328,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/rooftop_steel_kicker.glb",
+              "bytes": 23028,
+              "ok": true,
+              "manifestTris": 328,
+              "glbTris": 328,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/rooftop_steel_kicker_lod1.glb",
+              "bytes": 18452,
+              "ok": true,
+              "manifestTris": 216,
+              "glbTris": 216,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "rooftop_cable_bridge",
+          "pod": "pod3-environment",
+          "instancing_group": "skate_rooftops_skateables",
+          "tri_count": 1368,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/rooftop_cable_bridge.glb",
+              "bytes": 69632,
+              "ok": true,
+              "manifestTris": 1368,
+              "glbTris": 1368,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/rooftop_cable_bridge_lod1.glb",
+              "bytes": 24960,
+              "ok": true,
+              "manifestTris": 552,
+              "glbTris": 552,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "rooftop_water_tower",
+          "pod": "pod3-environment",
+          "instancing_group": "inst_props_atlas",
+          "tri_count": 1372,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/rooftop_water_tower.glb",
+              "bytes": 62856,
+              "ok": true,
+              "manifestTris": 1372,
+              "glbTris": 1372,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/rooftop_water_tower_lod1.glb",
+              "bytes": 19440,
+              "ok": true,
+              "manifestTris": 350,
+              "glbTris": 350,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "rail_straight_flat",
+          "pod": "pod3-environment",
+          "instancing_group": "inst_rails_atlas",
+          "tri_count": 180,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/rail_straight_flat.glb",
+              "bytes": 15384,
+              "ok": true,
+              "manifestTris": 180,
+              "glbTris": 180,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/rail_straight_flat_lod1.glb",
+              "bytes": 12256,
+              "ok": true,
+              "manifestTris": 108,
+              "glbTris": 108,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "rail_straight_tall",
+          "pod": "pod3-environment",
+          "instancing_group": "inst_rails_atlas",
+          "tri_count": 312,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/rail_straight_tall.glb",
+              "bytes": 21948,
+              "ok": true,
+              "manifestTris": 312,
+              "glbTris": 312,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/rail_straight_tall_lod1.glb",
+              "bytes": 11988,
+              "ok": true,
+              "manifestTris": 120,
+              "glbTris": 120,
+              "minY": 0.02
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "rail_stair_kinked",
+          "pod": "pod3-environment",
+          "instancing_group": "inst_rails_atlas",
+          "tri_count": 316,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/rail_stair_kinked.glb",
+              "bytes": 20940,
+              "ok": true,
+              "manifestTris": 316,
+              "glbTris": 316,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/rail_stair_kinked_lod1.glb",
+              "bytes": 16028,
+              "ok": true,
+              "manifestTris": 188,
+              "glbTris": 188,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "rail_curved_arc",
+          "pod": "pod3-environment",
+          "instancing_group": "inst_rails_atlas",
+          "tri_count": 584,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/rail_curved_arc.glb",
+              "bytes": 26384,
+              "ok": true,
+              "manifestTris": 584,
+              "glbTris": 584,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/rail_curved_arc_lod1.glb",
+              "bytes": 18308,
+              "ok": true,
+              "manifestTris": 316,
+              "glbTris": 316,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "rail_neon_plaza",
+          "pod": "pod3-environment",
+          "instancing_group": "inst_rails_atlas",
+          "tri_count": 232,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/rail_neon_plaza.glb",
+              "bytes": 20812,
+              "ok": true,
+              "manifestTris": 232,
+              "glbTris": 232,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/rail_neon_plaza_lod1.glb",
+              "bytes": 18464,
+              "ok": true,
+              "manifestTris": 188,
+              "glbTris": 188,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "ramp_quarter_pipe",
+          "pod": "pod3-environment",
+          "instancing_group": "skate_shared_ramps",
+          "tri_count": 476,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/ramp_quarter_pipe.glb",
+              "bytes": 21336,
+              "ok": true,
+              "manifestTris": 476,
+              "glbTris": 476,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/ramp_quarter_pipe_lod1.glb",
+              "bytes": 10428,
+              "ok": true,
+              "manifestTris": 164,
+              "glbTris": 164,
+              "minY": 0.01
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "ramp_kicker_launch",
+          "pod": "pod3-environment",
+          "instancing_group": "skate_shared_ramps",
+          "tri_count": 116,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/ramp_kicker_launch.glb",
+              "bytes": 9540,
+              "ok": true,
+              "manifestTris": 116,
+              "glbTris": 116,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/ramp_kicker_launch_lod1.glb",
+              "bytes": 7000,
+              "ok": true,
+              "manifestTris": 68,
+              "glbTris": 68,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "ramp_funbox_rail",
+          "pod": "pod3-environment",
+          "instancing_group": "skate_shared_ramps",
+          "tri_count": 488,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/ramp_funbox_rail.glb",
+              "bytes": 24688,
+              "ok": true,
+              "manifestTris": 488,
+              "glbTris": 488,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/ramp_funbox_rail_lod1.glb",
+              "bytes": 15808,
+              "ok": true,
+              "manifestTris": 262,
+              "glbTris": 262,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "ramp_spine_transfer",
+          "pod": "pod3-environment",
+          "instancing_group": "skate_shared_ramps",
+          "tri_count": 880,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/ramp_spine_transfer.glb",
+              "bytes": 33516,
+              "ok": true,
+              "manifestTris": 880,
+              "glbTris": 880,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/ramp_spine_transfer_lod1.glb",
+              "bytes": 13736,
+              "ok": true,
+              "manifestTris": 276,
+              "glbTris": 276,
+              "minY": 0.01
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "ramp_half_pipe_section",
+          "pod": "pod3-environment",
+          "instancing_group": "skate_shared_ramps",
+          "tri_count": 436,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/ramp_half_pipe_section.glb",
+              "bytes": 29188,
+              "ok": true,
+              "manifestTris": 436,
+              "glbTris": 436,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/ramp_half_pipe_section_lod1.glb",
+              "bytes": 17328,
+              "ok": true,
+              "manifestTris": 244,
+              "glbTris": 244,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "wallride_holo_billboard",
+          "pod": "pod3-environment",
+          "instancing_group": "skate_shared_wallrides",
+          "tri_count": 96,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/wallride_holo_billboard.glb",
+              "bytes": 13496,
+              "ok": true,
+              "manifestTris": 96,
+              "glbTris": 96,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/wallride_holo_billboard_lod1.glb",
+              "bytes": 12004,
+              "ok": true,
+              "manifestTris": 96,
+              "glbTris": 96,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "wallride_concrete_bank",
+          "pod": "pod3-environment",
+          "instancing_group": "skate_shared_wallrides",
+          "tri_count": 68,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/wallride_concrete_bank.glb",
+              "bytes": 8288,
+              "ok": true,
+              "manifestTris": 68,
+              "glbTris": 68,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/wallride_concrete_bank_lod1.glb",
+              "bytes": 6356,
+              "ok": true,
+              "manifestTris": 52,
+              "glbTris": 52,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "wallride_container_panel",
+          "pod": "pod3-environment",
+          "instancing_group": "inst_containers_atlas",
+          "tri_count": 1164,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/wallride_container_panel.glb",
+              "bytes": 86224,
+              "ok": true,
+              "manifestTris": 1164,
+              "glbTris": 1164,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/wallride_container_panel_lod1.glb",
+              "bytes": 11120,
+              "ok": true,
+              "manifestTris": 96,
+              "glbTris": 96,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "prop_neon_streetlight",
+          "pod": "pod3-environment",
+          "instancing_group": "inst_props_atlas",
+          "tri_count": 184,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/prop_neon_streetlight.glb",
+              "bytes": 15048,
+              "ok": true,
+              "manifestTris": 184,
+              "glbTris": 184,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/prop_neon_streetlight_lod1.glb",
+              "bytes": 12084,
+              "ok": true,
+              "manifestTris": 110,
+              "glbTris": 110,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "prop_holo_kiosk",
+          "pod": "pod3-environment",
+          "instancing_group": "inst_props_atlas",
+          "tri_count": 96,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/prop_holo_kiosk.glb",
+              "bytes": 12924,
+              "ok": true,
+              "manifestTris": 96,
+              "glbTris": 96,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/prop_holo_kiosk_lod1.glb",
+              "bytes": 12096,
+              "ok": true,
+              "manifestTris": 84,
+              "glbTris": 84,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "prop_grind_bench",
+          "pod": "pod3-environment",
+          "instancing_group": "inst_props_atlas",
+          "tri_count": 76,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/prop_grind_bench.glb",
+              "bytes": 9916,
+              "ok": true,
+              "manifestTris": 76,
+              "glbTris": 76,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/prop_grind_bench_lod1.glb",
+              "bytes": 7732,
+              "ok": true,
+              "manifestTris": 44,
+              "glbTris": 44,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "prop_jersey_barrier",
+          "pod": "pod3-environment",
+          "instancing_group": "inst_props_atlas",
+          "tri_count": 172,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/prop_jersey_barrier.glb",
+              "bytes": 17788,
+              "ok": true,
+              "manifestTris": 172,
+              "glbTris": 172,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/prop_jersey_barrier_lod1.glb",
+              "bytes": 7100,
+              "ok": true,
+              "manifestTris": 28,
+              "glbTris": 28,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "prop_bollard_set",
+          "pod": "pod3-environment",
+          "instancing_group": "inst_props_atlas",
+          "tri_count": 624,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/prop_bollard_set.glb",
+              "bytes": 33868,
+              "ok": true,
+              "manifestTris": 624,
+              "glbTris": 624,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/prop_bollard_set_lod1.glb",
+              "bytes": 22396,
+              "ok": true,
+              "manifestTris": 336,
+              "glbTris": 336,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "prop_dumpster",
+          "pod": "pod3-environment",
+          "instancing_group": "inst_props_atlas",
+          "tri_count": 208,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/prop_dumpster.glb",
+              "bytes": 16036,
+              "ok": true,
+              "manifestTris": 208,
+              "glbTris": 208,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/prop_dumpster_lod1.glb",
+              "bytes": 12340,
+              "ok": true,
+              "manifestTris": 128,
+              "glbTris": 128,
+              "minY": 0.0153
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "prop_vent_unit",
+          "pod": "pod3-environment",
+          "instancing_group": "inst_props_atlas",
+          "tri_count": 364,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/prop_vent_unit.glb",
+              "bytes": 24500,
+              "ok": true,
+              "manifestTris": 364,
+              "glbTris": 364,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/prop_vent_unit_lod1.glb",
+              "bytes": 19428,
+              "ok": true,
+              "manifestTris": 236,
+              "glbTris": 236,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "prop_neon_sign_frame",
+          "pod": "pod3-environment",
+          "instancing_group": "inst_props_atlas",
+          "tri_count": 148,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/prop_neon_sign_frame.glb",
+              "bytes": 13652,
+              "ok": true,
+              "manifestTris": 148,
+              "glbTris": 148,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/prop_neon_sign_frame_lod1.glb",
+              "bytes": 11324,
+              "ok": true,
+              "manifestTris": 92,
+              "glbTris": 92,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "prop_vertical_neon_sign",
+          "pod": "pod3-environment",
+          "instancing_group": "inst_props_atlas",
+          "tri_count": 176,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/prop_vertical_neon_sign.glb",
+              "bytes": 14780,
+              "ok": true,
+              "manifestTris": 176,
+              "glbTris": 176,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/prop_vertical_neon_sign_lod1.glb",
+              "bytes": 12228,
+              "ok": true,
+              "manifestTris": 112,
+              "glbTris": 112,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "prop_vending_machine_pair",
+          "pod": "pod3-environment",
+          "instancing_group": "inst_props_atlas",
+          "tri_count": 120,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/prop_vending_machine_pair.glb",
+              "bytes": 15620,
+              "ok": true,
+              "manifestTris": 120,
+              "glbTris": 120,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/prop_vending_machine_pair_lod1.glb",
+              "bytes": 13272,
+              "ok": true,
+              "manifestTris": 96,
+              "glbTris": 96,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "prop_harbor_cleat_post",
+          "pod": "pod3-environment",
+          "instancing_group": "inst_props_atlas",
+          "tri_count": 220,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/prop_harbor_cleat_post.glb",
+              "bytes": 14924,
+              "ok": true,
+              "manifestTris": 220,
+              "glbTris": 220,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/prop_harbor_cleat_post_lod1.glb",
+              "bytes": 10752,
+              "ok": true,
+              "manifestTris": 116,
+              "glbTris": 116,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "nightmarket_stall_module",
+          "pod": "pod3-environment",
+          "instancing_group": "inst_nightmarket_atlas",
+          "tri_count": 516,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/nightmarket_stall_module.glb",
+              "bytes": 29708,
+              "ok": true,
+              "manifestTris": 516,
+              "glbTris": 516,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/nightmarket_stall_module_lod1.glb",
+              "bytes": 23592,
+              "ok": true,
+              "manifestTris": 340,
+              "glbTris": 340,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "nightmarket_lantern_arch",
+          "pod": "pod3-environment",
+          "instancing_group": "inst_nightmarket_atlas",
+          "tri_count": 856,
+          "occluder": null,
+          "lodCount": 3,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "environment/glb/nightmarket_lantern_arch.glb",
+              "bytes": 39200,
+              "ok": true,
+              "manifestTris": 856,
+              "glbTris": 856,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "environment/glb/nightmarket_lantern_arch_lod1.glb",
+              "bytes": 24876,
+              "ok": true,
+              "manifestTris": 442,
+              "glbTris": 442,
+              "minY": 0
+            },
+            {
+              "level": 2,
+              "path": "environment/glb/nightmarket_lantern_arch_lod2.glb",
+              "bytes": 13632,
+              "ok": true,
+              "manifestTris": 138,
+              "glbTris": 138,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "spray_can_pickup",
+          "pod": "pod3-props-unique",
+          "instancing_group": "inst_props_pickups",
+          "tri_count": 1104,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "props/glb/spray_can_pickup.glb",
+              "bytes": 63044,
+              "ok": true,
+              "manifestTris": 1104,
+              "glbTris": 1104,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "props/glb/spray_can_pickup_lod1.glb",
+              "bytes": 25280,
+              "ok": true,
+              "manifestTris": 332,
+              "glbTris": 332,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "spray_can_pickup_magenta",
+          "pod": "pod3-props-unique",
+          "instancing_group": "inst_props_pickups",
+          "tri_count": 1104,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "props/glb/spray_can_pickup_magenta.glb",
+              "bytes": 63080,
+              "ok": true,
+              "manifestTris": 1104,
+              "glbTris": 1104,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "props/glb/spray_can_pickup_magenta_lod1.glb",
+              "bytes": 25316,
+              "ok": true,
+              "manifestTris": 332,
+              "glbTris": 332,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "spray_can_pickup_gold",
+          "pod": "pod3-props-unique",
+          "instancing_group": "inst_props_pickups",
+          "tri_count": 1104,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "props/glb/spray_can_pickup_gold.glb",
+              "bytes": 63064,
+              "ok": true,
+              "manifestTris": 1104,
+              "glbTris": 1104,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "props/glb/spray_can_pickup_gold_lod1.glb",
+              "bytes": 25300,
+              "ok": true,
+              "manifestTris": 332,
+              "glbTris": 332,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "boost_pad",
+          "pod": "pod3-props-unique",
+          "instancing_group": "inst_props_pads",
+          "tri_count": 248,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "props/glb/boost_pad.glb",
+              "bytes": 26752,
+              "ok": true,
+              "manifestTris": 248,
+              "glbTris": 248,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "props/glb/boost_pad_lod1.glb",
+              "bytes": 13172,
+              "ok": true,
+              "manifestTris": 104,
+              "glbTris": 104,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "jump_pad",
+          "pod": "pod3-props-unique",
+          "instancing_group": "inst_props_pads",
+          "tri_count": 128,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "props/glb/jump_pad.glb",
+              "bytes": 16652,
+              "ok": true,
+              "manifestTris": 128,
+              "glbTris": 128,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "props/glb/jump_pad_lod1.glb",
+              "bytes": 10492,
+              "ok": true,
+              "manifestTris": 68,
+              "glbTris": 68,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "rail_cap_entry",
+          "pod": "pod3-props-unique",
+          "instancing_group": "inst_props_railcaps",
+          "tri_count": 412,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "props/glb/rail_cap_entry.glb",
+              "bytes": 38700,
+              "ok": true,
+              "manifestTris": 412,
+              "glbTris": 412,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "props/glb/rail_cap_entry_lod1.glb",
+              "bytes": 19620,
+              "ok": true,
+              "manifestTris": 176,
+              "glbTris": 176,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "rail_cap_exit",
+          "pod": "pod3-props-unique",
+          "instancing_group": "inst_props_railcaps",
+          "tri_count": 412,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "props/glb/rail_cap_exit.glb",
+              "bytes": 38692,
+              "ok": true,
+              "manifestTris": 412,
+              "glbTris": 412,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "props/glb/rail_cap_exit_lod1.glb",
+              "bytes": 19612,
+              "ok": true,
+              "manifestTris": 176,
+              "glbTris": 176,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "street_cone",
+          "pod": "pod3-props-unique",
+          "instancing_group": "inst_props_street",
+          "tri_count": 252,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "props/glb/street_cone.glb",
+              "bytes": 23400,
+              "ok": true,
+              "manifestTris": 252,
+              "glbTris": 252,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "props/glb/street_cone_lod1.glb",
+              "bytes": 10804,
+              "ok": true,
+              "manifestTris": 88,
+              "glbTris": 88,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "rooftop_antenna_cluster",
+          "pod": "pod3-props-unique",
+          "instancing_group": "inst_props_rooftop",
+          "tri_count": 644,
+          "occluder": null,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "props/glb/rooftop_antenna_cluster.glb",
+              "bytes": 59572,
+              "ok": true,
+              "manifestTris": 644,
+              "glbTris": 644,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "props/glb/rooftop_antenna_cluster_lod1.glb",
+              "bytes": 29632,
+              "ok": true,
+              "manifestTris": 296,
+              "glbTris": 296,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "npc_civilian_a",
+          "pod": "pod3-npcs",
+          "instancing_group": "npc_crowd_civilian_a",
+          "tri_count": 1572,
+          "occluder": false,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "npcs/glb/npc_civilian_a.glb",
+              "bytes": 111672,
+              "ok": true,
+              "manifestTris": 1572,
+              "glbTris": 1572,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "npcs/glb/npc_civilian_a_lod1.glb",
+              "bytes": 56076,
+              "ok": true,
+              "manifestTris": 659,
+              "glbTris": 659,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "npc_civilian_b",
+          "pod": "pod3-npcs",
+          "instancing_group": "npc_crowd_civilian_b",
+          "tri_count": 1470,
+          "occluder": false,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "npcs/glb/npc_civilian_b.glb",
+              "bytes": 99496,
+              "ok": true,
+              "manifestTris": 1470,
+              "glbTris": 1470,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "npcs/glb/npc_civilian_b_lod1.glb",
+              "bytes": 51608,
+              "ok": true,
+              "manifestTris": 597,
+              "glbTris": 597,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "npc_civilian_c",
+          "pod": "pod3-npcs",
+          "instancing_group": "npc_crowd_civilian_c",
+          "tri_count": 1544,
+          "occluder": false,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "npcs/glb/npc_civilian_c.glb",
+              "bytes": 100300,
+              "ok": true,
+              "manifestTris": 1544,
+              "glbTris": 1544,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "npcs/glb/npc_civilian_c_lod1.glb",
+              "bytes": 49284,
+              "ok": true,
+              "manifestTris": 615,
+              "glbTris": 615,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "npc_police_patrol",
+          "pod": "pod3-npcs",
+          "instancing_group": "npc_police_patrol",
+          "tri_count": 2036,
+          "occluder": false,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "npcs/glb/npc_police_patrol.glb",
+              "bytes": 135784,
+              "ok": true,
+              "manifestTris": 2036,
+              "glbTris": 2036,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "npcs/glb/npc_police_patrol_lod1.glb",
+              "bytes": 64624,
+              "ok": true,
+              "manifestTris": 819,
+              "glbTris": 819,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "npc_crew_iron_tide_member",
+          "pod": "pod3-npcs",
+          "instancing_group": "npc_crew_iron_tide_member",
+          "tri_count": 1888,
+          "occluder": false,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "npcs/glb/npc_crew_iron_tide_member.glb",
+              "bytes": 124208,
+              "ok": true,
+              "manifestTris": 1888,
+              "glbTris": 1888,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "npcs/glb/npc_crew_iron_tide_member_lod1.glb",
+              "bytes": 64216,
+              "ok": true,
+              "manifestTris": 801,
+              "glbTris": 801,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "npc_crew_iron_tide_leader",
+          "pod": "pod3-npcs",
+          "instancing_group": null,
+          "tri_count": 2104,
+          "occluder": false,
+          "lodCount": 2,
+          "ok": false,
+          "lods": [
+            {
+              "level": 0,
+              "path": "npcs/glb/npc_crew_iron_tide_leader.glb",
+              "bytes": 143024,
+              "ok": true,
+              "manifestTris": 2104,
+              "glbTris": 2104,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "npcs/glb/npc_crew_iron_tide_leader_lod1.glb",
+              "bytes": 75368,
+              "ok": true,
+              "manifestTris": 929,
+              "glbTris": 929,
+              "minY": 0
+            }
+          ],
+          "issues": [
+            "missing instancing_group"
+          ]
+        },
+        {
+          "id": "npc_crew_neon_phantoms_member",
+          "pod": "pod3-npcs",
+          "instancing_group": "npc_crew_neon_phantoms_member",
+          "tri_count": 1628,
+          "occluder": false,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "npcs/glb/npc_crew_neon_phantoms_member.glb",
+              "bytes": 105780,
+              "ok": true,
+              "manifestTris": 1628,
+              "glbTris": 1628,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "npcs/glb/npc_crew_neon_phantoms_member_lod1.glb",
+              "bytes": 56460,
+              "ok": true,
+              "manifestTris": 675,
+              "glbTris": 675,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "npc_crew_neon_phantoms_leader",
+          "pod": "pod3-npcs",
+          "instancing_group": null,
+          "tri_count": 1542,
+          "occluder": false,
+          "lodCount": 2,
+          "ok": false,
+          "lods": [
+            {
+              "level": 0,
+              "path": "npcs/glb/npc_crew_neon_phantoms_leader.glb",
+              "bytes": 109800,
+              "ok": true,
+              "manifestTris": 1542,
+              "glbTris": 1542,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "npcs/glb/npc_crew_neon_phantoms_leader_lod1.glb",
+              "bytes": 60336,
+              "ok": true,
+              "manifestTris": 679,
+              "glbTris": 679,
+              "minY": 0
+            }
+          ],
+          "issues": [
+            "missing instancing_group"
+          ]
+        },
+        {
+          "id": "npc_crew_sky_reapers_member",
+          "pod": "pod3-npcs",
+          "instancing_group": "npc_crew_sky_reapers_member",
+          "tri_count": 1632,
+          "occluder": false,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "npcs/glb/npc_crew_sky_reapers_member.glb",
+              "bytes": 110360,
+              "ok": true,
+              "manifestTris": 1632,
+              "glbTris": 1632,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "npcs/glb/npc_crew_sky_reapers_member_lod1.glb",
+              "bytes": 58884,
+              "ok": true,
+              "manifestTris": 681,
+              "glbTris": 681,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "npc_crew_sky_reapers_leader",
+          "pod": "pod3-npcs",
+          "instancing_group": null,
+          "tri_count": 1912,
+          "occluder": false,
+          "lodCount": 2,
+          "ok": false,
+          "lods": [
+            {
+              "level": 0,
+              "path": "npcs/glb/npc_crew_sky_reapers_leader.glb",
+              "bytes": 134528,
+              "ok": true,
+              "manifestTris": 1912,
+              "glbTris": 1912,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "npcs/glb/npc_crew_sky_reapers_leader_lod1.glb",
+              "bytes": 71000,
+              "ok": true,
+              "manifestTris": 813,
+              "glbTris": 813,
+              "minY": 0
+            }
+          ],
+          "issues": [
+            "missing instancing_group"
+          ]
+        },
+        {
+          "id": "npc_crew_volt_vandals_member",
+          "pod": "pod3-npcs",
+          "instancing_group": "npc_crew_volt_vandals_member",
+          "tri_count": 1848,
+          "occluder": false,
+          "lodCount": 2,
+          "ok": true,
+          "lods": [
+            {
+              "level": 0,
+              "path": "npcs/glb/npc_crew_volt_vandals_member.glb",
+              "bytes": 120968,
+              "ok": true,
+              "manifestTris": 1848,
+              "glbTris": 1848,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "npcs/glb/npc_crew_volt_vandals_member_lod1.glb",
+              "bytes": 60936,
+              "ok": true,
+              "manifestTris": 763,
+              "glbTris": 763,
+              "minY": 0
+            }
+          ],
+          "issues": []
+        },
+        {
+          "id": "npc_crew_volt_vandals_leader",
+          "pod": "pod3-npcs",
+          "instancing_group": null,
+          "tri_count": 2036,
+          "occluder": false,
+          "lodCount": 2,
+          "ok": false,
+          "lods": [
+            {
+              "level": 0,
+              "path": "npcs/glb/npc_crew_volt_vandals_leader.glb",
+              "bytes": 145464,
+              "ok": true,
+              "manifestTris": 2036,
+              "glbTris": 2036,
+              "minY": 0
+            },
+            {
+              "level": 1,
+              "path": "npcs/glb/npc_crew_volt_vandals_leader_lod1.glb",
+              "bytes": 70700,
+              "ok": true,
+              "manifestTris": 821,
+              "glbTris": 821,
+              "minY": 0
+            }
+          ],
+          "issues": [
+            "missing instancing_group"
+          ]
+        }
+      ]
+    },
+    "groundAlignment": {
+      "toleranceM": 0.02,
+      "pass": 74,
+      "elevatedExpected": 0,
+      "fail": 0,
+      "assets": [
+        {
+          "id": "downtown_tower_a",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 57.13,
+          "sizeM": [
+            16.22,
+            57.13,
+            16.22
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "downtown_tower_b",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 59.13,
+          "sizeM": [
+            22.08,
+            59.13,
+            16.08
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "downtown_midrise_plaza",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 22.4,
+          "sizeM": [
+            22.24,
+            22.4,
+            24.12
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "downtown_street_tile",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 0.21,
+          "sizeM": [
+            16,
+            0.21,
+            16
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "downtown_plaza_stairs_ledge",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 2.025,
+          "sizeM": [
+            7.01,
+            2.025,
+            6
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "downtown_skybridge_segment",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 3.525,
+          "sizeM": [
+            4.3,
+            3.525,
+            12
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "downtown_neon_arch",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 11.52,
+          "sizeM": [
+            11.6,
+            11.52,
+            1.6
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "downtown_monorail_segment",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 9.3,
+          "sizeM": [
+            3.2,
+            9.3,
+            20
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "harbor_container_20ft",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 2.591,
+          "sizeM": [
+            6.103,
+            2.591,
+            2.438
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "harbor_container_40ft",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 2.591,
+          "sizeM": [
+            12.237,
+            2.591,
+            2.438
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "harbor_container_skate_stack",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 5.1887,
+          "sizeM": [
+            12.237,
+            5.189,
+            10.554
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "harbor_dock_pier",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 3.5,
+          "sizeM": [
+            8,
+            3.5,
+            20.08
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "harbor_warehouse_facade",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 10,
+          "sizeM": [
+            24.12,
+            10,
+            3.12
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "harbor_gantry_crane",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 29.6,
+          "sizeM": [
+            17.6,
+            29.6,
+            40
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "harbor_seawall_barrier",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 1.13,
+          "sizeM": [
+            8,
+            1.13,
+            1.32
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "harbor_cargo_crates",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 2.2,
+          "sizeM": [
+            4.777,
+            2.2,
+            2.507
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "harbor_container_quarter_pipe",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 2.636,
+          "sizeM": [
+            12.237,
+            2.636,
+            5.51
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "harbor_pier_flatbar",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 0.35,
+          "sizeM": [
+            0.35,
+            0.35,
+            8
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "harbor_pier07_sign",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 4.4,
+          "sizeM": [
+            2.435,
+            4.4,
+            0.8
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "industrial_pipeline_rail",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 1.45,
+          "sizeM": [
+            19,
+            1.45,
+            7.378
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "industrial_halfpipe_bowl",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 3.96,
+          "sizeM": [
+            10,
+            3.96,
+            14.753
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "industrial_floodlight_tower",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 15.2,
+          "sizeM": [
+            2.8,
+            15.2,
+            2.2
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "industrial_catwalk_overpass",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 9.4375,
+          "sizeM": [
+            16.06,
+            9.438,
+            2
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "rooftop_neon_vert_ramp",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 8.9,
+          "sizeM": [
+            14,
+            8.9,
+            12.1
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "rooftop_steel_kicker",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 1.0319,
+          "sizeM": [
+            2.54,
+            1.032,
+            3.1
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "rooftop_cable_bridge",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 3.03,
+          "sizeM": [
+            1.65,
+            3.03,
+            18
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "rooftop_water_tower",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 10.61,
+          "sizeM": [
+            7.5,
+            10.61,
+            7.5
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "rail_straight_flat",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 0.52,
+          "sizeM": [
+            0.25,
+            0.52,
+            6
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "rail_straight_tall",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 1.11,
+          "sizeM": [
+            0.3,
+            1.11,
+            22
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "rail_stair_kinked",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 2.03,
+          "sizeM": [
+            0.22,
+            2.03,
+            4.5
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "rail_curved_arc",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 0.6,
+          "sizeM": [
+            6.084,
+            0.6,
+            6.084
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "rail_neon_plaza",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 3.27,
+          "sizeM": [
+            16,
+            3.27,
+            1
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "ramp_quarter_pipe",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 2.46,
+          "sizeM": [
+            6.075,
+            2.46,
+            4.484
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "ramp_kicker_launch",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 3.2,
+          "sizeM": [
+            7.14,
+            3.2,
+            12
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "ramp_funbox_rail",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 1.2949,
+          "sizeM": [
+            4.04,
+            1.295,
+            6.549
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "ramp_spine_transfer",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 1.87,
+          "sizeM": [
+            6.075,
+            1.87,
+            4.529
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "ramp_half_pipe_section",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 4.05,
+          "sizeM": [
+            8,
+            4.05,
+            14.753
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "wallride_holo_billboard",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 4.28,
+          "sizeM": [
+            0.62,
+            4.28,
+            22
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "wallride_concrete_bank",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 4.54,
+          "sizeM": [
+            10,
+            4.54,
+            2.5
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "wallride_container_panel",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 2.591,
+          "sizeM": [
+            2,
+            2.591,
+            12.192
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "prop_neon_streetlight",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 6.07,
+          "sizeM": [
+            0.5,
+            6.07,
+            2.3
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "prop_holo_kiosk",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 3.15,
+          "sizeM": [
+            1.5,
+            3.15,
+            1.12
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "prop_grind_bench",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 0.47,
+          "sizeM": [
+            2.4,
+            0.47,
+            0.59
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "prop_jersey_barrier",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 0.81,
+          "sizeM": [
+            3,
+            0.81,
+            0.64
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "prop_bollard_set",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 0.92,
+          "sizeM": [
+            4.55,
+            0.92,
+            0.35
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "prop_dumpster",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 1.41,
+          "sizeM": [
+            1.94,
+            1.41,
+            1.13
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "prop_vent_unit",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 1.47,
+          "sizeM": [
+            2.1,
+            1.47,
+            1.5
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "prop_neon_sign_frame",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 3.4,
+          "sizeM": [
+            3.55,
+            3.4,
+            0.35
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "prop_vertical_neon_sign",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 7.1177,
+          "sizeM": [
+            0.935,
+            7.118,
+            0.6
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "prop_vending_machine_pair",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 1.91,
+          "sizeM": [
+            2.04,
+            1.91,
+            0.825
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "prop_harbor_cleat_post",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 0.63,
+          "sizeM": [
+            0.7,
+            0.63,
+            0.6
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "nightmarket_stall_module",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 3.35,
+          "sizeM": [
+            4.2,
+            3.35,
+            3.55
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "nightmarket_lantern_arch",
+          "pod": "pod3-environment",
+          "minY": 0,
+          "maxY": 6.05,
+          "sizeM": [
+            8.4,
+            6.05,
+            0.8
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "spray_can_pickup",
+          "pod": "pod3-props-unique",
+          "minY": 0,
+          "maxY": 0.814,
+          "sizeM": [
+            0.727,
+            0.814,
+            0.84
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "spray_can_pickup_magenta",
+          "pod": "pod3-props-unique",
+          "minY": 0,
+          "maxY": 0.814,
+          "sizeM": [
+            0.727,
+            0.814,
+            0.84
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "spray_can_pickup_gold",
+          "pod": "pod3-props-unique",
+          "minY": 0,
+          "maxY": 0.814,
+          "sizeM": [
+            0.727,
+            0.814,
+            0.84
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "boost_pad",
+          "pod": "pod3-props-unique",
+          "minY": 0,
+          "maxY": 0.105,
+          "sizeM": [
+            2,
+            0.105,
+            3
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "jump_pad",
+          "pod": "pod3-props-unique",
+          "minY": 0,
+          "maxY": 0.6,
+          "sizeM": [
+            2.05,
+            0.6,
+            2.4
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "rail_cap_entry",
+          "pod": "pod3-props-unique",
+          "minY": 0,
+          "maxY": 0.635,
+          "sizeM": [
+            0.48,
+            0.635,
+            0.84
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "rail_cap_exit",
+          "pod": "pod3-props-unique",
+          "minY": 0,
+          "maxY": 0.628,
+          "sizeM": [
+            0.48,
+            0.628,
+            0.84
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "street_cone",
+          "pod": "pod3-props-unique",
+          "minY": 0,
+          "maxY": 0.74,
+          "sizeM": [
+            0.4,
+            0.74,
+            0.4
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "rooftop_antenna_cluster",
+          "pod": "pod3-props-unique",
+          "minY": 0,
+          "maxY": 4.1,
+          "sizeM": [
+            1.676,
+            4.1,
+            1.6
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "npc_civilian_a",
+          "pod": "pod3-npcs",
+          "minY": 0,
+          "maxY": 1.7495,
+          "sizeM": [
+            1.613,
+            1.75,
+            0.496
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "npc_civilian_b",
+          "pod": "pod3-npcs",
+          "minY": 0,
+          "maxY": 1.7495,
+          "sizeM": [
+            1.613,
+            1.75,
+            0.413
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "npc_civilian_c",
+          "pod": "pod3-npcs",
+          "minY": 0,
+          "maxY": 1.7937,
+          "sizeM": [
+            1.613,
+            1.794,
+            0.467
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "npc_police_patrol",
+          "pod": "pod3-npcs",
+          "minY": 0,
+          "maxY": 1.8947,
+          "sizeM": [
+            1.83,
+            1.895,
+            0.46
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "npc_crew_iron_tide_member",
+          "pod": "pod3-npcs",
+          "minY": 0,
+          "maxY": 1.7851,
+          "sizeM": [
+            1.65,
+            1.785,
+            0.476
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "npc_crew_iron_tide_leader",
+          "pod": "pod3-npcs",
+          "minY": 0,
+          "maxY": 1.8489,
+          "sizeM": [
+            1.65,
+            1.849,
+            0.5
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "npc_crew_neon_phantoms_member",
+          "pod": "pod3-npcs",
+          "minY": 0,
+          "maxY": 1.7862,
+          "sizeM": [
+            1.65,
+            1.786,
+            0.428
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "npc_crew_neon_phantoms_leader",
+          "pod": "pod3-npcs",
+          "minY": 0,
+          "maxY": 1.8598,
+          "sizeM": [
+            1.65,
+            1.86,
+            0.617
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "npc_crew_sky_reapers_member",
+          "pod": "pod3-npcs",
+          "minY": 0,
+          "maxY": 1.8641,
+          "sizeM": [
+            1.65,
+            1.864,
+            0.425
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "npc_crew_sky_reapers_leader",
+          "pod": "pod3-npcs",
+          "minY": 0,
+          "maxY": 1.9086,
+          "sizeM": [
+            1.65,
+            1.909,
+            0.556
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "npc_crew_volt_vandals_member",
+          "pod": "pod3-npcs",
+          "minY": 0,
+          "maxY": 1.9366,
+          "sizeM": [
+            1.65,
+            1.937,
+            0.44
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "npc_crew_volt_vandals_leader",
+          "pod": "pod3-npcs",
+          "minY": 0,
+          "maxY": 1.9366,
+          "sizeM": [
+            1.65,
+            1.937,
+            0.608
+          ],
+          "status": "PASS"
+        }
+      ]
+    },
+    "tieredRailHeights": {
+      "tiersM": {
+        "low": 0.46,
+        "mid": 1.05,
+        "hero": 3.2
+      },
+      "source": "code/WebDemo/game/sim.ts RAILS + Downtown preset collectGameplayMetadata() world-space grind splines",
+      "simRails": [
+        {
+          "simRail": "RAILS[0]",
+          "heightM": 0.46,
+          "tier": "low_0.46",
+          "maxDeviationM": 0,
+          "covered": true
+        },
+        {
+          "simRail": "RAILS[1]",
+          "heightM": 3.2,
+          "tier": "hero_3.2",
+          "maxDeviationM": 0,
+          "covered": true
+        },
+        {
+          "simRail": "RAILS[2]",
+          "heightM": 1.05,
+          "tier": "mid_1.05",
+          "maxDeviationM": 0,
+          "covered": true
+        }
+      ],
+      "downtownPresetSplinesByAssetAndHeight": {
+        "rail_straight_flat@0.46": 3,
+        "rail_neon_plaza@3.2": 1,
+        "rail_straight_tall@1.05": 1,
+        "wallride_holo_billboard@4.28": 1,
+        "downtown_skybridge_segment@17.75": 4,
+        "downtown_midrise_plaza@0.67": 2,
+        "downtown_monorail_segment@9.2": 6,
+        "downtown_street_tile@0.2": 6,
+        "downtown_plaza_stairs_ledge@0.5": 2,
+        "downtown_plaza_stairs_ledge@0.9": 2,
+        "ramp_funbox_rail@0.35": 1,
+        "ramp_quarter_pipe@2.42": 1,
+        "wallride_concrete_bank@4.5": 1,
+        "rail_curved_arc@0.55": 1,
+        "prop_grind_bench@0.45": 2,
+        "prop_jersey_barrier@0.81": 1,
+        "prop_dumpster@1.35": 1
+      },
+      "allRailAssetSplines": [
+        {
+          "asset": "downtown_midrise_plaza",
+          "spline": "planter_ledge_w",
+          "kind": "ledge",
+          "flat": true,
+          "minY": 0.67,
+          "maxY": 0.67,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "downtown_midrise_plaza",
+          "spline": "planter_ledge_e",
+          "kind": "ledge",
+          "flat": true,
+          "minY": 0.67,
+          "maxY": 0.67,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "downtown_street_tile",
+          "spline": "curb_w",
+          "kind": "ledge",
+          "flat": true,
+          "minY": 0.2,
+          "maxY": 0.2,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "downtown_street_tile",
+          "spline": "curb_e",
+          "kind": "ledge",
+          "flat": true,
+          "minY": 0.2,
+          "maxY": 0.2,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "downtown_plaza_stairs_ledge",
+          "spline": "hubba_ledge_w",
+          "kind": "ledge",
+          "flat": false,
+          "minY": 0.5,
+          "maxY": 1.58,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "downtown_plaza_stairs_ledge",
+          "spline": "hubba_ledge_e",
+          "kind": "ledge",
+          "flat": false,
+          "minY": 0.5,
+          "maxY": 1.58,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "downtown_plaza_stairs_ledge",
+          "spline": "handrail_w",
+          "kind": "rail",
+          "flat": false,
+          "minY": 0.9,
+          "maxY": 1.98,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "downtown_plaza_stairs_ledge",
+          "spline": "handrail_e",
+          "kind": "rail",
+          "flat": false,
+          "minY": 0.9,
+          "maxY": 1.98,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "downtown_skybridge_segment",
+          "spline": "skybridge_rail_w",
+          "kind": "rail",
+          "flat": true,
+          "minY": 1.75,
+          "maxY": 1.75,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "downtown_skybridge_segment",
+          "spline": "skybridge_rail_e",
+          "kind": "rail",
+          "flat": true,
+          "minY": 1.75,
+          "maxY": 1.75,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "downtown_monorail_segment",
+          "spline": "monorail_beam_edge_w",
+          "kind": "ledge",
+          "flat": true,
+          "minY": 9.2,
+          "maxY": 9.2,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "downtown_monorail_segment",
+          "spline": "monorail_beam_edge_e",
+          "kind": "ledge",
+          "flat": true,
+          "minY": 9.2,
+          "maxY": 9.2,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "harbor_container_20ft",
+          "spline": "c20_top_edge_n",
+          "kind": "ledge",
+          "flat": true,
+          "minY": 2.591,
+          "maxY": 2.591,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "harbor_container_20ft",
+          "spline": "c20_top_edge_s",
+          "kind": "ledge",
+          "flat": true,
+          "minY": 2.591,
+          "maxY": 2.591,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "harbor_container_40ft",
+          "spline": "c40_top_edge_n",
+          "kind": "ledge",
+          "flat": true,
+          "minY": 2.591,
+          "maxY": 2.591,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "harbor_container_40ft",
+          "spline": "c40_top_edge_s",
+          "kind": "ledge",
+          "flat": true,
+          "minY": 2.591,
+          "maxY": 2.591,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "harbor_container_skate_stack",
+          "spline": "stack_lower_n_top_edge_n",
+          "kind": "ledge",
+          "flat": true,
+          "minY": 2.598,
+          "maxY": 2.598,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "harbor_container_skate_stack",
+          "spline": "stack_lower_n_top_edge_s",
+          "kind": "ledge",
+          "flat": true,
+          "minY": 2.598,
+          "maxY": 2.598,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "harbor_container_skate_stack",
+          "spline": "stack_lower_s_top_edge_n",
+          "kind": "ledge",
+          "flat": true,
+          "minY": 2.598,
+          "maxY": 2.598,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "harbor_container_skate_stack",
+          "spline": "stack_lower_s_top_edge_s",
+          "kind": "ledge",
+          "flat": true,
+          "minY": 2.598,
+          "maxY": 2.598,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "harbor_container_skate_stack",
+          "spline": "stack_top_top_edge_n",
+          "kind": "ledge",
+          "flat": true,
+          "minY": 5.189,
+          "maxY": 5.189,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "harbor_container_skate_stack",
+          "spline": "stack_top_top_edge_s",
+          "kind": "ledge",
+          "flat": true,
+          "minY": 5.189,
+          "maxY": 5.189,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "harbor_dock_pier",
+          "spline": "pier_bull_rail_e",
+          "kind": "ledge",
+          "flat": true,
+          "minY": 2.3,
+          "maxY": 2.3,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "harbor_dock_pier",
+          "spline": "pier_edge_railing_w",
+          "kind": "rail",
+          "flat": true,
+          "minY": 3.05,
+          "maxY": 3.05,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "harbor_warehouse_facade",
+          "spline": "loading_dock_edge",
+          "kind": "ledge",
+          "flat": true,
+          "minY": 1.2,
+          "maxY": 1.2,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "harbor_seawall_barrier",
+          "spline": "seawall_coping",
+          "kind": "ledge",
+          "flat": true,
+          "minY": 1.1,
+          "maxY": 1.1,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "harbor_cargo_crates",
+          "spline": "long_crate_edge",
+          "kind": "ledge",
+          "flat": true,
+          "minY": 0.9,
+          "maxY": 0.9,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "harbor_container_quarter_pipe",
+          "spline": "cqp_backing_top_edge_n",
+          "kind": "ledge",
+          "flat": true,
+          "minY": 2.591,
+          "maxY": 2.591,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "harbor_container_quarter_pipe",
+          "spline": "cqp_backing_top_edge_s",
+          "kind": "ledge",
+          "flat": true,
+          "minY": 2.591,
+          "maxY": 2.591,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "harbor_container_quarter_pipe",
+          "spline": "cqp_coping",
+          "kind": "coping",
+          "flat": true,
+          "minY": 2.591,
+          "maxY": 2.591,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "harbor_pier_flatbar",
+          "spline": "pier_flatbar",
+          "kind": "flatbar",
+          "flat": true,
+          "minY": 0.35,
+          "maxY": 0.35,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "industrial_pipeline_rail",
+          "spline": "pipeline_rail",
+          "kind": "pipe",
+          "flat": false,
+          "minY": 0.75,
+          "maxY": 1.15,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "industrial_halfpipe_bowl",
+          "spline": "bowl_coping_n",
+          "kind": "coping",
+          "flat": true,
+          "minY": 3.06,
+          "maxY": 3.06,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "industrial_halfpipe_bowl",
+          "spline": "bowl_coping_s",
+          "kind": "coping",
+          "flat": true,
+          "minY": 3.06,
+          "maxY": 3.06,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "industrial_catwalk_overpass",
+          "spline": "catwalk_toprail_n",
+          "kind": "rail",
+          "flat": true,
+          "minY": 6.1,
+          "maxY": 6.1,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "industrial_catwalk_overpass",
+          "spline": "catwalk_toprail_s",
+          "kind": "rail",
+          "flat": true,
+          "minY": 6.1,
+          "maxY": 6.1,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "rooftop_neon_vert_ramp",
+          "spline": "vert_coping",
+          "kind": "coping",
+          "flat": true,
+          "minY": 4.8,
+          "maxY": 4.8,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "rooftop_cable_bridge",
+          "spline": "bridge_cable_w",
+          "kind": "cable",
+          "flat": false,
+          "minY": 0.93,
+          "maxY": 1.05,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "rooftop_cable_bridge",
+          "spline": "bridge_cable_e",
+          "kind": "cable",
+          "flat": false,
+          "minY": 0.93,
+          "maxY": 1.05,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "rail_straight_flat",
+          "spline": "rail",
+          "kind": "rail",
+          "flat": true,
+          "minY": 0.46,
+          "maxY": 0.46,
+          "tier": "low_0.46",
+          "core": true
+        },
+        {
+          "asset": "rail_straight_tall",
+          "spline": "rail",
+          "kind": "rail",
+          "flat": true,
+          "minY": 1.05,
+          "maxY": 1.05,
+          "tier": "mid_1.05",
+          "core": true
+        },
+        {
+          "asset": "rail_stair_kinked",
+          "spline": "rail",
+          "kind": "rail",
+          "flat": false,
+          "minY": 0.9,
+          "maxY": 1.98,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "rail_curved_arc",
+          "spline": "rail",
+          "kind": "rail",
+          "flat": true,
+          "minY": 0.55,
+          "maxY": 0.55,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "rail_neon_plaza",
+          "spline": "rail",
+          "kind": "rail",
+          "flat": true,
+          "minY": 3.2,
+          "maxY": 3.2,
+          "tier": "hero_3.2",
+          "core": true
+        },
+        {
+          "asset": "ramp_quarter_pipe",
+          "spline": "coping",
+          "kind": "coping",
+          "flat": true,
+          "minY": 2.42,
+          "maxY": 2.42,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "ramp_funbox_rail",
+          "spline": "funbox_pipe_rail",
+          "kind": "pipe",
+          "flat": false,
+          "minY": 0.35,
+          "maxY": 1.25,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "ramp_spine_transfer",
+          "spline": "spine_coping",
+          "kind": "coping",
+          "flat": true,
+          "minY": 1.82,
+          "maxY": 1.82,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "ramp_half_pipe_section",
+          "spline": "coping_n",
+          "kind": "coping",
+          "flat": true,
+          "minY": 3.02,
+          "maxY": 3.02,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "ramp_half_pipe_section",
+          "spline": "coping_s",
+          "kind": "coping",
+          "flat": true,
+          "minY": 3.02,
+          "maxY": 3.02,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "wallride_holo_billboard",
+          "spline": "wall_top_ledge",
+          "kind": "ledge",
+          "flat": true,
+          "minY": 4.28,
+          "maxY": 4.28,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "wallride_concrete_bank",
+          "spline": "bank_coping",
+          "kind": "coping",
+          "flat": true,
+          "minY": 4.5,
+          "maxY": 4.5,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "wallride_container_panel",
+          "spline": "panel_top_ledge",
+          "kind": "ledge",
+          "flat": true,
+          "minY": 2.591,
+          "maxY": 2.591,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "prop_grind_bench",
+          "spline": "bench_edge_n",
+          "kind": "ledge",
+          "flat": true,
+          "minY": 0.45,
+          "maxY": 0.45,
+          "tier": "low_0.46",
+          "core": false
+        },
+        {
+          "asset": "prop_grind_bench",
+          "spline": "bench_edge_s",
+          "kind": "ledge",
+          "flat": true,
+          "minY": 0.45,
+          "maxY": 0.45,
+          "tier": "low_0.46",
+          "core": false
+        },
+        {
+          "asset": "prop_jersey_barrier",
+          "spline": "barrier_top",
+          "kind": "ledge",
+          "flat": true,
+          "minY": 0.81,
+          "maxY": 0.81,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "prop_dumpster",
+          "spline": "dumpster_lip",
+          "kind": "ledge",
+          "flat": true,
+          "minY": 1.35,
+          "maxY": 1.35,
+          "tier": null,
+          "core": false
+        },
+        {
+          "asset": "nightmarket_stall_module",
+          "spline": "stall_counter_edge",
+          "kind": "ledge",
+          "flat": true,
+          "minY": 1.06,
+          "maxY": 1.06,
+          "tier": "mid_1.05",
+          "core": false
+        }
+      ],
+      "offTierNonCore": [
+        "downtown_midrise_plaza y=0.67",
+        "downtown_midrise_plaza y=0.67",
+        "downtown_street_tile y=0.2",
+        "downtown_street_tile y=0.2",
+        "downtown_plaza_stairs_ledge y=0.5..1.58",
+        "downtown_plaza_stairs_ledge y=0.5..1.58",
+        "downtown_plaza_stairs_ledge y=0.9..1.98",
+        "downtown_plaza_stairs_ledge y=0.9..1.98",
+        "downtown_skybridge_segment y=1.75",
+        "downtown_skybridge_segment y=1.75",
+        "downtown_monorail_segment y=9.2",
+        "downtown_monorail_segment y=9.2",
+        "harbor_container_20ft y=2.591",
+        "harbor_container_20ft y=2.591",
+        "harbor_container_40ft y=2.591",
+        "harbor_container_40ft y=2.591",
+        "harbor_container_skate_stack y=2.598",
+        "harbor_container_skate_stack y=2.598",
+        "harbor_container_skate_stack y=2.598",
+        "harbor_container_skate_stack y=2.598",
+        "harbor_container_skate_stack y=5.189",
+        "harbor_container_skate_stack y=5.189",
+        "harbor_dock_pier y=2.3",
+        "harbor_dock_pier y=3.05",
+        "harbor_warehouse_facade y=1.2",
+        "harbor_seawall_barrier y=1.1",
+        "harbor_cargo_crates y=0.9",
+        "harbor_container_quarter_pipe y=2.591",
+        "harbor_container_quarter_pipe y=2.591",
+        "harbor_container_quarter_pipe y=2.591",
+        "harbor_pier_flatbar y=0.35",
+        "industrial_pipeline_rail y=0.75..1.15",
+        "industrial_halfpipe_bowl y=3.06",
+        "industrial_halfpipe_bowl y=3.06",
+        "industrial_catwalk_overpass y=6.1",
+        "industrial_catwalk_overpass y=6.1",
+        "rooftop_neon_vert_ramp y=4.8",
+        "rooftop_cable_bridge y=0.93..1.05",
+        "rooftop_cable_bridge y=0.93..1.05",
+        "rail_stair_kinked y=0.9..1.98",
+        "rail_curved_arc y=0.55",
+        "ramp_quarter_pipe y=2.42",
+        "ramp_funbox_rail y=0.35..1.25",
+        "ramp_spine_transfer y=1.82",
+        "ramp_half_pipe_section y=3.02",
+        "ramp_half_pipe_section y=3.02",
+        "wallride_holo_billboard y=4.28",
+        "wallride_concrete_bank y=4.5",
+        "wallride_container_panel y=2.591",
+        "prop_jersey_barrier y=0.81",
+        "prop_dumpster y=1.35"
+      ],
+      "propRailCaps": [
+        {
+          "id": "rail_cap_entry",
+          "railHeightM": 0.55,
+          "tier": null
+        },
+        {
+          "id": "rail_cap_exit",
+          "railHeightM": 0.55,
+          "tier": null
+        }
+      ],
+      "ok": true
+    },
+    "drawCallBudget": {
+      "budget": 150,
+      "countingRule": "1 draw per (InstancedMesh x material) + 1 per (mesh primitive x material); THREE.LOD counted at active level only; main colour pass (shadow/outline passes not counted)",
+      "assembly": {
+        "environment": "models/environment/three/index.js buildPreset()",
+        "props": "models/props/CyberSkateProps.js createInstanced() (GLB-backed)",
+        "npcs": "models/npcs/three/index.js createRivalSquad() (GLB-backed skinned) + createInstancedCrowd({count:120, lod:1})",
+        "streamingModel": "active district @LOD0 (env + props + 4-skater squad + 120 crowd) + 1 adjacent district @LOD1 (env + props, no NPCs)"
+      },
+      "propLayout": {
+        "Neon Downtown": {
+          "spray_can_pickup": 6,
+          "spray_can_pickup_magenta": 2,
+          "spray_can_pickup_gold": 1,
+          "boost_pad": 4,
+          "jump_pad": 2,
+          "rail_cap_entry": 3,
+          "rail_cap_exit": 3,
+          "street_cone": 6
+        },
+        "Harbor": {
+          "spray_can_pickup": 4,
+          "spray_can_pickup_magenta": 1,
+          "spray_can_pickup_gold": 1,
+          "boost_pad": 3,
+          "jump_pad": 1,
+          "rail_cap_entry": 1,
+          "rail_cap_exit": 1,
+          "street_cone": 4
+        },
+        "Industrial": {
+          "spray_can_pickup": 3,
+          "spray_can_pickup_gold": 1,
+          "boost_pad": 2,
+          "jump_pad": 1,
+          "rail_cap_entry": 1,
+          "rail_cap_exit": 1,
+          "street_cone": 2
+        },
+        "Rooftops": {
+          "spray_can_pickup": 3,
+          "spray_can_pickup_magenta": 1,
+          "spray_can_pickup_gold": 1,
+          "boost_pad": 1,
+          "jump_pad": 2,
+          "rail_cap_entry": 1,
+          "rail_cap_exit": 1,
+          "rooftop_antenna_cluster": 4,
+          "street_cone": 1
+        }
+      },
+      "perDistrict": {
+        "Neon Downtown": {
+          "assets": 43,
+          "uniqueAssetIds": 26,
+          "environmentRaw": {
+            "drawCalls": 137,
+            "instanced": 0,
+            "unique": 137,
+            "skinned": 0,
+            "instancedMeshes": 0,
+            "uniqueMeshes": 137,
+            "skinnedMeshes": 0,
+            "trianglesRendered": 11968,
+            "materials": 18
+          },
+          "environmentInstanced": {
+            "drawCalls": 111,
+            "instanced": 6,
+            "unique": 105,
+            "skinned": 0,
+            "instancedMeshes": 6,
+            "uniqueMeshes": 105,
+            "skinnedMeshes": 0,
+            "trianglesRendered": 11968,
+            "materials": 18
+          },
+          "environmentLodObjectsLod0": {
+            "drawCalls": 137,
+            "instanced": 0,
+            "unique": 137,
+            "skinned": 0,
+            "instancedMeshes": 0,
+            "uniqueMeshes": 137,
+            "skinnedMeshes": 0,
+            "trianglesRendered": 11968,
+            "materials": 18
+          },
+          "propsInstanced": {
+            "drawCalls": 16,
+            "instanced": 16,
+            "unique": 0,
+            "skinned": 0,
+            "instancedMeshes": 16,
+            "uniqueMeshes": 0,
+            "skinnedMeshes": 0,
+            "trianglesRendered": 15168,
+            "materials": 16
+          },
+          "npcCrowdInstanced120": {
+            "drawCalls": 4,
+            "instanced": 4,
+            "unique": 0,
+            "skinned": 0,
+            "instancedMeshes": 4,
+            "uniqueMeshes": 0,
+            "skinnedMeshes": 0,
+            "trianglesRendered": 74840,
+            "materials": 4
+          },
+          "rivalSquadSkinned": {
+            "faction": "neon_phantoms",
+            "drawCalls": 8,
+            "instanced": 0,
+            "unique": 0,
+            "skinned": 8,
+            "instancedMeshes": 0,
+            "uniqueMeshes": 0,
+            "skinnedMeshes": 8,
+            "trianglesRendered": 6426,
+            "materials": 4
+          },
+          "rivalSquadMembersGpuInstancedAlt": {
+            "drawCalls": 4,
+            "instanced": 2,
+            "unique": 0,
+            "skinned": 2,
+            "instancedMeshes": 2,
+            "uniqueMeshes": 0,
+            "skinnedMeshes": 2,
+            "trianglesRendered": 7768,
+            "materials": 4
+          },
+          "breakdown": {
+            "environmentInstanced": 6,
+            "environmentUnique": 105,
+            "propsInstanced": 16,
+            "npcCrowdInstanced": 4,
+            "rivalSquadSkinned": 8
+          },
+          "rawTotal": 165,
+          "instancedTotal": 139,
+          "withinBudget": true,
+          "rawWithinBudget": false,
+          "trianglesRenderedInstanced": 108402
+        },
+        "Harbor": {
+          "assets": 25,
+          "uniqueAssetIds": 15,
+          "environmentRaw": {
+            "drawCalls": 59,
+            "instanced": 0,
+            "unique": 59,
+            "skinned": 0,
+            "instancedMeshes": 0,
+            "uniqueMeshes": 59,
+            "skinnedMeshes": 0,
+            "trianglesRendered": 19204,
+            "materials": 20
+          },
+          "environmentInstanced": {
+            "drawCalls": 49,
+            "instanced": 5,
+            "unique": 44,
+            "skinned": 0,
+            "instancedMeshes": 5,
+            "uniqueMeshes": 44,
+            "skinnedMeshes": 0,
+            "trianglesRendered": 19204,
+            "materials": 20
+          },
+          "environmentLodObjectsLod0": {
+            "drawCalls": 59,
+            "instanced": 0,
+            "unique": 59,
+            "skinned": 0,
+            "instancedMeshes": 0,
+            "uniqueMeshes": 59,
+            "skinnedMeshes": 0,
+            "trianglesRendered": 19204,
+            "materials": 20
+          },
+          "propsInstanced": {
+            "drawCalls": 16,
+            "instanced": 16,
+            "unique": 0,
+            "skinned": 0,
+            "instancedMeshes": 16,
+            "uniqueMeshes": 0,
+            "skinnedMeshes": 0,
+            "trianglesRendered": 9328,
+            "materials": 16
+          },
+          "npcCrowdInstanced120": {
+            "drawCalls": 4,
+            "instanced": 4,
+            "unique": 0,
+            "skinned": 0,
+            "instancedMeshes": 4,
+            "uniqueMeshes": 0,
+            "skinnedMeshes": 0,
+            "trianglesRendered": 74840,
+            "materials": 4
+          },
+          "rivalSquadSkinned": {
+            "faction": "iron_tide",
+            "drawCalls": 8,
+            "instanced": 0,
+            "unique": 0,
+            "skinned": 8,
+            "instancedMeshes": 0,
+            "uniqueMeshes": 0,
+            "skinnedMeshes": 8,
+            "trianglesRendered": 7768,
+            "materials": 4
+          },
+          "rivalSquadMembersGpuInstancedAlt": {
+            "drawCalls": 4,
+            "instanced": 2,
+            "unique": 0,
+            "skinned": 2,
+            "instancedMeshes": 2,
+            "uniqueMeshes": 0,
+            "skinnedMeshes": 2,
+            "trianglesRendered": 7768,
+            "materials": 4
+          },
+          "breakdown": {
+            "environmentInstanced": 5,
+            "environmentUnique": 44,
+            "propsInstanced": 16,
+            "npcCrowdInstanced": 4,
+            "rivalSquadSkinned": 8
+          },
+          "rawTotal": 87,
+          "instancedTotal": 77,
+          "withinBudget": true,
+          "rawWithinBudget": true,
+          "trianglesRenderedInstanced": 111140
+        },
+        "Industrial": {
+          "assets": 9,
+          "uniqueAssetIds": 8,
+          "environmentRaw": {
+            "drawCalls": 29,
+            "instanced": 0,
+            "unique": 29,
+            "skinned": 0,
+            "instancedMeshes": 0,
+            "uniqueMeshes": 29,
+            "skinnedMeshes": 0,
+            "trianglesRendered": 7164,
+            "materials": 15
+          },
+          "environmentInstanced": {
+            "drawCalls": 27,
+            "instanced": 2,
+            "unique": 25,
+            "skinned": 0,
+            "instancedMeshes": 2,
+            "uniqueMeshes": 25,
+            "skinnedMeshes": 0,
+            "trianglesRendered": 7164,
+            "materials": 15
+          },
+          "environmentLodObjectsLod0": {
+            "drawCalls": 29,
+            "instanced": 0,
+            "unique": 29,
+            "skinned": 0,
+            "instancedMeshes": 0,
+            "uniqueMeshes": 29,
+            "skinnedMeshes": 0,
+            "trianglesRendered": 7164,
+            "materials": 15
+          },
+          "propsInstanced": {
+            "drawCalls": 14,
+            "instanced": 14,
+            "unique": 0,
+            "skinned": 0,
+            "instancedMeshes": 14,
+            "uniqueMeshes": 0,
+            "skinnedMeshes": 0,
+            "trianglesRendered": 6368,
+            "materials": 14
+          },
+          "npcCrowdInstanced120": {
+            "drawCalls": 4,
+            "instanced": 4,
+            "unique": 0,
+            "skinned": 0,
+            "instancedMeshes": 4,
+            "uniqueMeshes": 0,
+            "skinnedMeshes": 0,
+            "trianglesRendered": 74840,
+            "materials": 4
+          },
+          "rivalSquadSkinned": {
+            "faction": "volt_vandals",
+            "drawCalls": 8,
+            "instanced": 0,
+            "unique": 0,
+            "skinned": 8,
+            "instancedMeshes": 0,
+            "uniqueMeshes": 0,
+            "skinnedMeshes": 8,
+            "trianglesRendered": 7580,
+            "materials": 4
+          },
+          "rivalSquadMembersGpuInstancedAlt": {
+            "drawCalls": 4,
+            "instanced": 2,
+            "unique": 0,
+            "skinned": 2,
+            "instancedMeshes": 2,
+            "uniqueMeshes": 0,
+            "skinnedMeshes": 2,
+            "trianglesRendered": 7768,
+            "materials": 4
+          },
+          "breakdown": {
+            "environmentInstanced": 2,
+            "environmentUnique": 25,
+            "propsInstanced": 14,
+            "npcCrowdInstanced": 4,
+            "rivalSquadSkinned": 8
+          },
+          "rawTotal": 55,
+          "instancedTotal": 53,
+          "withinBudget": true,
+          "rawWithinBudget": true,
+          "trianglesRenderedInstanced": 95952
+        },
+        "Rooftops": {
+          "assets": 7,
+          "uniqueAssetIds": 6,
+          "environmentRaw": {
+            "drawCalls": 32,
+            "instanced": 0,
+            "unique": 32,
+            "skinned": 0,
+            "instancedMeshes": 0,
+            "uniqueMeshes": 32,
+            "skinnedMeshes": 0,
+            "trianglesRendered": 4844,
+            "materials": 16
+          },
+          "environmentInstanced": {
+            "drawCalls": 32,
+            "instanced": 0,
+            "unique": 32,
+            "skinned": 0,
+            "instancedMeshes": 0,
+            "uniqueMeshes": 32,
+            "skinnedMeshes": 0,
+            "trianglesRendered": 4844,
+            "materials": 16
+          },
+          "environmentLodObjectsLod0": {
+            "drawCalls": 32,
+            "instanced": 0,
+            "unique": 32,
+            "skinned": 0,
+            "instancedMeshes": 0,
+            "uniqueMeshes": 32,
+            "skinnedMeshes": 0,
+            "trianglesRendered": 4844,
+            "materials": 16
+          },
+          "propsInstanced": {
+            "drawCalls": 18,
+            "instanced": 18,
+            "unique": 0,
+            "skinned": 0,
+            "instancedMeshes": 18,
+            "uniqueMeshes": 0,
+            "skinnedMeshes": 0,
+            "trianglesRendered": 9676,
+            "materials": 18
+          },
+          "npcCrowdInstanced120": {
+            "drawCalls": 4,
+            "instanced": 4,
+            "unique": 0,
+            "skinned": 0,
+            "instancedMeshes": 4,
+            "uniqueMeshes": 0,
+            "skinnedMeshes": 0,
+            "trianglesRendered": 74840,
+            "materials": 4
+          },
+          "rivalSquadSkinned": {
+            "faction": "sky_reapers",
+            "drawCalls": 8,
+            "instanced": 0,
+            "unique": 0,
+            "skinned": 8,
+            "instancedMeshes": 0,
+            "uniqueMeshes": 0,
+            "skinnedMeshes": 8,
+            "trianglesRendered": 6808,
+            "materials": 4
+          },
+          "rivalSquadMembersGpuInstancedAlt": {
+            "drawCalls": 4,
+            "instanced": 2,
+            "unique": 0,
+            "skinned": 2,
+            "instancedMeshes": 2,
+            "uniqueMeshes": 0,
+            "skinnedMeshes": 2,
+            "trianglesRendered": 7768,
+            "materials": 4
+          },
+          "breakdown": {
+            "environmentInstanced": 0,
+            "environmentUnique": 32,
+            "propsInstanced": 18,
+            "npcCrowdInstanced": 4,
+            "rivalSquadSkinned": 8
+          },
+          "rawTotal": 62,
+          "instancedTotal": 62,
+          "withinBudget": true,
+          "rawWithinBudget": true,
+          "trianglesRenderedInstanced": 96168
+        }
+      },
+      "streaming": [
+        {
+          "active": "Neon Downtown",
+          "adjacentLod1": "Harbor",
+          "activeDrawCalls": 139,
+          "adjacentEnvLod1": 40,
+          "adjacentPropsLod1": 16,
+          "adjacentTotal": 56,
+          "total": 195,
+          "withinBudget": false,
+          "breakdown": {
+            "environmentInstanced": 11,
+            "environmentUnique": 140,
+            "propsInstanced": 32,
+            "npcCrowdInstanced": 4,
+            "rivalSquadSkinned": 8
+          }
+        },
+        {
+          "active": "Neon Downtown",
+          "adjacentLod1": "Rooftops",
+          "activeDrawCalls": 139,
+          "adjacentEnvLod1": 29,
+          "adjacentPropsLod1": 18,
+          "adjacentTotal": 47,
+          "total": 186,
+          "withinBudget": false,
+          "breakdown": {
+            "environmentInstanced": 6,
+            "environmentUnique": 134,
+            "propsInstanced": 34,
+            "npcCrowdInstanced": 4,
+            "rivalSquadSkinned": 8
+          }
+        },
+        {
+          "active": "Harbor",
+          "adjacentLod1": "Neon Downtown",
+          "activeDrawCalls": 77,
+          "adjacentEnvLod1": 105,
+          "adjacentPropsLod1": 16,
+          "adjacentTotal": 121,
+          "total": 198,
+          "withinBudget": false,
+          "breakdown": {
+            "environmentInstanced": 11,
+            "environmentUnique": 143,
+            "propsInstanced": 32,
+            "npcCrowdInstanced": 4,
+            "rivalSquadSkinned": 8
+          }
+        },
+        {
+          "active": "Harbor",
+          "adjacentLod1": "Industrial",
+          "activeDrawCalls": 77,
+          "adjacentEnvLod1": 24,
+          "adjacentPropsLod1": 14,
+          "adjacentTotal": 38,
+          "total": 115,
+          "withinBudget": true,
+          "breakdown": {
+            "environmentInstanced": 6,
+            "environmentUnique": 67,
+            "propsInstanced": 30,
+            "npcCrowdInstanced": 4,
+            "rivalSquadSkinned": 8
+          }
+        },
+        {
+          "active": "Industrial",
+          "adjacentLod1": "Harbor",
+          "activeDrawCalls": 53,
+          "adjacentEnvLod1": 40,
+          "adjacentPropsLod1": 16,
+          "adjacentTotal": 56,
+          "total": 109,
+          "withinBudget": true,
+          "breakdown": {
+            "environmentInstanced": 7,
+            "environmentUnique": 60,
+            "propsInstanced": 30,
+            "npcCrowdInstanced": 4,
+            "rivalSquadSkinned": 8
+          }
+        },
+        {
+          "active": "Industrial",
+          "adjacentLod1": "Rooftops",
+          "activeDrawCalls": 53,
+          "adjacentEnvLod1": 29,
+          "adjacentPropsLod1": 18,
+          "adjacentTotal": 47,
+          "total": 100,
+          "withinBudget": true,
+          "breakdown": {
+            "environmentInstanced": 2,
+            "environmentUnique": 54,
+            "propsInstanced": 32,
+            "npcCrowdInstanced": 4,
+            "rivalSquadSkinned": 8
+          }
+        },
+        {
+          "active": "Rooftops",
+          "adjacentLod1": "Neon Downtown",
+          "activeDrawCalls": 62,
+          "adjacentEnvLod1": 105,
+          "adjacentPropsLod1": 16,
+          "adjacentTotal": 121,
+          "total": 183,
+          "withinBudget": false,
+          "breakdown": {
+            "environmentInstanced": 6,
+            "environmentUnique": 131,
+            "propsInstanced": 34,
+            "npcCrowdInstanced": 4,
+            "rivalSquadSkinned": 8
+          }
+        },
+        {
+          "active": "Rooftops",
+          "adjacentLod1": "Industrial",
+          "activeDrawCalls": 62,
+          "adjacentEnvLod1": 24,
+          "adjacentPropsLod1": 14,
+          "adjacentTotal": 38,
+          "total": 100,
+          "withinBudget": true,
+          "breakdown": {
+            "environmentInstanced": 1,
+            "environmentUnique": 55,
+            "propsInstanced": 32,
+            "npcCrowdInstanced": 4,
+            "rivalSquadSkinned": 8
+          }
+        }
+      ],
+      "worstStreaming": {
+        "active": "Harbor",
+        "adjacentLod1": "Neon Downtown",
+        "activeDrawCalls": 77,
+        "adjacentEnvLod1": 105,
+        "adjacentPropsLod1": 16,
+        "adjacentTotal": 121,
+        "total": 198,
+        "withinBudget": false,
+        "breakdown": {
+          "environmentInstanced": 11,
+          "environmentUnique": 143,
+          "propsInstanced": 32,
+          "npcCrowdInstanced": 4,
+          "rivalSquadSkinned": 8
+        }
+      },
+      "adjacentLod2EnvDrawCalls": {
+        "Neon Downtown": 91,
+        "Harbor": 37,
+        "Industrial": 23,
+        "Rooftops": 29
+      },
+      "summary": {
+        "maxPerDistrictInstanced": 139,
+        "maxPerDistrictRaw": 165,
+        "worstStreamingTotal": 198,
+        "worstStreamingPair": "Harbor + Neon Downtown(LOD1)",
+        "allDistrictsWithinBudget": true,
+        "allStreamingWithinBudget": false
+      }
+    }
+  },
+  "failures": [
+    "downtown_neon_arch: LOD2 min.y 5.9941 drifts from LOD0 0 (pivot mismatch)",
+    "harbor_dock_pier: LOD1 min.y 1.65 drifts from LOD0 0 (pivot mismatch)",
+    "harbor_dock_pier: LOD2 min.y 2 drifts from LOD0 0 (pivot mismatch)",
+    "npc_crew_iron_tide_leader: missing instancing_group",
+    "npc_crew_neon_phantoms_leader: missing instancing_group",
+    "npc_crew_sky_reapers_leader: missing instancing_group",
+    "npc_crew_volt_vandals_leader: missing instancing_group",
+    "streaming Neon Downtown+Harbor(LOD1): 195 draw calls > 150",
+    "streaming Neon Downtown+Rooftops(LOD1): 186 draw calls > 150",
+    "streaming Harbor+Neon Downtown(LOD1): 198 draw calls > 150",
+    "streaming Rooftops+Neon Downtown(LOD1): 183 draw calls > 150"
+  ],
+  "warnings": [
+    "62 pod3-environment/props entries have no explicit \"occluder\" field (only pod3-npcs sets occluder:false); consumers should default to false.",
+    "non-core grindables off the 3 tiers (allowed, not part of WebDemo sim.ts rails): downtown_midrise_plaza y=0.67; downtown_midrise_plaza y=0.67; downtown_street_tile y=0.2; downtown_street_tile y=0.2; downtown_plaza_stairs_ledge y=0.5..1.58; downtown_plaza_stairs_ledge y=0.5..1.58; downtown_plaza_stairs_ledge y=0.9..1.98; downtown_plaza_stairs_ledge y=0.9..1.98; downtown_skybridge_segment y=1.75; downtown_skybridge_segment y=1.75; downtown_monorail_segment y=9.2; downtown_monorail_segment y=9.2; harbor_container_20ft y=2.591; harbor_container_20ft y=2.591; harbor_container_40ft y=2.591; harbor_container_40ft y=2.591; harbor_container_skate_stack y=2.598; harbor_container_skate_stack y=2.598; harbor_container_skate_stack y=2.598; harbor_container_skate_stack y=2.598; harbor_container_skate_stack y=5.189; harbor_container_skate_stack y=5.189; harbor_dock_pier y=2.3; harbor_dock_pier y=3.05; harbor_warehouse_facade y=1.2; harbor_seawall_barrier y=1.1; harbor_cargo_crates y=0.9; harbor_container_quarter_pipe y=2.591; harbor_container_quarter_pipe y=2.591; harbor_container_quarter_pipe y=2.591; harbor_pier_flatbar y=0.35; industrial_pipeline_rail y=0.75..1.15; industrial_halfpipe_bowl y=3.06; industrial_halfpipe_bowl y=3.06; industrial_catwalk_overpass y=6.1; industrial_catwalk_overpass y=6.1; rooftop_neon_vert_ramp y=4.8; rooftop_cable_bridge y=0.93..1.05; rooftop_cable_bridge y=0.93..1.05; rail_stair_kinked y=0.9..1.98; rail_curved_arc y=0.55; ramp_quarter_pipe y=2.42; ramp_funbox_rail y=0.35..1.25; ramp_spine_transfer y=1.82; ramp_half_pipe_section y=3.02; ramp_half_pipe_section y=3.02; wallride_holo_billboard y=4.28; wallride_concrete_bank y=4.5; wallride_container_panel y=2.591; prop_jersey_barrier y=0.81; prop_dumpster y=1.35",
+    "models/props rail caps declare railHeightM=0.55/0.55 (pre-tier 0.55 m metadata): rail_cap_entry, rail_cap_exit - cap should snap to the host rail tier (0.46 / 1.05 / 3.2); needs follow-up from props owner / Full Code",
+    "Neon Downtown: un-instanced environment would be 165 draw calls (> 150); instanced preset = 139"
+  ],
+  "runtime": {
+    "environmentAssets": 53,
+    "npcRoster": 12,
+    "propIds": 9
+  },
+  "summary": {
+    "pass": false,
+    "failures": 11,
+    "warnings": 4,
+    "assets": 74,
+    "glbFiles": 162,
+    "glbValid": 162,
+    "lod0": 74,
+    "lod1": 74,
+    "lod2": 14,
+    "groundPass": 74,
+    "groundElevatedExpected": 0,
+    "groundFail": 0,
+    "maxDistrictDrawCallsInstanced": 139,
+    "maxDistrictDrawCallsRaw": 165,
+    "worstStreamingDrawCalls": 198,
+    "budget": 150
+  }
+}

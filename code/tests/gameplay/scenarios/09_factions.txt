@@ -1,0 +1,57 @@
+# Rival faction squads (VISION_AND_SPECS 2E): 4 factions, 4-skater squads (1 leader + 3 instanced)
+factions
+rider 0 0 4 0 ground
+run 20 0.05
+factions
+# Volt Kings (Downtown, trick battle): ride into their patrol loop, out-score them
+goto -8 -22 8 0.05
+factions
+trickid spin_720
+trickid 360_flip
+trickid laser_flip
+trickid japan
+run 2 0.05
+factions
+# Sky Saints (contest Downtown, air battle): land 3 airs
+goto 8 -28 8 0.05
+mode air
+run 10 0.05
+mode ground
+run 2 0.05
+mode air
+run 10 0.05
+mode ground
+run 2 0.05
+mode air
+run 10 0.05
+mode ground
+run 2 0.05
+factions
+# Max hostility: the Volt Kings leader hunts and knocks the rider down
+hostility neon_phantoms 95
+run 440 0.05
+factions
+dump
+# Harbor: Tide Breakers (race) + Rust Reapers (contest Harbor, tag war)
+district Harbor
+factions
+goto -9 -16 8 0.05
+goto -8 -6 20 0.05
+goto -12 -30 20 0.05
+goto 10 -36 20 0.05
+goto 14 -4 20 0.05
+goto 0 6 20 0.05
+factions
+goto 7 -22 8 0.05
+goto -10 -8 8 0.05
+input 0 1
+run 50 0.05
+input 0 0
+run 2 0.05
+factions
+# idle through the next tag-war: loss -> hostility up + they cap the player's wall
+run 420 0.05
+goto 7 -22 8 0.05
+run 820 0.05
+factions
+dump

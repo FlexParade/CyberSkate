@@ -1,0 +1,43 @@
+{
+  "district": "downtown",
+  "materials": [
+    "crew_neon_phantoms_leader",
+    "crew_neon_phantoms_member",
+    "deck_graphic",
+    "downtown_brick_wall",
+    "downtown_building_facade",
+    "downtown_sidewalk_concrete",
+    "downtown_wallride_panel",
+    "downtown_wet_asphalt",
+    "shared_grind_rail_steel",
+    "shared_grip_tape",
+    "shared_hazard_stripe_concrete",
+    "shared_skate_ramp_concrete"
+  ],
+  "fog": {
+    "color": "#1d103e",
+    "near": 30,
+    "far": 120
+  },
+  "sky": "skyboxes/downtown_sky_equirect.png",
+  "rivalCrew": "neon_phantoms",
+  "lighting": [
+    {
+      "type": "PointLight",
+      "color": "#ff3d8a",
+      "intensity": 18,
+      "distance": 26
+    },
+    {
+      "type": "PointLight",
+      "color": "#3df0ff",
+      "intensity": 22,
+      "distance": 32
+    }
+  ],
+  "hemisphere": {
+    "sky": "#b48cff",
+    "ground": "#1a0b2e",
+    "intensity": 1.1
+  }
+}

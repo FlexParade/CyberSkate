@@ -1,0 +1,2 @@
+
+#pragma once   #include "ColliderType.h" #include "../../Engine/Math/Vector3.h"     namespace CyberSkate {     class Collider {   public:         Collider();         void SetPosition(         Vector3 position     );         void SetSize(         Vector3 size     );         bool CheckCollision(         Collider other     );         ColliderType GetType();       private:         Vector3 position;         Vector3 size;         ColliderType type;     };     }  

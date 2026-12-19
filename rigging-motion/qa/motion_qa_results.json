@@ -1,0 +1,151 @@
+{
+ "generated": "2026-12-19T09:57:51.582Z",
+ "total": {
+  "pass": 58756,
+  "fail": 0
+ },
+ "suites": [
+  {
+   "name": "A. Coverage — every animation state in CyberSkate-full-source.txt, GD clip IDs, brief + bike states",
+   "pass": 220,
+   "fail": 0,
+   "failures": [],
+   "metrics": {
+    "sourceReferences": 97,
+    "gdClipIds": 34,
+    "clips": 49,
+    "states": 28
+   },
+   "ms": 7
+  },
+  {
+   "name": "B. Clip integrity — durations, sorted keys, finite values, joint limits (skeleton-spec), unwrapped Euler, intra-clip velocity",
+   "pass": 48125,
+   "fail": 0,
+   "failures": [],
+   "metrics": {
+    "keys": 1334,
+    "worstLimitOvershootRad": 0
+   },
+   "ms": 31
+  },
+  {
+   "name": "C. Loop seam continuity (pose + velocity) on every looping clip",
+   "pass": 62,
+   "fail": 0,
+   "failures": [],
+   "metrics": {
+    "worstSeamPoseDelta": 0,
+    "worstSeamVelocityJump": 0.0117
+   },
+   "ms": 0
+  },
+  {
+   "name": "D. Transition curves & blend matrix — cubic/spring only, locked 0.06 s snaps, weights Σ=1, no velocity spikes",
+   "pass": 3633,
+   "fail": 0,
+   "failures": [],
+   "metrics": {
+    "allowedEdges": 310,
+    "simulatedBlends": 2788,
+    "blendFrames": 47864,
+    "worstVelocityToBudgetRatio": 0.975,
+    "worstEdge": "carve→idle turn_left→idle hipY 3.9/4.0"
+   },
+   "ms": 251
+  },
+  {
+   "name": "E. Procedural weight/banking/landing/balance/wall/look-ahead responses across edge-case speeds & impacts",
+   "pass": 1209,
+   "fail": 0,
+   "failures": [],
+   "metrics": {
+    "landingPeakCompressionAtVy14": "0.358"
+   },
+   "ms": 981
+  },
+  {
+   "name": "F. BMX / e-bike / cyber-motorcycle states & procedural motion (lean, suspension, wheelie, bunny-hop preload)",
+   "pass": 81,
+   "fail": 0,
+   "failures": [],
+   "metrics": {},
+   "ms": 42
+  },
+  {
+   "name": "G. Skate & JSRF feel — crouch→pop, board-flip separation, knee compression, powerslide, stride, carve, wall lean, rail snap",
+   "pass": 65,
+   "fail": 0,
+   "failures": [],
+   "metrics": {
+    "landHeavyClipPeakFrontKneeDeg": 44.9,
+    "landHeavyClipPeakBackKneeDeg": 140.2,
+    "landHeavyClipPeakTimeS": 0.097,
+    "runtimeHeavyVy11PeakKneesDeg": "54.1/146.4",
+    "runtimeHeavyVy14PeakKneesDeg": "54.1/147.3",
+    "runtimeHeavyVy18PeakKneesDeg": "54.1/148.5",
+    "runtimeHeavyVy25PeakKneesDeg": "54.1/149.8"
+   },
+   "ms": 67
+  },
+  {
+   "name": "H. Foot-to-board / rail / ground contact alignment (clips + runtime controller)",
+   "pass": 2683,
+   "fail": 0,
+   "failures": [],
+   "metrics": {
+    "clipContactSamples": 1692,
+    "worstClipContactGapM": 0.0079,
+    "worstRuntimeContactGapM": 0.0234
+   },
+   "ms": 75
+  },
+  {
+   "name": "I. Combo chains — push → ollie → flip/spin/grab → grind → manual → powerslide → boost: zero dead frames, zero pose pops",
+   "pass": 1716,
+   "fail": 0,
+   "failures": [],
+   "metrics": {
+    "board.frames": 726,
+    "board.deadFrames": 0,
+    "board.posePops": 0,
+    "board.worstAngVel": 37,
+    "board.worstPosVel": 8.88,
+    "board.stateFlow": "push→jump→trick→fall→grind→jump→trick→fall→grind→jump→fall→land→manual→powerslide→coast→carve→wall→jump→trick→fall→land→coast→idle",
+    "blades.frames": 726,
+    "blades.deadFrames": 0,
+    "blades.posePops": 0,
+    "blades.worstAngVel": 44.4,
+    "blades.worstPosVel": 8.88,
+    "blades.stateFlow": "push→stride→jump→trick→fall→grind→jump→trick→fall→grind→jump→fall→land→manual→stride→wall→jump→trick→fall→land→stride→idle",
+    "bail.frames": 239,
+    "bail.deadFrames": 0,
+    "bail.posePops": 0,
+    "bail.worstAngVel": 25.5,
+    "bail.worstPosVel": 4.57,
+    "bail.stateFlow": "coast→jump→trick→fall→crash→getup→coast"
+   },
+   "ms": 205
+  },
+  {
+   "name": "J. Delayed secondary motion — coats, poncho, cape, skirt, hair incl. ZENO split-dyed locs (aligned to Rigging lead rigs)",
+   "pass": 941,
+   "fail": 0,
+   "failures": [],
+   "metrics": {
+    "ridersChecked": 12,
+    "riders": "chrom,jinx,razor,vex,witch,kira,volt,blaze,talia,inferno,luna,zeno",
+    "charactersChecked": 12
+   },
+   "ms": 56
+  },
+  {
+   "name": "K. Integration artefacts — C++ header compiles & matches TS sampler, TypeScript typecheck, rig_manifest sections",
+   "pass": 21,
+   "fail": 0,
+   "failures": [],
+   "metrics": {},
+   "ms": 1586
+  }
+ ]
+}

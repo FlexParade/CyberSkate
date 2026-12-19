@@ -1,0 +1,9 @@
+# Restricted mural -> chase -> escape at speed
+rider 14 0 -30 6 ground
+goto 14 -36 4 0.05
+input 0 1
+run 130 0.05
+input 0 0
+dump
+goto 14 400 20 0.05
+dump

@@ -1,0 +1,41 @@
+{
+  "district": "harbor",
+  "materials": [
+    "crew_iron_tide_leader",
+    "crew_iron_tide_member",
+    "deck_graphic",
+    "harbor_dock_planks",
+    "harbor_rusted_container",
+    "shared_grind_rail_steel",
+    "shared_grip_tape",
+    "shared_hazard_stripe_concrete",
+    "shared_skate_ramp_concrete"
+  ],
+  "fog": {
+    "color": "#3a2440",
+    "near": 25,
+    "far": 90
+  },
+  "sky": "skyboxes/harbor_sky_equirect.png",
+  "rivalCrew": "iron_tide",
+  "lighting": [
+    {
+      "type": "DirectionalLight",
+      "color": "#ffb347",
+      "intensity": 1.8,
+      "note": "low sun at azimuth u=0.5, elevation ~4deg"
+    },
+    {
+      "type": "PointLight",
+      "color": "#3df0ff",
+      "intensity": 10,
+      "distance": 14,
+      "note": "PIER 07 sign"
+    }
+  ],
+  "hemisphere": {
+    "sky": "#ffb38a",
+    "ground": "#2a1a30",
+    "intensity": 1.2
+  }
+}

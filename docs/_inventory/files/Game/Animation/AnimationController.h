@@ -1,0 +1,2 @@
+
+#pragma once   #include "AnimationState.h" #include "AnimationClip.h"     namespace CyberSkate {     class AnimationController {   public:         AnimationController();           void Update(         float dt     );         void SetState(         AnimationState state     );         AnimationState GetState();       private:         AnimationState currentState;         AnimationClip currentClip;     };     }  

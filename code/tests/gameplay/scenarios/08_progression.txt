@@ -1,0 +1,99 @@
+# Mission chain: DT_01 -> DT_02 -> DT_04 (timer fail + retry) -> graffiti -> Harbor unlock -> HB_01
+mission DT_02
+mission DT_01
+rider 0 0 20 8 ground
+trickid ollie
+trickid kickflip
+trickid heelflip
+run 320 0.016
+mission DT_02
+mode grind
+run 10 0.016
+mode air
+trickid grind_5050
+run 5 0.016
+mode grind
+run 10 0.016
+mode air
+trickid boardslide
+run 5 0.016
+mode grind
+run 10 0.016
+mode air
+trickid crooked
+run 5 0.016
+mode ground
+run 320 0.016
+dump
+mission DT_04
+rider 0 0 -4 10 ground
+goto 0 -10 10 0.05
+run 1300 0.05
+dump
+mission DT_04
+rider 0 0 -4 10 ground
+goto 0 -10 14 0.05
+goto -12 -24 14 0.05
+goto 10 -34 14 0.05
+goto 12 0 14 0.05
+dump
+mission DT_03
+goto 10.4 -4 6 0.05
+input 0 1
+run 30 0.05
+input 0 0
+goto 10.4 6 6 0.05
+input 0 1
+run 45 0.05
+input 0 0
+goto -6 8 6 0.05
+goto -12 -30 6 0.05
+input 0 1
+run 80 0.05
+input 0 0
+goto -14 -12 6 0.05
+input 0 1
+run 30 0.05
+input 0 0
+goto -6 8 6 0.05
+goto 14 -36 6 0.05
+input 0 1
+run 130 0.05
+input 0 0
+goto 14 400 20 0.05
+dump
+mission HB_01
+rider 0 0 6 10 ground
+mode wall
+run 20 0.016
+mode air
+run 10 0.016
+mode wall
+run 20 0.016
+mode air
+run 10 0.016
+mode wall
+run 20 0.016
+mode air
+run 10 0.016
+mode manual
+run 100 0.016
+mode ground
+run 5 0.016
+mode manual
+run 100 0.016
+mode ground
+run 5 0.016
+mode manual
+run 100 0.016
+mode ground
+run 5 0.016
+mode manual
+run 100 0.016
+mode ground
+run 5 0.016
+mode manual
+run 100 0.016
+mode ground
+run 400 0.016
+dump

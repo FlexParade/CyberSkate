@@ -1,0 +1,2 @@
+
+Chrom   Power: 70   Technique: 95   Graffiti: 90   Health: 80   Stamina: 85   Speed: 90   Acceleration: 88   Jump: 92   Air Control: 98  

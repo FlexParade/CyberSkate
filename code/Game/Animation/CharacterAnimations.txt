@@ -1,0 +1,24 @@
+Character Animations
+Movement:
+✓ Idle
+✓ Push Skate
+✓ Cruise
+✓ Sprint
+✓ Turn Left
+✓ Turn Right
+Air:
+✓ Jump
+✓ Spin
+✓ Flip Trick
+✓ Grab
+Rail:
+✓ Grind
+✓ Slide
+✓ Balance
+Ground:
+✓ Manual
+✓ Powerslide
+World:
+✓ Spray Wall
+✓ Interact
+✓ Celebrate

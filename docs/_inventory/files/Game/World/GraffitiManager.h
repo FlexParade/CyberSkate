@@ -1,0 +1,2 @@
+
+#pragma once   #include "GraffitiData.h" #include "GraffitiLocation.h"   #include <vector>     namespace CyberSkate {     class GraffitiManager {   public:         GraffitiManager();           void AddLocation(         GraffitiLocation location     );         bool Spray(         std::string locationID     );         int GetReputation();       private:         std::vector<GraffitiLocation> locations;         std::vector<GraffitiData> styles;         int reputation;     };     }  

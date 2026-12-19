@@ -1,0 +1,2 @@
+
+Trick Input         |         v   Trick Manager         |         v   Animation Controller         |         v   Kickflip Animation         |         v   Landing Check  

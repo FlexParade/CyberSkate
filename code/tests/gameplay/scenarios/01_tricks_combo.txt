@@ -1,0 +1,26 @@
+# Air tricks, spin naming, repeat decay, banking, sloppy-landing bail
+mission DT_01
+rider 0 0 20 8 air
+run 1 0.016
+land 0 0 1 8
+mode ground
+run 1 0.016
+mode air
+run 1 0.016
+land 200 360 1 10 KICKFLIP
+mode ground
+run 1 0.016
+trickid kickflip
+trickid kickflip
+trickid kickflip
+trick 250 1.5 GRIND
+land 480 540 1 12 360 FLIP
+land 0 200 1 12
+dump
+run 320 0.016
+dump
+mode air
+run 1 0.016
+land 260 0 1 10 HEELFLIP
+land 0 250 1 10
+dump

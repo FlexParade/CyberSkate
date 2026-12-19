@@ -1,0 +1,2 @@
+
+#include "Window.h"     namespace CyberSkate {     Window::Window() {       opened = false;   }       bool Window::Create(     int w,     int h,     std::string title ) {       width = w;       height = h;         /*         Future:           Create OS window           Create graphics context           Initialize GPU       */         opened = true;         return true;   }       void Window::Close() {       opened = false;   }       bool Window::ShouldClose() {       return !opened;   }     }  

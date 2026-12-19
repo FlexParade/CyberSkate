@@ -1,0 +1,10 @@
+# Restricted mural -> heat -> chase -> busted (standing still)
+rider 14 0 -30 6 ground
+goto 14 -36 4 0.05
+input 0 1
+run 130 0.05
+input 0 0
+dump
+rider 14 0 -36 0 ground
+run 200 0.05
+dump

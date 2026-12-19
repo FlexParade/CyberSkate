@@ -1,0 +1,31 @@
+# Manual scoring, manual balance fail, grind balance, wall ride
+rider 0 0 20 9 ground
+run 1 0.016
+mode manual
+run 40 0.016
+mode ground
+run 1 0.016
+dump
+mode manual
+run 200 0.016
+dump
+mode grind
+input 0 0
+run 60 0.016
+mode air
+run 1 0.016
+mode grind
+run 300 0.016
+dump
+mode wall
+run 50 0.016
+mode air
+run 20 0.016
+mode ground
+run 1 0.016
+input -1 0
+mode manual
+run 50 0.016
+mode ground
+run 400 0.016
+dump

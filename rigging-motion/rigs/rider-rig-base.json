@@ -1,0 +1,970 @@
+{
+ "character": "rider-rig-base",
+ "specVersion": "1.0.0",
+ "coordinateSystem": {
+  "handedness": "right",
+  "up": "+Y",
+  "forward": "-Z",
+  "characterLeft": "-X",
+  "characterRight": "+X",
+  "units": "meters",
+  "quaternionOrder": "xyzw (glTF/Three.js)",
+  "eulerOrder": "XYZ (Three.js default)",
+  "angleUnitsInSpec": "degrees (limits) / quaternions (rest)"
+ },
+ "proportions": {
+  "heightM": 1.75,
+  "shoulderWidth": 1,
+  "hipWidth": 1,
+  "armLength": 1,
+  "legLength": 1,
+  "headScale": 1
+ },
+ "uniformScale": 1,
+ "bones": [
+  {
+   "index": 0,
+   "name": "root",
+   "parentIndex": -1,
+   "tier": "core",
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "length": 0.82
+  },
+  {
+   "index": 1,
+   "name": "hips",
+   "parentIndex": 0,
+   "tier": "core",
+   "translation": [
+    0,
+    0.82,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "length": 0.13
+  },
+  {
+   "index": 2,
+   "name": "chest",
+   "parentIndex": 1,
+   "tier": "core",
+   "translation": [
+    0,
+    0.13,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "length": 0.46
+  },
+  {
+   "index": 3,
+   "name": "head",
+   "parentIndex": 2,
+   "tier": "core",
+   "translation": [
+    0,
+    0.46,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "length": 0.05
+  },
+  {
+   "index": 4,
+   "name": "armL",
+   "parentIndex": 2,
+   "tier": "core",
+   "translation": [
+    -0.355,
+    0.31,
+    -0.03
+   ],
+   "rotation": [
+    0,
+    0,
+    -0.34202,
+    0.939693
+   ],
+   "length": 0.31
+  },
+  {
+   "index": 5,
+   "name": "forearmL",
+   "parentIndex": 4,
+   "tier": "core",
+   "translation": [
+    0,
+    -0.31,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "length": 0.275
+  },
+  {
+   "index": 6,
+   "name": "handL",
+   "parentIndex": 5,
+   "tier": "core",
+   "translation": [
+    0,
+    -0.275,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "length": 0.1
+  },
+  {
+   "index": 7,
+   "name": "armR",
+   "parentIndex": 2,
+   "tier": "core",
+   "translation": [
+    0.355,
+    0.31,
+    -0.03
+   ],
+   "rotation": [
+    0,
+    0,
+    0.34202,
+    0.939693
+   ],
+   "length": 0.31
+  },
+  {
+   "index": 8,
+   "name": "forearmR",
+   "parentIndex": 7,
+   "tier": "core",
+   "translation": [
+    0,
+    -0.31,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "length": 0.275
+  },
+  {
+   "index": 9,
+   "name": "handR",
+   "parentIndex": 8,
+   "tier": "core",
+   "translation": [
+    0,
+    -0.275,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "length": 0.1
+  },
+  {
+   "index": 10,
+   "name": "thighL",
+   "parentIndex": 1,
+   "tier": "core",
+   "translation": [
+    -0.125,
+    -0.02,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "length": 0.385
+  },
+  {
+   "index": 11,
+   "name": "shinL",
+   "parentIndex": 10,
+   "tier": "core",
+   "translation": [
+    0,
+    -0.385,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "length": 0.355
+  },
+  {
+   "index": 12,
+   "name": "shoeL",
+   "parentIndex": 11,
+   "tier": "core",
+   "translation": [
+    0,
+    -0.355,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "length": 0.16
+  },
+  {
+   "index": 13,
+   "name": "thighR",
+   "parentIndex": 1,
+   "tier": "core",
+   "translation": [
+    0.125,
+    -0.02,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "length": 0.385
+  },
+  {
+   "index": 14,
+   "name": "shinR",
+   "parentIndex": 13,
+   "tier": "core",
+   "translation": [
+    0,
+    -0.385,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "length": 0.355
+  },
+  {
+   "index": 15,
+   "name": "shoeR",
+   "parentIndex": 14,
+   "tier": "core",
+   "translation": [
+    0,
+    -0.355,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "length": 0.16
+  },
+  {
+   "index": 16,
+   "name": "forearmTwistL",
+   "parentIndex": 5,
+   "tier": "extended",
+   "translation": [
+    0,
+    -0.1375,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "length": 0.1375
+  },
+  {
+   "index": 17,
+   "name": "fingersL",
+   "parentIndex": 6,
+   "tier": "extended",
+   "translation": [
+    0,
+    -0.09,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "length": 0.08
+  },
+  {
+   "index": 18,
+   "name": "thumbL",
+   "parentIndex": 6,
+   "tier": "extended",
+   "translation": [
+    0.02,
+    -0.03,
+    -0.035
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "length": 0.05
+  },
+  {
+   "index": 19,
+   "name": "toeL",
+   "parentIndex": 12,
+   "tier": "extended",
+   "translation": [
+    0,
+    -0.04,
+    -0.12
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "length": 0.07
+  },
+  {
+   "index": 20,
+   "name": "forearmTwistR",
+   "parentIndex": 8,
+   "tier": "extended",
+   "translation": [
+    0,
+    -0.1375,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "length": 0.1375
+  },
+  {
+   "index": 21,
+   "name": "fingersR",
+   "parentIndex": 9,
+   "tier": "extended",
+   "translation": [
+    0,
+    -0.09,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "length": 0.08
+  },
+  {
+   "index": 22,
+   "name": "thumbR",
+   "parentIndex": 9,
+   "tier": "extended",
+   "translation": [
+    -0.02,
+    -0.03,
+    -0.035
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "length": 0.05
+  },
+  {
+   "index": 23,
+   "name": "toeR",
+   "parentIndex": 15,
+   "tier": "extended",
+   "translation": [
+    0,
+    -0.04,
+    -0.12
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "length": 0.07
+  }
+ ],
+ "sockets": [
+  {
+   "name": "socket_board",
+   "parent": "root",
+   "translation": [
+    0,
+    0,
+    -0.06
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "socket_blade_L",
+   "parent": "shoeL",
+   "translation": [
+    0,
+    -0.06,
+    -0.05
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "socket_blade_R",
+   "parent": "shoeR",
+   "translation": [
+    0,
+    -0.06,
+    -0.05
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "socket_spraycan_R",
+   "parent": "handR",
+   "translation": [
+    0,
+    -0.07,
+    -0.02
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "socket_hat",
+   "parent": "head",
+   "translation": [
+    0,
+    0.3,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "socket_jacket",
+   "parent": "chest",
+   "translation": [
+    0,
+    0.2,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "socket_accessory_back",
+   "parent": "chest",
+   "translation": [
+    0,
+    0.22,
+    0.16
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "socket_vehicle",
+   "parent": "root",
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "socket_broomstaff",
+   "parent": "root",
+   "translation": [
+    0,
+    0.76,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "socket_grind_L",
+   "parent": "shoeL",
+   "translation": [
+    0,
+    -0.06,
+    -0.03
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "socket_grind_R",
+   "parent": "shoeR",
+   "translation": [
+    0,
+    -0.06,
+    -0.03
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "socket_spraycan_L",
+   "parent": "handL",
+   "translation": [
+    0,
+    -0.07,
+    -0.02
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "socket_grip_L",
+   "parent": "handL",
+   "translation": [
+    0,
+    -0.085,
+    -0.01
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "socket_grip_R",
+   "parent": "handR",
+   "translation": [
+    0,
+    -0.085,
+    -0.01
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "socket_board_carry",
+   "parent": "handR",
+   "translation": [
+    0.04,
+    -0.09,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0.707107,
+    0.707107
+   ]
+  },
+  {
+   "name": "socket_board_back",
+   "parent": "chest",
+   "translation": [
+    0,
+    0.2,
+    0.2
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "socket_broom_back",
+   "parent": "chest",
+   "translation": [
+    0,
+    0.22,
+    0.19
+   ],
+   "rotation": [
+    0,
+    0,
+    0.300706,
+    0.953717
+   ]
+  },
+  {
+   "name": "socket_broom_carry",
+   "parent": "handR",
+   "translation": [
+    0,
+    -0.085,
+    -0.01
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "socket_face",
+   "parent": "head",
+   "translation": [
+    0,
+    0.16,
+    -0.14
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "socket_headphones",
+   "parent": "head",
+   "translation": [
+    0,
+    0.2,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "socket_vfx_eyes",
+   "parent": "head",
+   "translation": [
+    0,
+    0.16,
+    -0.13
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "socket_vfx_hand_L",
+   "parent": "handL",
+   "translation": [
+    0,
+    -0.05,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "socket_vfx_hand_R",
+   "parent": "handR",
+   "translation": [
+    0,
+    -0.05,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "socket_vfx_aura",
+   "parent": "chest",
+   "translation": [
+    0,
+    0.15,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "socket_wrist_L",
+   "parent": "forearmL",
+   "translation": [
+    0,
+    -0.26,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "socket_hip_L",
+   "parent": "hips",
+   "translation": [
+    -0.17,
+    -0.02,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "socket_hip_R",
+   "parent": "hips",
+   "translation": [
+    0.17,
+    -0.02,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "socket_knee_L",
+   "parent": "shinL",
+   "translation": [
+    0,
+    -0.02,
+    -0.06
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "socket_knee_R",
+   "parent": "shinR",
+   "translation": [
+    0,
+    -0.02,
+    -0.06
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "socket_seat",
+   "parent": "hips",
+   "translation": [
+    0,
+    -0.06,
+    0.02
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "socket_camera_target",
+   "parent": "head",
+   "translation": [
+    0,
+    0.1,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "socket_police_badge",
+   "parent": "chest",
+   "translation": [
+    -0.1,
+    0.3,
+    -0.13
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "socket_police_radio",
+   "parent": "chest",
+   "translation": [
+    0.13,
+    0.36,
+    -0.1
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "socket_baton",
+   "parent": "hips",
+   "translation": [
+    0.18,
+    0,
+    0.04
+   ],
+   "rotation": [
+    0,
+    0,
+    0,
+    1
+   ]
+  }
+ ]
+}

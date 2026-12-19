@@ -1,0 +1,6 @@
+build/
+build-*/
+Saves/
+WebDemo/node_modules/
+WebDemo/dist/
+WebDemo/routeTree.gen.ts

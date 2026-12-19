@@ -1,0 +1,2 @@
+
+#include "ComboSystem.h"     namespace CyberSkate {     ComboSystem::ComboSystem() {       comboScore = 0;       multiplier = 1.0f;   }       void ComboSystem::AddTrick(     int score ) {       comboScore += score;         multiplier += 0.5f;         if(multiplier > 10.0f)         multiplier = 10.0f;   }       void ComboSystem::Reset() {       comboScore = 0;         multiplier = 1.0f;   }       int ComboSystem::GetScore() {       return comboScore;   }       float ComboSystem::GetMultiplier() {       return multiplier;   }     }  

@@ -1,0 +1,16 @@
+Game Loop
+|
+v
+Physics
+|
+v
+Movement State
+|
+v
+Animation Controller
+|
+v
+Skeleton Update
+|
+v
+Render Character

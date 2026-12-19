@@ -1,0 +1,2 @@
+
+Normal Zone   NPC walks         |   Player performs trick         |   NPC watches     Police Area   Player causes trouble         |   NPC panics         |   Runs away  

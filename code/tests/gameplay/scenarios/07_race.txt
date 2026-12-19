@@ -1,0 +1,13 @@
+# Rival race: win (fast player) then loss (idle player)
+rider 0 0 4 0 ground
+race neon_phantoms
+goto 0 -14 20 0.05
+goto -10 -26 20 0.05
+goto 8 -34 20 0.05
+goto 12 -10 20 0.05
+goto 4 6 20 0.05
+dump
+race neon_phantoms
+run 400 0.05
+dump
+race nobody

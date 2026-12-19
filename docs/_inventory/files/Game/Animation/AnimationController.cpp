@@ -1,0 +1,2 @@
+
+#include "AnimationController.h"     namespace CyberSkate {     AnimationController::AnimationController() {       currentState =         AnimationState::Idle;   }       void AnimationController::Update(     float dt ) {       /*         Blend animations           Update bones           Apply movement       */   }       void AnimationController::SetState(     AnimationState state ) {       currentState =         state;   }       AnimationState AnimationController::GetState() {       return currentState;   }     }  

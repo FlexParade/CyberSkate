@@ -1,0 +1,24 @@
+Player Input
+|
+v
+Movement System
+|
+v
+Animation Controller
+|
++----------------+
+|
+|
+Ground
+Air
+|
+|
+Skate
+Jump
+|
+|
+Grind
+Trick
+|
+v
+Landing

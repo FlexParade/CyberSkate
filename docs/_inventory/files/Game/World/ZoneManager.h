@@ -1,0 +1,2 @@
+
+#pragma once   #include "ZoneData.h"   #include <vector>   namespace CyberSkate {   class ZoneManager {   public:       ZoneManager();       void AddZone(const ZoneData& zone);       void LoadZone(const std::string& id);       void UnloadZone(const std::string& id);       ZoneData* GetCurrentZone();       int IndexOf(const std::string& id) const;       const ZoneData* GetZone(int index) const;       void Update();   private:       std::vector<ZoneData> zones;       ZoneData* currentZone;   };   }  

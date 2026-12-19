@@ -1,0 +1,11 @@
+# Pedestrian hit (bail + heat) and panic, cheering
+rider -15.5 0 14 8 ground
+run 1 0.016
+dump
+rider 0 0 -16 12 ground
+run 30 0.016
+rider -6 0 -12 3 ground
+run 1 0.016
+trickid kickflip
+run 140 0.016
+dump

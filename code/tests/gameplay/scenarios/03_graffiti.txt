@@ -1,0 +1,31 @@
+# Tag the Block: spray progress, paint, territory capture, refill, rival retag
+mission DT_01
+rider 0 0 20 8 ground
+trickid ollie
+trickid kickflip
+trickid heelflip
+run 320 0.016
+mission DT_03
+goto 10.4 -4 6 0.05
+input 0 1
+run 30 0.05
+input 0 0
+dump
+goto 10.4 6 6 0.05
+input 0 1
+run 20 0.05
+input 0 0
+run 2 0.05
+input 0 1
+run 30 0.05
+input 0 0
+dump
+goto -12 -30 6 0.05
+input 0 1
+run 80 0.05
+input 0 0
+dump
+goto -6 8 6 0.05
+dump
+run 820 0.05
+dump

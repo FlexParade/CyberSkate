@@ -1,0 +1,17 @@
+Approach Rail
+|
+v
+Snap Animation
+|
+v
+Grinding Pose
+|
++------------+
+|
+|
+Perfect
+Bail
+|
+|
+Continue
+Fall
