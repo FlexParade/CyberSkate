@@ -31,6 +31,17 @@ public class SkatePose : MonoBehaviour
             if (bones.ContainsKey(t.name)) continue;
             bones[t.name] = new Bone { path = PathOf(t), rest = t.localRotation, bone = t };
         }
+        Alias("chest", "Spine2");
+        Alias("hips", "Hips");
+        Alias("head", "Head");
+        Alias("thighL", "LeftUpLeg");
+        Alias("shinL", "LeftLeg");
+        Alias("thighR", "RightUpLeg");
+        Alias("shinR", "RightLeg");
+        Alias("armL", "LeftArm");
+        Alias("forearmL", "LeftForeArm");
+        Alias("armR", "RightArm");
+        Alias("forearmR", "RightForeArm");
         foreach (var driver in rig.GetComponentsInChildren<Animator>(true))
             driver.enabled = false;
         foreach (var driver in rig.GetComponentsInChildren<Animation>(true))
@@ -421,6 +432,11 @@ public class SkatePose : MonoBehaviour
             curves[2].AddKey(t, q.z);
             curves[3].AddKey(t, q.w);
         }
+    }
+
+    void Alias(string poseName, string boneName)
+    {
+        if (bones.ContainsKey(boneName)) bones[poseName] = bones[boneName];
     }
 
     string PathOf(Transform t)
