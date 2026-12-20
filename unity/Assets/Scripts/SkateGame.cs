@@ -302,7 +302,8 @@ public class SkateGame : MonoBehaviour
     {
         var style = new GUIStyle(GUI.skin.label) { fontSize = 18, richText = true };
         style.normal.textColor = Color.white;
+        string clip = pose.ready ? pose.Playing : "no clip";
         string trick = trickT > 0f ? "\n<b>" + trickName + "</b>" : "";
-        GUI.Label(new Rect(24, 18, 900, 120), status + trick + "\n" + Mathf.RoundToInt(speed * 10f) / 10f + " m/s", style);
+        GUI.Label(new Rect(24, 18, 900, 140), status + "\n" + clip + trick + "\n" + Mathf.RoundToInt(speed * 10f) / 10f + " m/s", style);
     }
 }
