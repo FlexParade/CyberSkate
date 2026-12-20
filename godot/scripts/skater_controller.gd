@@ -133,6 +133,10 @@ var trick_anim_dur := 0.34
 var trick_spin_yaw := 0.0
 var trick_flip_pitch := 0.0
 var swap_ring_t := 0.0
+var is_braking := false
+var on_flat_ground := true
+var air_time := 0.0
+var ground_sensor: Area3D
 
 func set_arena(a: Node3D) -> void:
 	arena = a
@@ -246,6 +250,31 @@ func _setup_vfx() -> void:
 	swap_ring.position = Vector3(0.0, 0.9, 0.0)
 	swap_ring.visible = false
 	visual_root.add_child(swap_ring)
+	_setup_flat_sensor()
+
+func _setup_flat_sensor() -> void:
+	ground_sensor = Area3D.new()
+	ground_sensor.name = "FlatGroundSensor"
+	ground_sensor.monitoring = true
+	ground_sensor.monitorable = false
+	ground_sensor.collision_layer = 0
+	ground_sensor.collision_mask = 8
+	var cs := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(0.7, 0.45, 0.7)
+	cs.shape = box
+	cs.position = Vector3(0.0, 0.28, 0.0)
+	ground_sensor.add_child(cs)
+	add_child(ground_sensor)
+
+func _read_flat_ground() -> void:
+	on_flat_ground = false
+	if ground_sensor == null:
+		return
+	for area in ground_sensor.get_overlapping_areas():
+		if area.name == "FlatGroundTrigger" or area.is_in_group("flat_ground"):
+			on_flat_ground = true
+			return
 
 func _setup_camera() -> void:
 	camera = Camera3D.new()
@@ -425,7 +454,9 @@ func _physics_process(delta: float) -> void:
 
 func _step_skate_or_air(delta: float, input_vec: Vector2, want_trick: bool, want_grind: bool) -> void:
 	var grounded := is_on_floor()
+	_read_flat_ground()
 	if grounded:
+		air_time = 0.0
 		if not was_on_floor:
 			land_timer = 0.18
 			air_tricks_this_jump = 0
@@ -436,7 +467,9 @@ func _step_skate_or_air(delta: float, input_vec: Vector2, want_trick: bool, want
 	else:
 		coyote_timer = maxf(0.0, coyote_timer - delta)
 		state = "AIR"
+		air_time += delta
 	was_on_floor = grounded
+	is_braking = false
 
 	# Camera-relative movement direction
 	var cam_fwd := Vector3(-sin(cam_yaw), 0.0, -cos(cam_yaw)).normalized()
@@ -457,9 +490,10 @@ func _step_skate_or_air(delta: float, input_vec: Vector2, want_trick: bool, want
 			var turn_rate := lerpf(TURN_LOW_SPEED, TURN_CRUISE, speed_ratio)
 			var yaw_diff := wrapf(wish_yaw - facing_yaw, -PI, PI)
 			# Reverse hockey-stop braking if pulling >135 deg backward at speed
-			if absf(yaw_diff) > 2.35 and cur_speed > 5.0:
+			if absf(yaw_diff) > 2.35 and cur_speed > 5.0 and on_flat_ground:
 				cur_speed = maxf(0.0, cur_speed - BRAKE_DECEL * delta)
-				steer_lean = lerpf(steer_lean, 0.0, delta * 10.0)
+				steer_lean = lerpf(steer_lean, 0.0, delta * 14.0)
+				is_braking = true
 			else:
 				var step := clampf(yaw_diff, -turn_rate * delta, turn_rate * delta)
 				facing_yaw = wrapf(facing_yaw + step, -PI, PI)
@@ -736,30 +770,24 @@ func _check_boost_pads() -> void:
 func _update_visuals_and_animation(delta: float) -> void:
 	visual_root.rotation.y = facing_yaw
 
-	# Trick spin/flip + Wallride ~85 deg bank
+	# Wall contact banks the rig onto the wall. Tricks stay on the skeleton.
 	var target_bank := 0.0
 	if state == "WALLRIDE":
 		target_bank = deg_to_rad(84.0) * wall_side_sign
-	elif state == "SKATE":
-		target_bank = -steer_lean * deg_to_rad(14.0)
+	elif state == "SKATE" and not is_braking:
+		target_bank = -steer_lean * deg_to_rad(7.0)
 
-	var trick_yaw := 0.0
-	var trick_pitch := 0.0
+	model_holder.rotation.z = lerpf(model_holder.rotation.z, target_bank, clampf(delta * 18.0, 0.0, 1.0))
+	model_holder.rotation.x = 0.0
+	model_holder.rotation.y = 0.0
 	if trick_anim_timer > 0.0:
 		trick_anim_timer = maxf(0.0, trick_anim_timer - delta)
-		var p := 1.0 - (trick_anim_timer / maxf(trick_anim_dur, 0.01))
-		trick_yaw = trick_spin_yaw * p
-		trick_pitch = trick_flip_pitch * p
 
-	model_holder.rotation.z = lerpf(model_holder.rotation.z, target_bank, clampf(delta * 14.0, 0.0, 1.0))
-	model_holder.rotation.y = trick_yaw
-	model_holder.rotation.x = trick_pitch
-
-	# Update active Skeleton3D animator
 	if active_rider_idx < rider_animators.size():
 		rider_animators[active_rider_idx].call(
 			"update_pose", delta, state, horiz_speed, CRUISE_SPEED,
-			steer_lean, is_boosting, active_trick_name, trick_anim_timer, land_timer, grind_variant
+			steer_lean, is_boosting, active_trick_name, trick_anim_timer, land_timer, grind_variant,
+			is_braking, on_flat_ground, air_time, wall_side_sign
 		)
 
 	# Grind sparks & skate trails

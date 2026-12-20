@@ -1,25 +1,24 @@
 extends Node
 
-# Drives real Skeleton3D bone rotations on full-quality Meshy riders (chrom, blaze, talia, volt)
-# Verified bone hierarchy: root -> hips -> chest -> head, armL/forearmL/handL, armR/forearmR/handR,
-# thighL/shinL/shoeL/toeL, thighR/shinR/shoeR/toeR (rest pose hangs down along -Y, facing -Z)
+# One shared skate pose set for every rider.
+# Clothes are driven only on coat* bones. Arms, hands, fingers and legs are separate.
 
 var skel: Skeleton3D
 var bones: Dictionary = {}
 var rest_rots: Dictionary = {}
-var rest_hips_pos := Vector3(0.0, 0.82, 0.0)
 var cur_rots: Dictionary = {}
+var rest_hips_pos := Vector3(0.0, 0.82, 0.0)
 var stride_phase := 0.0
 var idle_phase := 0.0
+var cloth_swing := 0.0
+var cloth_vel := 0.0
+var last_key := ""
 
-const CANONICAL_BONES := [
-	"root", "hips", "chest", "head",
-	"armL", "forearmL", "handL",
-	"armR", "forearmR", "handR",
-	"thighL", "shinL", "shoeL", "toeL",
-	"thighR", "shinR", "shoeR", "toeR",
-	"coatBackL01", "coatBackR01", "coatFrontL01", "coatFrontR01",
-]
+const CORE := ["hips", "chest", "head"]
+const LEG_L := ["thighL", "shinL", "shoeL", "toeL"]
+const LEG_R := ["thighR", "shinR", "shoeR", "toeR"]
+const ARM_L := ["armL", "forearmL", "handL", "fingersL", "thumbL", "forearmTwistL"]
+const ARM_R := ["armR", "forearmR", "handR", "fingersR", "thumbR", "forearmTwistR"]
 
 func setup(skeleton: Skeleton3D) -> void:
 	skel = skeleton
@@ -28,21 +27,274 @@ func setup(skeleton: Skeleton3D) -> void:
 	cur_rots.clear()
 	if skel == null:
 		return
-	for bname in CANONICAL_BONES:
-		var idx := skel.find_bone(bname)
-		if idx >= 0:
-			bones[bname] = idx
-			var rq := skel.get_bone_rest(idx).basis.get_rotation_quaternion()
-			rest_rots[bname] = rq
-			cur_rots[bname] = rq
+	for i in skel.get_bone_count():
+		var bname := String(skel.get_bone_name(i))
+		bones[bname] = i
+		var rq: Quaternion = skel.get_bone_rest(i).basis.get_rotation_quaternion()
+		rest_rots[bname] = rq
+		cur_rots[bname] = rq
 	if bones.has("hips"):
 		rest_hips_pos = skel.get_bone_rest(bones["hips"]).origin
 
-func _set_target(targets: Dictionary, bname: String, euler_deg: Vector3) -> void:
-	if not bones.has(bname):
-		return
-	var q := Quaternion.from_euler(Vector3(deg_to_rad(euler_deg.x), deg_to_rad(euler_deg.y), deg_to_rad(euler_deg.z)))
-	targets[bname] = rest_rots[bname] * q
+func _put(pose: Dictionary, bname: String, deg: Vector3) -> void:
+	if bones.has(bname):
+		pose[bname] = deg
+
+func _fill_fingers(pose: Dictionary, curl: float, spread: float) -> void:
+	_put(pose, "fingersL", Vector3(curl, 0.0, spread))
+	_put(pose, "fingersR", Vector3(curl, 0.0, -spread))
+	_put(pose, "thumbL", Vector3(curl * 0.45, -12.0, spread * 0.4))
+	_put(pose, "thumbR", Vector3(curl * 0.45, 12.0, -spread * 0.4))
+	_put(pose, "handL", Vector3(curl * 0.15, 0.0, 0.0))
+	_put(pose, "handR", Vector3(curl * 0.15, 0.0, 0.0))
+
+func _fill_toes(pose: Dictionary, lift: float) -> void:
+	_put(pose, "toeL", Vector3(lift, 0.0, 0.0))
+	_put(pose, "toeR", Vector3(lift, 0.0, 0.0))
+	_put(pose, "shoeL", Vector3(lift * 0.35, 0.0, 0.0))
+	_put(pose, "shoeR", Vector3(lift * 0.35, 0.0, 0.0))
+
+func _pose_idle(pose: Dictionary, breath: float) -> void:
+	_put(pose, "hips", Vector3(-4.0, breath * 3.0, breath * 2.2))
+	_put(pose, "chest", Vector3(-6.0, -breath * 2.0, 0.0))
+	_put(pose, "head", Vector3(4.0, breath * 2.0, 0.0))
+	_put(pose, "thighL", Vector3(10.0, 4.0, -8.0))
+	_put(pose, "shinL", Vector3(-18.0, 0.0, 0.0))
+	_put(pose, "thighR", Vector3(6.0, -5.0, 8.0))
+	_put(pose, "shinR", Vector3(-14.0, 0.0, 0.0))
+	_put(pose, "armL", Vector3(8.0, 0.0, -16.0))
+	_put(pose, "forearmL", Vector3(18.0, 0.0, 0.0))
+	_put(pose, "armR", Vector3(6.0, 0.0, 16.0))
+	_put(pose, "forearmR", Vector3(16.0, 0.0, 0.0))
+	_fill_fingers(pose, 14.0, 4.0)
+	_fill_toes(pose, 6.0)
+
+func _pose_stride(pose: Dictionary, s: float, amp: float, lean: float, tuck: float) -> void:
+	# s = +1 right skate pushes back, left knee carries the glide.
+	var push := s
+	var chest_pitch := lerpf(-28.0, -44.0, amp) - tuck * 36.0
+	_put(pose, "hips", Vector3(-16.0 - tuck * 18.0, push * 12.0 * amp, push * 10.0 * amp - lean * 28.0))
+	_put(pose, "chest", Vector3(chest_pitch, -push * 8.0 * amp, -lean * 34.0))
+	_put(pose, "head", Vector3(18.0 + tuck * 16.0, push * 4.0, lean * 12.0))
+	# Glide leg (opposite the push) stays under the body with a deep knee.
+	var glide_l := push > 0.0
+	var l_push := maxf(-push, 0.0)
+	var r_push := maxf(push, 0.0)
+	_put(pose, "thighL", Vector3(lerpf(20.0, -6.0, l_push) * amp + 12.0, 0.0, lerpf(-6.0, -22.0, l_push) - lean * 8.0))
+	_put(pose, "shinL", Vector3(-lerpf(28.0, 70.0, 1.0 - l_push) * amp - tuck * 10.0, 0.0, 0.0))
+	_put(pose, "thighR", Vector3(lerpf(20.0, -6.0, r_push) * amp + 12.0, 0.0, lerpf(6.0, 22.0, r_push) - lean * 8.0))
+	_put(pose, "shinR", Vector3(-lerpf(28.0, 70.0, 1.0 - r_push) * amp - tuck * 10.0, 0.0, 0.0))
+	_fill_toes(pose, lerpf(8.0, 22.0, amp))
+	# Counter arms. Inner arm reaches out on a carve.
+	var arm_back := tuck * 55.0
+	_put(pose, "armL", Vector3(lerpf(push * 48.0, -62.0, tuck) * maxf(amp, 0.35) , 0.0, lerpf(-26.0, -8.0, tuck) - maxf(lean, 0.0) * 24.0))
+	_put(pose, "armR", Vector3(lerpf(-push * 48.0, -62.0, tuck) * maxf(amp, 0.35), 0.0, lerpf(26.0, 8.0, tuck) - minf(lean, 0.0) * 24.0))
+	_put(pose, "forearmL", Vector3(lerpf(36.0, 14.0, tuck), 0.0, 0.0))
+	_put(pose, "forearmR", Vector3(lerpf(36.0, 14.0, tuck), 0.0, 0.0))
+	_put(pose, "forearmTwistL", Vector3(0.0, push * 12.0, 0.0))
+	_put(pose, "forearmTwistR", Vector3(0.0, -push * 12.0, 0.0))
+	_fill_fingers(pose, lerpf(10.0, 4.0, tuck), 6.0)
+	if glide_l:
+		_put(pose, "shoeL", Vector3(8.0, 0.0, 0.0))
+
+func _pose_cruise(pose: Dictionary, lean: float, tuck: float) -> void:
+	_put(pose, "hips", Vector3(-18.0 - tuck * 16.0, 4.0, -lean * 26.0))
+	_put(pose, "chest", Vector3(-32.0 - tuck * 40.0, -3.0, -lean * 32.0))
+	_put(pose, "head", Vector3(16.0 + tuck * 18.0, 0.0, lean * 10.0))
+	_put(pose, "thighL", Vector3(22.0, 2.0, -7.0))
+	_put(pose, "shinL", Vector3(-36.0 - tuck * 12.0, 0.0, 0.0))
+	_put(pose, "thighR", Vector3(16.0, -2.0, 7.0))
+	_put(pose, "shinR", Vector3(-30.0 - tuck * 12.0, 0.0, 0.0))
+	_put(pose, "armL", Vector3(-28.0 - tuck * 40.0, 0.0, -10.0 - maxf(lean, 0.0) * 20.0))
+	_put(pose, "armR", Vector3(-22.0 - tuck * 40.0, 0.0, 10.0 - minf(lean, 0.0) * 20.0))
+	_put(pose, "forearmL", Vector3(22.0, 0.0, 0.0))
+	_put(pose, "forearmR", Vector3(18.0, 0.0, 0.0))
+	_fill_fingers(pose, 8.0, 3.0)
+	_fill_toes(pose, 10.0)
+
+func _pose_hockey(pose: Dictionary) -> void:
+	# One-frame torque stop: back lean, one leg long, one knee deep, arms wide.
+	_put(pose, "hips", Vector3(18.0, 8.0, 0.0))
+	_put(pose, "chest", Vector3(22.0, -6.0, 0.0))
+	_put(pose, "head", Vector3(-8.0, 0.0, 0.0))
+	_put(pose, "thighL", Vector3(8.0, 6.0, -18.0))
+	_put(pose, "shinL", Vector3(-12.0, 0.0, 0.0))
+	_put(pose, "thighR", Vector3(48.0, -8.0, 16.0))
+	_put(pose, "shinR", Vector3(-78.0, 0.0, 0.0))
+	_put(pose, "armL", Vector3(10.0, 0.0, -78.0))
+	_put(pose, "armR", Vector3(10.0, 0.0, 78.0))
+	_put(pose, "forearmL", Vector3(8.0, 0.0, 0.0))
+	_put(pose, "forearmR", Vector3(8.0, 0.0, 0.0))
+	_fill_fingers(pose, 6.0, 14.0)
+	_fill_toes(pose, 4.0)
+
+func _pose_crouch(pose: Dictionary) -> void:
+	_put(pose, "hips", Vector3(-12.0, 0.0, 0.0))
+	_put(pose, "chest", Vector3(-20.0, 0.0, 0.0))
+	_put(pose, "head", Vector3(12.0, 0.0, 0.0))
+	_put(pose, "thighL", Vector3(52.0, 0.0, -6.0))
+	_put(pose, "shinL", Vector3(-78.0, 0.0, 0.0))
+	_put(pose, "thighR", Vector3(48.0, 0.0, 6.0))
+	_put(pose, "shinR", Vector3(-74.0, 0.0, 0.0))
+	_put(pose, "armL", Vector3(20.0, 0.0, -28.0))
+	_put(pose, "armR", Vector3(16.0, 0.0, 28.0))
+	_fill_fingers(pose, 16.0, 2.0)
+
+func _pose_air(pose: Dictionary, lean: float) -> void:
+	_put(pose, "hips", Vector3(-8.0, 0.0, -lean * 10.0))
+	_put(pose, "chest", Vector3(-16.0, 0.0, -lean * 14.0))
+	_put(pose, "head", Vector3(10.0, 0.0, lean * 6.0))
+	_put(pose, "thighL", Vector3(28.0, 0.0, -8.0))
+	_put(pose, "shinL", Vector3(-36.0, 0.0, 0.0))
+	_put(pose, "thighR", Vector3(18.0, 0.0, 10.0))
+	_put(pose, "shinR", Vector3(-24.0, 0.0, 0.0))
+	_put(pose, "armL", Vector3(-12.0, 0.0, -36.0))
+	_put(pose, "armR", Vector3(-8.0, 0.0, 36.0))
+	_put(pose, "forearmL", Vector3(16.0, 0.0, 0.0))
+	_put(pose, "forearmR", Vector3(16.0, 0.0, 0.0))
+	_fill_fingers(pose, 8.0, 6.0)
+	_fill_toes(pose, 12.0)
+
+func _pose_land(pose: Dictionary) -> void:
+	_put(pose, "hips", Vector3(-6.0, 0.0, 0.0))
+	_put(pose, "chest", Vector3(-22.0, 0.0, 0.0))
+	_put(pose, "head", Vector3(14.0, 0.0, 0.0))
+	_put(pose, "thighL", Vector3(58.0, 0.0, -8.0))
+	_put(pose, "shinL", Vector3(-84.0, 0.0, 0.0))
+	_put(pose, "thighR", Vector3(54.0, 0.0, 8.0))
+	_put(pose, "shinR", Vector3(-80.0, 0.0, 0.0))
+	_put(pose, "armL", Vector3(18.0, 0.0, -42.0))
+	_put(pose, "armR", Vector3(18.0, 0.0, 42.0))
+	_fill_fingers(pose, 12.0, 4.0)
+
+func _pose_trick(pose: Dictionary, trick: String) -> void:
+	var key := trick.to_upper()
+	if key.contains("CROSS") or key.contains("UNITY SPIN") or key.contains("SKATE CROSS"):
+		_put(pose, "hips", Vector3(-10.0, 18.0, 0.0))
+		_put(pose, "chest", Vector3(-14.0, -16.0, 0.0))
+		_put(pose, "thighL", Vector3(36.0, 22.0, -8.0))
+		_put(pose, "shinL", Vector3(-48.0, 0.0, 0.0))
+		_put(pose, "thighR", Vector3(20.0, -28.0, 14.0))
+		_put(pose, "shinR", Vector3(-30.0, 0.0, 0.0))
+		_put(pose, "armL", Vector3(12.0, 0.0, -70.0))
+		_put(pose, "armR", Vector3(8.0, 0.0, 64.0))
+		_fill_fingers(pose, 10.0, 8.0)
+	elif key.contains("GRAB") or key.contains("MUTE") or key.contains("JAPAN"):
+		_put(pose, "hips", Vector3(-14.0, -12.0, 0.0))
+		_put(pose, "chest", Vector3(-28.0, 10.0, 8.0))
+		_put(pose, "head", Vector3(16.0, -6.0, 0.0))
+		_put(pose, "thighR", Vector3(74.0, -8.0, 10.0))
+		_put(pose, "shinR", Vector3(-96.0, 0.0, 0.0))
+		_put(pose, "thighL", Vector3(18.0, 6.0, -12.0))
+		_put(pose, "shinL", Vector3(-22.0, 0.0, 0.0))
+		_put(pose, "armR", Vector3(78.0, 20.0, 18.0))
+		_put(pose, "forearmR", Vector3(42.0, 0.0, 0.0))
+		_put(pose, "armL", Vector3(-20.0, 0.0, -48.0))
+		_put(pose, "fingersR", Vector3(38.0, 0.0, -6.0))
+		_put(pose, "thumbR", Vector3(16.0, 10.0, 0.0))
+		_put(pose, "fingersL", Vector3(8.0, 0.0, 4.0))
+	elif key.contains("FLIP") or key.contains("BIO") or key.contains("BACKFLIP") or key.contains("MISTY"):
+		_put(pose, "hips", Vector3(-36.0, 0.0, 0.0))
+		_put(pose, "chest", Vector3(-48.0, 0.0, 0.0))
+		_put(pose, "head", Vector3(20.0, 0.0, 0.0))
+		_put(pose, "thighL", Vector3(78.0, 0.0, -10.0))
+		_put(pose, "shinL", Vector3(-110.0, 0.0, 0.0))
+		_put(pose, "thighR", Vector3(74.0, 0.0, 10.0))
+		_put(pose, "shinR", Vector3(-104.0, 0.0, 0.0))
+		_put(pose, "armL", Vector3(24.0, 0.0, -18.0))
+		_put(pose, "armR", Vector3(24.0, 0.0, 18.0))
+		_put(pose, "forearmL", Vector3(48.0, 0.0, 0.0))
+		_put(pose, "forearmR", Vector3(48.0, 0.0, 0.0))
+		_fill_fingers(pose, 28.0, 0.0)
+	elif key.contains("JET") or key.contains("CYBER"):
+		_pose_cruise(pose, 0.0, 1.0)
+	else:
+		_pose_air(pose, 0.0)
+
+func _pose_grind(pose: Dictionary, variant: int, sway: float) -> void:
+	var v := posmod(variant, 3)
+	if v == 0:
+		# Soul: back foot locked, front knee up.
+		_put(pose, "hips", Vector3(-8.0, 16.0, sway * 0.4))
+		_put(pose, "chest", Vector3(-18.0, -12.0, -sway))
+		_put(pose, "head", Vector3(10.0, -6.0, 0.0))
+		_put(pose, "thighL", Vector3(18.0, 8.0, -6.0))
+		_put(pose, "shinL", Vector3(-22.0, 0.0, 0.0))
+		_put(pose, "thighR", Vector3(62.0, -10.0, 14.0))
+		_put(pose, "shinR", Vector3(-88.0, 0.0, 0.0))
+		_put(pose, "armL", Vector3(6.0, 0.0, -62.0))
+		_put(pose, "armR", Vector3(-8.0, 0.0, 54.0))
+	elif v == 1:
+		# Royale: both knees, front foot angled across the rail.
+		_put(pose, "hips", Vector3(-14.0, -10.0, sway * 0.3))
+		_put(pose, "chest", Vector3(-20.0, 8.0, -sway))
+		_put(pose, "thighL", Vector3(46.0, 14.0, -8.0))
+		_put(pose, "shinL", Vector3(-58.0, 0.0, 0.0))
+		_put(pose, "thighR", Vector3(28.0, -16.0, 12.0))
+		_put(pose, "shinR", Vector3(-40.0, 0.0, 0.0))
+		_put(pose, "armL", Vector3(8.0, 0.0, -48.0))
+		_put(pose, "armR", Vector3(22.0, 0.0, 36.0))
+	else:
+		# 50-50: skates parallel, arms out for balance.
+		_put(pose, "hips", Vector3(-6.0, 0.0, sway * 0.5))
+		_put(pose, "chest", Vector3(-12.0, 0.0, -sway))
+		_put(pose, "thighL", Vector3(24.0, 0.0, -4.0))
+		_put(pose, "shinL", Vector3(-32.0, 0.0, 0.0))
+		_put(pose, "thighR", Vector3(24.0, 0.0, 4.0))
+		_put(pose, "shinR", Vector3(-32.0, 0.0, 0.0))
+		_put(pose, "armL", Vector3(4.0, 0.0, -70.0))
+		_put(pose, "armR", Vector3(4.0, 0.0, 70.0))
+	_put(pose, "head", Vector3(8.0, 0.0, 0.0))
+	_fill_fingers(pose, 8.0, 8.0)
+	_fill_toes(pose, 6.0)
+
+func _pose_wall(pose: Dictionary, side: float) -> void:
+	_put(pose, "hips", Vector3(-12.0, 0.0, side * 8.0))
+	_put(pose, "chest", Vector3(-22.0, 0.0, side * 10.0))
+	_put(pose, "head", Vector3(12.0, 0.0, -side * 6.0))
+	_put(pose, "thighL", Vector3(36.0, 0.0, -12.0))
+	_put(pose, "shinL", Vector3(-48.0, 0.0, 0.0))
+	_put(pose, "thighR", Vector3(22.0, 0.0, 12.0))
+	_put(pose, "shinR", Vector3(-30.0, 0.0, 0.0))
+	_put(pose, "armL", Vector3(-6.0, 0.0, -50.0))
+	_put(pose, "armR", Vector3(18.0, 0.0, 42.0))
+	_put(pose, "forearmL", Vector3(20.0, 0.0, 0.0))
+	_put(pose, "forearmR", Vector3(28.0, 0.0, 0.0))
+	_fill_fingers(pose, 8.0, 6.0)
+
+func _apply_cloth(pose: Dictionary, speed_norm: float, lean: float, tuck: float, braking: bool) -> void:
+	var target := -clampf(speed_norm, 0.0, 1.4) * 18.0 - tuck * 14.0
+	if braking:
+		target = 16.0
+	cloth_vel += (target - cloth_swing) * 0.18
+	cloth_vel *= 0.82
+	cloth_swing += cloth_vel
+	var side := lean * 10.0
+	var chain := [
+		["coatBackL01", 1.0], ["coatBackL02", 1.35], ["coatBackL03", 1.7], ["coatBackL04", 2.05],
+		["coatBackR01", 1.0], ["coatBackR02", 1.35], ["coatBackR03", 1.7], ["coatBackR04", 2.05],
+		["coatFrontL01", 0.55], ["coatFrontL02", 0.8], ["coatFrontL03", 1.05],
+		["coatFrontR01", 0.55], ["coatFrontR02", 0.8], ["coatFrontR03", 1.05],
+	]
+	for item in chain:
+		var bname: String = item[0]
+		var mul: float = item[1]
+		var lat := side * mul
+		if bname.contains("R"):
+			lat = -lat * 0.15 + side * mul
+		_put(pose, bname, Vector3(cloth_swing * mul * 0.55, 0.0, lat))
+	_put(pose, "coatCollar01", Vector3(cloth_swing * 0.15, 0.0, side * 0.4))
+	_put(pose, "hairFringe01", Vector3(cloth_swing * 0.35, 0.0, -side * 0.3))
+	_put(pose, "hairFringe02", Vector3(cloth_swing * 0.55, 0.0, -side * 0.4))
+
+func _tau_for(bname: String, snapping: bool) -> float:
+	if bname.begins_with("coat") or bname.begins_with("hair"):
+		return 0.16
+	if snapping:
+		return 0.035
+	if bname in CORE:
+		return 0.045
+	return 0.06
 
 func update_pose(
 	delta: float,
@@ -54,192 +306,85 @@ func update_pose(
 	trick_name: String,
 	trick_t: float,
 	land_t: float,
-	grind_variant: int
+	grind_variant: int,
+	is_braking: bool = false,
+	on_flat: bool = true,
+	air_time: float = 1.0,
+	wall_side: float = 1.0
 ) -> void:
 	if skel == null:
 		return
-
-	idle_phase += delta * 2.6
-	var speed_norm := clampf(speed / maxf(max_cruise, 1.0), 0.0, 1.5)
-	var stride_freq := lerpf(3.2, 8.8, clampf(speed_norm, 0.0, 1.3))
-	if is_boosting:
-		stride_freq *= 1.25
-	if state == "SKATE":
-		stride_phase += delta * stride_freq
-
-	var targets: Dictionary = {}
-	for bname in bones.keys():
-		targets[bname] = rest_rots[bname]
-
-	var hips_y_offset := 0.0
-	var hips_z_offset := 0.0
-
-	if state == "GRIND":
-		var sway := sin(idle_phase * 2.4) * 8.0
-		hips_y_offset = -0.14
-		if grind_variant % 3 == 0:
-			# Royale / Soul grind stance
-			_set_target(targets, "hips", Vector3(-12, 22, sway * 0.4))
-			_set_target(targets, "chest", Vector3(-16, -18, -sway * 0.5))
-			_set_target(targets, "head", Vector3(12, -8, 0))
-			_set_target(targets, "thighL", Vector3(38, 12, -16))
-			_set_target(targets, "shinL", Vector3(-48, 0, 0))
-			_set_target(targets, "shoeL", Vector3(16, 0, 0))
-			_set_target(targets, "thighR", Vector3(-22, -14, 18))
-			_set_target(targets, "shinR", Vector3(-36, 0, 0))
-			_set_target(targets, "shoeR", Vector3(24, 0, 0))
-			_set_target(targets, "armL", Vector3(18, 0, -58 + sway))
-			_set_target(targets, "forearmL", Vector3(32, 0, 0))
-			_set_target(targets, "armR", Vector3(-14, 0, 62 + sway))
-			_set_target(targets, "forearmR", Vector3(28, 0, 0))
-		elif grind_variant % 3 == 1:
-			# Acid Soul / UFO crouched style
-			hips_y_offset = -0.22
-			_set_target(targets, "hips", Vector3(-18, -24, sway * 0.35))
-			_set_target(targets, "chest", Vector3(-22, 22, -sway * 0.5))
-			_set_target(targets, "head", Vector3(18, 6, 0))
-			_set_target(targets, "thighL", Vector3(54, 0, -14))
-			_set_target(targets, "shinL", Vector3(-68, 0, 0))
-			_set_target(targets, "thighR", Vector3(18, 0, 22))
-			_set_target(targets, "shinR", Vector3(-52, 0, 0))
-			_set_target(targets, "armL", Vector3(45, 0, -48 + sway))
-			_set_target(targets, "forearmL", Vector3(42, 0, 0))
-			_set_target(targets, "armR", Vector3(-25, 0, 72 + sway))
-			_set_target(targets, "forearmR", Vector3(22, 0, 0))
-		else:
-			# Unity Grind crossed-blade style
-			_set_target(targets, "hips", Vector3(-14, 10, sway * 0.3))
-			_set_target(targets, "chest", Vector3(-14, -10, -sway * 0.4))
-			_set_target(targets, "thighL", Vector3(44, -10, 8))
-			_set_target(targets, "shinL", Vector3(-56, 0, 0))
-			_set_target(targets, "thighR", Vector3(26, 12, -6))
-			_set_target(targets, "shinR", Vector3(-48, 0, 0))
-			_set_target(targets, "armL", Vector3(25, 0, -70 + sway))
-			_set_target(targets, "armR", Vector3(25, 0, 70 + sway))
-			_set_target(targets, "forearmL", Vector3(20, 0, 0))
-			_set_target(targets, "forearmR", Vector3(20, 0, 0))
-
+	idle_phase += delta * 2.4
+	var speed_norm := clampf(speed / maxf(max_cruise, 1.0), 0.0, 1.6)
+	var pushing := state == "SKATE" and speed > 1.2 and not is_braking and not is_boosting and speed_norm < 0.78
+	if pushing:
+		stride_phase += delta * lerpf(5.5, 8.2, speed_norm)
+	var pose: Dictionary = {}
+	var tuck := 1.0 if is_boosting else 0.0
+	var lean := steer_lean
+	var key := state
+	if is_braking and state == "SKATE":
+		key = "HOCKEY"
+		_pose_hockey(pose)
+	elif land_t > 0.05 and state == "SKATE":
+		key = "LAND"
+		_pose_land(pose)
+	elif state == "GRIND":
+		key = "GRIND%d" % (grind_variant % 3)
+		_pose_grind(pose, grind_variant, sin(idle_phase * 2.2) * 6.0)
 	elif state == "WALLRIDE":
-		hips_y_offset = -0.16
-		_set_target(targets, "hips", Vector3(-14, 0, 0))
-		_set_target(targets, "chest", Vector3(-20, 0, 0))
-		_set_target(targets, "head", Vector3(16, 0, 0))
-		_set_target(targets, "thighL", Vector3(42, 0, -10))
-		_set_target(targets, "shinL", Vector3(-54, 0, 0))
-		_set_target(targets, "thighR", Vector3(26, 0, 10))
-		_set_target(targets, "shinR", Vector3(-44, 0, 0))
-		_set_target(targets, "armL", Vector3(-18, 0, -55))
-		_set_target(targets, "armR", Vector3(32, 0, 48))
-		_set_target(targets, "forearmL", Vector3(35, 0, 0))
-		_set_target(targets, "forearmR", Vector3(45, 0, 0))
-
+		key = "WALL"
+		_pose_wall(pose, wall_side)
 	elif state == "AIR":
-		if trick_t > 0.0:
-			# Stylized mid-air grab / trick tuck
-			hips_y_offset = -0.12
-			_set_target(targets, "hips", Vector3(-18, 16, 0))
-			_set_target(targets, "chest", Vector3(-24, -12, 0))
-			_set_target(targets, "head", Vector3(16, 0, 0))
-			_set_target(targets, "thighL", Vector3(68, 0, -14))
-			_set_target(targets, "shinL", Vector3(-86, 0, 0))
-			_set_target(targets, "thighR", Vector3(52, 0, 18))
-			_set_target(targets, "shinR", Vector3(-78, 0, 0))
-			_set_target(targets, "armL", Vector3(68, 18, -18))
-			_set_target(targets, "forearmL", Vector3(38, 0, 0))
-			_set_target(targets, "armR", Vector3(-24, 0, 74))
-			_set_target(targets, "forearmR", Vector3(24, 0, 0))
+		if trick_t > 0.0 and trick_name != "":
+			key = "TRICK:" + trick_name
+			_pose_trick(pose, trick_name)
+		elif air_time < 0.09:
+			key = "POP"
+			_pose_crouch(pose)
 		else:
-			# Clean athletic jump tuck
-			hips_y_offset = -0.06
-			_set_target(targets, "hips", Vector3(-8, 0, steer_lean * 8.0))
-			_set_target(targets, "chest", Vector3(-14, 0, 0))
-			_set_target(targets, "head", Vector3(10, 0, 0))
-			_set_target(targets, "thighL", Vector3(44, 0, -10))
-			_set_target(targets, "shinL", Vector3(-62, 0, 0))
-			_set_target(targets, "thighR", Vector3(30, 0, 10))
-			_set_target(targets, "shinR", Vector3(-48, 0, 0))
-			_set_target(targets, "armL", Vector3(26, 0, -44))
-			_set_target(targets, "armR", Vector3(26, 0, 44))
-			_set_target(targets, "forearmL", Vector3(38, 0, 0))
-			_set_target(targets, "forearmR", Vector3(38, 0, 0))
-
-	elif state == "SKATE" and speed > 0.65:
-		var s := sin(stride_phase)
-		var c := cos(stride_phase)
-		var amp := clampf(speed_norm, 0.25, 1.15)
-		var tuck := 1.0 if is_boosting else 0.0
-		var lean_deg := steer_lean * 18.0
-		hips_y_offset = -0.08 - tuck * 0.11 - absf(s) * 0.045 * amp
-		_set_target(targets, "hips", Vector3(-10.0 - tuck * 12.0, s * 10.0 * amp, -lean_deg * 0.65))
-		_set_target(targets, "chest", Vector3(-14.0 - tuck * 20.0, -s * 14.0 * amp, -lean_deg * 0.45))
-		_set_target(targets, "head", Vector3(14.0 + tuck * 18.0, s * 4.0, lean_deg * 0.35))
-
-		# Roller skate alternating push-out & knee drive
-		var l_fwd := s * 34.0 * amp + 14.0
-		var r_fwd := -s * 34.0 * amp + 14.0
-		var l_out := maxf(-s, 0.0) * 18.0 * amp + 7.0
-		var r_out := maxf(s, 0.0) * 18.0 * amp + 7.0
-		_set_target(targets, "thighL", Vector3(l_fwd, 0.0, -l_out))
-		_set_target(targets, "shinL", Vector3(-24.0 - maxf(c, 0.0) * 34.0 * amp - tuck * 14.0, 0.0, 0.0))
-		_set_target(targets, "shoeL", Vector3(12.0, 0.0, 0.0))
-
-		_set_target(targets, "thighR", Vector3(r_fwd, 0.0, r_out))
-		_set_target(targets, "shinR", Vector3(-24.0 - maxf(-c, 0.0) * 34.0 * amp - tuck * 14.0, 0.0, 0.0))
-		_set_target(targets, "shoeR", Vector3(12.0, 0.0, 0.0))
-
-		# Counter-swinging arms (swept back in boost tuck)
-		var arm_l_x := lerpf(-s * 42.0 * amp, -48.0, tuck)
-		var arm_r_x := lerpf(s * 42.0 * amp, -48.0, tuck)
-		_set_target(targets, "armL", Vector3(arm_l_x, 0.0, -18.0 - tuck * 10.0))
-		_set_target(targets, "forearmL", Vector3(lerpf(42.0, 26.0, tuck), 0.0, 0.0))
-		_set_target(targets, "armR", Vector3(arm_r_x, 0.0, 18.0 + tuck * 10.0))
-		_set_target(targets, "forearmR", Vector3(lerpf(42.0, 26.0, tuck), 0.0, 0.0))
-
-		if trick_t > 0.0:
-			# Ground trick flare (Unity Spin / Crossover Hop / Cyber 360)
-			_set_target(targets, "armL", Vector3(24.0, 0.0, -64.0))
-			_set_target(targets, "armR", Vector3(24.0, 0.0, 64.0))
-
+			key = "AIR"
+			_pose_air(pose, lean)
+	elif state == "SKATE" and speed > 0.8:
+		if is_boosting:
+			key = "BOOST"
+			_pose_cruise(pose, lean, 1.0)
+		elif speed_norm >= 0.78 and absf(lean) < 0.55:
+			key = "CRUISE"
+			_pose_cruise(pose, lean, 0.0)
+		else:
+			key = "STRIDE"
+			var amp := clampf(speed_norm * 1.15, 0.45, 1.0)
+			if not on_flat:
+				amp *= 0.85
+			_pose_stride(pose, sin(stride_phase), amp, lean, 0.0)
 	else:
-		# Athletic wide roller-skate idle stance with breathing
-		var breath := sin(idle_phase)
-		hips_y_offset = -0.045 + breath * 0.015
-		_set_target(targets, "hips", Vector3(-4.0, 6.0, 0.0))
-		_set_target(targets, "chest", Vector3(-5.0 + breath * 1.8, -6.0, 0.0))
-		_set_target(targets, "head", Vector3(5.0, 4.0, 0.0))
-		_set_target(targets, "thighL", Vector3(12.0, 6.0, -9.0))
-		_set_target(targets, "shinL", Vector3(-20.0, 0.0, 0.0))
-		_set_target(targets, "shoeL", Vector3(8.0, 0.0, 0.0))
-		_set_target(targets, "thighR", Vector3(4.0, -8.0, 9.0))
-		_set_target(targets, "shinR", Vector3(-16.0, 0.0, 0.0))
-		_set_target(targets, "shoeR", Vector3(10.0, 0.0, 0.0))
-		_set_target(targets, "armL", Vector3(6.0, 0.0, -16.0 - breath * 1.5))
-		_set_target(targets, "forearmL", Vector3(24.0, 0.0, 0.0))
-		_set_target(targets, "armR", Vector3(6.0, 0.0, 16.0 + breath * 1.5))
-		_set_target(targets, "forearmR", Vector3(24.0, 0.0, 0.0))
-
-	# Deliberate landing compression squash
-	if land_t > 0.0:
-		var squash := sin(clampf(land_t / 0.18, 0.0, 1.0) * PI)
-		hips_y_offset -= squash * 0.14
-
-	# Coat / jacket secondary flow behind movement
-	var coat_back := clampf(speed_norm * 24.0, 0.0, 32.0)
-	_set_target(targets, "coatBackL01", Vector3(-coat_back, 0.0, 0.0))
-	_set_target(targets, "coatBackR01", Vector3(-coat_back, 0.0, 0.0))
-
-	# Smooth quaternion slerp onto Skeleton3D
-	var blend := clampf(delta * 16.0, 0.0, 1.0)
+		key = "IDLE"
+		_pose_idle(pose, sin(idle_phase))
+	if trick_t > 0.0 and state == "SKATE" and not is_braking:
+		key = "GTRICK:" + trick_name
+		_pose_trick(pose, trick_name)
+	_apply_cloth(pose, speed_norm, lean, tuck, is_braking and state == "SKATE")
+	var snapping := key != last_key and (key == "HOCKEY" or key.begins_with("TRICK") or key.begins_with("GTRICK") or key == "POP" or key == "LAND")
+	last_key = key
 	for bname in bones.keys():
-		var idx: int = bones[bname]
-		var q_cur: Quaternion = cur_rots[bname]
-		var q_tgt: Quaternion = targets[bname]
-		var q_next := q_cur.slerp(q_tgt, blend)
-		cur_rots[bname] = q_next
-		skel.set_bone_pose_rotation(idx, q_next)
-
+		var deg: Vector3 = pose.get(bname, Vector3.ZERO)
+		var target: Quaternion = rest_rots[bname] * Quaternion.from_euler(Vector3(deg_to_rad(deg.x), deg_to_rad(deg.y), deg_to_rad(deg.z)))
+		var tau := _tau_for(bname, snapping)
+		var blend := 1.0 - exp(-delta / tau)
+		var nxt: Quaternion = (cur_rots[bname] as Quaternion).slerp(target, clampf(blend, 0.0, 1.0))
+		cur_rots[bname] = nxt
+		skel.set_bone_pose_rotation(bones[bname], nxt)
 	if bones.has("hips"):
-		var h_idx: int = bones["hips"]
-		var cur_p := skel.get_bone_pose_position(h_idx)
-		var tgt_p := rest_hips_pos + Vector3(0.0, hips_y_offset, hips_z_offset)
-		skel.set_bone_pose_position(h_idx, cur_p.lerp(tgt_p, blend))
+		var drop := 0.0
+		if key == "LAND":
+			drop = -0.12
+		elif key == "POP" or key == "HOCKEY":
+			drop = -0.08
+		elif key == "BOOST":
+			drop = -0.1
+		elif key == "STRIDE":
+			drop = -0.04
+		var hip_i: int = bones["hips"]
+		var cur_p: Vector3 = skel.get_bone_pose_position(hip_i)
+		skel.set_bone_pose_position(hip_i, cur_p.lerp(rest_hips_pos + Vector3(0.0, drop, 0.0), clampf(1.0 - exp(-delta / 0.06), 0.0, 1.0)))

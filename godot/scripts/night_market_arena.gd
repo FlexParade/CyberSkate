@@ -71,6 +71,21 @@ func _build_ground() -> void:
 	body.add_child(mi)
 	add_child(body)
 
+	var flat := Area3D.new()
+	flat.name = "FlatGroundTrigger"
+	flat.add_to_group("flat_ground")
+	flat.monitoring = false
+	flat.monitorable = true
+	flat.collision_layer = 8
+	flat.collision_mask = 0
+	var flat_col := CollisionShape3D.new()
+	var flat_box := BoxShape3D.new()
+	flat_box.size = Vector3(ARENA_HALF * 2.0, 0.55, ARENA_HALF * 2.0)
+	flat_col.shape = flat_box
+	flat_col.position = Vector3(0.0, 0.28, 0.0)
+	flat.add_child(flat_col)
+	add_child(flat)
+
 	# Center glowing plaza ring + runway lines for visual speed readability
 	var runway_mat := _make_toon_mat(Color(0.0, 0.9, 1.0), Color(0.0, 0.9, 1.0), 1.4)
 	for x_off in [-6.5, 6.5]:
