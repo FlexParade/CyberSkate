@@ -49,3 +49,13 @@ Thumbs.db
 # Godot 4 cache & build exports
 godot/.godot/
 godot/export/
+
+# Unity (separate build). Source and StreamingAssets stay; editor junk does not.
+unity/Library/
+unity/Logs/
+unity/Temp/
+unity/obj/
+unity/UserSettings/
+unity/*.csproj
+unity/*.sln
+unity/.vs/
