@@ -607,8 +607,9 @@ func _step_skate_or_air(delta: float, input_vec: Vector2, want_trick: bool, want
 			air_step += 1
 			air_tricks_this_jump += 1
 			var travel := absf(t[2]) + absf(t[3])
-			var dur := 0.34 + travel / 1800.0
-			trick_cooldown = 0.16
+			# Original JSR hangs on the pose. Future still names the spin.
+			var dur := 0.78 + travel / 1600.0
+			trick_cooldown = dur * 0.7
 			_award_trick(t[0], t[1], t[2], t[3], dur)
 		elif state == "SKATE":
 			var t = GROUND_TRICKS[ground_step % GROUND_TRICKS.size()]
@@ -847,13 +848,17 @@ func _update_visuals_and_animation(delta: float) -> void:
 	if trick_anim_timer > 0.0:
 		trick_anim_timer = maxf(0.0, trick_anim_timer - delta)
 		var posed := 1.0 - (trick_anim_timer / maxf(trick_anim_dur, 0.01))
-		posed = posed * posed * (3.0 - 2.0 * posed)
+		# Pose locks first, then the body turns around that frozen shape.
+		var spin_p := 0.0
+		if posed > 0.14:
+			spin_p = clampf((posed - 0.14) / 0.68, 0.0, 1.0)
+			spin_p = spin_p * spin_p * (3.0 - 2.0 * spin_p)
 		if state == "AIR":
-			spin_y = trick_spin_yaw * posed
-			spin_x = trick_flip_pitch * posed
+			spin_y = trick_spin_yaw * spin_p
+			spin_x = trick_flip_pitch * spin_p
 			var key := active_trick_name.to_upper()
 			var flat := key.contains("CORKSCREW") or key.contains("FLATSPIN") or key.contains("MISTY") or key.contains("FLYING FISH")
-			spin_z = deg_to_rad(76.0) * sin(posed * PI) if flat else 0.0
+			spin_z = deg_to_rad(76.0) * sin(spin_p * PI) if flat else 0.0
 		if trick_anim_timer <= 0.0 and state == "AIR":
 			trick_hold_y = wrapf(spin_y, -PI, PI)
 			trick_hold_x = wrapf(spin_x, -PI, PI)
