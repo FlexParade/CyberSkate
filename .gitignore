@@ -45,3 +45,7 @@ Thumbs.db
 # Secrets
 .env
 .env.*
+
+# Godot 4 cache & build exports
+godot/.godot/
+godot/export/
