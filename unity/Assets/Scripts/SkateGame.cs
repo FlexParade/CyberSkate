@@ -204,7 +204,7 @@ public class SkateGame : MonoBehaviour
                 holder.transform.localScale = Vector3.one * (1.75f / b.size.y);
             holder.transform.localPosition = new Vector3(0f, -b.min.y * holder.transform.localScale.y, 0f);
         }
-        pose.Bind(holder.transform, visual);
+        pose.Bind(holder.transform);
         status = pose.ready
             ? Riders[index].ToUpper() + "  ·  WASD  space  F  shift  1-4"
             : Riders[index] + " loaded, but the skeleton was not found";
@@ -274,154 +274,18 @@ public class SkateGame : MonoBehaviour
         if (speed > 1.2f && grounded && trickT <= 0f && !boosting)
             phase += dt * Mathf.Lerp(5.5f, 8f, speed / Cruise);
 
-        ApplyPose(boosting);
+        if (pose.ready)
+        {
+            bool braking = (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow)) && speed > 2f && grounded;
+            if (trickT > 0f) pose.Play(SkatePose.TrickClip(trickName));
+            else if (landT > 0.02f) pose.Play("Land");
+            else if (!grounded) pose.Play("Air");
+            else if (braking) pose.Play("Brake");
+            else if (boosting || speed > Cruise * 0.92f) pose.Play("Boost");
+            else if (speed > 0.8f) pose.Play("Stride");
+            else pose.Play("Idle");
+        }
         FollowCamera();
-    }
-
-    void ApplyPose(bool boosting)
-    {
-        if (!pose.ready) return;
-        pose.Clear();
-        bool braking = (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow)) && speed > 2f && grounded;
-        if (trickT > 0f)
-            TrickPose(trickName);
-        else if (landT > 0.02f)
-        {
-            pose.Set("chest", -18f);
-            pose.Set("thighL", 50f); pose.Set("shinL", -75f);
-            pose.Set("thighR", 50f); pose.Set("shinR", -75f);
-            pose.Set("armL", 20f); pose.Set("armR", 20f);
-            pose.Drop(-0.12f);
-        }
-        else if (!grounded)
-        {
-            pose.Set("chest", -16f);
-            pose.Set("thighL", 28f); pose.Set("shinL", -36f);
-            pose.Set("thighR", 18f); pose.Set("shinR", -22f);
-            pose.Set("armL", -15f); pose.Set("armR", -10f);
-        }
-        else if (braking)
-        {
-            pose.Set("chest", 22f);
-            pose.Set("hips", 16f);
-            pose.Set("thighL", 8f); pose.Set("shinL", -12f);
-            pose.Set("thighR", 46f); pose.Set("shinR", -70f);
-            pose.Set("armL", 30f); pose.Set("armR", 30f);
-            pose.Drop(-0.06f);
-        }
-        else if (speed < 0.8f)
-        {
-            float b = Mathf.Sin(Time.time * 2.2f);
-            pose.Set("hips", b * 4f);
-            pose.Set("chest", -6f);
-            pose.Set("thighL", 8f); pose.Set("shinL", -14f);
-            pose.Set("thighR", 6f); pose.Set("shinR", -12f);
-            pose.Set("armL", 8f + b * 4f);
-            pose.Set("armR", 6f - b * 4f);
-        }
-        else if (boosting || speed > Cruise * 0.92f)
-        {
-            float tuck = boosting ? 1f : 0.15f;
-            pose.Set("chest", -30f - tuck * 40f);
-            pose.Set("hips", -16f - tuck * 14f);
-            pose.Set("head", 14f + tuck * 16f);
-            pose.Set("thighL", 20f); pose.Set("shinL", -34f - tuck * 16f);
-            pose.Set("thighR", 16f); pose.Set("shinR", -30f - tuck * 16f);
-            pose.Set("armL", -30f - tuck * 40f);
-            pose.Set("armR", -26f - tuck * 40f);
-            pose.Drop(-0.08f * tuck);
-        }
-        else
-        {
-            float s = Mathf.Sin(phase);
-            pose.Set("chest", -40f);
-            pose.Set("hips", -16f + s * 8f);
-            pose.Set("head", 14f);
-            pose.Set("thighL", 18f + s * 32f);
-            pose.Set("shinL", -28f - Mathf.Abs(s) * 36f);
-            pose.Set("thighR", 18f - s * 32f);
-            pose.Set("shinR", -28f - Mathf.Abs(s) * 36f);
-            pose.Set("armL", -s * 52f);
-            pose.Set("armR", s * 52f);
-            pose.Set("forearmL", 24f);
-            pose.Set("forearmR", 24f);
-            pose.Drop(-0.04f);
-        }
-        float trail = -Mathf.Clamp(speed / Cruise, 0f, 1.4f) * 16f;
-        if (braking) trail = 14f;
-        Coat(trail);
-    }
-
-    void TrickPose(string name)
-    {
-        string k = name.ToUpper();
-        pose.Drop(-0.05f);
-        if (k.Contains("ROCKET"))
-        {
-            pose.Set("chest", -20f);
-            pose.Set("thighL", 80f); pose.Set("shinL", -100f);
-            pose.Set("thighR", 80f); pose.Set("shinR", -100f);
-            pose.Set("armL", 60f); pose.Set("armR", 60f);
-        }
-        else if (k.Contains("METHOD"))
-        {
-            pose.Set("chest", 28f);
-            pose.Set("hips", 12f);
-            pose.Set("thighR", 20f); pose.Set("shinR", -60f);
-            pose.Set("thighL", 24f); pose.Set("shinL", -24f);
-            pose.Set("armR", -40f); pose.Set("armL", 10f);
-        }
-        else if (k.Contains("KARATE") || k.Contains("JUDO"))
-        {
-            pose.Set("chest", -8f);
-            pose.Set("thighL", 85f); pose.Set("shinL", -8f);
-            pose.Set("thighR", -6f); pose.Set("shinR", -12f);
-            pose.Set("armL", 20f); pose.Set("armR", -8f);
-        }
-        else if (k.Contains("FLYING"))
-        {
-            pose.Set("chest", -60f);
-            pose.Set("thighL", -16f); pose.Set("thighR", -12f);
-            pose.Set("armL", 70f); pose.Set("armR", 70f);
-        }
-        else if (k.Contains("MUTE") || k.Contains("STALE") || k.Contains("LK"))
-        {
-            pose.Set("chest", -22f);
-            pose.Set("thighL", 72f); pose.Set("shinL", -90f);
-            pose.Set("thighR", 14f); pose.Set("shinR", -16f);
-            pose.Set("armR", 64f); pose.Set("armL", -18f);
-        }
-        else if (k.Contains("BACK") || k == "BIO" || k == "FRONTFLIP")
-        {
-            pose.Set("chest", -40f);
-            pose.Set("thighL", 70f); pose.Set("shinL", -100f);
-            pose.Set("thighR", 70f); pose.Set("shinR", -100f);
-            pose.Set("armL", 24f); pose.Set("armR", 24f);
-            pose.Drop(-0.1f);
-        }
-        else
-        {
-            pose.Set("chest", -18f);
-            pose.Set("thighL", 42f); pose.Set("shinL", -55f);
-            pose.Set("thighR", 36f); pose.Set("shinR", -48f);
-            pose.Set("armL", 8f); pose.Set("armR", 8f);
-        }
-    }
-
-    void Coat(float deg)
-    {
-        string[] names =
-        {
-            "coatBackL01", "coatBackL02", "coatBackL03", "coatBackL04",
-            "coatBackR01", "coatBackR02", "coatBackR03", "coatBackR04",
-            "coatFrontL01", "coatFrontL02", "coatFrontL03",
-            "coatFrontR01", "coatFrontR02", "coatFrontR03"
-        };
-        for (int i = 0; i < names.Length; i++)
-        {
-            float mul = 1f + (i % 4) * 0.35f;
-            pose.Set(names[i], deg * mul * 0.45f);
-        }
     }
 
     void FollowCamera()
