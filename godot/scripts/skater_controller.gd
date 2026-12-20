@@ -53,12 +53,69 @@ const GROUND_TRICKS := [
 	["CROSSOVER HOP", 350, 360.0, 0.0],
 	["CYBER 360", 500, 360.0, 0.0],
 ]
+# Same air set for every rider, in the order of the JSRF air-trick reel.
+# Yaw/pitch are how far the posed body turns. The limbs hold the grab.
 const AIR_TRICKS := [
-	["MUTE GRAB", 350, 360.0, 0.0],
-	["MISTY FLIP", 500, 360.0, 360.0],
-	["JAPAN AIR", 650, 540.0, 0.0],
-	["BIO 540", 750, 540.0, 360.0],
-	["JET STREAM", 900, 720.0, 0.0],
+	["360", 200, 360.0, 0.0],
+	["540", 300, 540.0, 0.0],
+	["720", 400, 720.0, 0.0],
+	["900", 550, 900.0, 0.0],
+	["1080", 700, 1080.0, 0.0],
+	["1260", 900, 1260.0, 0.0],
+	["ABSTRACT 360", 350, 360.0, 0.0],
+	["ABSTRACT 540", 500, 540.0, 0.0],
+	["BUDNIK MUTE", 400, 0.0, 0.0],
+	["BUDNIK MUTE 180", 500, 180.0, 0.0],
+	["CROSS ROCKET 180", 500, 180.0, 0.0],
+	["CROSS ROCKET 360", 650, 360.0, 0.0],
+	["FLYING FISH 180", 450, 180.0, 0.0],
+	["FLYING FISH 360", 600, 360.0, 0.0],
+	["KARATE", 400, 0.0, 0.0],
+	["KARATE 180", 500, 180.0, 0.0],
+	["LK", 350, 0.0, 0.0],
+	["LK 180", 450, 180.0, 0.0],
+	["METHOD", 400, 0.0, 0.0],
+	["METHOD 540", 700, 540.0, 0.0],
+	["MUTE", 300, 0.0, 0.0],
+	["MUTE 180", 400, 180.0, 0.0],
+	["MUTE 360", 500, 360.0, 0.0],
+	["MUTE 540", 650, 540.0, 0.0],
+	["NEAR MUTE 180", 450, 180.0, 0.0],
+	["ROCKET", 350, 0.0, 0.0],
+	["ROCKET 180", 450, 180.0, 0.0],
+	["SAFETY MUTE", 300, 0.0, 0.0],
+	["SAFETY MUTE 180", 400, 180.0, 0.0],
+	["SAFETY MUTE 360", 500, 360.0, 0.0],
+	["SAFETY MUTE 540", 650, 540.0, 0.0],
+	["SHIFTY", 300, 0.0, 0.0],
+	["SHIFTY 180", 400, 180.0, 0.0],
+	["STALEFISH", 350, 0.0, 0.0],
+	["STALEFISH 180", 450, 180.0, 0.0],
+	["STALE JUDO", 400, 0.0, 0.0],
+	["STALE JUDO 180", 500, 180.0, 0.0],
+	["STALE MUTE", 350, 0.0, 0.0],
+	["STALE MUTE 180", 450, 180.0, 0.0],
+	["CORKSCREW", 500, 360.0, 0.0],
+	["MUTE CORKSCREW", 600, 360.0, 0.0],
+	["SAFETY CORKSCREW", 600, 360.0, 0.0],
+	["STALE CORKSCREW", 600, 360.0, 0.0],
+	["BIO", 550, 0.0, 360.0],
+	["JUDO BIO", 650, 0.0, 360.0],
+	["LK BIO", 650, 0.0, 360.0],
+	["MUTE BIO", 650, 0.0, 360.0],
+	["SAFETY BIO", 650, 0.0, 360.0],
+	["MUTE FLATSPIN 360", 600, 360.0, 0.0],
+	["MUTE FLATSPIN 540", 750, 540.0, 0.0],
+	["SAFETY FLATSPIN 360", 600, 360.0, 0.0],
+	["SAFETY FLATSPIN 540", 750, 540.0, 0.0],
+	["MISTY", 500, 360.0, 0.0],
+	["BACKFLIP", 400, 0.0, 360.0],
+	["BACKFLIP 180", 550, 180.0, 360.0],
+	["LK BACKFLIP", 550, 0.0, 360.0],
+	["LK BACKFLIP 180", 700, 180.0, 360.0],
+	["METHOD BACKFLIP", 600, 0.0, 360.0],
+	["METHOD BACKFLIP 180", 750, 180.0, 360.0],
+	["FRONTFLIP", 400, 0.0, -360.0],
 ]
 const RAIL_TRICKS := [
 	["UFO GRIND", 300, 360.0, 0.0],
@@ -132,6 +189,10 @@ var trick_anim_timer := 0.0
 var trick_anim_dur := 0.34
 var trick_spin_yaw := 0.0
 var trick_flip_pitch := 0.0
+var trick_hold_y := 0.0
+var trick_hold_x := 0.0
+var trick_hold_z := 0.0
+var trick_recover := 0.0
 var swap_ring_t := 0.0
 var is_braking := false
 var on_flat_ground := true
@@ -381,6 +442,7 @@ func _award_trick(t_name: String, base_pts: int, spin_deg: float, flip_deg: floa
 	trick_anim_dur = dur
 	trick_spin_yaw = deg_to_rad(spin_deg)
 	trick_flip_pitch = deg_to_rad(flip_deg)
+	trick_recover = 0.0
 	emit_signal("trick_performed", t_name, pts, combo_count, combo_score)
 
 func _bank_combo() -> void:
@@ -540,12 +602,14 @@ func _step_skate_or_air(delta: float, input_vec: Vector2, want_trick: bool, want
 
 	# Tricks (ground & air, rapid chainable, ZERO BAILS)
 	if want_trick and trick_cooldown <= 0.0:
-		if state == "AIR" and air_tricks_this_jump < 5:
+		if state == "AIR" and air_tricks_this_jump < 12:
 			var t = AIR_TRICKS[air_step % AIR_TRICKS.size()]
 			air_step += 1
 			air_tricks_this_jump += 1
-			trick_cooldown = 0.19
-			_award_trick(t[0], t[1], t[2], t[3], 0.34)
+			var travel := absf(t[2]) + absf(t[3])
+			var dur := 0.34 + travel / 1800.0
+			trick_cooldown = 0.16
+			_award_trick(t[0], t[1], t[2], t[3], dur)
 		elif state == "SKATE":
 			var t = GROUND_TRICKS[ground_step % GROUND_TRICKS.size()]
 			ground_step += 1
@@ -777,11 +841,36 @@ func _update_visuals_and_animation(delta: float) -> void:
 	elif state == "SKATE" and not is_braking:
 		target_bank = -steer_lean * deg_to_rad(7.0)
 
-	model_holder.rotation.z = lerpf(model_holder.rotation.z, target_bank, clampf(delta * 18.0, 0.0, 1.0))
-	model_holder.rotation.x = 0.0
-	model_holder.rotation.y = 0.0
+	var spin_y := 0.0
+	var spin_x := 0.0
+	var spin_z := target_bank
 	if trick_anim_timer > 0.0:
 		trick_anim_timer = maxf(0.0, trick_anim_timer - delta)
+		var posed := 1.0 - (trick_anim_timer / maxf(trick_anim_dur, 0.01))
+		posed = posed * posed * (3.0 - 2.0 * posed)
+		if state == "AIR":
+			spin_y = trick_spin_yaw * posed
+			spin_x = trick_flip_pitch * posed
+			var key := active_trick_name.to_upper()
+			var flat := key.contains("CORKSCREW") or key.contains("FLATSPIN") or key.contains("MISTY") or key.contains("FLYING FISH")
+			spin_z = deg_to_rad(76.0) * sin(posed * PI) if flat else 0.0
+		if trick_anim_timer <= 0.0 and state == "AIR":
+			trick_hold_y = wrapf(spin_y, -PI, PI)
+			trick_hold_x = wrapf(spin_x, -PI, PI)
+			trick_hold_z = wrapf(spin_z, -PI, PI)
+			trick_recover = 0.12
+	elif trick_recover > 0.0 and state == "AIR":
+		trick_recover = maxf(0.0, trick_recover - delta)
+		var k := trick_recover / 0.12
+		spin_y = trick_hold_y * k
+		spin_x = trick_hold_x * k
+		spin_z = trick_hold_z * k
+	else:
+		spin_z = lerpf(model_holder.rotation.z, target_bank, clampf(delta * 18.0, 0.0, 1.0))
+
+	model_holder.rotation.z = spin_z
+	model_holder.rotation.x = spin_x
+	model_holder.rotation.y = spin_y
 
 	if active_rider_idx < rider_animators.size():
 		rider_animators[active_rider_idx].call(
