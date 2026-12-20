@@ -81,7 +81,16 @@ public class SkateGame : MonoBehaviour
         var ground = GameObject.CreatePrimitive(PrimitiveType.Plane);
         ground.name = "FlatGround";
         ground.transform.localScale = new Vector3(12f, 1f, 12f);
-        Paint(ground, new Color(0.07f, 0.06f, 0.1f));
+        Paint(ground, new Color(0.08f, 0.07f, 0.12f));
+        for (int i = -4; i <= 4; i++)
+        {
+            var line = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            line.name = "Lane";
+            line.transform.position = new Vector3(i * 8f, 0.02f, 0f);
+            line.transform.localScale = new Vector3(0.15f, 0.04f, 80f);
+            Paint(line, new Color(0.15f, 0.9f, 1f));
+            Destroy(line.GetComponent<Collider>());
+        }
 
         Ramp(new Vector3(0f, 0.4f, -18f), new Vector3(8f, 0.8f, 6f), -12f);
         Ramp(new Vector3(-16f, 0.7f, 6f), new Vector3(6f, 1.2f, 8f), 18f);
@@ -210,14 +219,19 @@ public class SkateGame : MonoBehaviour
         }
 
         float dt = Time.deltaTime;
-        float x = Input.GetAxisRaw("Horizontal");
-        float y = Input.GetAxisRaw("Vertical");
+        float x = (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow) ? -1f : 0f)
+            + (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow) ? 1f : 0f);
+        float y = (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow) ? 1f : 0f)
+            + (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow) ? -1f : 0f);
         bool boosting = Input.GetKey(KeyCode.LeftShift) && y > 0.1f;
-        float target = boosting ? Boost : (y > 0.1f ? Cruise : 0f);
-        if (y < -0.1f && speed > 4f) target = 0f;
-        speed = Mathf.MoveTowards(speed, Mathf.Abs(y) > 0.1f || speed > 0.2f ? (y < -0.1f ? 0f : target) : 0f, (y > 0.1f ? 18f : 14f) * dt);
-        if (Mathf.Abs(x) > 0.1f && speed > 1f)
-            yaw += x * Mathf.Lerp(140f, 70f, Mathf.Clamp01(speed / Cruise)) * dt;
+
+        if (Mathf.Abs(x) > 0.1f)
+            yaw += x * (speed > 3f ? 130f : 200f) * dt;
+
+        float target = 0f;
+        if (y > 0.1f) target = boosting ? Boost : Cruise;
+        else if (y < -0.1f) target = speed > 2f ? 0f : -6f;
+        speed = Mathf.MoveTowards(speed, target, (y > 0.1f ? 16f : 22f) * dt);
 
         grounded = body.isGrounded;
         if (grounded && vy < 0f) vy = -2f;
@@ -239,26 +253,23 @@ public class SkateGame : MonoBehaviour
         else if (landT > 0f) landT -= dt;
 
         var forward = Quaternion.Euler(0f, yaw, 0f) * Vector3.forward;
-        var move = forward * speed + Vector3.up * vy;
+        if (speed < 0f) forward = -forward;
+        var move = forward * Mathf.Abs(speed) + Vector3.up * vy;
         body.Move(move * dt);
 
         float spin = 0f;
-        if (trickT > 0.12f && !grounded)
-        {
-            float u = 1f - trickT / 0.85f;
-            if (trickName.Contains("BACK") || trickName == "BIO" || trickName == "FRONTFLIP")
-                spin = 0f;
-            else
-                spin = Mathf.Clamp01(u) * (trickName.Contains("540") ? 540f : trickName.Contains("720") ? 720f : trickName.Contains("900") ? 900f : trickName.Contains("1080") ? 1080f : trickName.Contains("1260") ? 1260f : 360f);
-        }
         float pitch = 0f;
         if (trickT > 0.12f && !grounded)
         {
             float u = Mathf.Clamp01(1f - trickT / 0.85f);
             if (trickName.Contains("BACK") || trickName == "BIO") pitch = -360f * u;
             else if (trickName == "FRONTFLIP") pitch = 360f * u;
+            else
+                spin = u * (trickName.Contains("540") ? 540f : trickName.Contains("720") ? 720f : trickName.Contains("900") ? 900f : trickName.Contains("1080") ? 1080f : trickName.Contains("1260") ? 1260f : 360f);
         }
-        visual.localRotation = Quaternion.Euler(pitch, yaw + spin, 0f);
+        // glTF faces the opposite way from Unity forward.
+        float face = speed < 0f ? 0f : 180f;
+        visual.localRotation = Quaternion.Euler(pitch, yaw + face + spin, 0f);
 
         if (speed > 1.2f && grounded && trickT <= 0f && !boosting)
             phase += dt * Mathf.Lerp(5.5f, 8f, speed / Cruise);
@@ -271,7 +282,7 @@ public class SkateGame : MonoBehaviour
     {
         if (!pose.ready) return;
         pose.Clear();
-        bool braking = Input.GetAxisRaw("Vertical") < -0.5f && speed > 3f && grounded;
+        bool braking = (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow)) && speed > 2f && grounded;
         if (trickT > 0f)
             TrickPose(trickName);
         else if (landT > 0.02f)
@@ -418,7 +429,7 @@ public class SkateGame : MonoBehaviour
         var cam = Camera.main;
         if (cam == null) return;
         var back = Quaternion.Euler(0f, yaw, 0f) * Vector3.back;
-        var want = transform.position + Vector3.up * 1.7f + back * 5.2f;
+        var want = transform.position + Vector3.up * 1.35f + back * 3.4f;
         cam.transform.position = Vector3.Lerp(cam.transform.position, want, 1f - Mathf.Exp(-8f * Time.deltaTime));
         cam.transform.LookAt(transform.position + Vector3.up * 1.15f);
     }
