@@ -63,6 +63,11 @@ func setup(skeleton: Skeleton3D) -> void:
 			mapped_bones[pose_name] = bones[src]
 			mapped_rest[pose_name] = rest_rots[src]
 			mapped_cur[pose_name] = cur_rots[src]
+		for bname in bones.keys():
+			if bname.begins_with("coat") or bname.begins_with("hair"):
+				mapped_bones[bname] = bones[bname]
+				mapped_rest[bname] = rest_rots[bname]
+				mapped_cur[bname] = cur_rots[bname]
 		bones = mapped_bones
 		rest_rots = mapped_rest
 		cur_rots = mapped_cur
