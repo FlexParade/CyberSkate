@@ -131,6 +131,9 @@ var drop_shadow: MeshInstance3D
 var grind_sparks: CPUParticles3D
 var swap_ring: MeshInstance3D
 var skate_trails: Array[CPUParticles3D] = []
+var roll_player: AudioStreamPlayer
+var hit_player: AudioStreamPlayer
+var was_airborne := false
 
 var rider_nodes: Array[Node3D] = []
 var rider_animators: Array[Node] = []
@@ -227,9 +230,48 @@ func _ready() -> void:
 
 	_setup_drop_shadow()
 	_setup_vfx()
+	_setup_audio()
 	_setup_camera()
 	_preload_all_riders()
 	select_rider(0, false)
+
+func _setup_audio() -> void:
+	roll_player = AudioStreamPlayer.new()
+	roll_player.name = "Roll"
+	var roll := load("res://assets/audio/roll.wav") as AudioStreamWAV
+	if roll != null:
+		roll = roll.duplicate()
+		roll.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	roll_player.stream = roll
+	roll_player.volume_db = -40.0
+	roll_player.autoplay = true
+	add_child(roll_player)
+	hit_player = AudioStreamPlayer.new()
+	hit_player.name = "Hit"
+	hit_player.stream = load("res://assets/audio/land.wav")
+	hit_player.volume_db = -6.0
+	add_child(hit_player)
+
+func _update_audio() -> void:
+	if roll_player == null or roll_player.stream == null:
+		return
+	var moving := state == "SKATE" or state == "GRIND" or state == "WALLRIDE"
+	if moving and horiz_speed > 1.2:
+		var t := clampf(horiz_speed / BOOST_SPEED, 0.0, 1.0)
+		roll_player.volume_db = lerpf(-24.0, -9.0, t)
+		if state == "GRIND":
+			roll_player.volume_db += 5.0
+		roll_player.pitch_scale = clampf(0.8 + horiz_speed / 18.0, 0.75, 1.85)
+	else:
+		roll_player.volume_db = -40.0
+		roll_player.pitch_scale = 0.8
+	if state == "AIR":
+		was_airborne = true
+	elif was_airborne:
+		was_airborne = false
+		if hit_player.stream != null:
+			hit_player.pitch_scale = randf_range(0.92, 1.08)
+			hit_player.play()
 
 func _setup_drop_shadow() -> void:
 	drop_shadow = MeshInstance3D.new()
@@ -511,6 +553,7 @@ func _physics_process(delta: float) -> void:
 			combo_timer = 3.2
 
 	_update_visuals_and_animation(delta)
+	_update_audio()
 	_update_drop_shadow()
 	_update_camera(delta)
 
