@@ -20,6 +20,25 @@ const LEG_R := ["thighR", "shinR", "shoeR", "toeR"]
 const ARM_L := ["armL", "forearmL", "handL", "fingersL", "thumbL", "forearmTwistL"]
 const ARM_R := ["armR", "forearmR", "handR", "fingersR", "thumbR", "forearmTwistR"]
 
+# Rig Bench skeletons use these names. The pose set still speaks the old ones.
+const RIG_ALIAS := {
+	"hips": "Hips",
+	"chest": "Spine2",
+	"head": "Head",
+	"thighL": "LeftUpLeg",
+	"shinL": "LeftLeg",
+	"toeL": "LeftToeBase",
+	"thighR": "RightUpLeg",
+	"shinR": "RightLeg",
+	"toeR": "RightToeBase",
+	"armL": "LeftArm",
+	"forearmL": "LeftForeArm",
+	"handL": "LeftHand",
+	"armR": "RightArm",
+	"forearmR": "RightForeArm",
+	"handR": "RightHand",
+}
+
 func setup(skeleton: Skeleton3D) -> void:
 	skel = skeleton
 	bones.clear()
@@ -33,6 +52,20 @@ func setup(skeleton: Skeleton3D) -> void:
 		var rq: Quaternion = skel.get_bone_rest(i).basis.get_rotation_quaternion()
 		rest_rots[bname] = rq
 		cur_rots[bname] = rq
+	if bones.has("LeftUpLeg") and not bones.has("thighL"):
+		var mapped_bones := {}
+		var mapped_rest := {}
+		var mapped_cur := {}
+		for pose_name in RIG_ALIAS:
+			var src: String = RIG_ALIAS[pose_name]
+			if not bones.has(src):
+				continue
+			mapped_bones[pose_name] = bones[src]
+			mapped_rest[pose_name] = rest_rots[src]
+			mapped_cur[pose_name] = cur_rots[src]
+		bones = mapped_bones
+		rest_rots = mapped_rest
+		cur_rots = mapped_cur
 	if bones.has("hips"):
 		rest_hips_pos = skel.get_bone_rest(bones["hips"]).origin
 
