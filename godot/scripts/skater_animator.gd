@@ -73,7 +73,7 @@ func setup(skeleton: Skeleton3D) -> void:
 			mapped_rest[pose_name] = rest_rots[src]
 			mapped_cur[pose_name] = cur_rots[src]
 		for bname in bones.keys():
-			if bname.begins_with("coat") or bname.begins_with("hair"):
+			if bname.begins_with("coat") or bname.begins_with("hair") or bname.begins_with("finger"):
 				mapped_bones[bname] = bones[bname]
 				mapped_rest[bname] = rest_rots[bname]
 				mapped_cur[bname] = cur_rots[bname]
@@ -252,41 +252,43 @@ func _pose_trick(pose: Dictionary, trick: String) -> void:
 	elif key.contains("CYBER"):
 		_pose_cruise(pose, 0.0, 1.0)
 	elif key.contains("FLYING FISH"):
-		_put(pose, "hips", Vector3(-28.0, 0.0, 0.0))
-		_put(pose, "chest", Vector3(-62.0, 0.0, 0.0))
-		_put(pose, "head", Vector3(18.0, 0.0, 0.0))
-		_put(pose, "thighL", Vector3(-18.0, 0.0, -6.0))
-		_put(pose, "shinL", Vector3(-8.0, 0.0, 0.0))
-		_put(pose, "thighR", Vector3(-12.0, 0.0, 8.0))
-		_put(pose, "shinR", Vector3(-6.0, 0.0, 0.0))
-		_put(pose, "armL", Vector3(78.0, 0.0, -14.0))
-		_put(pose, "armR", Vector3(78.0, 0.0, 14.0))
-		_put(pose, "forearmL", Vector3(8.0, 0.0, 0.0))
-		_put(pose, "forearmR", Vector3(8.0, 0.0, 0.0))
-		_fill_fingers(pose, 6.0, 8.0)
-	elif key.contains("CROSS ROCKET"):
-		_put(pose, "hips", Vector3(-8.0, 0.0, 0.0))
-		_put(pose, "chest", Vector3(-24.0, 16.0, 0.0))
-		_put(pose, "thighL", Vector3(86.0, 28.0, -8.0))
-		_put(pose, "shinL", Vector3(-108.0, 0.0, 0.0))
-		_put(pose, "thighR", Vector3(86.0, -28.0, 8.0))
-		_put(pose, "shinR", Vector3(-108.0, 0.0, 0.0))
-		_put(pose, "armL", Vector3(70.0, 10.0, -16.0))
-		_put(pose, "armR", Vector3(70.0, -10.0, 16.0))
-		_put(pose, "forearmL", Vector3(36.0, 0.0, 0.0))
-		_put(pose, "forearmR", Vector3(36.0, 0.0, 0.0))
-		_fill_fingers(pose, 34.0, 0.0)
-	elif key.contains("ROCKET"):
+		# Laid out over the front skate, both hands reaching.
+		_put(pose, "hips", Vector3(-36.0, 0.0, 0.0))
 		_put(pose, "chest", Vector3(-18.0, 0.0, 0.0))
-		_put(pose, "thighL", Vector3(88.0, 0.0, -10.0))
-		_put(pose, "shinL", Vector3(-112.0, 0.0, 0.0))
-		_put(pose, "thighR", Vector3(88.0, 0.0, 10.0))
-		_put(pose, "shinR", Vector3(-112.0, 0.0, 0.0))
-		_put(pose, "armL", Vector3(72.0, 0.0, -12.0))
-		_put(pose, "armR", Vector3(72.0, 0.0, 12.0))
-		_put(pose, "forearmL", Vector3(40.0, 0.0, 0.0))
-		_put(pose, "forearmR", Vector3(40.0, 0.0, 0.0))
-		_fill_fingers(pose, 36.0, 0.0)
+		_put(pose, "head", Vector3(8.0, 0.0, 0.0))
+		_put(pose, "thighL", Vector3(8.0, 0.0, -8.0))
+		_put(pose, "shinL", Vector3(-14.0, 0.0, 0.0))
+		_put(pose, "thighR", Vector3(-20.0, 0.0, 10.0))
+		_put(pose, "shinR", Vector3(-8.0, 0.0, 0.0))
+		_put(pose, "armL", Vector3(64.0, 0.0, -18.0))
+		_put(pose, "armR", Vector3(64.0, 0.0, 18.0))
+		_put(pose, "forearmL", Vector3(28.0, 0.0, 0.0))
+		_put(pose, "forearmR", Vector3(28.0, 0.0, 0.0))
+		_fill_fingers(pose, 48.0, 6.0)
+	elif key.contains("CROSS ROCKET"):
+		_put(pose, "hips", Vector3(-6.0, 0.0, 0.0))
+		_put(pose, "chest", Vector3(-10.0, 14.0, 0.0))
+		_put(pose, "thighL", Vector3(96.0, 26.0, -6.0))
+		_put(pose, "shinL", Vector3(-130.0, 0.0, 0.0))
+		_put(pose, "thighR", Vector3(96.0, -26.0, 6.0))
+		_put(pose, "shinR", Vector3(-130.0, 0.0, 0.0))
+		_put(pose, "armL", Vector3(58.0, 8.0, -10.0))
+		_put(pose, "armR", Vector3(58.0, -8.0, 10.0))
+		_put(pose, "forearmL", Vector3(72.0, 0.0, 0.0))
+		_put(pose, "forearmR", Vector3(72.0, 0.0, 0.0))
+		_fill_fingers(pose, 88.0, 0.0)
+	elif key.contains("ROCKET"):
+		# Both knees up, both hands on the skates.
+		_put(pose, "chest", Vector3(-8.0, 0.0, 0.0))
+		_put(pose, "thighL", Vector3(98.0, 0.0, -8.0))
+		_put(pose, "shinL", Vector3(-128.0, 0.0, 0.0))
+		_put(pose, "thighR", Vector3(98.0, 0.0, 8.0))
+		_put(pose, "shinR", Vector3(-128.0, 0.0, 0.0))
+		_put(pose, "armL", Vector3(62.0, 0.0, -8.0))
+		_put(pose, "armR", Vector3(62.0, 0.0, 8.0))
+		_put(pose, "forearmL", Vector3(76.0, 0.0, 0.0))
+		_put(pose, "forearmR", Vector3(76.0, 0.0, 0.0))
+		_fill_fingers(pose, 90.0, 0.0)
 	elif key.contains("BUDNIK"):
 		_put(pose, "chest", Vector3(-16.0, -8.0, 6.0))
 		_put(pose, "thighL", Vector3(70.0, -18.0, -16.0))
@@ -337,47 +339,52 @@ func _pose_trick(pose: Dictionary, trick: String) -> void:
 		_put(pose, "thighL", Vector3(36.0, -6.0, -8.0))
 		_put(pose, "shinL", Vector3(-30.0, 0.0, 0.0))
 		_put(pose, "armR", Vector3(-48.0, 16.0, 20.0))
-		_put(pose, "forearmR", Vector3(40.0, 0.0, 0.0))
-		_put(pose, "armL", Vector3(6.0, 0.0, -62.0))
-		_put(pose, "fingersR", Vector3(30.0, 0.0, 0.0))
+		_put(pose, "forearmR", Vector3(62.0, 0.0, 0.0))
+		_put(pose, "armL", Vector3(8.0, 0.0, -58.0))
+		_put(pose, "fingersR", Vector3(86.0, 0.0, 0.0))
 		_put(pose, "fingersL", Vector3(6.0, 0.0, 8.0))
 	elif key.contains("METHOD"):
-		_put(pose, "hips", Vector3(14.0, 0.0, 0.0))
-		_put(pose, "chest", Vector3(28.0, -6.0, 8.0))
-		_put(pose, "head", Vector3(-12.0, 0.0, 0.0))
-		_put(pose, "thighR", Vector3(18.0, 8.0, 20.0))
-		_put(pose, "shinR", Vector3(-64.0, 0.0, 0.0))
-		_put(pose, "thighL", Vector3(30.0, 0.0, -12.0))
-		_put(pose, "shinL", Vector3(-28.0, 0.0, 0.0))
-		_put(pose, "armR", Vector3(-42.0, 18.0, 24.0))
-		_put(pose, "forearmR", Vector3(36.0, 0.0, 0.0))
-		_put(pose, "armL", Vector3(8.0, 0.0, -58.0))
-		_put(pose, "fingersR", Vector3(28.0, 0.0, 0.0))
+		# Arched back, back hand grabbing between the skates.
+		_put(pose, "hips", Vector3(20.0, 0.0, 0.0))
+		_put(pose, "chest", Vector3(26.0, -6.0, 6.0))
+		_put(pose, "head", Vector3(-14.0, 0.0, 0.0))
+		_put(pose, "thighR", Vector3(34.0, 8.0, 16.0))
+		_put(pose, "shinR", Vector3(-78.0, 0.0, 0.0))
+		_put(pose, "thighL", Vector3(22.0, 0.0, -10.0))
+		_put(pose, "shinL", Vector3(-30.0, 0.0, 0.0))
+		_put(pose, "armR", Vector3(-28.0, 14.0, 16.0))
+		_put(pose, "forearmR", Vector3(70.0, 0.0, 0.0))
+		_put(pose, "armL", Vector3(10.0, 0.0, -52.0))
+		_put(pose, "fingersR", Vector3(88.0, 0.0, 0.0))
+		_put(pose, "thumbR", Vector3(64.0, 0.0, 0.0))
+		_put(pose, "fingersL", Vector3(8.0, 0.0, 8.0))
 	elif key.contains("KARATE"):
-		_put(pose, "chest", Vector3(-8.0, 14.0, -6.0))
-		_put(pose, "head", Vector3(6.0, -8.0, 0.0))
-		_put(pose, "thighL", Vector3(96.0, 10.0, -12.0))
-		_put(pose, "shinL", Vector3(-6.0, 0.0, 0.0))
-		_put(pose, "thighR", Vector3(-8.0, 0.0, 10.0))
-		_put(pose, "shinR", Vector3(-14.0, 0.0, 0.0))
-		_put(pose, "armL", Vector3(24.0, 20.0, -36.0))
-		_put(pose, "forearmL", Vector3(48.0, 0.0, 0.0))
-		_put(pose, "armR", Vector3(-8.0, -10.0, 22.0))
-		_put(pose, "forearmR", Vector3(30.0, 0.0, 0.0))
-		_fill_fingers(pose, 18.0, 2.0)
+		_put(pose, "chest", Vector3(-4.0, 10.0, -4.0))
+		_put(pose, "head", Vector3(4.0, -6.0, 0.0))
+		_put(pose, "thighL", Vector3(102.0, 8.0, -8.0))
+		_put(pose, "shinL", Vector3(-8.0, 0.0, 0.0))
+		_put(pose, "thighR", Vector3(-6.0, 0.0, 8.0))
+		_put(pose, "shinR", Vector3(-12.0, 0.0, 0.0))
+		_put(pose, "armL", Vector3(18.0, 16.0, -28.0))
+		_put(pose, "forearmL", Vector3(64.0, 0.0, 0.0))
+		_put(pose, "armR", Vector3(-6.0, -8.0, 20.0))
+		_put(pose, "forearmR", Vector3(24.0, 0.0, 0.0))
+		_fill_fingers(pose, 22.0, 4.0)
 	elif key.contains("MUTE"):
-		_put(pose, "chest", Vector3(-22.0, 12.0, 8.0))
-		_put(pose, "head", Vector3(10.0, -6.0, 0.0))
-		_put(pose, "thighL", Vector3(78.0, -10.0, -8.0))
-		_put(pose, "shinL", Vector3(-100.0, 0.0, 0.0))
-		_put(pose, "thighR", Vector3(16.0, 6.0, 12.0))
-		_put(pose, "shinR", Vector3(-18.0, 0.0, 0.0))
-		_put(pose, "armR", Vector3(74.0, 18.0, 8.0))
-		_put(pose, "forearmR", Vector3(40.0, 0.0, 0.0))
-		_put(pose, "armL", Vector3(-22.0, 0.0, -50.0))
-		_put(pose, "fingersR", Vector3(36.0, 0.0, -4.0))
-		_put(pose, "thumbR", Vector3(14.0, 8.0, 0.0))
-		_put(pose, "fingersL", Vector3(8.0, 0.0, 6.0))
+		# Front knee up, front hand closed on that skate, back arm out.
+		_put(pose, "chest", Vector3(-6.0, 8.0, 4.0))
+		_put(pose, "head", Vector3(4.0, -4.0, 0.0))
+		_put(pose, "thighL", Vector3(92.0, -8.0, -4.0))
+		_put(pose, "shinL", Vector3(-124.0, 0.0, 0.0))
+		_put(pose, "thighR", Vector3(14.0, 4.0, 8.0))
+		_put(pose, "shinR", Vector3(-16.0, 0.0, 0.0))
+		_put(pose, "armR", Vector3(42.0, 14.0, 12.0))
+		_put(pose, "forearmR", Vector3(82.0, 0.0, 0.0))
+		_put(pose, "armL", Vector3(-18.0, 0.0, -48.0))
+		_put(pose, "forearmL", Vector3(16.0, 0.0, 0.0))
+		_put(pose, "fingersR", Vector3(90.0, 0.0, 0.0))
+		_put(pose, "thumbR", Vector3(70.0, 6.0, 0.0))
+		_put(pose, "fingersL", Vector3(6.0, 0.0, 8.0))
 	elif key.contains("SHIFTY"):
 		_put(pose, "hips", Vector3(-6.0, 22.0, 14.0))
 		_put(pose, "chest", Vector3(-10.0, -18.0, -12.0))
@@ -504,6 +511,28 @@ func _fold_torso(pose: Dictionary) -> void:
 	_put(pose, "spine1", Vector3(c.x * 0.28, c.y * 0.16, c.z * 0.3))
 	pose["chest"] = Vector3(c.x * 0.72, c.y, c.z * 0.62)
 
+func _expand_fingers(pose: Dictionary) -> void:
+	# The pose set still says "fingersL". Each finger is three bones, and -X closes them.
+	var digits := ["Index", "Middle", "Ring", "Pinky"]
+	for side in ["L", "R"]:
+		var curl: Vector3 = pose.get("fingers" + side, Vector3.ZERO)
+		var thumb: Vector3 = pose.get("thumb" + side, Vector3.ZERO)
+		if curl == Vector3.ZERO and thumb == Vector3.ZERO:
+			continue
+		var amount := absf(curl.x)
+		for digit in digits:
+			var spread := 0.0
+			if digit == "Index":
+				spread = curl.z * 0.35
+			elif digit == "Pinky":
+				spread = -curl.z * 0.35
+			for joint in [1, 2, 3]:
+				var mul := 0.55 if joint == 1 else (0.9 if joint == 2 else 1.05)
+				_put(pose, "finger%s%s0%d" % [digit, side, joint], Vector3(-amount * mul, spread, 0.0))
+		var thumb_amt := absf(thumb.x) if absf(thumb.x) > 1.0 else amount * 0.7
+		for joint in [1, 2, 3]:
+			_put(pose, "fingerThumb%s0%d" % [side, joint], Vector3(-thumb_amt * (0.65 if joint == 1 else 0.95), 0.0, 0.0))
+
 func _apply_cloth(pose: Dictionary, speed_norm: float, lean: float, tuck: float, braking: bool) -> void:
 	var target := -clampf(speed_norm, 0.0, 1.4) * 32.0 - tuck * 24.0
 	if braking:
@@ -608,6 +637,7 @@ func update_pose(
 		_pose_trick(pose, trick_name)
 	_apply_cloth(pose, speed_norm, lean, tuck, is_braking and state == "SKATE")
 	_fold_torso(pose)
+	_expand_fingers(pose)
 	var snapping := key != last_key and (key == "HOCKEY" or key.begins_with("TRICK") or key.begins_with("GTRICK") or key == "POP" or key == "LAND" or key == "STRIDE" or key == "BOOST" or key == "CRUISE")
 	last_key = key
 	for bname in bones.keys():

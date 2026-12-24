@@ -657,8 +657,8 @@ func _step_skate_or_air(delta: float, input_vec: Vector2, want_trick: bool, want
 		elif state == "SKATE":
 			var t = GROUND_TRICKS[ground_step % GROUND_TRICKS.size()]
 			ground_step += 1
-			trick_cooldown = 0.34
-			_award_trick(t[0], t[1], t[2], t[3], 0.34)
+			trick_cooldown = 0.55
+			_award_trick(t[0], t[1], t[2], t[3], 0.62)
 
 	move_and_slide()
 
