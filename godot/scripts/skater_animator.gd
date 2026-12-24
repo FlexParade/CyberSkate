@@ -112,21 +112,13 @@ func _fill_toes(pose: Dictionary, lift: float) -> void:
 	_put(pose, "shoeL", Vector3(lift * 0.35, 0.0, 0.0))
 	_put(pose, "shoeR", Vector3(lift * 0.35, 0.0, 0.0))
 
-func _pose_idle(pose: Dictionary, breath: float) -> void:
-	# Weight sits on the left skate. The right one is just parked.
-	_put(pose, "hips", Vector3(-6.0, breath * 2.0, -4.0 + breath))
-	_put(pose, "chest", Vector3(-8.0, -breath, -3.0))
-	_put(pose, "head", Vector3(6.0, breath * 2.0, 2.0))
-	_put(pose, "thighL", Vector3(22.0, 4.0, -4.0))
-	_put(pose, "shinL", Vector3(-32.0, 0.0, 0.0))
-	_put(pose, "thighR", Vector3(8.0, -6.0, 6.0))
-	_put(pose, "shinR", Vector3(-12.0, 0.0, 0.0))
-	_put(pose, "armL", Vector3(10.0, 0.0, -22.0))
-	_put(pose, "forearmL", Vector3(28.0, 0.0, 0.0))
-	_put(pose, "armR", Vector3(6.0, 0.0, 18.0))
-	_put(pose, "forearmR", Vector3(22.0, 0.0, 0.0))
-	_fill_fingers(pose, 14.0, 4.0)
-	_fill_toes(pose, 4.0)
+func _pose_idle(pose: Dictionary, _breath: float) -> void:
+	# Fixed T. Arms straight out, legs straight, nothing cycling.
+	_put(pose, "armL", Vector3(-90.0, 0.0, 0.0))
+	_put(pose, "armR", Vector3(90.0, 0.0, 0.0))
+	_put(pose, "forearmL", Vector3(0.0, 0.0, 0.0))
+	_put(pose, "forearmR", Vector3(0.0, 0.0, 0.0))
+	_fill_fingers(pose, 0.0, 0.0)
 
 func _pose_stride(pose: Dictionary, s: float, amp: float, lean: float, tuck: float) -> void:
 	# s = +1 right skate pushes back, left knee carries the glide.
@@ -144,11 +136,14 @@ func _pose_stride(pose: Dictionary, s: float, amp: float, lean: float, tuck: flo
 	_put(pose, "thighR", Vector3(lerpf(20.0, -34.0, r_push), -push * 6.0, lerpf(4.0, 18.0, r_push) - lean * 8.0))
 	_put(pose, "shinR", Vector3(-lerpf(54.0, 26.0, r_push), 0.0, 0.0))
 	_fill_toes(pose, lerpf(4.0, 10.0, amp))
-	_put(pose, "armL", Vector3(lerpf(push * 58.0, -20.0, tuck), 0.0, lerpf(-28.0, -12.0, tuck) - maxf(lean, 0.0) * 18.0))
-	_put(pose, "armR", Vector3(lerpf(-push * 58.0, -20.0, tuck), 0.0, lerpf(28.0, 12.0, tuck) - minf(lean, 0.0) * 18.0))
-	_put(pose, "forearmL", Vector3(lerpf(52.0, 18.0, tuck), 0.0, 0.0))
-	_put(pose, "forearmR", Vector3(lerpf(48.0, 18.0, tuck), 0.0, 0.0))
-	_fill_fingers(pose, 10.0, 4.0)
+	# Same side: the arm on the pushing leg reaches forward, the other trails.
+	# Local Z negative is forward on both arms. Local X holds them slightly out.
+	var swing := push * 64.0 * amp
+	_put(pose, "armL", Vector3(-16.0, 0.0, swing))
+	_put(pose, "armR", Vector3(16.0, 0.0, -swing))
+	_put(pose, "forearmL", Vector3(34.0, 0.0, 0.0))
+	_put(pose, "forearmR", Vector3(34.0, 0.0, 0.0))
+	_fill_fingers(pose, 8.0, 2.0)
 
 func _pose_cruise(pose: Dictionary, lean: float, tuck: float) -> void:
 	_put(pose, "hips", Vector3(-30.0, 3.0, -lean * 26.0))
@@ -158,8 +153,8 @@ func _pose_cruise(pose: Dictionary, lean: float, tuck: float) -> void:
 	_put(pose, "shinL", Vector3(-36.0, 0.0, 0.0))
 	_put(pose, "thighR", Vector3(16.0, -2.0, 5.0))
 	_put(pose, "shinR", Vector3(-30.0, 0.0, 0.0))
-	_put(pose, "armL", Vector3(-28.0, 0.0, -14.0 - maxf(lean, 0.0) * 16.0))
-	_put(pose, "armR", Vector3(-22.0, 0.0, 14.0 - minf(lean, 0.0) * 16.0))
+	_put(pose, "armL", Vector3(-14.0, 0.0, 34.0 - maxf(lean, 0.0) * 10.0))
+	_put(pose, "armR", Vector3(14.0, 0.0, 34.0 + minf(lean, 0.0) * 10.0))
 	_put(pose, "forearmL", Vector3(20.0, 0.0, 0.0))
 	_put(pose, "forearmR", Vector3(18.0, 0.0, 0.0))
 	_fill_fingers(pose, 8.0, 3.0)
@@ -174,8 +169,8 @@ func _pose_boost(pose: Dictionary, lean: float) -> void:
 	_put(pose, "shinL", Vector3(-46.0, 0.0, 0.0))
 	_put(pose, "thighR", Vector3(32.0, -2.0, 4.0))
 	_put(pose, "shinR", Vector3(-42.0, 0.0, 0.0))
-	_put(pose, "armL", Vector3(-70.0, 0.0, -6.0))
-	_put(pose, "armR", Vector3(-70.0, 0.0, 6.0))
+	_put(pose, "armL", Vector3(-12.0, 0.0, 68.0))
+	_put(pose, "armR", Vector3(12.0, 0.0, 68.0))
 	_put(pose, "forearmL", Vector3(12.0, 0.0, 0.0))
 	_put(pose, "forearmR", Vector3(12.0, 0.0, 0.0))
 	_fill_fingers(pose, 6.0, 2.0)
@@ -564,8 +559,8 @@ func _tau_for(bname: String, snapping: bool) -> float:
 	if snapping:
 		return 0.035
 	if bname in CORE:
-		return 0.045
-	return 0.06
+		return 0.07
+	return 0.09
 
 func update_pose(
 	delta: float,
@@ -638,7 +633,7 @@ func update_pose(
 	_apply_cloth(pose, speed_norm, lean, tuck, is_braking and state == "SKATE")
 	_fold_torso(pose)
 	_expand_fingers(pose)
-	var snapping := key != last_key and (key == "HOCKEY" or key.begins_with("TRICK") or key.begins_with("GTRICK") or key == "POP" or key == "LAND" or key == "STRIDE" or key == "BOOST" or key == "CRUISE")
+	var snapping := key != last_key and (key == "HOCKEY" or key.begins_with("TRICK") or key.begins_with("GTRICK") or key == "POP" or key == "LAND")
 	last_key = key
 	for bname in bones.keys():
 		var deg: Vector3 = pose.get(bname, Vector3.ZERO)

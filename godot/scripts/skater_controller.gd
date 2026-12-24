@@ -137,6 +137,7 @@ var was_airborne := false
 
 var rider_nodes: Array[Node3D] = []
 var rider_animators: Array[Node] = []
+var skate_wheels: Array[MeshInstance3D] = []
 var active_rider_idx := 0
 
 # Movement state
@@ -404,8 +405,39 @@ func _preload_all_riders() -> void:
 		anim.set_script(AnimatorScript)
 		inst.add_child(anim)
 		anim.call("setup", skel)
+		_add_skate_wheels(skel, r["color"])
 		rider_nodes.append(inst)
 		rider_animators.append(anim)
+
+func _add_skate_wheels(skel: Skeleton3D, color: Color) -> void:
+	if skel == null:
+		return
+	for bone_name in ["LeftFoot", "RightFoot"]:
+		if skel.find_bone(bone_name) < 0:
+			continue
+		var att := BoneAttachment3D.new()
+		att.bone_name = bone_name
+		att.name = bone_name + "Skate"
+		skel.add_child(att)
+		# Two wheels on the foot: local -Y is toward the toe, +Z drops to the sole, X is the axle.
+		for spot in [Vector3(0.0, -0.055, 0.042), Vector3(0.0, 0.018, 0.042)]:
+			var wheel := MeshInstance3D.new()
+			var cyl := CylinderMesh.new()
+			cyl.top_radius = 0.034
+			cyl.bottom_radius = 0.034
+			cyl.height = 0.02
+			var mat := StandardMaterial3D.new()
+			mat.albedo_color = Color(0.07, 0.07, 0.09)
+			mat.emission_enabled = true
+			mat.emission = color
+			mat.emission_energy_multiplier = 0.85
+			mat.roughness = 0.35
+			cyl.material = mat
+			wheel.mesh = cyl
+			wheel.position = spot
+			wheel.rotation.z = PI * 0.5
+			att.add_child(wheel)
+			skate_wheels.append(wheel)
 
 func _find_skeleton(node: Node) -> Skeleton3D:
 	if node is Skeleton3D:
@@ -926,6 +958,10 @@ func _update_visuals_and_animation(delta: float) -> void:
 			steer_lean, is_boosting, active_trick_name, trick_anim_timer, land_timer, grind_variant,
 			is_braking, on_flat_ground, air_time, wall_side_sign
 		)
+	if state != "AIR" and horiz_speed > 0.3:
+		var roll := horiz_speed / 0.034 * delta
+		for wheel in skate_wheels:
+			wheel.rotate_x(roll)
 
 	# Grind sparks & skate trails
 	grind_sparks.emitting = (state == "GRIND")
