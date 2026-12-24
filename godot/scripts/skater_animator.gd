@@ -13,6 +13,9 @@ var idle_phase := 0.0
 var cloth_swing := 0.0
 var cloth_vel := 0.0
 var last_key := ""
+var shown_pose: Dictionary = {}
+var blend_from: Dictionary = {}
+var blend_t := 1.0
 var ankle_l := -1
 var ankle_r := -1
 var ground_y := 0.12
@@ -635,14 +638,10 @@ func _play_mixamo(clip: String, t: float) -> bool:
 				cur_rots[alias] = q
 	return true
 
-func _tau_for(bname: String, snapping: bool) -> float:
+func _tau_for(bname: String, _snapping: bool) -> float:
 	if bname.begins_with("coat") or bname.begins_with("hair"):
-		return 0.16
-	if snapping:
-		return 0.035
-	if bname in CORE:
-		return 0.07
-	return 0.09
+		return 0.2
+	return 0.045
 
 func update_pose(
 	delta: float,
@@ -723,19 +722,31 @@ func update_pose(
 	_apply_cloth(pose, speed_norm, lean, tuck, is_braking and state == "SKATE")
 	_fold_torso(pose)
 	_expand_fingers(pose)
-	var snapping := key != last_key and (key == "HOCKEY" or key.begins_with("TRICK") or key.begins_with("GTRICK") or key == "POP" or key == "LAND")
+	if key != last_key:
+		blend_from = shown_pose.duplicate(true)
+		blend_t = 0.0
+	var dur := 0.1 if (key.begins_with("TRICK") or key.begins_with("GTRICK") or key == "POP" or key == "HOCKEY") else 0.18
+	blend_t = minf(1.0, blend_t + delta / dur)
+	var w := blend_t * blend_t * (3.0 - 2.0 * blend_t)
 	last_key = key
+	var blended := {}
 	for bname in bones.keys():
 		var deg: Vector3 = pose.get(bname, Vector3.ZERO)
+		var src: Vector3 = blend_from.get(bname, deg)
+		deg = src.lerp(deg, w)
+		blended[bname] = deg
 		# On this rig local Z pitches toward the toes. The pose numbers store that lean in X.
 		if bname in TORSO:
 			deg = Vector3(deg.z, deg.y, deg.x)
 		var target: Quaternion = rest_rots[bname] * Quaternion.from_euler(Vector3(deg_to_rad(deg.x), deg_to_rad(deg.y), deg_to_rad(deg.z)))
-		var tau := _tau_for(bname, snapping)
-		var blend := 1.0 - exp(-delta / tau)
-		var nxt: Quaternion = (cur_rots[bname] as Quaternion).slerp(target, clampf(blend, 0.0, 1.0))
+		var tau := _tau_for(bname, false)
+		var follow := 1.0 - exp(-delta / tau)
+		if w >= 0.999 and not (bname.begins_with("coat") or bname.begins_with("hair")):
+			follow = 1.0
+		var nxt: Quaternion = (cur_rots[bname] as Quaternion).slerp(target, clampf(follow, 0.0, 1.0))
 		cur_rots[bname] = nxt
 		skel.set_bone_pose_rotation(bones[bname], nxt)
+	shown_pose = blended
 	if bones.has("hips"):
 		var drop := 0.0
 		if key == "LAND":

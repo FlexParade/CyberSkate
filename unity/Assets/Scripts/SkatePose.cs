@@ -17,6 +17,8 @@ public class SkatePose : MonoBehaviour
     readonly List<Transform> wheels = new List<Transform>();
     Animation anim;
     string playing = "";
+    float blendT = 1f;
+    readonly Dictionary<string, Quaternion> fromRots = new Dictionary<string, Quaternion>();
     public bool ready;
     public float steer;
     float mixamoTime;
@@ -221,6 +223,14 @@ public class SkatePose : MonoBehaviour
         // The Mixamo walk is a run, not a skate. Every state is posed here.
         float u = playing == "Idle" ? Mathf.Repeat(Time.time / 1.8f, 1f) : Mathf.Repeat(mixamoTime, 1f);
         Pose(playing, u, steer);
+        float dur = (playing == "Idle" || playing == "Stride" || playing == "Cruise" || playing == "Boost" || playing == "Shuffle" || playing == "Brake") ? 0.18f : 0.1f;
+        blendT = Mathf.MoveTowards(blendT, 1f, Time.deltaTime / dur);
+        float w = blendT * blendT * (3f - 2f * blendT);
+        foreach (var kv in bones)
+        {
+            if (kv.Value.bone == null || !fromRots.TryGetValue(kv.Key, out var from)) continue;
+            kv.Value.bone.localRotation = Quaternion.Slerp(from, kv.Value.bone.localRotation, w);
+        }
     }
 
     void Pose(string state, float u, float lean)
@@ -730,10 +740,14 @@ public class SkatePose : MonoBehaviour
     public void Play(string state)
     {
         if (!ready || state == playing) return;
+        fromRots.Clear();
+        foreach (var kv in bones)
+        {
+            if (kv.Value.bone != null) fromRots[kv.Key] = kv.Value.bone.localRotation;
+        }
+        blendT = 0f;
         if (state != "Stride" && state != "Boost" && state != "Cruise" && state != "Grind" && state != "Shuffle") mixamoTime = 0f;
         playing = state;
-        if (anim != null && anim.GetClip(state) != null)
-            anim.CrossFade(state, 0.12f);
     }
 
     public void Advance(float dt, float speed, bool boost, bool reversed = false)
