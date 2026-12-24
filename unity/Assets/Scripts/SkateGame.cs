@@ -50,6 +50,7 @@ public class SkateGame : MonoBehaviour
     int grindDir = 1;
     int stuckFrames;
     float steerYaw;
+    float prevYaw;
     Vector3 lastFlat;
 
     const float Cruise = 12f;
@@ -392,7 +393,7 @@ public class SkateGame : MonoBehaviour
         // Imported rider already faces Unity +Z. Do not add 180 or they skate away from the way they look.
         visual.localRotation = Quaternion.Euler(pitch, yaw + spin, grinding ? 12f : 0f);
 
-        DrivePose(dt, boosting);
+        DrivePose(dt, boosting, wish.sqrMagnitude > 0.04f);
         if (grounded || grinding) pose.SpinWheels(Mathf.Abs(speed), dt);
         FollowCamera();
     }
@@ -525,22 +526,32 @@ public class SkateGame : MonoBehaviour
         return idx >= 0 && dist < 1.35f;
     }
 
-    void DrivePose(float dt, bool boosting)
+    void DrivePose(float dt, bool boosting, bool pushing)
     {
         if (!pose.ready) return;
-        bool fast = boosting || speed > Cruise * 0.85f;
+        float dyaw = Mathf.DeltaAngle(prevYaw, yaw);
+        prevYaw = yaw;
+        pose.steer = Mathf.Clamp(dyaw / (160f * Mathf.Max(dt, 0.001f)), -1f, 1f);
+        bool fast = boosting;
         if (trickT > 0f && !grinding) pose.Play(SkatePose.TrickClip(trickName));
         else if (grinding)
         {
-            pose.Play("Stride");
+            pose.Play("Grind");
             pose.Advance(dt, speed, false, fakie);
         }
         else if (landT > 0.02f && grounded) pose.Play("Land");
         else if (!grounded) pose.Play("Air");
+        else if (speed > 7f && !pushing) pose.Play("Brake");
+        else if (Mathf.Abs(pose.steer) > 0.85f && speed > 8f) pose.Play("Brake");
         else if (fast)
         {
             pose.Play("Boost");
             pose.Advance(dt, speed, true, fakie);
+        }
+        else if (speed > 8f && pushing)
+        {
+            pose.Play("Cruise");
+            pose.Advance(dt, speed, false, fakie);
         }
         else if (speed > 0.8f)
         {

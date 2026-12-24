@@ -18,6 +18,7 @@ public class SkatePose : MonoBehaviour
     Animation anim;
     string playing = "";
     public bool ready;
+    public float steer;
     float mixamoTime;
     static Dictionary<string, MixClip> mixamo;
 
@@ -43,6 +44,8 @@ public class SkatePose : MonoBehaviour
         Alias("shinL", "LeftLeg");
         Alias("thighR", "RightUpLeg");
         Alias("shinR", "RightLeg");
+        Alias("footL", "LeftFoot");
+        Alias("footR", "RightFoot");
         Alias("armL", "LeftArm");
         Alias("forearmL", "LeftForeArm");
         Alias("armR", "RightArm");
@@ -215,140 +218,262 @@ public class SkatePose : MonoBehaviour
     void LateUpdate()
     {
         if (!ready || playing == "") return;
-        if ((playing == "Stride" || playing == "Boost") && mixamo != null)
-        {
-            ApplyMixamo(playing == "Boost" ? "run" : "walk", mixamoTime);
-            Coat(Bend, playing == "Boost" ? -16f : -8f);
-            return;
-        }
-        float u = Mathf.Repeat(Time.time, 1f);
-        if (playing == "Stride") u = Mathf.Repeat(Time.time / 0.62f, 1f);
-        else if (playing == "Boost") u = Mathf.Repeat(Time.time / 0.4f, 1f);
-        else if (playing == "Idle") u = Mathf.Repeat(Time.time / 1.6f, 1f);
-        Pose(playing, u);
+        // The Mixamo walk is a run, not a skate. Every state is posed here.
+        float u = playing == "Idle" ? Mathf.Repeat(Time.time / 1.8f, 1f) : Mathf.Repeat(mixamoTime, 1f);
+        Pose(playing, u, steer);
     }
 
-    void Pose(string state, float u)
+    void Pose(string state, float u, float lean)
     {
         foreach (var kv in bones)
             kv.Value.bone.localRotation = kv.Value.rest;
         System.Action<string, float, float, float> p = Bend;
-        float s = Mathf.Sin(u * Mathf.PI * 2f);
-        if (state == "Stride")
+        if (state == "Stride") Push(p, u, lean);
+        else if (state == "Cruise") Glide(p, lean);
+        else if (state == "Boost") Tuck(p, lean);
+        else if (state == "Brake") Torque(p);
+        else if (state == "Grind") Grind(p, lean);
+        else if (state == "Air") Air(p, lean);
+        else if (state == "Land") Land(p);
+        else if (state == "Rocket") Rocket(p);
+        else if (state == "Method") Method(p);
+        else if (state == "Mute") Mute(p);
+        else if (state == "Karate") Karate(p);
+        else if (state == "Fish") Fish(p);
+        else if (state == "Flip") Land(p);
+        else if (state == "Tuck") Tuck(p, 0f);
+        else Idle(p, u);
+    }
+
+    // One skate stays under the chest. The other kicks back and out. Arms counter that kick.
+    static void Push(System.Action<string, float, float, float> p, float u, float lean)
+    {
+        float half = u < 0.5f ? u * 2f : (u - 0.5f) * 2f;
+        float side = u < 0.5f ? 1f : -1f;
+        float ext = half < 0.42f
+            ? Mathf.SmoothStep(0f, 1f, half / 0.42f)
+            : Mathf.SmoothStep(1f, 0f, (half - 0.42f) / 0.58f);
+        float glideThigh = 20f;
+        float glideShin = 78f;
+        float pushThigh = Mathf.Lerp(20f, -50f, ext);
+        float pushShin = Mathf.Lerp(78f, 22f, ext);
+        float outZ = 18f * ext;
+        p("hips", 18f, side * 12f * ext, side * 16f * ext + lean * 30f);
+        p("chest", 44f, -side * 8f * ext, lean * 24f);
+        p("head", -18f, side * 4f * ext, -lean * 10f);
+        if (side > 0f)
         {
-            p("chest", 40f, s * 6f, 0f);
-            p("hips", 14f, 0f, s * 8f);
-            p("head", -12f, 0f, 0f);
-            p("thighL", s * 42f, 0f, 6f);
-            p("thighR", -s * 42f, 0f, -6f);
-            p("shinL", 50f + Mathf.Max(-s, 0f) * 45f, 0f, 0f);
-            p("shinR", 50f + Mathf.Max(s, 0f) * 45f, 0f, 0f);
-            p("armL", -s * 68f, 0f, 0f);
-            p("armR", s * 68f, 0f, 0f);
-            p("forearmL", 30f, 0f, 0f);
-            p("forearmR", 30f, 0f, 0f);
-            Coat(p, -18f);
-        }
-        else if (state == "Boost")
-        {
-            p("chest", 72f, 0f, 0f);
-            p("hips", 22f, 0f, 0f);
-            p("thighL", 28f, 0f, 8f);
-            p("thighR", 24f, 0f, -8f);
-            p("shinL", 70f, 0f, 0f);
-            p("shinR", 66f, 0f, 0f);
-            p("armL", -55f, 0f, 0f);
-            p("armR", -55f, 0f, 0f);
-            Coat(p, -28f);
-        }
-        else if (state == "Brake")
-        {
-            p("chest", -18f, 0f, 0f);
-            p("thighL", 10f, 0f, 8f);
-            p("thighR", 36f, 0f, -10f);
-            p("shinL", 20f, 0f, 0f);
-            p("shinR", 80f, 0f, 0f);
-            p("armL", 40f, 0f, 20f);
-            p("armR", 40f, 0f, -20f);
-        }
-        else if (state == "Air")
-        {
-            p("chest", 18f, 0f, 0f);
-            p("thighL", 32f, 0f, 6f);
-            p("thighR", 22f, 0f, -6f);
-            p("shinL", 48f, 0f, 0f);
-            p("shinR", 30f, 0f, 0f);
-            p("armL", -20f, 0f, 10f);
-            p("armR", -12f, 0f, -10f);
-        }
-        else if (state == "Land" || state == "Flip")
-        {
-            p("chest", 36f, 0f, 0f);
-            p("thighL", 60f, 0f, -8f);
-            p("thighR", 60f, 0f, 8f);
-            p("shinL", 100f, 0f, 0f);
-            p("shinR", 100f, 0f, 0f);
-            p("armL", 28f, 0f, 0f);
-            p("armR", 28f, 0f, 0f);
-        }
-        else if (state == "Rocket")
-        {
-            p("chest", 22f, 0f, 0f);
-            p("thighL", 95f, 0f, -18f);
-            p("thighR", 95f, 0f, 18f);
-            p("shinL", 130f, 0f, 0f);
-            p("shinR", 130f, 0f, 0f);
-            p("armL", 110f, 0f, 14f);
-            p("armR", 110f, 0f, -14f);
-            p("forearmL", 40f, 0f, 0f);
-            p("forearmR", 40f, 0f, 0f);
-        }
-        else if (state == "Method")
-        {
-            p("chest", -35f, 0f, 14f);
-            p("hips", -12f, 0f, 0f);
-            p("thighR", 30f, 0f, 18f);
-            p("shinR", 80f, 0f, 0f);
-            p("thighL", 18f, 0f, -10f);
-            p("armR", -70f, 0f, -28f);
-            p("armL", 20f, 0f, 24f);
-        }
-        else if (state == "Karate")
-        {
-            p("chest", 8f, 10f, 0f);
-            p("thighL", 88f, 0f, -8f);
-            p("shinL", 8f, 0f, 0f);
-            p("armL", 24f, 0f, 16f);
-        }
-        else if (state == "Fish")
-        {
-            p("chest", 64f, 0f, 0f);
-            p("armL", 80f, 0f, 0f);
-            p("armR", 80f, 0f, 0f);
-        }
-        else if (state == "Mute")
-        {
-            p("chest", 28f, 10f, 8f);
-            p("thighL", 88f, 0f, -16f);
-            p("shinL", 120f, 0f, 0f);
-            p("thighR", 12f, 0f, 8f);
-            p("armR", 100f, 0f, -18f);
-            p("forearmR", 30f, 0f, 0f);
-            p("armL", -40f, 0f, 20f);
-        }
-        else if (state == "Tuck")
-        {
-            p("chest", 22f, 0f, 0f);
-            p("thighL", 40f, 0f, -8f);
-            p("thighR", 34f, 0f, 8f);
-            p("shinL", 60f, 0f, 0f);
-            p("shinR", 52f, 0f, 0f);
+            p("thighL", glideThigh, 0f, -5f - lean * 8f);
+            p("shinL", glideShin, 0f, 0f);
+            p("thighR", pushThigh, 0f, outZ);
+            p("shinR", pushShin, 0f, 0f);
+            p("armL", Mathf.Lerp(8f, -62f, ext), 0f, 16f);
+            p("armR", Mathf.Lerp(8f, 28f, ext), 0f, -22f);
         }
         else
         {
-            // Fixed T-pose while standing. Arms out, no breathing, no finger curl.
-            p("armL", -90f, 0f, 0f);
-            p("armR", 90f, 0f, 0f);
+            p("thighR", glideThigh, 0f, 5f - lean * 8f);
+            p("shinR", glideShin, 0f, 0f);
+            p("thighL", pushThigh, 0f, -outZ);
+            p("shinL", pushShin, 0f, 0f);
+            p("armR", Mathf.Lerp(8f, -62f, ext), 0f, -16f);
+            p("armL", Mathf.Lerp(8f, 28f, ext), 0f, 22f);
+        }
+        p("forearmL", 24f, 0f, 0f);
+        p("forearmR", 24f, 0f, 0f);
+        p("footL", 8f, 0f, 0f);
+        p("footR", 8f, 0f, 0f);
+        Coat(p, -8f - 14f * ext);
+        Fingers(p, 14f);
+    }
+
+    static void Glide(System.Action<string, float, float, float> p, float lean)
+    {
+        p("hips", 16f, 2f, lean * 32f);
+        p("chest", 38f, -2f, lean * 18f);
+        p("head", -14f, 0f, -lean * 8f);
+        p("thighL", 24f, 0f, -6f);
+        p("shinL", 62f, 0f, 0f);
+        p("thighR", 16f, 0f, 6f);
+        p("shinR", 54f, 0f, 0f);
+        p("armL", -28f, 0f, 14f - Mathf.Max(lean, 0f) * 16f);
+        p("armR", -22f, 0f, -14f - Mathf.Min(lean, 0f) * 16f);
+        p("forearmL", 18f, 0f, 0f);
+        p("forearmR", 16f, 0f, 0f);
+        Coat(p, -12f);
+        Fingers(p, 10f);
+    }
+
+    static void Tuck(System.Action<string, float, float, float> p, float lean)
+    {
+        p("hips", 52f, 0f, lean * 16f);
+        p("chest", 26f, 0f, lean * 8f);
+        p("head", -22f, 0f, 0f);
+        p("thighL", 58f, 0f, -4f);
+        p("shinL", 100f, 0f, 0f);
+        p("thighR", 54f, 0f, 4f);
+        p("shinR", 96f, 0f, 0f);
+        p("armL", -78f, 0f, 6f);
+        p("armR", -78f, 0f, -6f);
+        p("forearmL", 8f, 0f, 0f);
+        p("forearmR", 8f, 0f, 0f);
+        Coat(p, -24f);
+        Fingers(p, 8f);
+    }
+
+    static void Torque(System.Action<string, float, float, float> p)
+    {
+        p("hips", -12f, 6f, 8f);
+        p("chest", -22f, -4f, 6f);
+        p("head", 8f, 0f, 0f);
+        p("thighL", -6f, 0f, -10f);
+        p("shinL", 14f, 0f, 0f);
+        p("thighR", 58f, 0f, 12f);
+        p("shinR", 108f, 0f, 0f);
+        p("armL", 16f, 0f, 48f);
+        p("armR", 16f, 0f, -48f);
+        p("forearmL", 12f, 0f, 0f);
+        p("forearmR", 12f, 0f, 0f);
+        Coat(p, 6f);
+        Fingers(p, 8f);
+    }
+
+    static void Grind(System.Action<string, float, float, float> p, float lean)
+    {
+        p("hips", 10f, 8f, lean * 10f);
+        p("chest", 18f, 6f, lean * 8f);
+        p("thighL", 36f, 0f, -18f);
+        p("shinL", 48f, 0f, 0f);
+        p("thighR", 78f, 0f, 16f);
+        p("shinR", 96f, 0f, 0f);
+        p("armL", -10f, 0f, 36f);
+        p("armR", 8f, 0f, -28f);
+        Coat(p, -6f);
+        Fingers(p, 12f);
+    }
+
+    static void Air(System.Action<string, float, float, float> p, float lean)
+    {
+        p("hips", 6f, 0f, lean * 12f);
+        p("chest", 16f, 0f, lean * 14f);
+        p("head", -8f, 0f, 0f);
+        p("thighL", 36f, 0f, -8f);
+        p("shinL", 48f, 0f, 0f);
+        p("thighR", 18f, 0f, 10f);
+        p("shinR", 28f, 0f, 0f);
+        p("armL", -16f, 0f, 28f);
+        p("armR", -8f, 0f, -32f);
+        Coat(p, -4f);
+        Fingers(p, 10f);
+    }
+
+    static void Land(System.Action<string, float, float, float> p)
+    {
+        p("chest", 28f, 0f, 0f);
+        p("hips", 8f, 0f, 0f);
+        p("thighL", 72f, 0f, -8f);
+        p("thighR", 72f, 0f, 8f);
+        p("shinL", 112f, 0f, 0f);
+        p("shinR", 112f, 0f, 0f);
+        p("armL", 24f, 0f, 16f);
+        p("armR", 24f, 0f, -16f);
+        Fingers(p, 16f);
+    }
+
+    static void Rocket(System.Action<string, float, float, float> p)
+    {
+        p("chest", 12f, 0f, 0f);
+        p("thighL", 100f, 0f, -14f);
+        p("thighR", 100f, 0f, 14f);
+        p("shinL", 132f, 0f, 0f);
+        p("shinR", 132f, 0f, 0f);
+        p("armL", 70f, 0f, 10f);
+        p("armR", 70f, 0f, -10f);
+        p("forearmL", 70f, 0f, 0f);
+        p("forearmR", 70f, 0f, 0f);
+        Fingers(p, 80f);
+    }
+
+    static void Method(System.Action<string, float, float, float> p)
+    {
+        p("chest", -32f, 0f, 16f);
+        p("hips", -14f, 0f, 8f);
+        p("thighR", 34f, 0f, 20f);
+        p("shinR", 88f, 0f, 0f);
+        p("thighL", 16f, 0f, -8f);
+        p("shinL", 20f, 0f, 0f);
+        p("armR", -80f, 0f, -30f);
+        p("armL", 18f, 0f, 22f);
+        Fingers(p, 20f);
+    }
+
+    static void Mute(System.Action<string, float, float, float> p)
+    {
+        p("chest", 22f, 12f, 8f);
+        p("thighL", 96f, 0f, -18f);
+        p("shinL", 120f, 0f, 0f);
+        p("thighR", 14f, 0f, 8f);
+        p("shinR", 16f, 0f, 0f);
+        p("armR", 110f, 0f, -16f);
+        p("forearmR", 36f, 0f, 0f);
+        p("armL", -36f, 0f, 24f);
+        Fingers(p, 36f);
+    }
+
+    static void Karate(System.Action<string, float, float, float> p)
+    {
+        p("chest", 8f, 12f, 0f);
+        p("thighL", 92f, 0f, -10f);
+        p("shinL", 10f, 0f, 0f);
+        p("thighR", -10f, 0f, 8f);
+        p("armL", 20f, 0f, 18f);
+        p("armR", -16f, 0f, -14f);
+        Fingers(p, 8f);
+    }
+
+    static void Fish(System.Action<string, float, float, float> p)
+    {
+        p("hips", 28f, 0f, 0f);
+        p("chest", 36f, 0f, 0f);
+        p("thighL", 8f, 0f, -6f);
+        p("thighR", -12f, 0f, 8f);
+        p("shinL", 12f, 0f, 0f);
+        p("shinR", 8f, 0f, 0f);
+        p("armL", 78f, 0f, 8f);
+        p("armR", 78f, 0f, -8f);
+        p("forearmL", 24f, 0f, 0f);
+        p("forearmR", 24f, 0f, 0f);
+        Fingers(p, 40f);
+    }
+
+    static void Idle(System.Action<string, float, float, float> p, float u)
+    {
+        float b = Mathf.Sin(u * Mathf.PI * 2f);
+        p("chest", 6f, 0f, b * 3f);
+        p("hips", 2f, b * 4f, 0f);
+        p("thighL", 10f, 0f, 6f);
+        p("thighR", 8f, 0f, -6f);
+        p("shinL", 18f, 0f, 0f);
+        p("shinR", 16f, 0f, 0f);
+        p("armL", 10f + b * 4f, 0f, 14f);
+        p("armR", 8f - b * 4f, 0f, -14f);
+        Fingers(p, 6f);
+    }
+
+    static void Fingers(System.Action<string, float, float, float> p, float curl)
+    {
+        string[] digits = { "fingerIndex", "fingerMiddle", "fingerRing", "fingerPinky" };
+        string[] sides = { "L", "R" };
+        for (int s = 0; s < sides.Length; s++)
+        {
+            for (int d = 0; d < digits.Length; d++)
+            {
+                for (int j = 1; j <= 3; j++)
+                    p(digits[d] + sides[s] + "0" + j, curl * (0.45f + j * 0.2f), 0f, 0f);
+            }
+            p("fingerThumb" + sides[s] + "01", curl * 0.35f, 0f, 18f);
+            p("fingerThumb" + sides[s] + "02", curl * 0.4f, 0f, 0f);
+            p("fingerThumb" + sides[s] + "03", curl * 0.3f, 0f, 0f);
         }
     }
 
@@ -361,7 +486,7 @@ public class SkatePose : MonoBehaviour
     public void Play(string state)
     {
         if (!ready || state == playing) return;
-        if (state != "Stride" && state != "Boost") mixamoTime = 0f;
+        if (state != "Stride" && state != "Boost" && state != "Cruise" && state != "Grind") mixamoTime = 0f;
         playing = state;
         if (anim != null && anim.GetClip(state) != null)
             anim.CrossFade(state, 0.12f);
