@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.IO;
 using UnityEngine;
 
 // Real Unity animation clips, built from the skeleton after the rider loads.
@@ -13,14 +14,18 @@ public class SkatePose : MonoBehaviour
     }
 
     readonly Dictionary<string, Bone> bones = new Dictionary<string, Bone>();
+    readonly List<Transform> wheels = new List<Transform>();
     Animation anim;
     string playing = "";
     public bool ready;
+    float mixamoTime;
+    static Dictionary<string, MixClip> mixamo;
 
-    public void Bind(Transform rig)
+    public void Bind(Transform rig, Color wheelColor)
     {
         bones.Clear();
         playing = "";
+        ClearWheels();
         if (anim != null) DestroyImmediate(anim);
         anim = gameObject.AddComponent<Animation>();
         anim.playAutomatically = false;
@@ -48,6 +53,8 @@ public class SkatePose : MonoBehaviour
             driver.enabled = false;
         ready = bones.ContainsKey("chest") && bones.ContainsKey("thighL") && bones.ContainsKey("shinL");
         if (!ready) return;
+        AddWheels(wheelColor);
+        LoadMixamo();
 
         Add(Loop("Idle", 1.6f, (u, p) =>
         {
@@ -208,6 +215,12 @@ public class SkatePose : MonoBehaviour
     void LateUpdate()
     {
         if (!ready || playing == "") return;
+        if ((playing == "Stride" || playing == "Boost") && mixamo != null)
+        {
+            ApplyMixamo(playing == "Boost" ? "run" : "walk", mixamoTime);
+            Coat(Bend, playing == "Boost" ? -16f : -8f);
+            return;
+        }
         float u = Mathf.Repeat(Time.time, 1f);
         if (playing == "Stride") u = Mathf.Repeat(Time.time / 0.62f, 1f);
         else if (playing == "Boost") u = Mathf.Repeat(Time.time / 0.4f, 1f);
@@ -221,7 +234,6 @@ public class SkatePose : MonoBehaviour
             kv.Value.bone.localRotation = kv.Value.rest;
         System.Action<string, float, float, float> p = Bend;
         float s = Mathf.Sin(u * Mathf.PI * 2f);
-        float b = s;
         if (state == "Stride")
         {
             p("chest", 40f, s * 6f, 0f);
@@ -328,14 +340,9 @@ public class SkatePose : MonoBehaviour
         }
         else
         {
-            p("chest", 8f, 0f, 0f);
-            p("hips", 0f, b * 6f, 0f);
-            p("thighL", 10f, 0f, 4f);
-            p("thighR", 8f, 0f, -4f);
-            p("shinL", 18f, 0f, 0f);
-            p("shinR", 16f, 0f, 0f);
-            p("armL", 12f + b * 6f, 0f, 0f);
-            p("armR", 10f - b * 6f, 0f, 0f);
+            // Fixed T-pose while standing. Arms out, no breathing, no finger curl.
+            p("armL", -90f, 0f, 0f);
+            p("armR", 90f, 0f, 0f);
         }
     }
 
@@ -348,9 +355,24 @@ public class SkatePose : MonoBehaviour
     public void Play(string state)
     {
         if (!ready || state == playing) return;
+        if (state != "Stride" && state != "Boost") mixamoTime = 0f;
         playing = state;
         if (anim != null && anim.GetClip(state) != null)
             anim.CrossFade(state, 0.12f);
+    }
+
+    public void Advance(float dt, float speed, bool boost)
+    {
+        float rate = Mathf.Clamp(speed / (boost ? 7f : 4.2f), 0.75f, 1.8f);
+        mixamoTime += dt * rate;
+    }
+
+    public void SpinWheels(float speed, float dt)
+    {
+        if (speed < 0.3f) return;
+        float roll = speed / 0.034f * dt * Mathf.Rad2Deg;
+        for (int i = 0; i < wheels.Count; i++)
+            if (wheels[i] != null) wheels[i].Rotate(roll, 0f, 0f, Space.Self);
     }
 
     public static string TrickClip(string trick)
@@ -461,5 +483,103 @@ public class SkatePose : MonoBehaviour
         };
         for (int i = 0; i < names.Length; i++)
             p(names[i], deg * (1f + (i % 4) * 0.25f), 0f, 0f);
+    }
+
+    void ClearWheels()
+    {
+        for (int i = 0; i < wheels.Count; i++)
+            if (wheels[i] != null) Destroy(wheels[i].gameObject);
+        wheels.Clear();
+    }
+
+    void AddWheels(Color color)
+    {
+        string[] feet = { "LeftFoot", "RightFoot" };
+        var spots = new[] { new Vector3(0f, -0.055f, 0.042f), new Vector3(0f, 0.018f, 0.042f) };
+        for (int f = 0; f < feet.Length; f++)
+        {
+            if (!bones.TryGetValue(feet[f], out var foot) || foot.bone == null) continue;
+            for (int s = 0; s < spots.Length; s++)
+            {
+                var go = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+                go.name = "Wheel";
+                Destroy(go.GetComponent<Collider>());
+                go.transform.SetParent(foot.bone, false);
+                go.transform.localPosition = spots[s];
+                go.transform.localRotation = Quaternion.Euler(0f, 0f, -90f);
+                go.transform.localScale = new Vector3(0.068f, 0.01f, 0.068f);
+                var r = go.GetComponent<Renderer>();
+                var shader = Shader.Find("Standard") ?? Shader.Find("Diffuse");
+                r.material = new Material(shader);
+                r.material.color = new Color(0.07f, 0.07f, 0.09f);
+                if (r.material.HasProperty("_EmissionColor"))
+                {
+                    r.material.EnableKeyword("_EMISSION");
+                    r.material.SetColor("_EmissionColor", color * 0.8f);
+                }
+                wheels.Add(go.transform);
+            }
+        }
+    }
+
+    static void LoadMixamo()
+    {
+        if (mixamo != null) return;
+        mixamo = new Dictionary<string, MixClip>();
+        string path = Path.Combine(Application.streamingAssetsPath, "animations", "mixamo_locomotion.bin");
+        if (!File.Exists(path)) return;
+        using (var reader = new BinaryReader(File.OpenRead(path)))
+        {
+            if (new string(reader.ReadChars(4)) != "MXMO") return;
+            reader.ReadUInt16();
+            int clips = reader.ReadUInt16();
+            for (int c = 0; c < clips; c++)
+            {
+                string name = System.Text.Encoding.UTF8.GetString(reader.ReadBytes(reader.ReadByte()));
+                var clip = new MixClip();
+                clip.fps = reader.ReadSingle();
+                int frames = reader.ReadUInt16();
+                int boneCount = reader.ReadUInt16();
+                clip.names = new string[boneCount];
+                for (int b = 0; b < boneCount; b++)
+                    clip.names[b] = System.Text.Encoding.UTF8.GetString(reader.ReadBytes(reader.ReadByte()));
+                clip.frames = new Quaternion[frames][];
+                for (int f = 0; f < frames; f++)
+                {
+                    clip.frames[f] = new Quaternion[boneCount];
+                    for (int b = 0; b < boneCount; b++)
+                        clip.frames[f][b] = new Quaternion(reader.ReadSingle(), reader.ReadSingle(), reader.ReadSingle(), reader.ReadSingle());
+                }
+                mixamo[name] = clip;
+            }
+        }
+    }
+
+    void ApplyMixamo(string clipName, float time)
+    {
+        if (mixamo == null || !mixamo.TryGetValue(clipName, out var clip) || clip.frames.Length == 0) return;
+        foreach (var kv in bones)
+            kv.Value.bone.localRotation = kv.Value.rest;
+        float x = Mathf.Repeat(time * clip.fps, clip.frames.Length);
+        int i0 = Mathf.FloorToInt(x) % clip.frames.Length;
+        int i1 = (i0 + 1) % clip.frames.Length;
+        float u = x - Mathf.Floor(x);
+        var a = clip.frames[i0];
+        var b = clip.frames[i1];
+        for (int i = 0; i < clip.names.Length; i++)
+        {
+            if (!bones.TryGetValue(clip.names[i], out var bone) || bone.bone == null) continue;
+            var q0 = a[i];
+            var q1 = b[i];
+            if (Quaternion.Dot(q0, q1) < 0f) q1 = new Quaternion(-q1.x, -q1.y, -q1.z, -q1.w);
+            bone.bone.localRotation = Quaternion.Slerp(q0, q1, u);
+        }
+    }
+
+    class MixClip
+    {
+        public float fps;
+        public string[] names;
+        public Quaternion[][] frames;
     }
 }

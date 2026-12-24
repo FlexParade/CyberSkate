@@ -204,7 +204,7 @@ public class SkateGame : MonoBehaviour
                 holder.transform.localScale = Vector3.one * (1.75f / b.size.y);
             holder.transform.localPosition = new Vector3(0f, -b.min.y * holder.transform.localScale.y, 0f);
         }
-        pose.Bind(holder.transform);
+        pose.Bind(holder.transform, RiderColor(index));
         status = pose.ready
             ? Riders[index].ToUpper() + "  ·  WASD  space  F  shift  1-4"
             : Riders[index] + " loaded, but the skeleton was not found";
@@ -281,11 +281,31 @@ public class SkateGame : MonoBehaviour
             else if (landT > 0.02f) pose.Play("Land");
             else if (!grounded) pose.Play("Air");
             else if (braking) pose.Play("Brake");
-            else if (boosting || speed > Cruise * 0.92f) pose.Play("Boost");
-            else if (speed > 0.8f) pose.Play("Stride");
+            else if (boosting || speed > Cruise * 0.92f)
+            {
+                pose.Play("Boost");
+                pose.Advance(dt, speed, true);
+            }
+            else if (speed > 0.8f)
+            {
+                pose.Play("Stride");
+                pose.Advance(dt, speed, false);
+            }
             else pose.Play("Idle");
+            if (grounded) pose.SpinWheels(Mathf.Abs(speed), dt);
         }
         FollowCamera();
+    }
+
+    static Color RiderColor(int index)
+    {
+        switch (index)
+        {
+            case 1: return new Color(1f, 0.35f, 0.05f);
+            case 2: return new Color(0.85f, 0.2f, 0.9f);
+            case 3: return new Color(0.4f, 0.85f, 1f);
+            default: return new Color(0.15f, 0.95f, 1f);
+        }
     }
 
     void FollowCamera()
