@@ -24,11 +24,36 @@ public class SkateGame : MonoBehaviour
         public string label;
     }
 
+    class WallSeg
+    {
+        public Vector3 a;
+        public Vector3 b;
+        public string label;
+    }
+
+    class PoleSeg
+    {
+        public Vector3 pos;
+        public float top;
+    }
+
     CharacterController body;
     Transform visual;
     SkatePose pose;
     GltfImport loaded;
     readonly List<GrindSeg> grinds = new List<GrindSeg>();
+    readonly List<WallSeg> walls = new List<WallSeg>();
+    readonly List<PoleSeg> poles = new List<PoleSeg>();
+    readonly List<Vector3> canSpots = new List<Vector3>();
+    readonly List<bool> canTaken = new List<bool>();
+    readonly List<GameObject> canObjects = new List<GameObject>();
+
+    static readonly string[] GrindFwd = { "Soul", "Makio", "Frontslide", "Unity", "Torque" };
+    static readonly string[] GrindBack = { "AcidSoul", "Mistrial", "Backslide", "Royal", "AllyOop" };
+    static readonly string[] AirFwd = { "360", "Mute", "Rocket", "Method" };
+    static readonly string[] AirFwdY = { "540", "Safety", "CrossRocket", "Fish" };
+    static readonly string[] AirBack = { "Bio", "Stale", "Karate", "Abstract" };
+    static readonly string[] AirBackY = { "Backflip", "Shifty", "LK", "Corkscrew" };
 
     int rider;
     float yaw;
@@ -42,6 +67,36 @@ public class SkateGame : MonoBehaviour
     string diag = "flat";
     bool grounded = true;
     bool fakie;
+    int cans = 40;
+    float boostLeft;
+    bool shuffle;
+    bool backwards;
+    bool quickTurn;
+    float quickLeft;
+    float lastJumpTime = -1f;
+    bool jumpHolding;
+    float jumpHold;
+    bool comboLock;
+    int airSlot = 1;
+    int grindSlot = 1;
+    int grindStep;
+    string surfacePose = "Soul";
+    bool wallriding;
+    int wallIndex = -1;
+    float wallAlong;
+    int wallDir = 1;
+    float wallBlend;
+    Vector3 wallFrom;
+    bool poling;
+    int poleIndex = -1;
+    float poleY;
+    float poleAge;
+    Vector3 poleFrom;
+    bool inPipe;
+    float pipePhase;
+    bool handplant;
+    float handLeft;
+    Vector3 pipeCenter;
     bool grinding;
     float grindBlend;
     Vector3 grindFrom;
@@ -132,6 +187,16 @@ public class SkateGame : MonoBehaviour
         AddLightPole(new Vector3(-6f, 0f, -14f), -3.6f);
         AddBillboard(new Vector3(-10f, 0f, 18f), 6.5f, true);
         AddBillboard(new Vector3(16f, 0f, -16f), 5.5f, false);
+        AddWall(new Vector3(-24f, 1.35f, -8f), new Vector3(-24f, 1.35f, 8f));
+        AddWall(new Vector3(26f, 1.45f, -2f), new Vector3(26f, 1.45f, 12f));
+        AddPole(new Vector3(9f, 0f, 18f), 6.2f);
+        AddPole(new Vector3(-14f, 0f, 4f), 5.4f);
+        pipeCenter = new Vector3(0f, 0f, -36f);
+        BuildHalfpipe(pipeCenter);
+        AddCan(new Vector3(4f, 0.45f, 5f));
+        AddCan(new Vector3(-5f, 0.45f, -8f));
+        AddCan(new Vector3(12f, 0.45f, -4f));
+        AddCan(new Vector3(0f, 0.45f, 20f));
 
         Glow(new Vector3(0f, 8f, -6f), new Color(0.55f, 0.3f, 1f), 10f);
         Glow(new Vector3(-12f, 5f, 8f), new Color(0f, 0.85f, 1f), 8f);
@@ -205,6 +270,63 @@ public class SkateGame : MonoBehaviour
         var a = pos + Vector3.up * 1.95f - along * half;
         var b = pos + Vector3.up * 1.95f + along * half;
         AddRail(a, b, new Color(1f, 0.2f, 0.65f), "billboard");
+    }
+
+    void AddWall(Vector3 a, Vector3 b)
+    {
+        var mid = (a + b) * 0.5f;
+        var span = b - a;
+        var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        go.name = "Wall";
+        go.transform.position = new Vector3(mid.x, 1.6f, mid.z);
+        go.transform.rotation = Quaternion.LookRotation(span.sqrMagnitude > 0.01f ? span : Vector3.forward, Vector3.up);
+        go.transform.localScale = new Vector3(0.35f, 3.2f, span.magnitude);
+        Paint(go, new Color(0.12f, 0.1f, 0.18f));
+        walls.Add(new WallSeg { a = a, b = b, label = "wall" });
+    }
+
+    void AddPole(Vector3 pos, float height)
+    {
+        var pole = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+        pole.name = "PhonePole";
+        pole.transform.position = pos + Vector3.up * (height * 0.5f);
+        pole.transform.localScale = new Vector3(0.16f, height * 0.5f, 0.16f);
+        Paint(pole, new Color(0.2f, 0.22f, 0.28f));
+        poles.Add(new PoleSeg { pos = pos, top = height });
+    }
+
+    void BuildHalfpipe(Vector3 center)
+    {
+        var floor = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        floor.name = "Halfpipe";
+        floor.transform.position = center + Vector3.up * 0.08f;
+        floor.transform.localScale = new Vector3(8f, 0.16f, 12f);
+        Paint(floor, new Color(0.1f, 0.08f, 0.16f));
+        Quarter(center + new Vector3(0f, 1.1f, 5.2f), -28f);
+        Quarter(center + new Vector3(0f, 1.1f, -5.2f), 28f);
+    }
+
+    static void Quarter(Vector3 pos, float pitch)
+    {
+        var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        go.name = "Quarter";
+        go.transform.position = pos;
+        go.transform.localScale = new Vector3(8f, 0.35f, 3.2f);
+        go.transform.rotation = Quaternion.Euler(pitch, 0f, 0f);
+        Paint(go, new Color(0.16f, 0.1f, 0.24f));
+    }
+
+    void AddCan(Vector3 pos)
+    {
+        var go = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+        go.name = "Cans";
+        go.transform.position = pos;
+        go.transform.localScale = Vector3.one * 0.45f;
+        Destroy(go.GetComponent<Collider>());
+        Paint(go, new Color(0.2f, 1f, 0.45f));
+        canSpots.Add(pos);
+        canTaken.Add(false);
+        canObjects.Add(go);
     }
 
     static void Ramp(Vector3 pos, Vector3 scale, float pitch)
@@ -285,7 +407,7 @@ public class SkateGame : MonoBehaviour
         Colorize(holder, RiderColor(index));
         pose.Bind(holder.transform, RiderColor(index));
         status = pose.ready
-            ? Riders[index].ToUpper() + "  ·  stick / WASD   space jump   shift boost   F trick   G grind   C fakie   1-4"
+            ? Riders[index].ToUpper() + "  ·  A jump  B boost  X trick  Y back/180  V shuffle  stick steer  1-4"
             : Riders[index] + " loaded, but the skeleton was not found";
     }
 
@@ -357,51 +479,99 @@ public class SkateGame : MonoBehaviour
         // is a straight line, not a spin as the camera chases the turn.
         if (!stickHeld)
             steerYaw = Mathf.LerpAngle(steerYaw, yaw, 1f - Mathf.Exp(-8f * dt));
-        bool boosting = (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.JoystickButton5)) && stickHeld;
-        bool jump = Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.JoystickButton0);
-        bool trickBtn = Input.GetKeyDown(KeyCode.F) || Input.GetKeyDown(KeyCode.JoystickButton2);
-        bool grindBtn = Input.GetKeyDown(KeyCode.G) || Input.GetKeyDown(KeyCode.JoystickButton1);
-        fakie = Input.GetKey(KeyCode.C) || Input.GetKey(KeyCode.JoystickButton4);
-
         var basis = Quaternion.Euler(0f, steerYaw, 0f);
         Vector3 wish = basis * new Vector3(sx, 0f, sy);
         if (wish.sqrMagnitude > 1f) wish.Normalize();
+        bool boostBtn = Input.GetKeyDown(KeyCode.LeftShift) || Input.GetKeyDown(KeyCode.JoystickButton1);
+        bool jumpDown = Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.JoystickButton0);
+        bool jumpUp = Input.GetKeyUp(KeyCode.Space) || Input.GetKeyUp(KeyCode.JoystickButton0);
+        bool trickX = Input.GetKeyDown(KeyCode.F) || Input.GetKeyDown(KeyCode.JoystickButton2);
+        bool trickY = Input.GetKeyDown(KeyCode.Y) || Input.GetKeyDown(KeyCode.JoystickButton3);
+        shuffle = (Input.GetKey(KeyCode.V) || Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.JoystickButton8))
+            && grounded && !grinding && !wallriding && !poling && !inPipe && boostLeft <= 0f;
+        if (jumpDown) lastJumpTime = Time.time;
+        if (boostLeft > 0f) boostLeft -= dt;
 
-        if (grinding) StepGrind(dt, jump, wish);
-        else StepSkate(dt, wish, boosting, jump, grindBtn);
-
-        if (trickBtn && trickT <= 0f && !grinding)
+        if (boostBtn && boostLeft <= 0f && cans >= 10 && grounded && !grinding && !wallriding && !poling && !inPipe)
         {
-            trickName = Tricks[trickIndex % Tricks.Length];
-            trickIndex++;
-            trickT = trickName.Contains("1080") || trickName.Contains("1260") ? 1.15f : 0.85f;
+            cans -= 10;
+            boostLeft = 1.15f;
+            if (speed < Boost) speed = Boost;
+            diag = "boost dash";
         }
+        if (trickY && grounded && !grinding && !wallriding && !poling && !inPipe && !quickTurn)
+        {
+            backwards = !backwards;
+            diag = backwards ? "backwards" : "forward";
+        }
+        if (grounded && !grinding && !quickTurn && wish.sqrMagnitude > 0.45f && speed > 5f)
+        {
+            float wishYaw = Mathf.Atan2(wish.x, wish.z) * Mathf.Rad2Deg;
+            if (Mathf.Abs(Mathf.DeltaAngle(yaw, wishYaw)) > 75f)
+            {
+                quickTurn = true;
+                quickLeft = 0.22f;
+                diag = "quick turn";
+            }
+        }
+        if (quickTurn)
+        {
+            quickLeft -= dt;
+            if (wish.sqrMagnitude > 0.2f)
+            {
+                float wishYaw = Mathf.Atan2(wish.x, wish.z) * Mathf.Rad2Deg;
+                yaw = Mathf.MoveTowardsAngle(yaw, wishYaw, 900f * dt);
+                var face = Quaternion.Euler(0f, yaw, 0f) * Vector3.forward;
+                if (Vector3.Dot(wish.normalized, face) > 0.65f)
+                {
+                    quickTurn = false;
+                    diag = "turn cancel";
+                }
+            }
+            if (quickLeft <= 0f) quickTurn = false;
+        }
+
+        if (handplant) StepHand(dt);
+        else if (inPipe) StepPipe(dt, jumpDown, trickX);
+        else if (poling) StepPole(dt, jumpDown);
+        else if (wallriding) StepWall(dt, jumpDown, wish);
+        else if (grinding) StepGrind(dt, jumpDown, wish);
+        else StepSkate(dt, wish, jumpDown, jumpUp);
+
+        if ((trickX || trickY) && !handplant) DoTrick(trickX, trickY);
         if (trickT > 0f) trickT -= dt;
-        if (!grounded && !grinding) landT = 0.18f;
-        else if (landT > 0f) landT -= dt;
+        if (grounded && !grinding && !wallriding && !poling && !inPipe)
+        {
+            comboLock = false;
+            if (landT > 0f) landT -= dt;
+        }
+        else if (!grounded && !grinding && !wallriding && !poling) landT = 0.18f;
 
         float spin = 0f;
         float pitch = 0f;
-        if (trickT > 0.08f && !grounded && !grinding)
+        if (trickT > 0.08f && !grounded && !grinding && !wallriding && !poling)
         {
             float u = Mathf.Clamp01(1f - trickT / 0.85f);
-            if (trickName.Contains("BACK") || trickName == "BIO") pitch = -360f * u;
-            else if (trickName == "FRONTFLIP") pitch = 360f * u;
-            else
-                spin = u * SpinOf(trickName);
+            if (trickName.Contains("BACK") || trickName.Contains("CORK")) pitch = -360f * u;
+            else if (trickName.Contains("FRONT")) pitch = 360f * u;
+            else if (trickName.Contains("BIO")) pitch = -180f * u;
+            else spin = u * SpinOf(trickName);
         }
-        // Imported rider already faces Unity +Z. Do not add 180 or they skate away from the way they look.
-        visual.localRotation = Quaternion.Euler(pitch, yaw + spin, grinding ? 12f : 0f);
+        float faceOff = backwards ? 180f : 0f;
+        float ridePitch = wallriding ? 68f : 0f;
+        float rideRoll = poling ? 75f : 0f;
+        visual.localRotation = Quaternion.Euler(pitch + ridePitch, yaw + faceOff + spin, rideRoll);
 
-        DrivePose(dt, boosting, wish.sqrMagnitude > 0.04f);
-        if (grounded || grinding) pose.SpinWheels(Mathf.Abs(speed), dt);
+        fakie = backwards;
+        DrivePose(dt, wish.sqrMagnitude > 0.04f);
+        if (grounded || grinding || wallriding) pose.SpinWheels(Mathf.Abs(speed), dt);
         FollowCamera();
     }
 
-    void StepSkate(float dt, Vector3 wish, bool boosting, bool jump, bool grindBtn)
+    void StepSkate(float dt, Vector3 wish, bool jumpDown, bool jumpUp)
     {
         grounded = body.isGrounded;
-        if (wish.sqrMagnitude > 0.04f)
+        if (!quickTurn && wish.sqrMagnitude > 0.04f && !shuffle)
         {
             float wishYaw = Mathf.Atan2(wish.x, wish.z) * Mathf.Rad2Deg;
             float rate = Mathf.Lerp(TurnFast, TurnSlow, Mathf.Clamp01(speed / Boost));
@@ -409,28 +579,50 @@ public class SkateGame : MonoBehaviour
         }
 
         float target = 0f;
-        if (wish.sqrMagnitude > 0.04f) target = boosting ? Boost : Cruise * Mathf.Clamp(wish.magnitude, 0.45f, 1f);
-        float accel = wish.sqrMagnitude > 0.04f ? (boosting ? 22f : 14f) : 7f;
+        float accel = 7f;
+        if (boostLeft > 0f)
+        {
+            target = Boost;
+            accel = 28f;
+        }
+        else if (shuffle)
+        {
+            target = 0f;
+            accel = 3.2f;
+            diag = "shuffle";
+        }
+        else if (wish.sqrMagnitude > 0.04f)
+        {
+            target = Cruise * Mathf.Clamp(wish.magnitude, 0.45f, 1f);
+            accel = 14f;
+        }
         speed = Mathf.MoveTowards(speed, target, accel * dt);
 
         if (grounded && vy < 0f) vy = -2f;
-        if (jump && (grounded || grinding))
+        if (jumpDown && grounded) { jumpHolding = true; jumpHold = 0f; }
+        if (jumpHolding && grounded)
         {
-            vy = 7.4f;
-            grounded = false;
-            grinding = false;
-            body.enabled = true;
+            jumpHold += dt;
+            if (jumpUp || jumpHold >= 0.22f)
+            {
+                vy = jumpHold < 0.12f ? 5.6f : 9.2f;
+                grounded = false;
+                jumpHolding = false;
+                diag = jumpHold < 0.12f ? "short hop" : "long hop";
+            }
         }
         vy -= 20f * dt;
         if (vy < -30f) vy = -30f;
 
-        Vector3 heading = wish.sqrMagnitude > 0.04f ? wish.normalized : (Quaternion.Euler(0f, yaw, 0f) * Vector3.forward);
+        Vector3 heading = boostLeft > 0f || shuffle || wish.sqrMagnitude < 0.04f
+            ? Quaternion.Euler(0f, yaw, 0f) * Vector3.forward
+            : wish.normalized;
         Vector3 before = transform.position;
         var flags = body.Move((heading * speed + Vector3.up * vy) * dt);
         if ((flags & CollisionFlags.Below) != 0) grounded = true;
 
         float moved = Vector3.Distance(new Vector3(before.x, 0f, before.z), new Vector3(transform.position.x, 0f, transform.position.z));
-        if (wish.sqrMagnitude > 0.2f && speed > 3f && moved < speed * dt * 0.15f)
+        if (wish.sqrMagnitude > 0.2f && speed > 3f && moved < speed * dt * 0.15f && !shuffle)
         {
             stuckFrames++;
             if (stuckFrames > 6)
@@ -440,16 +632,32 @@ public class SkateGame : MonoBehaviour
                 stuckFrames = 0;
             }
         }
-        else
-        {
-            stuckFrames = 0;
-            if (!grinding) diag = grounded ? "flat" : "air";
-        }
+        else if (!shuffle && boostLeft <= 0f && grounded) diag = "skate";
+        else if (!grounded && boostLeft <= 0f) diag = "air";
 
-        bool near = ClosestGrind(out int idx, out float along, out float dist);
-        bool magnet = grindBtn || (!grounded && vy < 4f);
-        if (near && magnet && dist < 1.25f && speed > 2.5f)
-            BeginGrind(idx, along);
+        if (!grounded && vy < 3f && speed > 2.5f)
+        {
+            if (ClosestGrind(out int gi, out float galong, out float gd) && gd < 1.15f)
+                BeginGrind(gi, galong);
+            else if (ClosestWall(out int wi, out float walong, out float wd) && wd < 0.85f)
+                BeginWall(wi, walong);
+            else if (ClosestPole(out int pi, out float pd) && pd < 0.8f)
+                BeginPole(pi);
+        }
+        Vector3 pipeDelta = new Vector3(transform.position.x - pipeCenter.x, 0f, transform.position.z - pipeCenter.z);
+        if (grounded && pipeDelta.magnitude < 5.5f && (Input.GetKey(KeyCode.V) || Input.GetKey(KeyCode.JoystickButton8)))
+            BeginPipe();
+        for (int i = 0; i < canSpots.Count; i++)
+        {
+            if (canTaken[i]) continue;
+            if (Vector3.Distance(transform.position, canSpots[i]) < 1.1f)
+            {
+                canTaken[i] = true;
+                cans += 10;
+                if (canObjects[i] != null) canObjects[i].SetActive(false);
+                diag = "cans";
+            }
+        }
         lastFlat = transform.position;
     }
 
@@ -458,6 +666,17 @@ public class SkateGame : MonoBehaviour
         var seg = grinds[idx];
         var dir = (seg.b - seg.a).normalized;
         var facing = Quaternion.Euler(0f, yaw, 0f) * Vector3.forward;
+        if (Time.time - lastJumpTime < 0.08f)
+        {
+            speed = Mathf.Max(speed * 1.35f, 20f);
+            vy = 6.2f;
+            diag = "frame boost";
+            return;
+        }
+        grindSlot = grindSlot == 1 ? 2 : 1;
+        surfacePose = grindSlot == 1
+            ? (backwards ? "AcidSoul" : "Soul")
+            : (backwards ? "Backslide" : "Torque");
         grindDir = Vector3.Dot(facing, dir) >= 0f ? 1 : -1;
         grindIndex = idx;
         grindAlong = along;
@@ -480,24 +699,259 @@ public class SkateGame : MonoBehaviour
         if (wish.sqrMagnitude > 0.35f && Vector3.Dot(wish, dir * grindDir) < -0.45f)
             grindDir = -grindDir;
 
-        speed = Mathf.MoveTowards(speed, Boost, 10f * dt);
+        float cap = boostLeft > 0f ? 22f : 16f;
+        speed = Mathf.MoveTowards(speed, cap, 10f * dt);
         grindAlong += grindDir * speed * dt;
         grindBlend = Mathf.MoveTowards(grindBlend, 1f, dt / 0.1f);
         var on = seg.a + dir * Mathf.Clamp(grindAlong, 0f, len);
         transform.position = Vector3.Lerp(grindFrom, on, grindBlend);
         yaw = Mathf.MoveTowardsAngle(yaw, Mathf.Atan2(dir.x * grindDir, dir.z * grindDir) * Mathf.Rad2Deg, 720f * dt);
-        diag = "grind " + seg.label;
+        diag = "grind " + surfacePose;
 
-        bool offEnd = grindAlong <= 0f || grindAlong >= len;
+        bool offEnd = grindAlong <= 0.05f || grindAlong >= len - 0.05f;
         if (jump || offEnd)
         {
+            bool kiss = offEnd && !jump;
             grinding = false;
             body.enabled = true;
             transform.position = on + Vector3.up * 0.08f;
-            vy = jump ? 7.4f : 3.2f;
-            diag = offEnd ? "launch" : "pop";
+            if (kiss)
+            {
+                speed = Mathf.Max(speed, 20f);
+                vy = 5.5f;
+                diag = "kiss";
+            }
+            else
+            {
+                vy = 7.4f;
+                diag = "pop";
+            }
             grindIndex = -1;
         }
+    }
+
+    void BeginWall(int idx, float along)
+    {
+        if (Time.time - lastJumpTime < 0.08f)
+        {
+            speed = Mathf.Max(speed * 1.35f, 20f);
+            vy = 6.2f;
+            diag = "frame boost";
+            return;
+        }
+        var seg = walls[idx];
+        var dir = (seg.b - seg.a).normalized;
+        var facing = Quaternion.Euler(0f, yaw, 0f) * Vector3.forward;
+        wallDir = Vector3.Dot(facing, dir) >= 0f ? 1 : -1;
+        wallIndex = idx;
+        wallAlong = along;
+        wallBlend = 0f;
+        wallFrom = transform.position;
+        wallriding = true;
+        vy = 0f;
+        grounded = false;
+        body.enabled = false;
+        diag = "wallride";
+        if (speed < 8f) speed = 8f;
+    }
+
+    void StepWall(float dt, bool jump, Vector3 wish)
+    {
+        var seg = walls[wallIndex];
+        var span = seg.b - seg.a;
+        float len = span.magnitude;
+        var dir = span / len;
+        if (wish.sqrMagnitude > 0.35f && Vector3.Dot(wish, dir * wallDir) < -0.4f)
+            wallDir = -wallDir;
+        speed = Mathf.MoveTowards(speed, 15f, 8f * dt);
+        wallAlong += wallDir * speed * dt;
+        wallBlend = Mathf.MoveTowards(wallBlend, 1f, dt / 0.1f);
+        var on = seg.a + dir * Mathf.Clamp(wallAlong, 0f, len);
+        transform.position = Vector3.Lerp(wallFrom, on, wallBlend);
+        yaw = Mathf.MoveTowardsAngle(yaw, Mathf.Atan2(dir.x * wallDir, dir.z * wallDir) * Mathf.Rad2Deg, 720f * dt);
+        bool offEnd = wallAlong <= 0.05f || wallAlong >= len - 0.05f;
+        if (jump || offEnd)
+        {
+            bool kiss = offEnd && !jump;
+            wallriding = false;
+            body.enabled = true;
+            transform.position = on + Vector3.up * 0.1f;
+            speed = kiss ? Mathf.Max(speed, 20f) : speed;
+            vy = kiss ? 5.5f : 7f;
+            diag = kiss ? "kiss wall" : "wall pop";
+            wallIndex = -1;
+        }
+    }
+
+    void BeginPole(int idx)
+    {
+        poleIndex = idx;
+        poleY = transform.position.y;
+        poleAge = 0f;
+        poleFrom = transform.position;
+        poling = true;
+        vy = 0f;
+        grounded = false;
+        body.enabled = false;
+        diag = "pole";
+        if (speed < 8f) speed = 8f;
+    }
+
+    void StepPole(float dt, bool jump)
+    {
+        var pole = poles[poleIndex];
+        poleAge += dt;
+        poleY += Mathf.Max(speed, 8f) * 0.5f * dt;
+        var on = pole.pos + Vector3.up * Mathf.Min(poleY, pole.top);
+        transform.position = Vector3.Lerp(poleFrom, on, Mathf.Clamp01(poleAge / 0.12f));
+        if (jump && poleAge < 0.12f)
+        {
+            poling = false;
+            body.enabled = true;
+            vy = 8f;
+            diag = "pole cancel";
+            poleIndex = -1;
+            return;
+        }
+        if (jump || poleY >= pole.top)
+        {
+            poling = false;
+            body.enabled = true;
+            transform.position = on + Vector3.up * 0.1f;
+            vy = 7f;
+            diag = "pole pop";
+            poleIndex = -1;
+        }
+    }
+
+    void BeginPipe()
+    {
+        inPipe = true;
+        pipePhase = 0.4f;
+        body.enabled = false;
+        vy = 0f;
+        diag = "halfpipe";
+        if (speed < 10f) speed = 10f;
+    }
+
+    void StepPipe(float dt, bool jump, bool trickX)
+    {
+        pipePhase += dt * Mathf.Max(speed, 8f) * 0.22f;
+        float s = Mathf.Sin(pipePhase);
+        float y = s * s * 3.5f;
+        float z = pipeCenter.z + s * 5.4f;
+        transform.position = new Vector3(pipeCenter.x, y, z);
+        yaw = s >= 0f ? 0f : 180f;
+        bool lip = Mathf.Abs(s) > 0.9f;
+        if (lip && trickX)
+        {
+            inPipe = false;
+            handplant = true;
+            handLeft = 0.4f;
+            diag = "handplant";
+            return;
+        }
+        if (lip && jump)
+        {
+            inPipe = false;
+            body.enabled = true;
+            vy = 9f;
+            diag = "pipe air";
+        }
+    }
+
+    void StepHand(float dt)
+    {
+        handLeft -= dt;
+        transform.position = pipeCenter + new Vector3(0f, 3.4f, 5.2f);
+        if (handLeft <= 0f)
+        {
+            handplant = false;
+            body.enabled = true;
+            vy = 12f;
+            speed = Mathf.Max(speed, 16f);
+            diag = "super air";
+        }
+    }
+
+    bool ClosestWall(out int idx, out float along, out float dist)
+    {
+        idx = -1;
+        along = 0f;
+        dist = 99f;
+        Vector3 p = transform.position;
+        for (int i = 0; i < walls.Count; i++)
+        {
+            var span = walls[i].b - walls[i].a;
+            float len = span.magnitude;
+            var dir = span / len;
+            float t = Mathf.Clamp(Vector3.Dot(p - walls[i].a, dir), 0f, len);
+            var q = walls[i].a + dir * t;
+            float d = Vector3.Distance(new Vector3(p.x, 0f, p.z), new Vector3(q.x, 0f, q.z));
+            if (d < dist && Mathf.Abs(p.y - q.y) < 2.2f)
+            {
+                dist = d;
+                idx = i;
+                along = t;
+            }
+        }
+        return idx >= 0;
+    }
+
+    bool ClosestPole(out int idx, out float dist)
+    {
+        idx = -1;
+        dist = 99f;
+        for (int i = 0; i < poles.Count; i++)
+        {
+            float d = Vector3.Distance(new Vector3(transform.position.x, 0f, transform.position.z), new Vector3(poles[i].pos.x, 0f, poles[i].pos.z));
+            if (d < dist && transform.position.y < poles[i].top)
+            {
+                dist = d;
+                idx = i;
+            }
+        }
+        return idx >= 0;
+    }
+
+    void DoTrick(bool x, bool y)
+    {
+        if (grinding || wallriding)
+        {
+            var table = backwards ? GrindBack : GrindFwd;
+            grindStep = (grindStep + 1) % table.Length;
+            if (y)
+            {
+                backwards = !backwards;
+                yaw += 180f;
+                table = backwards ? GrindBack : GrindFwd;
+            }
+            surfacePose = table[grindStep];
+            trickName = surfacePose;
+            trickT = y ? 0.7f : 0.38f;
+            diag = trickName;
+            return;
+        }
+        if (grounded || poling || inPipe || handplant) return;
+        if (comboLock)
+        {
+            diag = "combo locked";
+            return;
+        }
+        if (trickT > 0.2f)
+        {
+            comboLock = true;
+            diag = "combo fail";
+            return;
+        }
+        var set = y
+            ? (backwards ? AirBackY : AirFwdY)
+            : (backwards ? AirBack : AirFwd);
+        trickName = set[(airSlot - 1) % set.Length];
+        trickT = y ? 0.9f : 0.55f;
+        if (y) backwards = !backwards;
+        airSlot = airSlot % 4 + 1;
+        diag = trickName;
     }
 
     bool ClosestGrind(out int idx, out float along, out float dist)
@@ -526,37 +980,45 @@ public class SkateGame : MonoBehaviour
         return idx >= 0 && dist < 1.35f;
     }
 
-    void DrivePose(float dt, bool boosting, bool pushing)
+    void DrivePose(float dt, bool pushing)
     {
         if (!pose.ready) return;
         float dyaw = Mathf.DeltaAngle(prevYaw, yaw);
         prevYaw = yaw;
         pose.steer = Mathf.Clamp(dyaw / (160f * Mathf.Max(dt, 0.001f)), -1f, 1f);
-        bool fast = boosting;
-        if (trickT > 0f && !grinding) pose.Play(SkatePose.TrickClip(trickName));
+        if (handplant) pose.Play("Handplant");
+        else if (trickT > 0f && !grinding && !wallriding) pose.Play(SkatePose.TrickClip(trickName));
+        else if (poling) pose.Play("Pole");
+        else if (wallriding) pose.Play("Wall");
+        else if (inPipe) pose.Play("Air");
         else if (grinding)
         {
-            pose.Play("Grind");
-            pose.Advance(dt, speed, false, fakie);
+            pose.Play(surfacePose);
+            pose.Advance(dt, speed, false, backwards);
         }
         else if (landT > 0.02f && grounded) pose.Play("Land");
         else if (!grounded) pose.Play("Air");
-        else if (speed > 7f && !pushing) pose.Play("Brake");
-        else if (Mathf.Abs(pose.steer) > 0.85f && speed > 8f) pose.Play("Brake");
-        else if (fast)
+        else if (quickTurn) pose.Play("Brake");
+        else if (shuffle)
+        {
+            pose.Play("Shuffle");
+            pose.Advance(dt, speed, false, backwards);
+        }
+        else if (boostLeft > 0f)
         {
             pose.Play("Boost");
-            pose.Advance(dt, speed, true, fakie);
+            pose.Advance(dt, speed, true, backwards);
         }
+        else if (speed > 7f && !pushing) pose.Play("Brake");
         else if (speed > 8f && pushing)
         {
             pose.Play("Cruise");
-            pose.Advance(dt, speed, false, fakie);
+            pose.Advance(dt, speed, false, backwards);
         }
         else if (speed > 0.8f)
         {
             pose.Play("Stride");
-            pose.Advance(dt, speed, false, fakie);
+            pose.Advance(dt, speed, false, backwards);
         }
         else pose.Play("Idle");
     }
@@ -568,6 +1030,8 @@ public class SkateGame : MonoBehaviour
         if (name.Contains("900")) return 900f;
         if (name.Contains("720")) return 720f;
         if (name.Contains("540")) return 540f;
+        if (name.Contains("180")) return 180f;
+        if (name.Contains("BACK") || name.Contains("FRONT") || name.Contains("CORK") || name.Contains("BIO")) return 0f;
         return 360f;
     }
 
@@ -607,9 +1071,10 @@ public class SkateGame : MonoBehaviour
         style.normal.textColor = Color.white;
         string clip = pose.ready ? pose.Playing : "no clip";
         string trick = trickT > 0f ? "\n<b>" + trickName + "</b>" : "";
-        string back = fakie ? "  ·  backwards motion" : "";
-        GUI.Label(new Rect(24, 18, 980, 160),
-            status + "\n" + clip + "  ·  " + diag + back + trick + "\n" +
-            (Mathf.RoundToInt(speed * 10f) / 10f) + " m/s", style);
+        string back = backwards ? "  ·  backwards" : "";
+        string lockNote = comboLock ? "  ·  combo locked" : "";
+        GUI.Label(new Rect(24, 18, 1100, 180),
+            status + "\n" + clip + "  ·  " + diag + back + lockNote + trick + "\n" +
+            (Mathf.RoundToInt(speed * 10f) / 10f) + " m/s   cans " + cans + "   air " + airSlot, style);
     }
 }

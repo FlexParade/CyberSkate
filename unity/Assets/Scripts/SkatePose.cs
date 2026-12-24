@@ -242,6 +242,27 @@ public class SkatePose : MonoBehaviour
         else if (state == "Fish") Fish(p);
         else if (state == "Flip") Land(p);
         else if (state == "Tuck") Tuck(p, 0f);
+        else if (state == "Shuffle") Shuffle(p);
+        else if (state == "Wall") Wall(p, lean);
+        else if (state == "Pole") Pole(p);
+        else if (state == "Handplant") Hand(p);
+        else if (state == "Soul") Soul(p, false);
+        else if (state == "AcidSoul") Soul(p, true);
+        else if (state == "Makio") Makio(p);
+        else if (state == "Mistrial") Mistrial(p);
+        else if (state == "Frontslide") Slide(p, false);
+        else if (state == "Backslide") Slide(p, true);
+        else if (state == "Torque") Torque(p);
+        else if (state == "Royal") Royal(p);
+        else if (state == "Unity") UnityPose(p);
+        else if (state == "AllyOop") Ally(p);
+        else if (state == "Safety") Safety(p);
+        else if (state == "CrossRocket") CrossRocket(p);
+        else if (state == "Bio") Bio(p);
+        else if (state == "Stale" || state == "Shifty") Stale(p);
+        else if (state == "Abstract") Abstract(p);
+        else if (state == "LK") Lk(p);
+        else if (state == "Corkscrew") Cork(p);
         else Idle(p, u);
     }
 
@@ -460,6 +481,229 @@ public class SkatePose : MonoBehaviour
         Fingers(p, 6f);
     }
 
+    static void Shuffle(System.Action<string, float, float, float> p)
+    {
+        p("hips", 22f, 0f, 0f);
+        p("chest", 28f, 0f, 0f);
+        p("thighL", 34f, 0f, -4f);
+        p("thighR", 34f, 0f, 4f);
+        p("shinL", 74f, 0f, 0f);
+        p("shinR", 74f, 0f, 0f);
+        p("armL", 6f, 0f, 10f);
+        p("armR", 6f, 0f, -10f);
+        Coat(p, -4f);
+        Fingers(p, 8f);
+    }
+
+    static void Wall(System.Action<string, float, float, float> p, float lean)
+    {
+        p("hips", 18f, 0f, lean * 10f);
+        p("chest", 24f, 0f, 8f);
+        p("thighL", 48f, 0f, -8f);
+        p("shinL", 70f, 0f, 0f);
+        p("thighR", 20f, 0f, 14f);
+        p("shinR", 30f, 0f, 0f);
+        p("armL", -20f, 0f, 40f);
+        p("armR", -10f, 0f, -36f);
+        Coat(p, -6f);
+        Fingers(p, 10f);
+    }
+
+    static void Pole(System.Action<string, float, float, float> p)
+    {
+        p("chest", 12f, 20f, 0f);
+        p("thighL", 60f, 0f, -10f);
+        p("shinL", 80f, 0f, 0f);
+        p("thighR", 40f, 0f, 12f);
+        p("shinR", 50f, 0f, 0f);
+        p("armL", -110f, 0f, 10f);
+        p("armR", 20f, 0f, -16f);
+        Fingers(p, 16f);
+    }
+
+    static void Hand(System.Action<string, float, float, float> p)
+    {
+        p("hips", -20f, 0f, 0f);
+        p("chest", -10f, 0f, 0f);
+        p("thighL", 80f, 0f, -12f);
+        p("shinL", 90f, 0f, 0f);
+        p("thighR", 70f, 0f, 16f);
+        p("shinR", 80f, 0f, 0f);
+        p("armL", 100f, 0f, 8f);
+        p("armR", -30f, 0f, -20f);
+        Fingers(p, 20f);
+    }
+
+    static void Soul(System.Action<string, float, float, float> p, bool acid)
+    {
+        float s = acid ? -1f : 1f;
+        p("chest", 16f, 8f * s, 6f * s);
+        p("thighL", acid ? 20f : 10f, 0f, acid ? 8f : -28f);
+        p("shinL", acid ? 24f : 18f, 0f, 0f);
+        p("thighR", acid ? 10f : 30f, 0f, acid ? -26f : 10f);
+        p("shinR", acid ? 16f : 70f, 0f, 0f);
+        p("armL", 10f, 0f, 30f);
+        p("armR", 8f, 0f, -34f);
+        Fingers(p, 12f);
+    }
+
+    static void Makio(System.Action<string, float, float, float> p)
+    {
+        p("chest", 20f, 6f, 0f);
+        p("thighL", -16f, 0f, -8f);
+        p("shinL", 18f, 0f, 0f);
+        p("thighR", 64f, 0f, 10f);
+        p("shinR", 100f, 0f, 0f);
+        p("armL", -16f, 0f, 22f);
+        p("armR", 12f, 0f, -18f);
+        Fingers(p, 10f);
+    }
+
+    static void Mistrial(System.Action<string, float, float, float> p)
+    {
+        p("chest", 14f, -12f, 8f);
+        p("thighL", 40f, 0f, 16f);
+        p("shinL", 60f, 0f, 0f);
+        p("thighR", 28f, 0f, -22f);
+        p("shinR", 36f, 0f, 0f);
+        p("armL", 8f, 0f, -20f);
+        p("armR", 20f, 0f, 24f);
+        Fingers(p, 12f);
+    }
+
+    static void Slide(System.Action<string, float, float, float> p, bool back)
+    {
+        p("hips", back ? -16f : 18f, 0f, 10f);
+        p("chest", back ? -18f : 22f, 0f, 12f);
+        p("thighL", 16f, 0f, -20f);
+        p("shinL", 22f, 0f, 0f);
+        p("thighR", 16f, 0f, 20f);
+        p("shinR", 22f, 0f, 0f);
+        p("armL", 12f, 0f, 36f);
+        p("armR", 12f, 0f, -36f);
+        Fingers(p, 8f);
+    }
+
+    static void Royal(System.Action<string, float, float, float> p)
+    {
+        p("chest", 8f, 10f, -6f);
+        p("thighL", 50f, 0f, -8f);
+        p("shinL", 40f, 0f, 0f);
+        p("thighR", -20f, 0f, 14f);
+        p("shinR", 16f, 0f, 0f);
+        p("armR", 90f, 0f, -12f);
+        p("forearmR", 30f, 0f, 0f);
+        p("armL", -20f, 0f, 18f);
+        Fingers(p, 24f);
+    }
+
+    static void UnityPose(System.Action<string, float, float, float> p)
+    {
+        p("chest", 18f, 0f, 14f);
+        p("thighL", 22f, 0f, -6f);
+        p("shinL", 30f, 0f, 0f);
+        p("thighR", 22f, 0f, -4f);
+        p("shinR", 30f, 0f, 0f);
+        p("armL", 6f, 0f, 28f);
+        p("armR", 6f, 0f, -8f);
+        Fingers(p, 8f);
+    }
+
+    static void Ally(System.Action<string, float, float, float> p)
+    {
+        p("hips", 8f, 16f, 0f);
+        p("chest", 12f, -18f, 8f);
+        p("thighL", 70f, 0f, -12f);
+        p("shinL", 90f, 0f, 0f);
+        p("thighR", 18f, 0f, 16f);
+        p("shinR", 24f, 0f, 0f);
+        p("armL", -24f, 0f, 20f);
+        p("armR", 16f, 0f, -30f);
+        Fingers(p, 12f);
+    }
+
+    static void Safety(System.Action<string, float, float, float> p)
+    {
+        p("chest", 18f, -8f, -6f);
+        p("thighR", 96f, 0f, 16f);
+        p("shinR", 120f, 0f, 0f);
+        p("thighL", 14f, 0f, -8f);
+        p("armL", 108f, 0f, 16f);
+        p("forearmL", 34f, 0f, 0f);
+        p("armR", -30f, 0f, -20f);
+        Fingers(p, 36f);
+    }
+
+    static void CrossRocket(System.Action<string, float, float, float> p)
+    {
+        Rocket(p);
+        p("armL", 64f, 18f, -12f);
+        p("armR", 64f, -18f, 12f);
+        p("forearmL", 80f, 0f, 0f);
+        p("forearmR", 80f, 0f, 0f);
+    }
+
+    static void Bio(System.Action<string, float, float, float> p)
+    {
+        p("hips", 6f, 0f, 18f);
+        p("chest", 10f, 8f, 22f);
+        p("thighL", 40f, 0f, -10f);
+        p("shinL", 50f, 0f, 0f);
+        p("thighR", 24f, 0f, 16f);
+        p("shinR", 30f, 0f, 0f);
+        p("armL", -10f, 0f, 20f);
+        p("armR", 16f, 0f, -28f);
+        Fingers(p, 10f);
+    }
+
+    static void Stale(System.Action<string, float, float, float> p)
+    {
+        p("chest", -8f, 6f, 10f);
+        p("thighR", 80f, 0f, 18f);
+        p("shinR", 70f, 0f, 0f);
+        p("thighL", 20f, 0f, -6f);
+        p("armR", -70f, 0f, -24f);
+        p("armL", 10f, 0f, 16f);
+        Fingers(p, 18f);
+    }
+
+    static void Abstract(System.Action<string, float, float, float> p)
+    {
+        p("chest", 16f, 22f, -8f);
+        p("thighL", 36f, 0f, 14f);
+        p("shinL", 40f, 0f, 0f);
+        p("thighR", 28f, 0f, -18f);
+        p("shinR", 34f, 0f, 0f);
+        p("armL", 20f, 0f, -24f);
+        p("armR", -16f, 0f, 20f);
+        Fingers(p, 14f);
+    }
+
+    static void Lk(System.Action<string, float, float, float> p)
+    {
+        p("chest", 6f, -8f, 4f);
+        p("thighL", 8f, 0f, -6f);
+        p("shinL", 10f, 0f, 0f);
+        p("thighR", 74f, 0f, 12f);
+        p("shinR", 20f, 0f, 0f);
+        p("armL", -80f, 0f, 12f);
+        p("armR", 16f, 0f, -16f);
+        Fingers(p, 10f);
+    }
+
+    static void Cork(System.Action<string, float, float, float> p)
+    {
+        p("hips", 20f, 0f, 16f);
+        p("chest", 30f, 10f, 12f);
+        p("thighL", 70f, 0f, -8f);
+        p("shinL", 100f, 0f, 0f);
+        p("thighR", 64f, 0f, 10f);
+        p("shinR", 96f, 0f, 0f);
+        p("armL", -20f, 0f, 16f);
+        p("armR", 10f, 0f, -20f);
+        Fingers(p, 16f);
+    }
+
     static void Fingers(System.Action<string, float, float, float> p, float curl)
     {
         string[] digits = { "fingerIndex", "fingerMiddle", "fingerRing", "fingerPinky" };
@@ -486,7 +730,7 @@ public class SkatePose : MonoBehaviour
     public void Play(string state)
     {
         if (!ready || state == playing) return;
-        if (state != "Stride" && state != "Boost" && state != "Cruise" && state != "Grind") mixamoTime = 0f;
+        if (state != "Stride" && state != "Boost" && state != "Cruise" && state != "Grind" && state != "Shuffle") mixamoTime = 0f;
         playing = state;
         if (anim != null && anim.GetClip(state) != null)
             anim.CrossFade(state, 0.12f);
@@ -509,12 +753,27 @@ public class SkatePose : MonoBehaviour
     public static string TrickClip(string trick)
     {
         string k = trick.ToUpper();
+        if (k.Contains("CROSS")) return "CrossRocket";
         if (k.Contains("ROCKET")) return "Rocket";
         if (k.Contains("METHOD")) return "Method";
         if (k.Contains("KARATE") || k.Contains("JUDO")) return "Karate";
-        if (k.Contains("FLYING")) return "Fish";
-        if (k.Contains("MUTE") || k.Contains("STALE") || k.Contains("LK")) return "Mute";
-        if (k.Contains("BACK") || k == "BIO" || k == "FRONTFLIP") return "Flip";
+        if (k.Contains("FISH") || k.Contains("FLYING")) return "Fish";
+        if (k.Contains("SAFETY")) return "Safety";
+        if (k.Contains("BIO")) return "Bio";
+        if (k.Contains("STALE") || k.Contains("SHIFTY")) return "Stale";
+        if (k.Contains("ABSTRACT")) return "Abstract";
+        if (k.Contains("CORK")) return "Corkscrew";
+        if (k.Contains("LK")) return "LK";
+        if (k.Contains("SOUL")) return k.Contains("ACID") ? "AcidSoul" : "Soul";
+        if (k.Contains("MAKIO")) return "Makio";
+        if (k.Contains("MISTRAL") || k.Contains("MISTRIAL")) return "Mistrial";
+        if (k.Contains("BACKSLIDE")) return "Backslide";
+        if (k.Contains("FRONT")) return k.Contains("SLIDE") ? "Frontslide" : "Flip";
+        if (k.Contains("TORQUE") || k.Contains("UNITY")) return k.Contains("UNITY") ? "Unity" : "Torque";
+        if (k.Contains("ROYAL")) return "Royal";
+        if (k.Contains("ALLY") || k.Contains("Oop")) return "AllyOop";
+        if (k.Contains("MUTE")) return "Mute";
+        if (k.Contains("BACK") || k.Contains("FLIP")) return "Flip";
         return "Tuck";
     }
 
