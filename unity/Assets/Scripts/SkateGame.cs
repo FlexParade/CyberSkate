@@ -50,10 +50,13 @@ public class SkateGame : MonoBehaviour
 
     static readonly string[] GrindFwd = { "Soul", "Makio", "Frontslide", "Unity", "Torque" };
     static readonly string[] GrindBack = { "AcidSoul", "Mistrial", "Backslide", "Royal", "AllyOop" };
-    static readonly string[] AirFwd = { "360", "Mute", "Rocket", "Method" };
-    static readonly string[] AirFwdY = { "540", "Safety", "CrossRocket", "Fish" };
-    static readonly string[] AirBack = { "Bio", "Stale", "Karate", "Abstract" };
-    static readonly string[] AirBackY = { "Backflip", "Shifty", "LK", "Corkscrew" };
+    static readonly string[] AirAll =
+    {
+        "360", "540", "720", "900", "1080", "1260",
+        "Abstract", "Mute", "Safety", "Rocket", "CrossRocket", "Method",
+        "Fish", "Karate", "LK", "Stale", "Shifty", "Bio",
+        "Corkscrew", "Backflip", "Frontflip", "Misty"
+    };
 
     int rider;
     float yaw;
@@ -76,8 +79,14 @@ public class SkateGame : MonoBehaviour
     float lastJumpTime = -1f;
     bool jumpHolding;
     float jumpHold;
+    float coyote;
+    float jumpBuffer;
+    int comboScore;
+    int comboCount;
+    int totalScore;
+    float comboTimer;
     bool comboLock;
-    int airSlot = 1;
+    int airSlot;
     int grindSlot = 1;
     int grindStep;
     string surfacePose = "Soul";
@@ -543,6 +552,16 @@ public class SkateGame : MonoBehaviour
         if (grounded && !grinding && !wallriding && !poling && !inPipe)
         {
             comboLock = false;
+            if (comboTimer > 0f)
+            {
+                comboTimer -= dt;
+                if (comboTimer <= 0f && comboScore > 0)
+                {
+                    totalScore += comboScore;
+                    comboScore = 0;
+                    comboCount = 0;
+                }
+            }
             if (landT > 0f) landT -= dt;
         }
         else if (!grounded && !grinding && !wallriding && !poling) landT = 0.18f;
@@ -598,19 +617,25 @@ public class SkateGame : MonoBehaviour
         }
         speed = Mathf.MoveTowards(speed, target, accel * dt);
 
-        if (grounded && vy < 0f) vy = -2f;
-        if (jumpDown && grounded) { jumpHolding = true; jumpHold = 0f; }
-        if (jumpHolding && grounded)
+        if (grounded) coyote = 0.12f;
+        else coyote = Mathf.Max(0f, coyote - dt);
+        if (jumpDown) jumpBuffer = 0.14f;
+        else jumpBuffer = Mathf.Max(0f, jumpBuffer - dt);
+        if (jumpDown && coyote > 0f) { jumpHolding = true; jumpHold = 0f; }
+        if (jumpHolding && coyote > 0f)
         {
             jumpHold += dt;
             if (jumpUp || jumpHold >= 0.22f)
             {
                 vy = jumpHold < 0.12f ? 5.6f : 9.2f;
                 grounded = false;
+                coyote = 0f;
                 jumpHolding = false;
+                jumpBuffer = 0f;
                 diag = jumpHold < 0.12f ? "short hop" : "long hop";
             }
         }
+        if (grounded && vy < 0f) vy = -2f;
         vy -= 20f * dt;
         if (vy < -30f) vy = -30f;
 
@@ -944,13 +969,15 @@ public class SkateGame : MonoBehaviour
             diag = "combo fail";
             return;
         }
-        var set = y
-            ? (backwards ? AirBackY : AirFwdY)
-            : (backwards ? AirBack : AirFwd);
-        trickName = set[(airSlot - 1) % set.Length];
+        trickName = AirAll[airSlot % AirAll.Length];
+        if (y && !trickName.Contains("180")) trickName += " 180";
         trickT = y ? 0.9f : 0.55f;
+        int pts = 200 + airSlot * 40;
+        comboCount += 1;
+        comboScore += pts * comboCount;
+        comboTimer = 3.2f;
         if (y) backwards = !backwards;
-        airSlot = airSlot % 4 + 1;
+        airSlot = (airSlot + 1) % AirAll.Length;
         diag = trickName;
     }
 
@@ -1075,6 +1102,7 @@ public class SkateGame : MonoBehaviour
         string lockNote = comboLock ? "  ·  combo locked" : "";
         GUI.Label(new Rect(24, 18, 1100, 180),
             status + "\n" + clip + "  ·  " + diag + back + lockNote + trick + "\n" +
-            (Mathf.RoundToInt(speed * 10f) / 10f) + " m/s   cans " + cans + "   air " + airSlot, style);
+            (Mathf.RoundToInt(speed * 10f) / 10f) + " m/s   cans " + cans +
+            "   combo " + comboScore + "   score " + totalScore, style);
     }
 }

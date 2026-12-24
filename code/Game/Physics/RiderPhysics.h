@@ -83,5 +83,8 @@ class RiderPhysics
     float backZ;
     RideGear gear;
     RideStance stance;
+    float boostLeft = 0.0f;
+    float coyote = 0.0f;
+    int cans = 40;
 };
 } // namespace CyberSkate

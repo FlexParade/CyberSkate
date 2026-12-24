@@ -448,7 +448,7 @@ func _pose_trick(pose: Dictionary, trick: String) -> void:
 		_fill_toes(pose, 16.0)
 
 func _pose_grind(pose: Dictionary, variant: int, sway: float) -> void:
-	var v := posmod(variant, 3)
+	var v := posmod(variant, 6)
 	if v == 0:
 		# Soul: back foot locked, front knee up.
 		_put(pose, "hips", Vector3(-8.0, 16.0, sway * 0.4))
@@ -470,8 +470,7 @@ func _pose_grind(pose: Dictionary, variant: int, sway: float) -> void:
 		_put(pose, "shinR", Vector3(-40.0, 0.0, 0.0))
 		_put(pose, "armL", Vector3(8.0, 0.0, -48.0))
 		_put(pose, "armR", Vector3(22.0, 0.0, 36.0))
-	else:
-		# 50-50: skates parallel, arms out for balance.
+	elif v == 2:
 		_put(pose, "hips", Vector3(-6.0, 0.0, sway * 0.5))
 		_put(pose, "chest", Vector3(-12.0, 0.0, -sway))
 		_put(pose, "thighL", Vector3(24.0, 0.0, -4.0))
@@ -480,9 +479,52 @@ func _pose_grind(pose: Dictionary, variant: int, sway: float) -> void:
 		_put(pose, "shinR", Vector3(-32.0, 0.0, 0.0))
 		_put(pose, "armL", Vector3(4.0, 0.0, -70.0))
 		_put(pose, "armR", Vector3(4.0, 0.0, 70.0))
+	elif v == 3:
+		_put(pose, "chest", Vector3(-20.0, 6.0, 0.0))
+		_put(pose, "thighL", Vector3(-16.0, 0.0, -8.0))
+		_put(pose, "shinL", Vector3(-18.0, 0.0, 0.0))
+		_put(pose, "thighR", Vector3(64.0, 0.0, 10.0))
+		_put(pose, "shinR", Vector3(-100.0, 0.0, 0.0))
+	elif v == 4:
+		_put(pose, "hips", Vector3(18.0, 0.0, 10.0))
+		_put(pose, "chest", Vector3(10.0, 0.0, 12.0))
+		_put(pose, "thighL", Vector3(6.0, 0.0, -8.0))
+		_put(pose, "shinL", Vector3(-14.0, 0.0, 0.0))
+		_put(pose, "thighR", Vector3(6.0, 0.0, 8.0))
+		_put(pose, "shinR", Vector3(-14.0, 0.0, 0.0))
+	else:
+		_put(pose, "hips", Vector3(18.0, 8.0, 0.0))
+		_put(pose, "chest", Vector3(10.0, -4.0, 0.0))
+		_put(pose, "thighL", Vector3(6.0, 0.0, -8.0))
+		_put(pose, "shinL", Vector3(-14.0, 0.0, 0.0))
+		_put(pose, "thighR", Vector3(42.0, 0.0, 8.0))
+		_put(pose, "shinR", Vector3(-70.0, 0.0, 0.0))
+		_put(pose, "armL", Vector3(8.0, 0.0, -68.0))
+		_put(pose, "armR", Vector3(8.0, 0.0, 68.0))
 	_put(pose, "head", Vector3(8.0, 0.0, 0.0))
 	_fill_fingers(pose, 8.0, 8.0)
 	_fill_toes(pose, 6.0)
+
+func _pose_shuffle(pose: Dictionary) -> void:
+	_put(pose, "hips", Vector3(-22.0, 0.0, 0.0))
+	_put(pose, "chest", Vector3(-28.0, 0.0, 0.0))
+	_put(pose, "thighL", Vector3(34.0, 0.0, -4.0))
+	_put(pose, "shinL", Vector3(-74.0, 0.0, 0.0))
+	_put(pose, "thighR", Vector3(34.0, 0.0, 4.0))
+	_put(pose, "shinR", Vector3(-74.0, 0.0, 0.0))
+	_put(pose, "armL", Vector3(6.0, 0.0, -10.0))
+	_put(pose, "armR", Vector3(6.0, 0.0, 10.0))
+	_fill_fingers(pose, 8.0, 2.0)
+
+func _pose_pole(pose: Dictionary) -> void:
+	_put(pose, "chest", Vector3(-12.0, 20.0, 0.0))
+	_put(pose, "thighL", Vector3(60.0, 0.0, -10.0))
+	_put(pose, "shinL", Vector3(-80.0, 0.0, 0.0))
+	_put(pose, "thighR", Vector3(40.0, 0.0, 12.0))
+	_put(pose, "shinR", Vector3(-50.0, 0.0, 0.0))
+	_put(pose, "armL", Vector3(-20.0, 0.0, -80.0))
+	_put(pose, "armR", Vector3(16.0, 0.0, 20.0))
+	_fill_fingers(pose, 16.0, 4.0)
 
 func _pose_wall(pose: Dictionary, side: float) -> void:
 	_put(pose, "hips", Vector3(-16.0, 0.0, side * 18.0))
@@ -616,24 +658,17 @@ func update_pose(
 	is_braking: bool = false,
 	on_flat: bool = true,
 	air_time: float = 1.0,
-	wall_side: float = 1.0
+	wall_side: float = 1.0,
+	backwards: bool = false,
+	shuffling: bool = false
 ) -> void:
 	if skel == null:
 		return
-	# Mixamo walk and run drive skating. Tricks, brakes and air stay on the pose set.
-	if state == "SKATE" and speed > 1.0 and trick_t <= 0.0 and not is_braking and land_t <= 0.05:
-		var speed_norm_m := clampf(speed / maxf(max_cruise, 1.0), 0.0, 1.6)
-		var clip := "run" if is_boosting or speed_norm_m > 0.55 else "walk"
-		var rate := clampf(speed / (7.0 if clip == "run" else 4.2), 0.75, 1.8)
-		mixamo_time += delta * rate
-		if _play_mixamo(clip, mixamo_time):
-			last_key = "MIXAMO:" + clip
-			return
 	idle_phase += delta * 2.4
 	var speed_norm := clampf(speed / maxf(max_cruise, 1.0), 0.0, 1.6)
 	var pushing := state == "SKATE" and speed > 1.2 and not is_braking and not is_boosting and speed_norm < 0.78
 	if pushing:
-		stride_phase += delta * lerpf(5.5, 8.2, speed_norm)
+		stride_phase += delta * lerpf(5.5, 8.2, speed_norm) * (-1.0 if backwards else 1.0)
 	var pose: Dictionary = {}
 	var tuck := 1.0 if is_boosting else 0.0
 	var lean := steer_lean
@@ -641,6 +676,9 @@ func update_pose(
 	if is_braking and state == "SKATE":
 		key = "HOCKEY"
 		_pose_hockey(pose)
+	elif shuffling and state == "SKATE":
+		key = "SHUFFLE"
+		_pose_shuffle(pose)
 	elif land_t > 0.05 and state == "SKATE":
 		key = "LAND"
 		_pose_land(pose)
@@ -650,6 +688,9 @@ func update_pose(
 	elif state == "WALLRIDE":
 		key = "WALL"
 		_pose_wall(pose, wall_side)
+	elif state == "POLE":
+		key = "POLE"
+		_pose_pole(pose)
 	elif state == "AIR":
 		if trick_t > 0.0 and trick_name != "":
 			key = "TRICK:" + trick_name

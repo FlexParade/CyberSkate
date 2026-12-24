@@ -26,7 +26,7 @@ RiderPhysics::RiderPhysics()
 
 void RiderPhysics::Jump(PhysicsBody& body, MovementState& state)
 {
-    bool canJump = state == MovementState::Grounded || state == MovementState::Manual ||
+    bool canJump = coyote > 0.0f || state == MovementState::Grounded || state == MovementState::Manual ||
                    state == MovementState::Grinding || state == MovementState::WallRiding;
     if (!canJump)
         return;
@@ -58,6 +58,11 @@ void RiderPhysics::Update(PhysicsBody& body, MovementState& state, const InputSt
     }
     float cap = 16.0f;
     float drag = 0.55f;
+    if (input.boost && boostLeft <= 0.0f && cans >= 10 && state == MovementState::Grounded)
+    {
+        cans -= 10;
+        boostLeft = 1.15f;
+    }
     if (gear == RideGear::Rollerblades)
     {
         cap = 19.0f;
@@ -67,6 +72,12 @@ void RiderPhysics::Update(PhysicsBody& body, MovementState& state, const InputSt
     {
         cap = 14.0f;
         drag = 0.8f;
+    }
+    if (boostLeft > 0.0f)
+    {
+        boostLeft -= dt;
+        cap = 22.0f;
+        drag = 0.05f;
     }
     bool rolling = state != MovementState::Airborne && state != MovementState::KnockedDown;
     float wish = body.speed;
@@ -79,6 +90,11 @@ void RiderPhysics::Update(PhysicsBody& body, MovementState& state, const InputSt
             follow = 0.9f;
         if (stance == RideStance::Switch)
             follow = 0.4f;
+    }
+    else if (input.brake && !input.push && rolling)
+    {
+        wish = body.speed;
+        follow = 0.15f;
     }
     else if (input.brake)
     {
@@ -154,6 +170,10 @@ void RiderPhysics::Update(PhysicsBody& body, MovementState& state, const InputSt
         body.velocity.y = 0.0f;
         state = MovementState::Grounded;
     }
+        if (onGround)
+            coyote = 0.12f;
+        else
+            coyote -= dt;
     if (onGround && state != MovementState::Airborne && state != MovementState::Grinding &&
         state != MovementState::WallRiding)
     {
@@ -217,7 +237,9 @@ void RiderPhysics::Update(PhysicsBody& body, MovementState& state, const InputSt
         {
             rail.ReleaseGrind();
             state = MovementState::Airborne;
-            body.velocity.y = 0.65f;
+            body.velocity.y = input.jump ? 6.2f : 5.5f;
+            if (input.jump)
+                body.speed *= 1.35f;
             body.velocity.z = -body.speed;
             peak = body.position.y;
             exitLock = 0.28f;

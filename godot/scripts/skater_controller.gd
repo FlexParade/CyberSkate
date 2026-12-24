@@ -118,9 +118,14 @@ const AIR_TRICKS := [
 	["FRONTFLIP", 400, 0.0, -360.0],
 ]
 const RAIL_TRICKS := [
-	["UFO GRIND", 300, 360.0, 0.0],
-	["ACID SOUL", 450, 360.0, 0.0],
+	["SOUL", 300, 0.0, 0.0],
+	["MAKIO", 350, 0.0, 0.0],
+	["FRONTSLIDE", 400, 0.0, 0.0],
 	["UNITY GRIND", 600, 360.0, 0.0],
+	["ACID SOUL", 450, 0.0, 0.0],
+	["MISTRIAL", 450, 0.0, 0.0],
+	["BACKSLIDE", 400, 0.0, 0.0],
+	["ROYALE", 500, 0.0, 0.0],
 ]
 
 var arena: Node3D
@@ -199,6 +204,11 @@ var trick_hold_z := 0.0
 var trick_recover := 0.0
 var swap_ring_t := 0.0
 var is_braking := false
+var backwards := false
+var shuffling := false
+var quick_left := 0.0
+var jump_holding := false
+var jump_hold := 0.0
 var on_flat_ground := true
 var air_time := 0.0
 var ground_sensor: Area3D
@@ -552,7 +562,15 @@ func _physics_process(delta: float) -> void:
 	var input_vec := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var want_boost := Input.is_action_pressed("boost") and boost_energy > 2.0
 	var want_trick := Input.is_action_just_pressed("trick")
+	var want_y := Input.is_action_just_pressed("trick_y")
 	var want_grind := Input.is_action_just_pressed("grind")
+	shuffling = Input.is_action_pressed("shuffle") and state == "SKATE" and not is_boosting
+
+	if want_y and state == "SKATE":
+		backwards = not backwards
+	elif want_y:
+		want_trick = true
+		backwards = not backwards
 
 	if want_boost and (input_vec.length() > 0.1 or state == "GRIND" or state == "WALLRIDE"):
 		is_boosting = true
@@ -569,6 +587,8 @@ func _physics_process(delta: float) -> void:
 			_step_grind(delta, input_vec, want_trick)
 		"WALLRIDE":
 			_step_wallride(delta, input_vec, want_trick)
+		"POLE":
+			_step_pole(delta)
 		_:
 			_step_skate_or_air(delta, input_vec, want_trick, want_grind)
 
@@ -627,7 +647,17 @@ func _step_skate_or_air(delta: float, input_vec: Vector2, want_trick: bool, want
 			var turn_rate := lerpf(TURN_LOW_SPEED, TURN_CRUISE, speed_ratio)
 			var yaw_diff := wrapf(wish_yaw - facing_yaw, -PI, PI)
 			# Reverse hockey-stop braking if pulling >135 deg backward at speed
-			if absf(yaw_diff) > 2.35 and cur_speed > 5.0 and on_flat_ground:
+			if absf(yaw_diff) > 1.3 and cur_speed > 5.0 and on_flat_ground and quick_left <= 0.0:
+				quick_left = 0.22
+			if quick_left > 0.0:
+				quick_left = maxf(0.0, quick_left - delta)
+				var step := clampf(yaw_diff, -16.0 * delta, 16.0 * delta)
+				facing_yaw = wrapf(facing_yaw + step, -PI, PI)
+				is_braking = true
+				if absf(yaw_diff) < 0.45:
+					quick_left = 0.0
+					is_braking = false
+			elif absf(yaw_diff) > 2.35 and cur_speed > 5.0 and on_flat_ground:
 				cur_speed = maxf(0.0, cur_speed - BRAKE_DECEL * delta)
 				steer_lean = lerpf(steer_lean, 0.0, delta * 14.0)
 				is_braking = true
@@ -645,7 +675,7 @@ func _step_skate_or_air(delta: float, input_vec: Vector2, want_trick: bool, want
 			# High lateral grip — no ice-rink sliding!
 			horiz_vel = horiz_vel.lerp(fwd * cur_speed, clampf(LATERAL_GRIP * delta, 0.0, 1.0))
 		else:
-			cur_speed = maxf(0.0, cur_speed - COAST_DECEL * delta)
+			cur_speed = maxf(0.0, cur_speed - (3.2 if shuffling else COAST_DECEL) * delta)
 			var fwd := Vector3(-sin(facing_yaw), 0.0, -cos(facing_yaw))
 			horiz_vel = fwd * cur_speed
 			steer_lean = lerpf(steer_lean, 0.0, delta * 10.0)
@@ -666,7 +696,19 @@ func _step_skate_or_air(delta: float, input_vec: Vector2, want_trick: bool, want
 	horiz_speed = horiz_vel.length()
 
 	# Jump (coyote time + jump buffer)
-	if jump_buffer > 0.0 and coyote_timer > 0.0:
+	if Input.is_action_just_pressed("jump") and (coyote_timer > 0.0 or state == "GRIND" or state == "WALLRIDE" or state == "POLE"):
+		jump_holding = true
+		jump_hold = 0.0
+	if jump_holding and (coyote_timer > 0.0 or state == "SKATE"):
+		jump_hold += delta
+		var released := Input.is_action_just_released("jump")
+		if released or jump_hold >= 0.22:
+			velocity.y = 5.6 if jump_hold < 0.12 else 9.2
+			jump_holding = false
+			coyote_timer = 0.0
+			state = "AIR"
+			was_on_floor = false
+	elif jump_buffer > 0.0 and coyote_timer > 0.0:
 		velocity.y = JUMP_VELOCITY
 		jump_buffer = 0.0
 		coyote_timer = 0.0
@@ -703,6 +745,49 @@ func _step_skate_or_air(delta: float, input_vec: Vector2, want_trick: bool, want
 	if wall_cooldown <= 0.0 and not is_on_floor():
 		if _try_snap_wallride():
 			return
+		if _try_snap_pole():
+			return
+
+func _try_snap_pole() -> bool:
+	if arena == null or not ("poles" in arena):
+		return false
+	var best := -1
+	var best_d := 0.85
+	for i in range(arena.poles.size()):
+		var p: Vector3 = arena.poles[i]["pos"]
+		var d := Vector2(global_position.x - p.x, global_position.z - p.z).length()
+		if d < best_d and global_position.y < float(arena.poles[i]["top"]):
+			best = i
+			best_d = d
+	if best < 0:
+		return false
+	if jump_buffer > 0.05 and jump_buffer < 0.12:
+		horiz_speed = maxf(horiz_speed * 1.35, BOOST_SPEED)
+		velocity.y = 6.2
+		return false
+	state = "POLE"
+	wall_idx = best
+	wall_v = global_position.y
+	wall_speed = maxf(horiz_speed, 8.0)
+	return true
+
+func _step_pole(delta: float) -> void:
+	var pole: Dictionary = arena.poles[wall_idx]
+	var top := float(pole["top"])
+	wall_v += maxf(wall_speed, 8.0) * 0.5 * delta
+	var base: Vector3 = pole["pos"]
+	global_position = Vector3(base.x, minf(wall_v, top), base.z)
+	if jump_buffer > 0.0 and wall_v < base.y + 1.2:
+		jump_buffer = 0.0
+		state = "AIR"
+		velocity.y = 8.0
+		wall_idx = -1
+		return
+	if jump_buffer > 0.0 or wall_v >= top:
+		jump_buffer = 0.0
+		state = "AIR"
+		velocity.y = 7.0
+		wall_idx = -1
 
 func _try_snap_rail(force_from_ground: bool) -> bool:
 	if arena == null:
@@ -736,6 +821,11 @@ func _try_snap_rail(force_from_ground: bool) -> bool:
 				best_tan = ab.normalized()
 
 	if best_rail < 0:
+		return false
+	if jump_buffer > 0.0 and jump_buffer < 0.1 and not force_from_ground:
+		horiz_speed = maxf(horiz_speed * 1.35, BOOST_SPEED)
+		velocity.y = 6.2
+		jump_buffer = 0.0
 		return false
 
 	state = "GRIND"
@@ -824,7 +914,9 @@ func _exit_grind(jumped: bool, input_vec: Vector2) -> void:
 			velocity += cam_right * input_vec.x * 9.5
 			_award_trick("RAIL HOP", 250, 180.0, 0.0, 0.26)
 	else:
-		velocity.y = 2.8
+		grind_speed = maxf(grind_speed, BOOST_SPEED)
+		velocity = rail_tan * grind_speed
+		velocity.y = 5.5
 
 func _try_snap_wallride() -> bool:
 	if arena == null:
@@ -908,7 +1000,7 @@ func _check_boost_pads() -> void:
 			horiz_speed = BOOST_SPEED
 
 func _update_visuals_and_animation(delta: float) -> void:
-	visual_root.rotation.y = facing_yaw
+	visual_root.rotation.y = facing_yaw + (PI if backwards else 0.0)
 
 	# Wall contact banks the rig onto the wall. Tricks stay on the skeleton.
 	var target_bank := 0.0
@@ -956,7 +1048,7 @@ func _update_visuals_and_animation(delta: float) -> void:
 		rider_animators[active_rider_idx].call(
 			"update_pose", delta, state, horiz_speed, CRUISE_SPEED,
 			steer_lean, is_boosting, active_trick_name, trick_anim_timer, land_timer, grind_variant,
-			is_braking, on_flat_ground, air_time, wall_side_sign
+			is_braking, on_flat_ground, air_time, wall_side_sign, backwards, shuffling
 		)
 	if state != "AIR" and horiz_speed > 0.3:
 		var roll := horiz_speed / 0.034 * delta

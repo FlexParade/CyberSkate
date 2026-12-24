@@ -3,6 +3,7 @@ extends Node3D
 var rails: Array[Dictionary] = []
 var wallride_walls: Array[Dictionary] = []
 var boost_pads: Array[Dictionary] = []
+var poles: Array[Dictionary] = []
 
 const ARENA_HALF := 68.0
 
@@ -13,6 +14,7 @@ func _ready() -> void:
 	_build_wallride_billboards()
 	_build_ramps()
 	_build_boost_pads()
+	_build_poles()
 	_build_night_market_props()
 	_build_skyline()
 
@@ -405,6 +407,22 @@ func _build_ramps() -> void:
 	_add_ramp(Vector3(-19.0, 0.0, -24.0), -30.0, 5.5, 7.5, 2.3)
 	_add_ramp(Vector3(19.0, 0.0, -24.0), 30.0, 5.5, 7.5, 2.3)
 	_add_ramp(Vector3(24.0, 0.0, 22.0), 145.0, 5.0, 7.0, 2.0)
+
+func _build_poles() -> void:
+	_add_pole(Vector3(10.0, 0.0, 18.0), 6.2)
+	_add_pole(Vector3(-16.0, 0.0, 8.0), 5.4)
+
+func _add_pole(pos: Vector3, height: float) -> void:
+	var mesh := MeshInstance3D.new()
+	var cyl := CylinderMesh.new()
+	cyl.top_radius = 0.08
+	cyl.bottom_radius = 0.08
+	cyl.height = height
+	mesh.mesh = cyl
+	mesh.position = pos + Vector3(0.0, height * 0.5, 0.0)
+	mesh.material_override = _make_toon_mat(Color(0.2, 0.22, 0.28), Color(0.3, 0.8, 1.0), 0.4)
+	add_child(mesh)
+	poles.append({"pos": pos, "top": height})
 
 func _build_boost_pads() -> void:
 	var pad_tex: Texture2D = load("res://assets/arena/ramps/boost_pad_chevrons.png")
