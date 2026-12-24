@@ -13,9 +13,9 @@ var idle_phase := 0.0
 var cloth_swing := 0.0
 var cloth_vel := 0.0
 var last_key := ""
-var shown_pose: Dictionary = {}
-var blend_from: Dictionary = {}
+var blend_from_q: Dictionary = {}
 var blend_t := 1.0
+var hip_from := 0.0
 var ankle_l := -1
 var ankle_r := -1
 var ground_y := 0.12
@@ -638,10 +638,14 @@ func _play_mixamo(clip: String, t: float) -> bool:
 				cur_rots[alias] = q
 	return true
 
-func _tau_for(bname: String, _snapping: bool) -> float:
-	if bname.begins_with("coat") or bname.begins_with("hair"):
-		return 0.2
-	return 0.045
+func _pose_quat(bname: String, deg: Vector3) -> Quaternion:
+	# On this rig local Z pitches toward the toes. The pose numbers store that lean in X.
+	if bname in TORSO:
+		deg = Vector3(deg.z, deg.y, deg.x)
+	return rest_rots[bname] * Quaternion.from_euler(Vector3(deg_to_rad(deg.x), deg_to_rad(deg.y), deg_to_rad(deg.z)))
+
+func _is_cloth(bname: String) -> bool:
+	return bname.begins_with("coat") or bname.begins_with("hair")
 
 func update_pose(
 	delta: float,
@@ -722,31 +726,26 @@ func update_pose(
 	_apply_cloth(pose, speed_norm, lean, tuck, is_braking and state == "SKATE")
 	_fold_torso(pose)
 	_expand_fingers(pose)
+	var targets := {}
+	for bname in bones.keys():
+		targets[bname] = _pose_quat(bname, pose.get(bname, Vector3.ZERO))
 	if key != last_key:
-		blend_from = shown_pose.duplicate(true)
+		blend_from_q = cur_rots.duplicate(true)
+		hip_from = skel.get_bone_pose_position(bones["hips"]).y - rest_hips_pos.y if bones.has("hips") else 0.0
 		blend_t = 0.0
 	var dur := 0.1 if (key.begins_with("TRICK") or key.begins_with("GTRICK") or key == "POP" or key == "HOCKEY") else 0.18
 	blend_t = minf(1.0, blend_t + delta / dur)
 	var w := blend_t * blend_t * (3.0 - 2.0 * blend_t)
 	last_key = key
-	var blended := {}
 	for bname in bones.keys():
-		var deg: Vector3 = pose.get(bname, Vector3.ZERO)
-		var src: Vector3 = blend_from.get(bname, deg)
-		deg = src.lerp(deg, w)
-		blended[bname] = deg
-		# On this rig local Z pitches toward the toes. The pose numbers store that lean in X.
-		if bname in TORSO:
-			deg = Vector3(deg.z, deg.y, deg.x)
-		var target: Quaternion = rest_rots[bname] * Quaternion.from_euler(Vector3(deg_to_rad(deg.x), deg_to_rad(deg.y), deg_to_rad(deg.z)))
-		var tau := _tau_for(bname, false)
-		var follow := 1.0 - exp(-delta / tau)
-		if w >= 0.999 and not (bname.begins_with("coat") or bname.begins_with("hair")):
-			follow = 1.0
-		var nxt: Quaternion = (cur_rots[bname] as Quaternion).slerp(target, clampf(follow, 0.0, 1.0))
+		var target: Quaternion = targets[bname]
+		# Coat and hair already ease through the cloth spring. Blending them again makes the jacket swim.
+		var nxt: Quaternion = target
+		if not _is_cloth(bname):
+			var src: Quaternion = blend_from_q.get(bname, cur_rots[bname])
+			nxt = (src as Quaternion).slerp(target, w)
 		cur_rots[bname] = nxt
 		skel.set_bone_pose_rotation(bones[bname], nxt)
-	shown_pose = blended
 	if bones.has("hips"):
 		var drop := 0.0
 		if key == "LAND":
@@ -757,10 +756,12 @@ func update_pose(
 			drop = -0.16
 		elif key == "STRIDE":
 			drop = -0.03
+		var hip_y := lerpf(hip_from, drop, w)
 		var hip_i: int = bones["hips"]
-		var cur_p: Vector3 = skel.get_bone_pose_position(hip_i)
-		skel.set_bone_pose_position(hip_i, cur_p.lerp(rest_hips_pos + Vector3(0.0, drop, 0.0), clampf(1.0 - exp(-delta / 0.06), 0.0, 1.0)))
-	if key in ["IDLE", "STRIDE", "CRUISE", "BOOST", "HOCKEY", "LAND", "POP"]:
+		skel.set_bone_pose_position(hip_i, rest_hips_pos + Vector3(0.0, hip_y, 0.0))
+	# The foot plant rewrites the legs. Hold it until the crossfade is done
+	# or the blend never shows up on the skates.
+	if w >= 0.999 and key in ["IDLE", "STRIDE", "CRUISE", "BOOST", "HOCKEY", "LAND", "POP"]:
 		skel.force_update_all_bone_transforms()
 		_plant_feet()
 
