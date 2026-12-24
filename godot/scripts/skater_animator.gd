@@ -13,8 +13,13 @@ var idle_phase := 0.0
 var cloth_swing := 0.0
 var cloth_vel := 0.0
 var last_key := ""
+var ankle_l := -1
+var ankle_r := -1
+var ground_y := 0.12
+var face := Vector3(0.0, 0.0, 1.0)
 
 const CORE := ["hips", "chest", "head"]
+const TORSO := ["hips", "spine", "spine1", "chest", "head"]
 const LEG_L := ["thighL", "shinL", "shoeL", "toeL"]
 const LEG_R := ["thighR", "shinR", "shoeR", "toeR"]
 const ARM_L := ["armL", "forearmL", "handL", "fingersL", "thumbL", "forearmTwistL"]
@@ -29,9 +34,11 @@ const RIG_ALIAS := {
 	"head": "Head",
 	"thighL": "LeftUpLeg",
 	"shinL": "LeftLeg",
+	"footL": "LeftFoot",
 	"toeL": "LeftToeBase",
 	"thighR": "RightUpLeg",
 	"shinR": "RightLeg",
+	"footR": "RightFoot",
 	"toeR": "RightToeBase",
 	"armL": "LeftArm",
 	"forearmL": "LeftForeArm",
@@ -75,6 +82,17 @@ func setup(skeleton: Skeleton3D) -> void:
 		cur_rots = mapped_cur
 	if bones.has("hips"):
 		rest_hips_pos = skel.get_bone_rest(bones["hips"]).origin
+	ankle_l = skel.find_bone("LeftFoot")
+	ankle_r = skel.find_bone("RightFoot")
+	var toe_l := skel.find_bone("LeftToeBase")
+	if ankle_l >= 0:
+		var ankle: Vector3 = skel.get_bone_global_pose(ankle_l).origin
+		ground_y = ankle.y
+		if toe_l >= 0:
+			var fwd: Vector3 = skel.get_bone_global_pose(toe_l).origin - ankle
+			fwd.y = 0.0
+			if fwd.length() > 0.02:
+				face = fwd.normalized()
 
 func _put(pose: Dictionary, bname: String, deg: Vector3) -> void:
 	if bones.has(bname):
@@ -95,70 +113,89 @@ func _fill_toes(pose: Dictionary, lift: float) -> void:
 	_put(pose, "shoeR", Vector3(lift * 0.35, 0.0, 0.0))
 
 func _pose_idle(pose: Dictionary, breath: float) -> void:
-	_put(pose, "hips", Vector3(-4.0, breath * 3.0, breath * 2.2))
-	_put(pose, "chest", Vector3(-6.0, -breath * 2.0, 0.0))
-	_put(pose, "head", Vector3(4.0, breath * 2.0, 0.0))
-	_put(pose, "thighL", Vector3(10.0, 4.0, -8.0))
-	_put(pose, "shinL", Vector3(-18.0, 0.0, 0.0))
-	_put(pose, "thighR", Vector3(6.0, -5.0, 8.0))
-	_put(pose, "shinR", Vector3(-14.0, 0.0, 0.0))
-	_put(pose, "armL", Vector3(8.0, 0.0, -16.0))
-	_put(pose, "forearmL", Vector3(18.0, 0.0, 0.0))
-	_put(pose, "armR", Vector3(6.0, 0.0, 16.0))
-	_put(pose, "forearmR", Vector3(16.0, 0.0, 0.0))
+	# Weight sits on the left skate. The right one is just parked.
+	_put(pose, "hips", Vector3(-6.0, breath * 2.0, -4.0 + breath))
+	_put(pose, "chest", Vector3(-8.0, -breath, -3.0))
+	_put(pose, "head", Vector3(6.0, breath * 2.0, 2.0))
+	_put(pose, "thighL", Vector3(22.0, 4.0, -4.0))
+	_put(pose, "shinL", Vector3(-32.0, 0.0, 0.0))
+	_put(pose, "thighR", Vector3(8.0, -6.0, 6.0))
+	_put(pose, "shinR", Vector3(-12.0, 0.0, 0.0))
+	_put(pose, "armL", Vector3(10.0, 0.0, -22.0))
+	_put(pose, "forearmL", Vector3(28.0, 0.0, 0.0))
+	_put(pose, "armR", Vector3(6.0, 0.0, 18.0))
+	_put(pose, "forearmR", Vector3(22.0, 0.0, 0.0))
 	_fill_fingers(pose, 14.0, 4.0)
-	_fill_toes(pose, 6.0)
+	_fill_toes(pose, 4.0)
 
 func _pose_stride(pose: Dictionary, s: float, amp: float, lean: float, tuck: float) -> void:
 	# s = +1 right skate pushes back, left knee carries the glide.
 	var push := s
-	var chest_pitch := lerpf(-40.0, -48.0, amp) - tuck * 42.0
-	_put(pose, "hips", Vector3(-20.0 - tuck * 22.0, push * 18.0 * amp, push * 16.0 * amp - lean * 38.0))
-	_put(pose, "chest", Vector3(chest_pitch, -push * 10.0 * amp, -lean * 42.0))
-	_put(pose, "head", Vector3(22.0 + tuck * 18.0, push * 6.0, lean * 16.0))
+	var chest_pitch := lerpf(-32.0, -42.0, amp)
+	_put(pose, "hips", Vector3(-34.0 - tuck * 8.0, push * 14.0 * amp, push * 10.0 * amp - lean * 22.0))
+	_put(pose, "chest", Vector3(chest_pitch, -push * 6.0 * amp, -lean * 24.0))
+	_put(pose, "head", Vector3(10.0, push * 4.0, lean * 8.0))
 	var l_push := maxf(-push, 0.0)
 	var r_push := maxf(push, 0.0)
-	# Glide leg stays under the body. Push leg sweeps back and out, about 45 degrees.
-	_put(pose, "thighL", Vector3(lerpf(30.0, -28.0, l_push), push * 8.0, lerpf(-8.0, -36.0, l_push) - lean * 10.0))
-	_put(pose, "shinL", Vector3(-lerpf(72.0, 16.0, l_push) - tuck * 8.0, 0.0, 0.0))
-	_put(pose, "thighR", Vector3(lerpf(26.0, -28.0, r_push), -push * 8.0, lerpf(8.0, 36.0, r_push) - lean * 10.0))
-	_put(pose, "shinR", Vector3(-lerpf(68.0, 16.0, r_push) - tuck * 8.0, 0.0, 0.0))
-	_fill_toes(pose, lerpf(8.0, 18.0, amp))
-	_put(pose, "armL", Vector3(lerpf(push * 62.0, -78.0, tuck), 0.0, lerpf(-34.0, -10.0, tuck) - maxf(lean, 0.0) * 28.0))
-	_put(pose, "armR", Vector3(lerpf(-push * 62.0, -78.0, tuck), 0.0, lerpf(34.0, 10.0, tuck) - minf(lean, 0.0) * 28.0))
-	_put(pose, "forearmL", Vector3(lerpf(42.0, 8.0, tuck), 0.0, 0.0))
-	_put(pose, "forearmR", Vector3(lerpf(42.0, 8.0, tuck), 0.0, 0.0))
-	_fill_fingers(pose, lerpf(10.0, 4.0, tuck), 6.0)
+	# Glide knee stays under the chest. Push thigh sweeps back. The shin stays soft
+	# so the foot can reach the ground instead of hanging in the air.
+	_put(pose, "thighL", Vector3(lerpf(24.0, -34.0, l_push), push * 6.0, lerpf(-4.0, -18.0, l_push) - lean * 8.0))
+	_put(pose, "shinL", Vector3(-lerpf(58.0, 26.0, l_push), 0.0, 0.0))
+	_put(pose, "thighR", Vector3(lerpf(20.0, -34.0, r_push), -push * 6.0, lerpf(4.0, 18.0, r_push) - lean * 8.0))
+	_put(pose, "shinR", Vector3(-lerpf(54.0, 26.0, r_push), 0.0, 0.0))
+	_fill_toes(pose, lerpf(4.0, 10.0, amp))
+	_put(pose, "armL", Vector3(lerpf(push * 58.0, -20.0, tuck), 0.0, lerpf(-28.0, -12.0, tuck) - maxf(lean, 0.0) * 18.0))
+	_put(pose, "armR", Vector3(lerpf(-push * 58.0, -20.0, tuck), 0.0, lerpf(28.0, 12.0, tuck) - minf(lean, 0.0) * 18.0))
+	_put(pose, "forearmL", Vector3(lerpf(52.0, 18.0, tuck), 0.0, 0.0))
+	_put(pose, "forearmR", Vector3(lerpf(48.0, 18.0, tuck), 0.0, 0.0))
+	_fill_fingers(pose, 10.0, 4.0)
 
 func _pose_cruise(pose: Dictionary, lean: float, tuck: float) -> void:
-	_put(pose, "hips", Vector3(-22.0 - tuck * 24.0, 4.0, -lean * 34.0))
-	_put(pose, "chest", Vector3(-38.0 - tuck * 48.0, -3.0, -lean * 40.0))
-	_put(pose, "head", Vector3(20.0 + tuck * 22.0, 0.0, lean * 12.0))
-	_put(pose, "thighL", Vector3(24.0, 2.0, -8.0))
-	_put(pose, "shinL", Vector3(-40.0 - tuck * 16.0, 0.0, 0.0))
-	_put(pose, "thighR", Vector3(16.0, -2.0, 8.0))
-	_put(pose, "shinR", Vector3(-34.0 - tuck * 16.0, 0.0, 0.0))
-	_put(pose, "armL", Vector3(-36.0 - tuck * 52.0, 0.0, -12.0 - maxf(lean, 0.0) * 26.0))
-	_put(pose, "armR", Vector3(-30.0 - tuck * 52.0, 0.0, 12.0 - minf(lean, 0.0) * 26.0))
-	_put(pose, "forearmL", Vector3(lerpf(18.0, 6.0, tuck), 0.0, 0.0))
-	_put(pose, "forearmR", Vector3(lerpf(16.0, 6.0, tuck), 0.0, 0.0))
+	_put(pose, "hips", Vector3(-30.0, 3.0, -lean * 26.0))
+	_put(pose, "chest", Vector3(-24.0, -2.0, -lean * 18.0))
+	_put(pose, "head", Vector3(8.0, 0.0, lean * 6.0))
+	_put(pose, "thighL", Vector3(22.0, 2.0, -5.0))
+	_put(pose, "shinL", Vector3(-36.0, 0.0, 0.0))
+	_put(pose, "thighR", Vector3(16.0, -2.0, 5.0))
+	_put(pose, "shinR", Vector3(-30.0, 0.0, 0.0))
+	_put(pose, "armL", Vector3(-28.0, 0.0, -14.0 - maxf(lean, 0.0) * 16.0))
+	_put(pose, "armR", Vector3(-22.0, 0.0, 14.0 - minf(lean, 0.0) * 16.0))
+	_put(pose, "forearmL", Vector3(20.0, 0.0, 0.0))
+	_put(pose, "forearmR", Vector3(18.0, 0.0, 0.0))
 	_fill_fingers(pose, 8.0, 3.0)
-	_fill_toes(pose, 10.0)
+	_fill_toes(pose, 6.0)
+
+func _pose_boost(pose: Dictionary, lean: float) -> void:
+	# The hips carry one lean. The chest does not fold on top of it.
+	_put(pose, "hips", Vector3(-50.0, 0.0, -lean * 20.0))
+	_put(pose, "chest", Vector3(-4.0, 0.0, -lean * 6.0))
+	_put(pose, "head", Vector3(6.0, 0.0, lean * 4.0))
+	_put(pose, "thighL", Vector3(36.0, 2.0, -4.0))
+	_put(pose, "shinL", Vector3(-46.0, 0.0, 0.0))
+	_put(pose, "thighR", Vector3(32.0, -2.0, 4.0))
+	_put(pose, "shinR", Vector3(-42.0, 0.0, 0.0))
+	_put(pose, "armL", Vector3(-70.0, 0.0, -6.0))
+	_put(pose, "armR", Vector3(-70.0, 0.0, 6.0))
+	_put(pose, "forearmL", Vector3(12.0, 0.0, 0.0))
+	_put(pose, "forearmR", Vector3(12.0, 0.0, 0.0))
+	_fill_fingers(pose, 6.0, 2.0)
+	_fill_toes(pose, 6.0)
 
 func _pose_hockey(pose: Dictionary) -> void:
-	# One-frame torque stop: back lean, one leg long, one knee deep, arms wide.
-	_put(pose, "hips", Vector3(26.0, 10.0, 0.0))
-	_put(pose, "chest", Vector3(34.0, -8.0, 0.0))
-	_put(pose, "head", Vector3(-12.0, 0.0, 0.0))
-	_put(pose, "thighL", Vector3(-6.0, 8.0, -22.0))
-	_put(pose, "shinL", Vector3(-8.0, 0.0, 0.0))
-	_put(pose, "thighR", Vector3(54.0, -10.0, 20.0))
-	_put(pose, "shinR", Vector3(-92.0, 0.0, 0.0))
-	_put(pose, "armL", Vector3(10.0, 0.0, -78.0))
-	_put(pose, "armR", Vector3(10.0, 0.0, 78.0))
-	_put(pose, "forearmL", Vector3(8.0, 0.0, 0.0))
-	_put(pose, "forearmR", Vector3(8.0, 0.0, 0.0))
-	_fill_fingers(pose, 6.0, 14.0)
+	# Long leg out, deep knee under the body, both skates kept for the planter.
+	_put(pose, "hips", Vector3(18.0, 8.0, 0.0))
+	_put(pose, "chest", Vector3(10.0, -4.0, 0.0))
+	_put(pose, "head", Vector3(-6.0, 0.0, 0.0))
+	_put(pose, "thighL", Vector3(6.0, 48.0, -8.0))
+	_put(pose, "shinL", Vector3(-14.0, 0.0, 0.0))
+	_put(pose, "footL", Vector3(6.0, 0.0, 36.0))
+	_put(pose, "thighR", Vector3(42.0, -8.0, 8.0))
+	_put(pose, "shinR", Vector3(-70.0, 0.0, 0.0))
+	_put(pose, "armL", Vector3(8.0, 0.0, -68.0))
+	_put(pose, "armR", Vector3(8.0, 0.0, 68.0))
+	_put(pose, "forearmL", Vector3(16.0, 0.0, 0.0))
+	_put(pose, "forearmR", Vector3(16.0, 0.0, 0.0))
+	_fill_fingers(pose, 6.0, 8.0)
 	_fill_toes(pose, 4.0)
 
 func _pose_crouch(pose: Dictionary) -> void:
@@ -553,7 +590,7 @@ func update_pose(
 	elif state == "SKATE" and speed > 0.8:
 		if is_boosting:
 			key = "BOOST"
-			_pose_cruise(pose, lean, 1.0)
+			_pose_boost(pose, lean)
 		elif speed_norm >= 0.78 and absf(lean) < 0.55:
 			key = "CRUISE"
 			_pose_cruise(pose, lean, 0.0)
@@ -575,6 +612,9 @@ func update_pose(
 	last_key = key
 	for bname in bones.keys():
 		var deg: Vector3 = pose.get(bname, Vector3.ZERO)
+		# On this rig local Z pitches toward the toes. The pose numbers store that lean in X.
+		if bname in TORSO:
+			deg = Vector3(deg.z, deg.y, deg.x)
 		var target: Quaternion = rest_rots[bname] * Quaternion.from_euler(Vector3(deg_to_rad(deg.x), deg_to_rad(deg.y), deg_to_rad(deg.z)))
 		var tau := _tau_for(bname, snapping)
 		var blend := 1.0 - exp(-delta / tau)
@@ -588,9 +628,77 @@ func update_pose(
 		elif key == "POP" or key == "HOCKEY":
 			drop = -0.08
 		elif key == "BOOST":
-			drop = -0.1
+			drop = -0.16
 		elif key == "STRIDE":
-			drop = -0.04
+			drop = -0.03
 		var hip_i: int = bones["hips"]
 		var cur_p: Vector3 = skel.get_bone_pose_position(hip_i)
 		skel.set_bone_pose_position(hip_i, cur_p.lerp(rest_hips_pos + Vector3(0.0, drop, 0.0), clampf(1.0 - exp(-delta / 0.06), 0.0, 1.0)))
+	if key in ["IDLE", "STRIDE", "CRUISE", "BOOST", "HOCKEY", "LAND", "POP"]:
+		skel.force_update_all_bone_transforms()
+		_plant_feet()
+
+func _plant_feet() -> void:
+	if ankle_l < 0 or not bones.has("thighL"):
+		return
+	var side := face.cross(Vector3.UP)
+	if side.length() < 0.01:
+		side = Vector3.RIGHT
+	else:
+		side = side.normalized()
+	_plant_leg("thighL", "shinL", ankle_l, side)
+	_plant_leg("thighR", "shinR", ankle_r, -side)
+
+func _plant_leg(thigh_name: String, shin_name: String, ankle: int, outward: Vector3) -> void:
+	if ankle < 0 or not bones.has(thigh_name) or not bones.has(shin_name):
+		return
+	var thigh_i: int = bones[thigh_name]
+	var shin_i: int = bones[shin_name]
+	var a: Vector3 = skel.get_bone_global_pose(thigh_i).origin
+	var b: Vector3 = skel.get_bone_global_pose(shin_i).origin
+	var c: Vector3 = skel.get_bone_global_pose(ankle).origin
+	var l1 := a.distance_to(b)
+	var l2 := b.distance_to(c)
+	if l1 < 0.02 or l2 < 0.02:
+		return
+	var target := Vector3(c.x, ground_y, c.z)
+	var height := a.y - ground_y
+	var max_r := l1 + l2 - 0.004
+	var horiz_max := sqrt(maxf(0.0, max_r * max_r - height * height))
+	var flat := Vector3(target.x - a.x, 0.0, target.z - a.z)
+	if flat.length() > horiz_max:
+		flat = flat.normalized() * horiz_max if flat.length() > 0.001 else Vector3.ZERO
+		target = Vector3(a.x, ground_y, a.z) + flat
+	var offset := target - a
+	var dist := offset.length()
+	if dist < 0.001:
+		return
+	var min_r := absf(l1 - l2) + 0.004
+	var dc := clampf(dist, min_r, max_r)
+	var dir := offset / dist
+	var cos_a := clampf((l1 * l1 + dc * dc - l2 * l2) / (2.0 * l1 * dc), -1.0, 1.0)
+	var sin_a := sqrt(maxf(0.0, 1.0 - cos_a * cos_a))
+	var pole := target + face * 0.55 + Vector3.UP * 0.4 + outward * 0.18
+	var up := pole - a
+	up = up - dir * up.dot(dir)
+	if up.length() < 0.0001:
+		up = Vector3.UP
+	up = up.normalized()
+	var mid: Vector3 = a + dir * (l1 * cos_a) + up * (l1 * sin_a)
+	var end: Vector3 = a + dir * dc
+	_aim_bone(thigh_i, b - a, mid - a)
+	skel.force_update_all_bone_transforms()
+	b = skel.get_bone_global_pose(shin_i).origin
+	c = skel.get_bone_global_pose(ankle).origin
+	_aim_bone(shin_i, c - b, end - b)
+
+func _aim_bone(bone_idx: int, current_dir: Vector3, want_dir: Vector3) -> void:
+	if current_dir.length() < 0.0001 or want_dir.length() < 0.0001:
+		return
+	var dq := Quaternion(current_dir.normalized(), want_dir.normalized())
+	var parent := skel.get_bone_parent(bone_idx)
+	var parent_basis := Basis.IDENTITY
+	if parent >= 0:
+		parent_basis = skel.get_bone_global_pose(parent).basis
+	var turned: Basis = Basis(dq) * skel.get_bone_global_pose(bone_idx).basis
+	skel.set_bone_pose_rotation(bone_idx, (parent_basis.inverse() * turned).get_rotation_quaternion())
