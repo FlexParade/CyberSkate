@@ -293,21 +293,25 @@ public class SkatePose : MonoBehaviour
         }
         else if (state == "Rocket")
         {
-            p("chest", 16f, 0f, 0f);
-            p("thighL", 75f, 0f, -10f);
-            p("thighR", 75f, 0f, 10f);
-            p("shinL", 110f, 0f, 0f);
-            p("shinR", 110f, 0f, 0f);
-            p("armL", 60f, 0f, 8f);
-            p("armR", 60f, 0f, -8f);
+            p("chest", 22f, 0f, 0f);
+            p("thighL", 95f, 0f, -18f);
+            p("thighR", 95f, 0f, 18f);
+            p("shinL", 130f, 0f, 0f);
+            p("shinR", 130f, 0f, 0f);
+            p("armL", 110f, 0f, 14f);
+            p("armR", 110f, 0f, -14f);
+            p("forearmL", 40f, 0f, 0f);
+            p("forearmR", 40f, 0f, 0f);
         }
         else if (state == "Method")
         {
-            p("chest", -22f, 0f, 8f);
-            p("thighR", 24f, 0f, 14f);
-            p("shinR", 70f, 0f, 0f);
-            p("armR", -35f, 0f, -16f);
-            p("armL", 12f, 0f, 20f);
+            p("chest", -35f, 0f, 14f);
+            p("hips", -12f, 0f, 0f);
+            p("thighR", 30f, 0f, 18f);
+            p("shinR", 80f, 0f, 0f);
+            p("thighL", 18f, 0f, -10f);
+            p("armR", -70f, 0f, -28f);
+            p("armL", 20f, 0f, 24f);
         }
         else if (state == "Karate")
         {
@@ -324,11 +328,13 @@ public class SkatePose : MonoBehaviour
         }
         else if (state == "Mute")
         {
-            p("chest", 20f, 8f, 6f);
-            p("thighL", 70f, 0f, -8f);
-            p("shinL", 100f, 0f, 0f);
-            p("armR", 55f, 0f, -10f);
-            p("armL", -25f, 0f, 16f);
+            p("chest", 28f, 10f, 8f);
+            p("thighL", 88f, 0f, -16f);
+            p("shinL", 120f, 0f, 0f);
+            p("thighR", 12f, 0f, 8f);
+            p("armR", 100f, 0f, -18f);
+            p("forearmR", 30f, 0f, 0f);
+            p("armL", -40f, 0f, 20f);
         }
         else if (state == "Tuck")
         {
@@ -361,10 +367,10 @@ public class SkatePose : MonoBehaviour
             anim.CrossFade(state, 0.12f);
     }
 
-    public void Advance(float dt, float speed, bool boost)
+    public void Advance(float dt, float speed, bool boost, bool reversed = false)
     {
         float rate = Mathf.Clamp(speed / (boost ? 7f : 4.2f), 0.75f, 1.8f);
-        mixamoTime += dt * rate;
+        mixamoTime += dt * rate * (reversed ? -1f : 1f);
     }
 
     public void SpinWheels(float speed, float dt)
