@@ -17,6 +17,8 @@ var ankle_l := -1
 var ankle_r := -1
 var ground_y := 0.12
 var face := Vector3(0.0, 0.0, 1.0)
+var mixamo: Dictionary = {}
+var mixamo_time := 0.0
 
 const CORE := ["hips", "chest", "head"]
 const TORSO := ["hips", "spine", "spine1", "chest", "head"]
@@ -553,6 +555,44 @@ func _apply_cloth(pose: Dictionary, speed_norm: float, lean: float, tuck: float,
 	_put(pose, "hairFringe01", Vector3(cloth_swing * 0.35, 0.0, -side * 0.3))
 	_put(pose, "hairFringe02", Vector3(cloth_swing * 0.55, 0.0, -side * 0.4))
 
+func _play_mixamo(clip: String, t: float) -> bool:
+	if mixamo.is_empty():
+		var txt := FileAccess.get_file_as_string("res://assets/animations/mixamo_locomotion.json")
+		if txt == "":
+			return false
+		var parsed = JSON.parse_string(txt)
+		if typeof(parsed) != TYPE_DICTIONARY:
+			return false
+		mixamo = parsed
+	if not mixamo.has(clip):
+		return false
+	var data: Dictionary = mixamo[clip]
+	var frames: Array = data["frames"]
+	if frames.is_empty():
+		return false
+	var fps := float(data["fps"])
+	var n := frames.size()
+	var x := fposmod(t * fps, float(n))
+	var i0 := int(x) % n
+	var i1 := (i0 + 1) % n
+	var u := x - float(int(x))
+	var f0: Dictionary = frames[i0]
+	var f1: Dictionary = frames[i1]
+	skel.reset_bone_poses()
+	for bname in f0.keys():
+		var idx := skel.find_bone(String(bname))
+		if idx < 0 or not f1.has(bname):
+			continue
+		var a: Array = f0[bname]
+		var b: Array = f1[bname]
+		var q := Quaternion(float(a[0]), float(a[1]), float(a[2]), float(a[3])).slerp(
+			Quaternion(float(b[0]), float(b[1]), float(b[2]), float(b[3])), u)
+		skel.set_bone_pose_rotation(idx, q)
+		for alias in RIG_ALIAS.keys():
+			if RIG_ALIAS[alias] == String(bname) and cur_rots.has(alias):
+				cur_rots[alias] = q
+	return true
+
 func _tau_for(bname: String, snapping: bool) -> float:
 	if bname.begins_with("coat") or bname.begins_with("hair"):
 		return 0.16
@@ -580,6 +620,15 @@ func update_pose(
 ) -> void:
 	if skel == null:
 		return
+	# Mixamo walk and run drive skating. Tricks, brakes and air stay on the pose set.
+	if state == "SKATE" and speed > 1.0 and trick_t <= 0.0 and not is_braking and land_t <= 0.05:
+		var speed_norm_m := clampf(speed / maxf(max_cruise, 1.0), 0.0, 1.6)
+		var clip := "run" if is_boosting or speed_norm_m > 0.55 else "walk"
+		var rate := clampf(speed / (7.0 if clip == "run" else 4.2), 0.75, 1.8)
+		mixamo_time += delta * rate
+		if _play_mixamo(clip, mixamo_time):
+			last_key = "MIXAMO:" + clip
+			return
 	idle_phase += delta * 2.4
 	var speed_norm := clampf(speed / maxf(max_cruise, 1.0), 0.0, 1.6)
 	var pushing := state == "SKATE" and speed > 1.2 and not is_braking and not is_boosting and speed_norm < 0.78
