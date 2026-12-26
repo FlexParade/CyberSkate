@@ -17,6 +17,7 @@ func _ready() -> void:
 	_build_poles()
 	_build_night_market_props()
 	_build_skyline()
+	_mount_arena_manifest()
 
 func _make_toon_mat(color: Color, emission: Color = Color.BLACK, emission_energy: float = 0.0, tex: Texture2D = null, emissive_tex: Texture2D = null) -> StandardMaterial3D:
 	var mat := StandardMaterial3D.new()
@@ -554,3 +555,765 @@ func _build_skyline() -> void:
 		var nc: Color = neon_colors[i % neon_colors.size()]
 		band.material_override = _make_toon_mat(nc, nc, 1.9)
 		add_child(band)
+
+
+# --- Additive environment integration API ------------------------------------
+# All coordinates below are local to NightMarketArena. Returned data are copies.
+
+signal external_prop_registered(node: Node3D, slot_name: String)
+
+var _external_props: Dictionary = {}
+
+# Stage metadata is plain data so the Custom Stage Maker can save it as JSON.
+@export var stage_id: String = "night_market"
+@export var lighting_preset: String = "night"
+@export var power_poles: Array[Dictionary] = []
+
+func _serialize_stage_value(value: Variant) -> Variant:
+	match typeof(value):
+		TYPE_VECTOR3:
+			var v: Vector3 = value
+			return [v.x, v.y, v.z]
+		TYPE_COLOR:
+			var c: Color = value
+			return [c.r, c.g, c.b, c.a]
+		TYPE_AABB:
+			var box: AABB = value
+			return {"position": _serialize_stage_value(box.position), "size": _serialize_stage_value(box.size)}
+		TYPE_TRANSFORM3D:
+			var tr: Transform3D = value
+			return {
+				"origin": _serialize_stage_value(tr.origin),
+				"basis_x": _serialize_stage_value(tr.basis.x),
+				"basis_y": _serialize_stage_value(tr.basis.y),
+				"basis_z": _serialize_stage_value(tr.basis.z),
+			}
+		TYPE_NODE_PATH, TYPE_STRING_NAME:
+			return str(value)
+		TYPE_DICTIONARY:
+			var out := {}
+			for key in value.keys():
+				out[str(key)] = _serialize_stage_value(value[key])
+			return out
+		TYPE_ARRAY, TYPE_PACKED_VECTOR3_ARRAY, TYPE_PACKED_STRING_ARRAY, TYPE_PACKED_FLOAT32_ARRAY, TYPE_PACKED_FLOAT64_ARRAY, TYPE_PACKED_INT32_ARRAY, TYPE_PACKED_INT64_ARRAY:
+			var items := []
+			for item in value:
+				items.append(_serialize_stage_value(item))
+			return items
+		_:
+			return value
+
+func _stage_vector(value: Array) -> Vector3:
+	return Vector3(float(value[0]), float(value[1]), float(value[2]))
+
+func get_stage_metadata() -> Dictionary:
+	var metadata := {
+		"schema_version": 1,
+		"stage_id": stage_id,
+		"name": "Night-Market Lot",
+		"lighting_preset": lighting_preset,
+		"coordinate_space": "local",
+		"bounds": {"min": [-ARENA_HALF, 0.0, -ARENA_HALF], "max": [ARENA_HALF, 12.0, ARENA_HALF]},
+		"spawn": [0.0, 0.2, 18.0],
+		"power_poles": power_poles.duplicate(true),
+		"graffiti_spots": get_graffiti_spots(),
+		"poles": poles.duplicate(true),
+		"boost_pads": boost_pads.duplicate(true),
+	}
+	return _serialize_stage_value(metadata)
+
+func get_rail_definitions() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for i in range(rails.size()):
+		var rail: Dictionary = rails[i]
+		var pts: PackedVector3Array = (rail["points"] as PackedVector3Array).duplicate()
+		var length := 0.0
+		var segments: Array[Dictionary] = []
+		var bounds := AABB(pts[0], Vector3.ZERO) if not pts.is_empty() else AABB()
+		for j in range(pts.size()):
+			bounds = bounds.expand(pts[j])
+			if j < pts.size() - 1:
+				var seg_len := pts[j].distance_to(pts[j + 1])
+				length += seg_len
+				segments.append({
+					"start": pts[j],
+					"end": pts[j + 1],
+					"length": seg_len,
+					"direction": (pts[j + 1] - pts[j]).normalized(),
+				})
+		var clearance := Vector3(2.35, 0.0, 2.35)
+		var clear_bounds := AABB(
+			bounds.position - clearance,
+			bounds.size + Vector3(clearance.x * 2.0, 3.0, clearance.z * 2.0)
+		)
+		result.append({
+			"index": i,
+			"name": rail["name"],
+			"points": pts,
+			"color": rail["color"],
+			"length": length,
+			"radius": 0.095,
+			"segments": segments,
+			"snap_distance": 2.35,
+			"clearance_radius": 2.35,
+			"clearance_height": 3.0,
+			"bounds": bounds,
+			"clearance_bounds": clear_bounds,
+			"node_path": NodePath(str(rail.get("node_path", "Rail_" + String(rail["name"])))),
+		})
+	result.assign(_serialize_stage_value(result))
+	return result
+
+func get_wallride_definitions() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for i in range(wallride_walls.size()):
+		var w: Dictionary = wallride_walls[i]
+		var origin: Vector3 = w["origin"]
+		var right: Vector3 = w["right"]
+		var up: Vector3 = w["up"]
+		var normal: Vector3 = w["normal"]
+		var hw := float(w["half_width"])
+		var hh := float(w["half_height"])
+		var corners := PackedVector3Array([
+			origin - right * hw - up * hh,
+			origin + right * hw - up * hh,
+			origin + right * hw + up * hh,
+			origin - right * hw + up * hh,
+		])
+		var bounds := AABB(corners[0], Vector3.ZERO)
+		for corner in corners:
+			bounds = bounds.expand(corner)
+			bounds = bounds.expand(corner + normal * 2.2)
+		var d := w.duplicate(true)
+		d.merge({
+			"index": i,
+			"width": hw * 2.0,
+			"height": hh * 2.0,
+			"corners": corners,
+			"snap_distance": 2.2,
+			"ride_offset": 0.20,
+			"clearance_depth": 2.2,
+			"clearance_bounds": bounds,
+			"transform": Transform3D(Basis(right, up, normal), origin),
+		}, true)
+		result.append(d)
+	result.assign(_serialize_stage_value(result))
+	return result
+
+func _add_prop_slot(slots: Dictionary, slot_name: String, pos: Vector3, kind: String, size: Vector3, face_center: bool = true) -> void:
+	var basis := Basis.IDENTITY
+	if face_center:
+		var toward := Vector3(-pos.x, 0.0, -pos.z)
+		if toward.length() > 0.01:
+			# Slot +Z faces the arena center.
+			var z_axis := toward.normalized()
+			var x_axis := Vector3.UP.cross(z_axis).normalized()
+			basis = Basis(x_axis, Vector3.UP, z_axis)
+	slots[slot_name] = {
+		"name": slot_name,
+		"kind": kind,
+		"position": pos,
+		"transform": Transform3D(basis, pos),
+		"size": size,
+	}
+
+func get_prop_anchor_slots() -> Dictionary:
+	var slots: Dictionary = {}
+	var market := [
+		Vector3(-50.0, 0.0, -30.0), Vector3(-50.0, 0.0, -10.0),
+		Vector3(-50.0, 0.0, 10.0), Vector3(-50.0, 0.0, 30.0),
+		Vector3(50.0, 0.0, -30.0), Vector3(50.0, 0.0, -10.0),
+		Vector3(50.0, 0.0, 10.0), Vector3(50.0, 0.0, 30.0),
+	]
+	for i in range(market.size()):
+		_add_prop_slot(slots, "market_%d" % i, market[i], "market", Vector3(6.0, 5.0, 6.0))
+
+	var corners := [
+		Vector3(-56.0, 0.0, -56.0), Vector3(56.0, 0.0, -56.0),
+		Vector3(-56.0, 0.0, 56.0), Vector3(56.0, 0.0, 56.0),
+	]
+	for i in range(corners.size()):
+		_add_prop_slot(slots, "landmark_%d" % i, corners[i], "landmark", Vector3(10.0, 12.0, 10.0))
+
+	for i in range(0, wallride_walls.size(), 2):
+		var w: Dictionary = wallride_walls[i]
+		var origin: Vector3 = w["origin"]
+		var normal: Vector3 = w["normal"]
+		var right: Vector3 = w["right"]
+		var hh := float(w["half_height"])
+		var center := origin - normal * 0.38
+		var idx := i / 2
+		var top := center + Vector3.UP * (hh + 0.35)
+		slots["billboard_%d_top" % idx] = {
+			"name": "billboard_%d_top" % idx,
+			"kind": "billboard_top",
+			"position": top,
+			"transform": Transform3D(Basis(right, Vector3.UP, normal), top),
+			"size": Vector3(float(w["half_width"]) * 2.0, 2.0, 0.7),
+		}
+
+	var arch_zs := [6.0, -14.0, -34.0]
+	for i in range(arch_zs.size()):
+		_add_prop_slot(slots, "arch_%d_top" % i, Vector3(0.0, 9.25, arch_zs[i]), "overhead", Vector3(17.5, 3.0, 1.0), false)
+
+	for key in slots.keys():
+		var count := 0
+		if _external_props.has(key):
+			for existing in _external_props[key]:
+				if is_instance_valid(existing):
+					count += 1
+		slots[key]["prop_count"] = count
+	return _serialize_stage_value(slots)
+
+func register_external_prop(node: Node3D, slot_name: String) -> bool:
+	if node == null or not is_instance_valid(node) or node == self or node.is_ancestor_of(self):
+		push_warning("NightMarketArena: invalid external prop.")
+		return false
+	var slots := get_prop_anchor_slots()
+	if not slots.has(slot_name):
+		push_warning("NightMarketArena: unknown prop anchor slot '%s'." % slot_name)
+		return false
+
+	for key in _external_props.keys():
+		var registered: Array = _external_props[key]
+		registered.erase(node)
+
+	var container := get_node_or_null("ExternalProps") as Node3D
+	if container == null:
+		container = Node3D.new()
+		container.name = "ExternalProps"
+		add_child(container)
+
+	var parent := node.get_parent()
+	if parent != null:
+		parent.remove_child(node)
+	container.add_child(node)
+	var anchor: Dictionary = slots[slot_name]["transform"]
+	node.transform = Transform3D(
+		Basis(_stage_vector(anchor["basis_x"]), _stage_vector(anchor["basis_y"]), _stage_vector(anchor["basis_z"])),
+		_stage_vector(anchor["origin"])
+	)
+	node.set_meta("arena_prop_slot", slot_name)
+	if not _external_props.has(slot_name):
+		_external_props[slot_name] = []
+	(_external_props[slot_name] as Array).append(node)
+	external_prop_registered.emit(node, slot_name)
+	return true
+
+
+# --- Pod 3 arena mesh kit -----------------------------------------------------
+const ARENA_MANIFEST_PATH := "res://assets/arena/arena_manifest.json"
+
+signal graffiti_sprayed(spot_id: String, color: Color, points: int)
+
+var arena_asset_instances: Array[Dictionary] = []
+var graffiti_spots: Array[Dictionary] = []
+var _arena_scene_cache: Dictionary = {}
+var _graffiti_texture: ImageTexture
+
+# The manifest leaves these additional assets unplaced. Keep them on the
+# outskirts so the original center combo routes remain clear.
+const ADDITIONAL_ARENA_PLACEMENTS := {
+	"ramp_quarterpipe": {"position": [-12.0, 0.0, -56.0], "rotation_y_degrees": 0.0},
+	"rail_low_flatbar_046": {"position": [0.0, 0.0, 54.0], "rotation_y_degrees": 0.0},
+	"rail_mid_street_105": {"position": [4.0, 0.0, 54.0], "rotation_y_degrees": 0.0},
+	"rail_sky_320": {"position": [8.0, 0.0, 54.0], "rotation_y_degrees": 0.0},
+	"billboard_rooftop": {"position": [16.0, 0.0, -56.0], "rotation_y_degrees": 0.0},
+	"billboard_street_sign": {"position": [-36.0, 0.0, 50.0], "rotation_y_degrees": 0.0},
+	"wall_graffiti_taggable": {"position": [-28.0, 0.0, -56.0], "rotation_y_degrees": 0.0},
+	"prop_vending_machine": {"position": [36.0, 0.0, 50.0], "rotation_y_degrees": 180.0},
+	"prop_barrier": {"position": [32.0, 0.0, -54.0], "rotation_y_degrees": 0.0},
+	"prop_neon_pylon": {"position": [40.0, 0.0, -54.0], "rotation_y_degrees": 0.0},
+	"prop_bench": {"position": [-40.0, 0.0, 54.0], "rotation_y_degrees": 180.0},
+	"prop_lantern": {"position": [44.0, 0.0, 54.0], "rotation_y_degrees": 0.0},
+}
+
+func _load_arena_manifest() -> Dictionary:
+	var parsed: Variant = null
+	if FileAccess.file_exists(ARENA_MANIFEST_PATH):
+		var json := JSON.new()
+		if json.parse(FileAccess.get_file_as_string(ARENA_MANIFEST_PATH)) == OK:
+			parsed = json.data
+	if not parsed is Dictionary and ResourceLoader.exists(ARENA_MANIFEST_PATH):
+		var resource: Resource = ResourceLoader.load(ARENA_MANIFEST_PATH)
+		if resource is JSON:
+			parsed = (resource as JSON).data
+	if parsed is Dictionary and (parsed as Dictionary).get("assets") is Array:
+		return parsed
+	return {}
+
+func _instantiate_arena_asset(path: String) -> Node3D:
+	if path.is_empty():
+		return null
+	if not _arena_scene_cache.has(path):
+		var packed: PackedScene = null
+		if ResourceLoader.exists(path, "PackedScene"):
+			packed = ResourceLoader.load(path, "PackedScene") as PackedScene
+		_arena_scene_cache[path] = packed
+	var scene := _arena_scene_cache[path] as PackedScene
+	if scene == null:
+		return null
+	var instance := scene.instantiate()
+	if instance is Node3D:
+		return instance as Node3D
+	if instance != null:
+		instance.free()
+	return null
+
+func _mount_arena_manifest() -> void:
+	var manifest := _load_arena_manifest()
+	if manifest.is_empty():
+		return
+	var container := Node3D.new()
+	container.name = "ArenaAssetKit"
+	add_child(container)
+	var originals := get_children()
+
+	for value in manifest["assets"]:
+		if not value is Dictionary:
+			continue
+		var asset: Dictionary = value
+		var id := str(asset.get("id", ""))
+		if id.is_empty():
+			continue
+		var placements: Array = []
+		var raw_placements: Variant = asset.get("placements", [])
+		if raw_placements is Array:
+			placements = raw_placements
+		var additional := str(asset.get("integration", "existing")) == "additional"
+		if placements.is_empty() and additional and ADDITIONAL_ARENA_PLACEMENTS.has(id):
+			placements = [ADDITIONAL_ARENA_PLACEMENTS[id]]
+
+		for j in range(placements.size()):
+			if not placements[j] is Dictionary:
+				continue
+			var placement: Dictionary = placements[j]
+			var p: Variant = placement.get("position")
+			if not p is Array or (p as Array).size() != 3:
+				continue
+			var tr := Transform3D(
+				Basis(Vector3.UP, deg_to_rad(float(placement.get("rotation_y_degrees", 0.0)))),
+				_stage_vector(p)
+			)
+			var holder := Node3D.new()
+			holder.name = "%s_%d" % [id, j]
+			holder.transform = tr
+			container.add_child(holder)
+
+			var model := _instantiate_arena_asset(str(asset.get("path", "")))
+			var loaded := model != null
+			if loaded:
+				holder.add_child(model)
+				if not additional:
+					for original in _find_original_arena_visuals(originals, id, placement, tr.origin):
+						_hide_arena_visuals(original)
+			elif additional:
+				holder.add_child(_make_arena_fallback(asset))
+
+			if additional:
+				_build_additional_arena_collision(holder, asset)
+
+			var record := {
+				"id": "%s_%d" % [id, j],
+				"asset_id": id,
+				"path": str(asset.get("path", "")),
+				"node_path": str(get_path_to(holder)),
+				"position": tr.origin,
+				"transform": tr,
+				"loaded": loaded,
+				"additional": additional,
+			}
+			if asset.has("wallride_normal"):
+				record["wallride_normal"] = (tr.basis * _stage_vector(asset["wallride_normal"])).normalized()
+			if asset.has("spiral_radius_m"):
+				record["spiral_radius_m"] = float(asset["spiral_radius_m"])
+			arena_asset_instances.append(record)
+			holder.set_meta("arena_asset_id", id)
+			holder.set_meta("arena_asset_loaded", loaded)
+			_register_arena_asset_metadata(asset, tr, str(record["id"]), additional)
+
+func _horizontal_near(a: Vector3, b: Vector3) -> bool:
+	return Vector2(a.x - b.x, a.z - b.z).length() < 0.05
+
+func _find_original_arena_visuals(originals: Array, id: String, placement: Dictionary, pos: Vector3) -> Array[Node3D]:
+	var found: Array[Node3D] = []
+	var source := str(placement.get("source", ""))
+	for child in originals:
+		if not is_instance_valid(child) or not child is Node3D:
+			continue
+		var n := child as Node3D
+		if source.begins_with("Rail_"):
+			if str(n.name) == source:
+				found.append(n)
+			continue
+		match source:
+			"_build_wallride_billboards":
+				if n is StaticBody3D and str(n.name).begins_with("Wallride_") and _horizontal_near(n.position, pos):
+					found.append(n)
+			"_build_ramps":
+				if n is StaticBody3D and n.position.distance_to(pos) < 0.05:
+					found.append(n)
+			"_build_boost_pads":
+				if n is MeshInstance3D and (n as MeshInstance3D).mesh is PlaneMesh and _horizontal_near(n.position, pos):
+					found.append(n)
+			"_build_poles":
+				if n is MeshInstance3D and (n as MeshInstance3D).mesh is CylinderMesh and _horizontal_near(n.position, pos):
+					found.append(n)
+			"_build_night_market_props":
+				if id.begins_with("prop_portal_arch_"):
+					if n is MeshInstance3D and (n as MeshInstance3D).mesh is BoxMesh:
+						if absf(n.position.z - pos.z) < 0.05 and n.position.y >= 4.0 and absf(n.position.x - pos.x) <= 8.6:
+							found.append(n)
+				elif n is StaticBody3D and _horizontal_near(n.position, pos):
+					found.append(n)
+	return found
+
+func _hide_arena_visuals(node: Node) -> void:
+	if node is MeshInstance3D:
+		(node as MeshInstance3D).visible = false
+	for child in node.get_children():
+		_hide_arena_visuals(child)
+
+func _make_arena_fallback(asset: Dictionary) -> Node3D:
+	var root := Node3D.new()
+	root.name = "Fallback"
+	var collision: Dictionary = asset.get("collision", {})
+	var kind := str(collision.get("type", "none"))
+	var mat := _make_toon_mat(Color(0.25, 0.22, 0.42), Color(0.12, 0.10, 0.25), 0.5)
+	if kind == "grind_polyline":
+		var pts: Array = collision.get("points", [])
+		for i in range(pts.size() - 1):
+			var a := _stage_vector(pts[i])
+			var b := _stage_vector(pts[i + 1])
+			var mi := MeshInstance3D.new()
+			var cyl := CylinderMesh.new()
+			cyl.top_radius = float(collision.get("radius", 0.095))
+			cyl.bottom_radius = cyl.top_radius
+			cyl.height = a.distance_to(b)
+			mi.mesh = cyl
+			mi.material_override = mat
+			var dir := (b - a).normalized()
+			var x_axis := Vector3.UP.cross(dir)
+			if x_axis.length() < 0.001:
+				x_axis = Vector3.RIGHT
+			x_axis = x_axis.normalized()
+			mi.transform = Transform3D(Basis(x_axis, dir, dir.cross(x_axis).normalized()), (a + b) * 0.5)
+			root.add_child(mi)
+			for endpoint in [a, b]:
+				var post := MeshInstance3D.new()
+				var pc := CylinderMesh.new()
+				pc.top_radius = 0.06
+				pc.bottom_radius = 0.08
+				pc.height = maxf(0.05, endpoint.y)
+				post.mesh = pc
+				post.position = Vector3(endpoint.x, pc.height * 0.5, endpoint.z)
+				post.material_override = mat
+				root.add_child(post)
+	elif kind == "profile_extrusion":
+		var mi := MeshInstance3D.new()
+		var arrays := []
+		arrays.resize(Mesh.ARRAY_MAX)
+		arrays[Mesh.ARRAY_VERTEX] = _arena_profile_faces(collision)
+		var mesh := ArrayMesh.new()
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		mi.mesh = mesh
+		mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		mi.material_override = mat
+		root.add_child(mi)
+	else:
+		var bounds: Dictionary = asset.get("bounds", {})
+		var lo := _stage_vector(bounds.get("min", [-0.5, 0.0, -0.5]))
+		var hi := _stage_vector(bounds.get("max", [0.5, 1.0, 0.5]))
+		var mi := MeshInstance3D.new()
+		var box := BoxMesh.new()
+		box.size = (hi - lo).max(Vector3.ONE * 0.01)
+		mi.mesh = box
+		mi.position = (lo + hi) * 0.5
+		mi.material_override = mat
+		root.add_child(mi)
+	return root
+
+func _arena_profile_faces(collision: Dictionary) -> PackedVector3Array:
+	var faces := PackedVector3Array()
+	var profile: Array = collision.get("profile_zy", [])
+	var hw := float(collision.get("width", 1.0)) * 0.5
+	var polygon: Array[Vector2] = []
+	for p in profile:
+		polygon.append(Vector2(float(p[0]), float(p[1])))
+	if polygon.size() < 3:
+		return faces
+	# Close the underside along the ground.
+	var last := polygon[polygon.size() - 1]
+	if last.y > 0.001:
+		polygon.append(Vector2(last.x, 0.0))
+	var packed := PackedVector2Array(polygon)
+	var indices := Geometry2D.triangulate_polygon(packed)
+	for i in range(0, indices.size(), 3):
+		for side in [-1.0, 1.0]:
+			var order := [0, 1, 2] if side < 0.0 else [0, 2, 1]
+			for k in order:
+				var p2 := polygon[indices[i + k]]
+				faces.append(Vector3(side * hw, p2.y, p2.x))
+	for i in range(polygon.size()):
+		var a := polygon[i]
+		var b := polygon[(i + 1) % polygon.size()]
+		var al := Vector3(-hw, a.y, a.x)
+		var ar := Vector3(hw, a.y, a.x)
+		var bl := Vector3(-hw, b.y, b.x)
+		var br := Vector3(hw, b.y, b.x)
+		faces.append_array(PackedVector3Array([al, ar, br, al, br, bl]))
+	return faces
+
+func _build_additional_arena_collision(holder: Node3D, asset: Dictionary) -> void:
+	var collision: Dictionary = asset.get("collision", {})
+	var kind := str(collision.get("type", "none"))
+	var tr := holder.transform
+	if kind == "grind_polyline":
+		var pts := PackedVector3Array()
+		for p in collision.get("points", []):
+			pts.append(tr * _stage_vector(p))
+		if pts.size() >= 2:
+			rails.append({
+				"name": str(holder.name),
+				"points": pts,
+				"color": Color(0.0, 0.92, 1.0),
+				"asset_id": str(asset["id"]),
+				"node_path": str(get_path_to(holder)),
+			})
+		return
+
+	var shape: Shape3D = null
+	var center := Vector3.ZERO
+	match kind:
+		"box":
+			var box := BoxShape3D.new()
+			box.size = _stage_vector(collision.get("size", [1, 1, 1]))
+			center = _stage_vector(collision.get("center", [0, 0, 0]))
+			shape = box
+		"convex":
+			var convex := ConvexPolygonShape3D.new()
+			var pts := PackedVector3Array()
+			for p in collision.get("points", []):
+				pts.append(_stage_vector(p))
+			convex.points = pts
+			shape = convex
+		"profile_extrusion":
+			var concave := ConcavePolygonShape3D.new()
+			concave.backface_collision = true
+			concave.set_faces(_arena_profile_faces(collision))
+			shape = concave
+		"pole":
+			var cyl := CylinderShape3D.new()
+			cyl.radius = float(collision.get("radius", 0.08))
+			cyl.height = float(collision.get("height", 1.0))
+			center.y = cyl.height * 0.5
+			shape = cyl
+	if shape != null:
+		var body := StaticBody3D.new()
+		body.name = "Collision"
+		body.collision_layer = 1
+		var cs := CollisionShape3D.new()
+		cs.shape = shape
+		cs.position = center
+		body.add_child(cs)
+		holder.add_child(body)
+
+func _register_arena_asset_metadata(asset: Dictionary, tr: Transform3D, instance_id: String, additional: bool) -> void:
+	var id := str(asset["id"])
+	var planes: Array = asset.get("wallride_planes", [])
+	for i in range(planes.size()):
+		var plane: Dictionary = planes[i]
+		var origin := tr * _stage_vector(plane["center"])
+		var normal := (tr.basis * _stage_vector(plane["normal"])).normalized()
+		var matched := -1
+		if not additional:
+			for w_idx in range(wallride_walls.size()):
+				var w: Dictionary = wallride_walls[w_idx]
+				if (w["origin"] as Vector3).distance_to(origin) < 0.1 and (w["normal"] as Vector3).dot(normal) > 0.99:
+					matched = w_idx
+					break
+		if matched >= 0:
+			wallride_walls[matched]["wallride_normal"] = normal
+			wallride_walls[matched]["asset_id"] = id
+		elif additional:
+			var right := Vector3.UP.cross(normal).normalized()
+			wallride_walls.append({
+				"name": instance_id if i == 0 else instance_id + " Back",
+				"origin": origin,
+				"right": right,
+				"up": Vector3.UP,
+				"normal": normal,
+				"wallride_normal": normal,
+				"half_width": float(plane["width"]) * 0.5,
+				"half_height": float(plane["height"]) * 0.5,
+				"asset_id": id,
+			})
+
+	if asset.has("spiral_radius_m"):
+		for i in range(poles.size()):
+			var pole: Dictionary = poles[i]
+			if _horizontal_near(pole["pos"], tr.origin):
+				pole["spiral_radius_m"] = float(asset["spiral_radius_m"])
+				pole["asset_id"] = id
+				var spiral: Dictionary = (asset.get("spiral", {}) as Dictionary).duplicate(true)
+				if spiral.has("center"):
+					spiral["center"] = _serialize_stage_value(tr * _stage_vector(spiral["center"]))
+				if spiral.has("axis"):
+					spiral["axis"] = _serialize_stage_value((tr.basis * _stage_vector(spiral["axis"])).normalized())
+				pole["spiral"] = spiral
+				power_poles.append({
+					"id": instance_id,
+					"pole_index": i,
+					"position": pole["pos"],
+					"top": pole["top"],
+					"spiral_radius_m": float(asset["spiral_radius_m"]),
+					"spiral": spiral.duplicate(true),
+				})
+
+	var zones: Array = asset.get("graffiti_zones", [])
+	if zones.is_empty() and asset.get("graffiti_zone_uv") is Dictionary:
+		zones = [asset["graffiti_zone_uv"]]
+	for i in range(zones.size()):
+		var zone: Dictionary = zones[i]
+		var center := tr * _stage_vector(zone["center"])
+		var normal := (tr.basis * _stage_vector(zone["normal"])).normalized()
+		var right := (tr.basis * _stage_vector(zone["right"])).normalized()
+		var up := (tr.basis * _stage_vector(zone.get("up", [0, 1, 0]))).normalized()
+		graffiti_spots.append({
+			"id": "%s_graffiti_%d" % [instance_id, i],
+			"asset_id": id,
+			"position": center,
+			"normal": normal,
+			"right": right,
+			"up": up,
+			"width": float(zone["width"]),
+			"height": float(zone["height"]),
+			"graffiti_zone_uv": zone.duplicate(true),
+			"interactive": bool(asset.get("taggable", true)),
+			"interaction_radius": 4.5,
+			"sprayed": false,
+			"spray_count": 0,
+			"color": [0.0, 0.0, 0.0, 0.0],
+		})
+
+func get_arena_asset_instances() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	result.assign(_serialize_stage_value(arena_asset_instances))
+	return result
+
+func get_power_pole_definitions() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	result.assign(_serialize_stage_value(power_poles))
+	return result
+
+func get_graffiti_spots() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	result.assign(_serialize_stage_value(graffiti_spots))
+	return result
+
+func find_nearest_graffiti_spot(world_position: Vector3) -> Dictionary:
+	var local := to_local(world_position)
+	var best: Dictionary = {}
+	var best_distance := INF
+	for spot in graffiti_spots:
+		if not bool(spot["interactive"]):
+			continue
+		var center: Vector3 = spot["position"]
+		var rel := local + Vector3.UP - center
+		var right: Vector3 = spot["right"]
+		var up: Vector3 = spot["up"]
+		var normal: Vector3 = spot["normal"]
+		var depth := rel.dot(normal)
+		if depth < -0.25:
+			continue
+		var dx := maxf(0.0, absf(rel.dot(right)) - float(spot["width"]) * 0.5)
+		var dy := maxf(0.0, absf(rel.dot(up)) - float(spot["height"]) * 0.5)
+		var distance := Vector3(dx, dy, depth).length()
+		if distance <= float(spot["interaction_radius"]) and distance < best_distance:
+			best_distance = distance
+			best = spot
+	return _serialize_stage_value(best)
+
+func spray_graffiti(spot_id: String, color: Color = Color("#00E5FF")) -> bool:
+	for spot in graffiti_spots:
+		if str(spot["id"]) != spot_id:
+			continue
+		if not bool(spot["interactive"]):
+			return false
+		var first := not bool(spot["sprayed"])
+		spot["sprayed"] = true
+		spot["spray_count"] = int(spot["spray_count"]) + 1
+		spot["color"] = [color.r, color.g, color.b, color.a]
+
+		var container := get_node_or_null("GraffitiTags") as Node3D
+		if container == null:
+			container = Node3D.new()
+			container.name = "GraffitiTags"
+			add_child(container)
+		var tag := container.get_node_or_null(NodePath(spot_id)) as MeshInstance3D
+		if tag == null:
+			tag = MeshInstance3D.new()
+			tag.name = spot_id
+			var quad := QuadMesh.new()
+			var size := minf(float(spot["width"]), float(spot["height"])) * 0.8
+			quad.size = Vector2(size, size)
+			tag.mesh = quad
+			var normal: Vector3 = spot["normal"]
+			tag.transform = Transform3D(
+				Basis(spot["right"] as Vector3, spot["up"] as Vector3, normal),
+				(spot["position"] as Vector3) + normal * 0.025
+			)
+			container.add_child(tag)
+		var mat := StandardMaterial3D.new()
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		mat.albedo_texture = _get_graffiti_texture()
+		mat.albedo_color = color
+		mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		tag.material_override = mat
+		graffiti_sprayed.emit(spot_id, color, 500 if first else 0)
+		return true
+	return false
+
+func spray_nearest_graffiti(world_position: Vector3, color: Color = Color("#00E5FF")) -> bool:
+	var spot := find_nearest_graffiti_spot(world_position)
+	if spot.is_empty():
+		return false
+	return spray_graffiti(str(spot["id"]), color)
+
+func _get_graffiti_texture() -> ImageTexture:
+	if _graffiti_texture != null:
+		return _graffiti_texture
+	var size := 64
+	var img := Image.create(size, size, false, Image.FORMAT_RGBA8)
+	for y in range(size):
+		for x in range(size):
+			var p := Vector2((float(x) + 0.5) / size * 2.0 - 1.0, (float(y) + 0.5) / size * 2.0 - 1.0)
+			var angle := atan2(p.y, p.x)
+			var radius := 0.62 + 0.25 * cos(angle * 5.0)
+			var alpha := 1.0 - smoothstep(radius - 0.06, radius + 0.06, p.length())
+			img.set_pixel(x, y, Color(1.0, 1.0, 1.0, alpha))
+	_graffiti_texture = ImageTexture.create_from_image(img)
+	return _graffiti_texture
+
+func _unhandled_input(event: InputEvent) -> void:
+	var spray := false
+	if event is InputEventKey and event.pressed and not event.echo:
+		spray = event.physical_keycode == KEY_G
+	elif event is InputEventJoypadButton and event.pressed:
+		spray = event.button_index == JOY_BUTTON_DPAD_UP
+	if not spray:
+		return
+	var parent := get_parent()
+	if parent == null:
+		return
+	var skater := parent.get_node_or_null("Skater") as Node3D
+	if skater == null:
+		return
+	var color := Color("#00E5FF")
+	if skater.has_method("get_hud_state"):
+		var hud: Dictionary = skater.call("get_hud_state")
+		var rider: Dictionary = hud.get("active_rider_data", {})
+		color = rider.get("color", color)
+	if spray_nearest_graffiti(skater.global_position, color):
+		get_viewport().set_input_as_handled()

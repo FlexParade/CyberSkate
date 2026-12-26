@@ -243,7 +243,7 @@ function computeFlatSmoothNormals(positions, indices) {
   return normals;
 }
 
-function extractPrimitives(gltf, bin) {
+export function extractPrimitives(gltf, bin) {
   const nodes = gltf.nodes || [];
   const sceneIdx = gltf.scene ?? 0;
   const scene = gltf.scenes?.[sceneIdx];
@@ -374,7 +374,7 @@ function extractPrimitives(gltf, bin) {
 // ---------------------------------------------------------------------------
 // 3. Geometry Normalization (Orientation -> -Z forward, Center X/Z, Ground Y=0, Uniform Scale)
 // ---------------------------------------------------------------------------
-function rotateYInPlace(primitives, angleRad) {
+export function rotateYInPlace(primitives, angleRad) {
   if (Math.abs(angleRad) < 1e-7) return;
   const c = Math.cos(angleRad);
   const s = Math.sin(angleRad);
@@ -872,7 +872,7 @@ function remapPreRiggedWeights(spec, rig, primitives) {
 // ---------------------------------------------------------------------------
 // 7. GLB Binary Assembler (Preserving PBR Materials, Textures, Samplers & Images)
 // ---------------------------------------------------------------------------
-class GlbWriter {
+export class GlbWriter {
   constructor() {
     this.chunks = [];
     this.byteLength = 0;
@@ -952,7 +952,7 @@ class GlbWriter {
 const r6 = (v) => Math.round(v * 1e6) / 1e6;
 const isIdentQ = (q) => Math.abs(q[0]) < 1e-9 && Math.abs(q[1]) < 1e-9 && Math.abs(q[2]) < 1e-9;
 
-function copyMaterialsAndTextures(writer, srcGltf, srcBin) {
+export function copyMaterialsAndTextures(writer, srcGltf, srcBin) {
   if (srcGltf.extensionsUsed?.length) {
     // Keep material/texture extensions, drop geometry compression extensions since we decoded to uncompressed buffers
     const kept = srcGltf.extensionsUsed.filter(

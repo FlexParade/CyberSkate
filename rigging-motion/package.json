@@ -12,7 +12,8 @@
     "rig:all": "npm run build:spec && npm run export:glb && npm run typecheck && npm run validate",
     "rig:meshy": "node scripts/rig-meshy-character.mjs",
     "rig:meshy:test": "node scripts/test-meshy-pipeline.mjs",
-    "rig:webdemo:test": "node scripts/test-webdemo-glb-contract.mjs"
+    "rig:webdemo:test": "node scripts/test-webdemo-glb-contract.mjs",
+    "rig:godot": "node scripts/rig-godot-full-characters.mjs"
   },
   "devDependencies": {
     "@types/three": "^0.170.0",

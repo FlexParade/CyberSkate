@@ -1,84 +1,72 @@
-# CyberSkate Automated Meshy Image-to-3D Auto-Rigging Pipeline
+# CyberSkate Meshy Auto-Rigging Pipeline
 
-**Owner:** Rigging & Skeleton Lead (Pod 4)  
-**Location:** `/workspace/CyberSkate/rigging-motion/`  
-**Supports:** All 12 canonical CyberSkate roster characters (`chrom`, `blaze`, `talia`, `volt`, `kira`, `jinx`, `razor`, `vex`, `witch`, `inferno`, `luna`, `zeno`) defined in `skeleton-spec.json`.
+This pipeline rigs new Meshy characters to the **4a8c29d** skeleton used by Godot 4 and Unity. See [GODOT_SKELETON_CONTRACT.md](GODOT_SKELETON_CONTRACT.md).
 
----
-
-## Quick Start (One-Line Commands)
-
-Run from `/workspace/CyberSkate/rigging-motion/`:
+## Rig Kira
 
 ```bash
-# Rig, skin, align sockets, and QA-verify a single landed Meshy GLB:
-npm run rig:meshy -- --character chrom
-
-# Batch-rig ALL landed Meshy GLBs in /workspace/CyberSkate/meshy/outputs/:
-npm run rig:meshy -- --all
-
-# Custom input/output paths:
-npm run rig:meshy -- --character blaze --in /workspace/CyberSkate/meshy/outputs/blaze.glb --out /workspace/CyberSkate/models/characters/blaze.glb
-
-# Run the automated end-to-end self-test (Chrom, Blaze, Talia, Volt, Kira + Case B pre-rigged):
-npm run rig:meshy:test
+cd /workspace/CyberSkate/rigging-motion && npm run rig:meshy -- --character kira
 ```
 
----
+The command prefers `meshy/processed/<id>.glb`, the full-quality game mesh delivered by the character modeler. If the raw `meshy/outputs/<id>.glb` is newer, it uses the raw file instead. `meshy/inputs/<id>.glb` is the final fallback. Prefer the processed 12k mesh for speed; raw Meshy files can contain well over a million triangles. The rigger itself does not decimate geometry.
 
-## What the Pipeline Does Automatically
+Default outputs are identical copies:
 
-1. **Full Asset Preservation (glTF 2.0 Binary):**
-   - Decodes all mesh primitives (including interleaved `byteStride` vertex buffers and `UNSIGNED_INT` indices for high-poly Meshy meshes > 65k verts).
-   - Preserves every PBR material, embedded PNG/JPEG/WebP texture, sampler, `TEXCOORD_0`/`TEXCOORD_1`, `NORMAL`, `TANGENT`, and `COLOR_0` verbatim.
-   - Auto-generates smooth normals if an input primitive lacks `NORMAL`.
+- `/workspace/CyberSkate/models/meshy/<id>.glb`
+- `/workspace/CyberSkate/godot/assets/models/characters/<id>.glb`
+- `/workspace/CyberSkate/unity/Assets/StreamingAssets/characters/<id>.glb`
 
-2. **Automatic Geometry Normalization:**
-   - Applies all source node transforms cleanly into vertex positions/normals.
-   - Rotates Meshy's default **+Z forward** to CyberSkate's canonical **Y-up, -Z forward** (override with `--facing -z|+x|-x|auto`).
-   - Centers pelvis/torso X & Z at `(0, 0)` and ground-aligns soles (`minY = 0.0`).
-   - Uniformly scales to the character's official height from `skeleton-spec.json` (e.g., Chrom 1.75 m, Blaze 1.80 m, Talia 1.70 m, Volt 1.82 m, Kira 1.66 m; override with `--height <m>`).
+Use `--no-unity` to omit the Unity copy. `--out <file>` or `--output-dir <dir>` writes only to the specified location.
 
-3. **Dual-Mode Rigging & Skinning:**
-   - **Case A — Static Unrigged Meshy GLB (default for Meshy Image-to-3D):**
-     - Instantiates the character's exact canonical hierarchy from `skeleton-spec.json` (16 locked core bones + 8 extended leaf bones + that character's secondary hair/cloth spring chains) with exact `inverseBindMatrices`.
-     - Gently fits `thighL/R` X separation symmetrically within safe canonical tolerances (disable with `--no-fit-joints`).
-     - Computes smooth, anatomical region-aware capsule/segment weights (`JOINTS_0` u16 + `WEIGHTS_0` f32, max 4 influences, strictly normalized to sum `1.0`, zero unweighted or root-only vertices, strict L/R limb isolation so left/right legs and arms never cross-pull).
-   - **Case B — Pre-Rigged Meshy / Mixamo / Blender GLB:**
-     - Auto-detects existing `skins[]`, remaps Mixamo/Meshy/Blender/Unity/Unreal bone names to CyberSkate canonical bone names via alias table + fuzzy matcher, merges & renormalizes weights, and injects missing canonical/secondary bones + all 34 sockets. (Pass `--force-auto-skin` to discard existing weights and run Case A.)
+## Processing
 
-4. **All 34 Canonical Sockets Attached:**
-   - Attaches all 34 canonical sockets including all 14 mandatory v1.3.1 sockets:
-     - `socket_board` locked at `(0, 0, -0.06)` m wheel-flush contact on `root` across all 12 characters.
-     - `socket_blade_L/R`, `socket_grind_L/R`, `socket_vehicle`, `socket_broomstaff`, `socket_spraycan_R`, `socket_hat`, `socket_jacket`, `socket_accessory_back`, `socket_vfx_hand_L/R`, `socket_vfx_aura`, plus carry/grip/camera/police sockets.
+1. Read an uncompressed GLB, normalize it to the roster height, place its feet on Y=0 and rotate Meshy +Z to −Z.
+2. Fit the 65-bone skeleton and classify the mesh using geometry, connectivity, optional source mesh/material names and, when Python with Pillow and NumPy is available, contrasting base-color textures.
+3. Write normalized skin weights with at most four influences, split body, jacket and skates, and preserve all triangles and textures.
+4. Add 31 non-deforming sockets for §7D wardrobe slots and skate/trick trail VFX.
+5. Verify hierarchy parity against all four heroes, hinge axes, inverse binds, weights, sockets, stress poses and Khronos validation, then load and animate the result in an isolated headless Godot 4.3 project.
+6. Publish outputs only if verification passes. Reports go to `qa/meshy_alpha_rig_report.json` and `.md`.
 
-5. **Safe Procedural Backup:**
-   - Before overwriting `/workspace/CyberSkate/models/characters/<id>.glb`, automatically backs up the existing procedural GLB once to `/workspace/CyberSkate/models/characters/_procedural_backup/<id>.glb` (never clobbers an existing backup; disable with `--no-backup`).
+Fused single-piece meshes are segmented automatically, so a small boundary patch can still be assigned to a neighboring region. For more control, deliver separately named meshes or materials containing `jacket`, `coat`, `hoodie`, `shirt`, `pants` or `skates`. Joint positions can be overridden with `--joints`.
 
-6. **Automatic Post-Rig QA Verification:**
-   - Runs **Khronos `gltf-validator`** (asserts `0` errors).
-   - Audits 24/24 canonical bones, character secondary chains, 34/34 sockets (14/14 mandatory + locked `socket_board`), grounding (`|minY| <= 0.005 m`), height (`±1.5%`), and PBR texture preservation.
-   - Verifies 100% normalized weights, 0 NaNs, 0 out-of-range joints, 0 root-only vertices.
-   - Evaluates CPU linear-blend skinning across **6 extreme poses** (`crouch`, `kickflip`, `grind_50_50`, `wall_ride`, `inline_stride`, `bike_broom`) asserting 0 NaN matrices, 0 NaN vertices, and no bounding-box collapse.
-   - Parses with **Three.js `GLTFLoader`** and runs the C++ `cyberskate_skinning_animation` binary if built.
-   - Writes reports to `qa/meshy_rig_report.json` and `qa/meshy_rig_report.md`.
+## Options
 
----
+| Option | Use |
+|---|---|
+| `--character <id>` | Rig one character |
+| `--all` | Rig all discovered new characters, skipping locked heroes |
+| `--in <file>` | Explicit input for one character |
+| `--meshy-dir <dir>` | Discover inputs only in this directory |
+| `--height <m>` | Override height; required for characters absent from the roster |
+| `--facing <axis>` | `+z`, `-z`, `+x`, `-x` or `auto`; default detects previously normalized output, otherwise assumes Meshy +Z |
+| `--coat <mode>` | `auto`, `long`, `short` or `none` |
+| `--template <hero>` | Rest-axis template: chrom (default), blaze, talia or volt |
+| `--joints <file>` | JSON object mapping bone names to [x, y, z] in normalized output meters |
+| `--no-fit-joints` | Use standard joint positions |
+| `--no-texture-segmentation` | Disable texture-assisted segmentation |
+| `--skip-godot` | Skip Godot verification; structural and Khronos checks still run |
+| `--report-dir <dir>` | Change report directory |
+| `--allow-overwrite-locked` | Explicitly allow rigging Chrom, Blaze, Talia or Volt |
 
-## CLI Options Reference
+## Protected heroes
 
-| Flag | Default | Description |
-|---|---|---|
-| `--character <id>` | — | Rig a single roster character (`chrom`, `blaze`, `talia`, `volt`, `kira`, etc.) |
-| `--all` | `false` | Batch-rig every `<id>.glb` matching the 12 roster characters in `--meshy-dir` |
-| `--meshy-dir <dir>` | `/workspace/CyberSkate/meshy/outputs` | Input directory scanned by `--all` and default `--character` |
-| `--in <path>` | `<meshy-dir>/<id>.glb` | Explicit input GLB path |
-| `--out <path>` | `/workspace/CyberSkate/models/characters/<id>.glb` | Explicit output GLB path |
-| `--backup-dir <dir>` | `.../models/characters/_procedural_backup` | One-time backup location before overwriting output |
-| `--no-backup` | `false` | Skip backing up existing output GLB |
-| `--facing <axis>` | `+z` | Input forward axis: `+z` (Meshy default), `-z`, `+x`, `-x`, `auto` |
-| `--height <meters>` | `skeleton-spec.json` | Override target height in meters |
-| `--no-fit-joints` | `false` | Skip mesh-slice symmetric thighX refinement |
-| `--force-auto-skin` | `false` | Force Case A anatomical skinning even on pre-rigged input GLBs |
-| `--skip-verify` | `false` | Skip post-rig QA checks |
-| `--report-dir <dir>` | `rigging-motion/qa` | Output directory for `meshy_rig_report.json/.md` |
+An explicit request for `chrom`, `blaze`, `talia` or `volt` exits with an error by default. The guard also checks output filenames, symbolic links and hard links to hero assets. Batch mode skips locked heroes and continues with new characters. The old `scripts/rig-godot-full-characters.mjs` entry point now forwards to this guarded CLI.
+
+## Tests
+
+```bash
+cd /workspace/CyberSkate/rigging-motion && npm run rig:meshy:test
+```
+
+The test builds a synthetic Kira, runs the CLI in temporary directories, checks parity and stress deformation, validates with Khronos, loads the character and reference heroes in Godot, and tests locked-hero protection. Results are saved to `qa/kira_synthetic_parity_report.json`.
+
+Godot 4.3 headless can log `Parameter "m" is null` from its dummy mesh storage when freeing meshes. The unchanged reference heroes produce the same message; the verifier ignores only that specific message.
+
+## Files
+
+- `scripts/rig-meshy-character.mjs`: CLI and output publishing.
+- `scripts/lib/meshy-alpha-rig.mjs`: current auto-rigger.
+- `scripts/lib/alpha-rig-verify.mjs`: asset and Godot verification.
+- `scripts/lib/locked-heroes.mjs`: protected hero guard.
+- `scripts/lib/meshy-rig-core.mjs`: shared GLB utilities and the legacy December 19 rigger, which is no longer called by the CLI.
+- `archive/`: superseded contract, batch script and coat-motion script.

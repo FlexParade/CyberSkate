@@ -1,327 +1,229 @@
 #!/usr/bin/env node
-// CyberSkate Pod 4 — Automated Meshy Image-to-3D GLB Retargeting, Auto-Rigging & QA CLI
-// Usage:
-//   node scripts/rig-meshy-character.mjs --character chrom
-//   node scripts/rig-meshy-character.mjs --all
-//   node scripts/rig-meshy-character.mjs --character blaze --in /path/to/raw.glb --out /path/to/blaze.glb
-import { readFileSync, writeFileSync, existsSync, mkdirSync, copyFileSync, readdirSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
-import { execFileSync } from "node:child_process";
-import {
-  RIGGING_ROOT,
-  loadSpec,
-  rigMeshyGlbBuffer,
-  verifyRiggedGlb,
-} from "./lib/meshy-rig-core.mjs";
+// Automated Meshy rigging for new CyberSkate characters, locked to 4a8c29d.
+import fs from "node:fs";
+import { basename, dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { assertUnlocked, isLockedCharacter } from "./lib/locked-heroes.mjs";
 
-const CYBERSKATE_ROOT = resolve(RIGGING_ROOT, "..");
-const DEFAULT_MESHY_DIR = join(CYBERSKATE_ROOT, "meshy", "outputs");
-const DEFAULT_MODELS_DIR = join(CYBERSKATE_ROOT, "models", "characters");
-const DEFAULT_MESHY_DROPIN_DIR = join(CYBERSKATE_ROOT, "models", "meshy");
-const DEFAULT_WEBDEMO_DIST_MODELS = join(CYBERSKATE_ROOT, "code", "WebDemo", "dist", "models");
-const DEFAULT_BACKUP_DIR = join(DEFAULT_MODELS_DIR, "_procedural_backup");
-const DEFAULT_REPORT_DIR = join(RIGGING_ROOT, "qa");
+const RIGGING_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const ROOT = resolve(RIGGING_ROOT, "..");
 
-function printHelp() {
-  console.log(`CyberSkate Meshy GLB Auto-Rigging & Verification Pipeline
+function help() {
+  console.log(`CyberSkate Meshy auto-rigger — 4a8c29d Godot 4 / Unity contract
 
 Usage:
-  npm run rig:meshy -- --character <id> [options]
+  npm run rig:meshy -- --character kira [options]
   npm run rig:meshy -- --all [options]
 
 Options:
-  --character <id>      Roster character id (chrom, blaze, talia, volt, kira, jinx, razor, vex, witch, inferno, luna, zeno)
-  --all                 Batch-rig all <id>.glb files found in --meshy-dir
-  --meshy-dir <dir>     Input directory for --all / default inputs (default: ${DEFAULT_MESHY_DIR})
-  --in <path>           Explicit input GLB path (only with --character)
-  --out <path>          Explicit output GLB path (default: ${DEFAULT_MODELS_DIR}/<id>.glb)
-  --backup-dir <dir>    Backup directory for existing output GLBs (default: ${DEFAULT_BACKUP_DIR})
-  --no-backup           Do not back up existing output GLB before overwriting
-  --facing <dir>        Source forward axis: +z (Meshy default), -z, +x, -x, auto (default: +z)
-  --height <meters>     Override character target height in meters (default: skeleton-spec.json)
-  --no-fit-joints       Keep pure canonical joint offsets without mesh-slice thighX fitting
-  --force-auto-skin     Ignore any existing skin in input GLB and run Case A anatomical auto-skin
-  --no-sync-webdemo     Do not mirror rigged GLB into models/meshy/ or WebDemo/dist/models/
-  --skip-verify         Skip post-rig verification suite
-  --report-dir <dir>    Directory for meshy_rig_report.json/.md (default: ${DEFAULT_REPORT_DIR})
-  -h, --help            Show this help
+  --character <id>          New character id; future ids require --height
+  --all                     Rig all discovered new characters; skip locked heroes
+  --in <path>               Explicit input GLB (single character only)
+  --meshy-dir <dir>         Input directory (default: meshy/processed, outputs, inputs)
+  --out <path>              Write only this output GLB (single character only)
+  --output-dir <dir>        Write only <dir>/<id>.glb (single or batch)
+  --facing <axis>           +z (Meshy default), -z, +x, -x, auto
+  --height <meters>         Target height; defaults to skeleton-spec.json
+  --coat <mode>             auto, long, short, none (default: auto)
+  --template <hero>         Reference rest axes: chrom, blaze, talia, volt
+  --joints <path>           JSON joint overrides in normalized output meters
+  --no-texture-segmentation Use geometry and mesh connectivity only
+  --no-fit-joints           Use standard anatomical joint positions
+  --no-unity                Do not mirror default output to Unity StreamingAssets
+  --skip-godot              Skip headless Godot verification
+  --report-dir <dir>        Verification report directory (default: rigging-motion/qa)
+  --allow-overwrite-locked  Explicitly permit rigging chrom, blaze, talia or volt
+  -h, --help                Show help
+
+Default outputs:
+  models/meshy/<id>.glb
+  godot/assets/models/characters/<id>.glb
+  unity/Assets/StreamingAssets/characters/<id>.glb
 `);
 }
 
-function parseArgs(argv) {
-  const opts = {
-    character: null,
-    all: false,
-    meshyDir: DEFAULT_MESHY_DIR,
-    inPath: null,
-    outPath: null,
-    backupDir: DEFAULT_BACKUP_DIR,
-    backup: true,
-    facing: "+z",
-    heightM: null,
-    fitJoints: true,
-    forceAutoSkin: false,
-    syncWebDemo: true,
-    skipVerify: false,
-    reportDir: DEFAULT_REPORT_DIR,
-    help: false,
+function parse(argv) {
+  const o = { allow: false, coat: "auto", fit: true, unity: true, godot: true };
+  const values = {
+    "--character": "character", "--in": "in", "--meshy-dir": "meshyDir", "--out": "out",
+    "--output-dir": "outputDir", "--facing": "facing", "--height": "height", "--coat": "coat",
+    "--template": "template", "--joints": "joints", "--report-dir": "reportDir",
   };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
-    if (a === "-h" || a === "--help") opts.help = true;
-    else if (a === "--all") opts.all = true;
-    else if (a === "--no-backup") opts.backup = false;
-    else if (a === "--no-fit-joints") opts.fitJoints = false;
-    else if (a === "--force-auto-skin") opts.forceAutoSkin = true;
-    else if (a === "--no-sync-webdemo") opts.syncWebDemo = false;
-    else if (a === "--skip-verify") opts.skipVerify = true;
-    else if (a === "--character") opts.character = argv[++i]?.toLowerCase();
-    else if (a === "--meshy-dir") opts.meshyDir = resolve(argv[++i]);
-    else if (a === "--in") opts.inPath = resolve(argv[++i]);
-    else if (a === "--out") opts.outPath = resolve(argv[++i]);
-    else if (a === "--backup-dir") opts.backupDir = resolve(argv[++i]);
-    else if (a === "--facing") opts.facing = argv[++i]?.toLowerCase();
-    else if (a === "--height") opts.heightM = Number(argv[++i]);
-    else if (a === "--report-dir") opts.reportDir = resolve(argv[++i]);
-    else throw new Error(`Unknown argument: ${a}`);
+    if (a in values) {
+      if (i + 1 >= argv.length || argv[i + 1].startsWith("--")) throw new Error("Missing value for " + a);
+      o[values[a]] = argv[++i];
+    } else if (a === "--all") o.all = true;
+    else if (a === "--allow-overwrite-locked") o.allow = true;
+    else if (a === "--no-fit-joints") o.fit = false;
+    else if (a === "--no-texture-segmentation") o.texture = false;
+    else if (a === "--no-unity") o.unity = false;
+    else if (a === "--skip-godot") o.godot = false;
+    else if (a === "--force-auto-skin" || a === "--no-backup" || a === "--no-sync-webdemo") { /* compatibility: always auto-skin; no extra mirrors */ }
+    else if (a === "-h" || a === "--help") o.help = true;
+    else throw new Error("Unknown argument: " + a);
   }
-  return opts;
+  if (o.character) o.character = o.character.toLowerCase();
+  return o;
 }
 
-
-function syncWebDemoDropIn(characterId, glbBuffer, outPath, syncEnabled) {
-  const synced = [];
-  if (!syncEnabled) return synced;
-  // Only mirror when writing to the canonical models/characters/ directory (never during custom --out tests)
-  if (resolve(dirname(outPath)) !== resolve(DEFAULT_MODELS_DIR)) return synced;
-
-  // 1) Sync /workspace/CyberSkate/models/meshy/<id>.glb + manifest status if directory exists
-  if (existsSync(DEFAULT_MESHY_DROPIN_DIR)) {
-    const meshyDst = join(DEFAULT_MESHY_DROPIN_DIR, `${characterId}.glb`);
-    writeFileSync(meshyDst, glbBuffer);
-    synced.push(meshyDst);
-
-    const manifestPath = join(DEFAULT_MESHY_DROPIN_DIR, "manifest.json");
-    if (existsSync(manifestPath)) {
-      try {
-        const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
-        if (Array.isArray(manifest.characters)) {
-          const entry = manifest.characters.find((c) => c.id === characterId);
-          if (entry) {
-            entry.status = "rigged_ready";
-            writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n");
-          }
-        }
-      } catch (err) {
-        console.warn(`[warn] Could not update ${manifestPath}: ${err.message}`);
+function discover(o) {
+  const dirs = o.meshyDir ? [resolve(o.meshyDir)] :
+    [join(ROOT, "meshy", "processed"), join(ROOT, "meshy", "outputs"), join(ROOT, "meshy", "inputs")];
+  const found = new Map();
+  for (const dir of dirs) {
+    if (!fs.existsSync(dir)) continue;
+    for (const f of fs.readdirSync(dir).sort()) {
+      if (!f.toLowerCase().endsWith(".glb")) continue;
+      const id = f.slice(0, -4).toLowerCase();
+      if (!/^[a-z][a-z0-9_-]*$/.test(id)) continue;
+      const path = join(dir, f);
+      if (!fs.statSync(path).isFile()) continue;
+      if (!found.has(id)) found.set(id, path);
+      else if (!o.meshyDir && dir === join(ROOT, "meshy", "outputs")) {
+        // A newer raw delivery supersedes an older processed copy.
+        const previous = found.get(id);
+        if (fs.statSync(path).mtimeMs > fs.statSync(previous).mtimeMs) found.set(id, path);
       }
     }
   }
-
-  // 2) If WebDemo has an existing dist/models/ build, keep it in sync for zero-step vite preview
-  const distChars = join(DEFAULT_WEBDEMO_DIST_MODELS, "characters");
-  if (existsSync(distChars)) {
-    const distDst = join(distChars, `${characterId}.glb`);
-    writeFileSync(distDst, glbBuffer);
-    synced.push(distDst);
-  }
-  const distMeshy = join(DEFAULT_WEBDEMO_DIST_MODELS, "meshy");
-  if (existsSync(distMeshy)) {
-    const distMeshyDst = join(distMeshy, `${characterId}.glb`);
-    writeFileSync(distMeshyDst, glbBuffer);
-    synced.push(distMeshyDst);
-  }
-  return synced;
+  return found;
 }
 
-function runCppCheckIfAvailable() {
-  const candidates = [
-    join(CYBERSKATE_ROOT, "code", "build-cmake-headless", "cyberskate_skinning_animation"),
-    join(CYBERSKATE_ROOT, "code", "build-cmake-x11", "cyberskate_skinning_animation"),
-    join(CYBERSKATE_ROOT, "code", "build", "cyberskate_skinning_animation"),
-  ];
-  const bin = candidates.find((p) => existsSync(p));
-  if (!bin) {
-    return { available: false, passed: null, detail: "cyberskate_skinning_animation binary not built (skipped)" };
-  }
+function atomicWrite(path, data) {
+  fs.mkdirSync(dirname(path), { recursive: true });
+  const tmp = join(dirname(path), "." + basename(path) + "." + process.pid + ".tmp");
   try {
-    const out = execFileSync(bin, [], { encoding: "utf8", timeout: 30000 });
-    return { available: true, passed: true, binary: bin, detail: out.trim().split("\n").slice(-3).join(" | ") };
-  } catch (err) {
-    return { available: true, passed: false, binary: bin, detail: String(err.stderr || err.message).slice(0, 300) };
+    fs.writeFileSync(tmp, data, { flag: "wx" });
+    fs.renameSync(tmp, path);
+  } finally {
+    if (fs.existsSync(tmp)) fs.unlinkSync(tmp);
   }
-}
-
-function writeReports(reportDir, records, cppResult) {
-  mkdirSync(reportDir, { recursive: true });
-  const report = {
-    generatedAt: new Date().toISOString(),
-    pipeline: "CyberSkate Pod 4 Meshy Auto-Rigging Pipeline v1.0",
-    totalCharacters: records.length,
-    allPassed: records.every((r) => !r.verification || r.verification.passed),
-    cppSkinningTest: cppResult,
-    results: records,
-  };
-  const jsonPath = join(reportDir, "meshy_rig_report.json");
-  writeFileSync(jsonPath, JSON.stringify(report, null, 2) + "\n");
-
-  const lines = [
-    "# CyberSkate Meshy Auto-Rigging QA Report",
-    "",
-    `- **Generated:** ${report.generatedAt}`,
-    `- **Characters Processed:** ${records.length}`,
-    `- **Overall Status:** ${report.allPassed ? "PASS" : "FAIL"}`,
-    `- **C++ ModelLoader/AnimationController Check:** ${cppResult ? (cppResult.available ? (cppResult.passed ? "PASS" : "FAIL") : "SKIPPED (binary not built)") : "SKIPPED"}`,
-    "",
-    "| Character | Mode | Verts | Bones | Sockets | Mats/Tex | Height (m) | Khronos Errors | Checks | Status |",
-    "|---|---|---:|---:|---:|---|---:|---:|---:|---|",
-  ];
-  for (const r of records) {
-    const v = r.verification;
-    const s = r.summary;
-    const status = !v ? "SKIPPED" : v.passed ? "PASS" : "FAIL";
-    const checksStr = v ? `${v.passCount}/${v.totalChecks}` : "-";
-    const kErr = v ? v.stats.khronosErrors : "-";
-    const h = v ? v.stats.heightM : s.normInfo.normalizedBounds.size[1].toFixed(4);
-    lines.push(
-      `| ${r.character} | ${s.mode} | ${s.vertexCount} | ${s.boneCount} (${s.secondaryBones} sec) | ${s.socketCount} | ${s.materialCount}/${s.textureCount} | ${h} | ${kErr} | ${checksStr} | ${status} |`
-    );
-  }
-  lines.push("");
-  for (const r of records) {
-    if (!r.verification) continue;
-    lines.push(`## ${r.character}`);
-    lines.push(`- Input: \`${r.inPath}\``);
-    lines.push(`- Output: \`${r.outPath}\``);
-    if (r.backupPath) lines.push(`- Backup: \`${r.backupPath}\``);
-    if (r.syncedPaths?.length) lines.push(`- WebDemo Drop-In Synced: ${r.syncedPaths.map((p) => `\`${p}\``).join(", ")}`);
-    for (const c of r.verification.checks) {
-      lines.push(`- [${c.pass ? "x" : " "}] **${c.name}**: ${c.detail}`);
-    }
-    lines.push("");
-  }
-  const mdPath = join(reportDir, "meshy_rig_report.md");
-  writeFileSync(mdPath, lines.join("\n") + "\n");
-  return { jsonPath, mdPath };
 }
 
 async function main() {
-  const opts = parseArgs(process.argv.slice(2));
-  if (opts.help || (!opts.character && !opts.all)) {
-    printHelp();
-    process.exit(opts.help ? 0 : 1);
-  }
+  const o = parse(process.argv.slice(2));
+  if (o.help) { help(); return; }
+  if (!!o.character === !!o.all) { help(); throw new Error("Specify exactly one of --character or --all."); }
+  if (o.all && (o.in || o.out)) throw new Error("--in and --out require a single --character.");
+  if (o.out && o.outputDir) throw new Error("Use either --out or --output-dir, not both.");
 
+  // Refuse locked characters before reading inputs or creating any files.
+  if (o.character) assertUnlocked(o.character, o.out ? [o.out] : [], o.allow);
+
+  const { loadContract, rigAlphaGlbBuffer } = await import("./lib/meshy-alpha-rig.mjs");
+  const { loadSpec } = await import("./lib/meshy-rig-core.mjs");
+  const { verifyAlphaGlb, verifyGodot } = await import("./lib/alpha-rig-verify.mjs");
+  const contract = loadContract();
   const spec = loadSpec();
-  const validIds = new Set(spec.characters.map((c) => c.id));
+  const found = discover(o);
+  const ids = o.all ? [...found.keys()] : [o.character];
   const jobs = [];
 
-  if (opts.all) {
-    if (!existsSync(opts.meshyDir)) {
-      console.error(`Meshy outputs directory not found: ${opts.meshyDir}`);
-      process.exit(1);
+  for (const id of ids) {
+    if (!/^[a-z][a-z0-9_-]*$/.test(id)) throw new Error("Invalid character id: " + id);
+    if (o.all && isLockedCharacter(id) && !o.allow) {
+      console.warn(`[skip] ${id}: locked 4a8c29d hero; use --allow-overwrite-locked to override.`);
+      continue;
     }
-    const files = readdirSync(opts.meshyDir).filter((f) => f.toLowerCase().endsWith(".glb")).sort();
-    for (const f of files) {
-      const id = f.replace(/\.glb$/i, "").toLowerCase();
-      if (!validIds.has(id)) {
-        console.warn(`[skip] ${f} — '${id}' is not one of the 12 CyberSkate roster characters`);
-        continue;
+    if (o.all && /(^|_)(lod|preview)(_|$)/i.test(id)) {
+      console.warn(`[skip] ${id}: LOD/preview file; full-quality models only.`);
+      continue;
+    }
+    const def = spec.characters.find(c => c.id === id);
+    if (o.all && !def && o.height === undefined) {
+      console.warn(`[skip] ${id}: not in roster; rig individually with --character ${id} --height <meters>.`);
+      continue;
+    }
+    const input = o.in ? resolve(o.in) : found.get(id);
+    if (!input || !fs.existsSync(input)) {
+      throw new Error(`Input GLB not found for '${id}'. Expected meshy/processed/${id}.glb, meshy/outputs/${id}.glb or meshy/inputs/${id}.glb.`);
+    }
+    let outputs;
+    if (o.out) outputs = [resolve(o.out)];
+    else if (o.outputDir) outputs = [resolve(o.outputDir, id + ".glb")];
+    else {
+      outputs = [
+        join(ROOT, "models", "meshy", id + ".glb"),
+        join(ROOT, "godot", "assets", "models", "characters", id + ".glb"),
+      ];
+      if (o.unity) outputs.push(join(ROOT, "unity", "Assets", "StreamingAssets", "characters", id + ".glb"));
+    }
+    assertUnlocked(id, outputs, o.allow);
+    for (const out of outputs) {
+      if (!out.toLowerCase().endsWith(".glb")) throw new Error("Output must be a .glb file: " + out);
+      if (fs.realpathSync(input) === (fs.existsSync(out) ? fs.realpathSync(out) : resolve(out))) {
+        throw new Error("Refusing to overwrite input GLB: " + input);
       }
-      jobs.push({
-        character: id,
-        inPath: join(opts.meshyDir, f),
-        outPath: join(DEFAULT_MODELS_DIR, `${id}.glb`),
-      });
     }
-    if (!jobs.length) {
-      console.log(`No matching roster .glb files found in ${opts.meshyDir}. Waiting for Meshy outputs.`);
-      process.exit(0);
-    }
-  } else {
-    if (!validIds.has(opts.character)) {
-      console.error(`Unknown character '${opts.character}'. Valid: ${[...validIds].join(", ")}`);
-      process.exit(1);
-    }
-    const inPath = opts.inPath || join(opts.meshyDir, `${opts.character}.glb`);
-    const outPath = opts.outPath || join(DEFAULT_MODELS_DIR, `${opts.character}.glb`);
-    if (!existsSync(inPath)) {
-      console.error(`Input GLB not found: ${inPath}`);
-      process.exit(1);
-    }
-    jobs.push({ character: opts.character, inPath, outPath });
+    const heightM = o.height !== undefined ? Number(o.height) : def?.proportions?.heightM;
+    if (!(heightM > 0 && Number.isFinite(heightM))) throw new Error(`Character '${id}' needs --height <meters>.`);
+    jobs.push({ id, input, outputs, heightM });
   }
 
+  if (!jobs.length) {
+    if (o.meshyDir && !fs.existsSync(resolve(o.meshyDir))) throw new Error("Meshy input directory not found: " + o.meshyDir);
+    console.log("No unlocked new-character GLBs found. Nothing written.");
+    return;
+  }
+
+  const joints = o.joints ? JSON.parse(fs.readFileSync(resolve(o.joints), "utf8")) : undefined;
+  const reportDir = resolve(o.reportDir || join(RIGGING_ROOT, "qa"));
   const records = [];
-  let anyFail = false;
-
-  for (const job of jobs) {
-    const t0 = performance.now();
-    const rawBuf = readFileSync(job.inPath);
-    const { glb, summary } = rigMeshyGlbBuffer(rawBuf, {
-      spec,
-      character: job.character,
-      facing: opts.facing,
-      heightM: opts.heightM,
-      fitJoints: opts.fitJoints,
-      forceAutoSkin: opts.forceAutoSkin,
-    });
-
-    // Safe one-time backup of existing procedural GLB before overwriting
-    let backupPath = null;
-    if (opts.backup && existsSync(job.outPath)) {
-      mkdirSync(opts.backupDir, { recursive: true });
-      const candidate = join(opts.backupDir, `${job.character}.glb`);
-      if (!existsSync(candidate)) {
-        copyFileSync(job.outPath, candidate);
-        backupPath = candidate;
-      }
-    }
-
-    mkdirSync(dirname(job.outPath), { recursive: true });
-    writeFileSync(job.outPath, glb);
-    const syncedPaths = syncWebDemoDropIn(job.character, glb, job.outPath, opts.syncWebDemo);
-
-    let verification = null;
-    if (!opts.skipVerify) {
-      verification = await verifyRiggedGlb(glb, job.character, {
-        spec,
-        heightM: opts.heightM,
-        expectTextures: summary.textureCount,
+  const os = await import("node:os");
+  const temp = fs.mkdtempSync(join(os.tmpdir(), "cyberskate-rig-"));
+  let failed = false;
+  try {
+    for (const job of jobs) {
+      const { glb, summary } = rigAlphaGlbBuffer(fs.readFileSync(job.input), {
+        contract, spec, character: job.id, allowOverwriteLocked: o.allow, facing: o.facing || "auto-source",
+        heightM: job.heightM, coat: o.coat, template: o.template, joints, fitJoints: o.fit, textureSegmentation: o.texture !== false,
       });
-      if (!verification.passed) anyFail = true;
-    }
-
-    const ms = Math.round(performance.now() - t0);
-    console.log(
-      `[${verification ? (verification.passed ? "PASS" : "FAIL") : "DONE"}] ${job.character} | mode=${summary.mode} | verts=${summary.vertexCount} | bones=${summary.boneCount} | sockets=${summary.socketCount} | mats=${summary.materialCount} tex=${summary.textureCount} | ${(glb.length / 1024).toFixed(1)} KB | ${ms} ms`
-    );
-    if (verification && !verification.passed) {
-      for (const c of verification.checks.filter((x) => !x.pass)) {
-        console.error(`   FAIL ${c.name}: ${c.detail}`);
+      const verification = await verifyAlphaGlb(glb, { contract, inputTriangles: summary.inputTriangles, allowNoCoat: o.coat === "none" });
+      let godot = null;
+      if (verification.passed && o.godot) {
+        const staged = join(temp, job.id + ".glb");
+        fs.writeFileSync(staged, glb);
+        godot = verifyGodot([staged], { contract });
       }
+      const passed = verification.passed && (!godot || godot.passed);
+      if (passed) {
+        // Recheck immediately before publishing.
+        assertUnlocked(job.id, job.outputs, o.allow);
+        for (const out of job.outputs) atomicWrite(out, glb);
+      } else failed = true;
+
+      console.log(`[${passed ? "PASS" : "FAIL"}] ${job.id} | ${summary.boneCount} bones | ${summary.socketCount} sockets | ${summary.outputTriangles} triangles | ${verification.passCount}/${verification.totalChecks} checks | Khronos errors=${verification.khronosErrors} | Godot=${godot ? (godot.passed ? "PASS" : "FAIL") : "SKIPPED"}`);
+      if (passed) for (const out of job.outputs) console.log("  wrote " + out);
+      else {
+        for (const c of verification.checks.filter(c => !c.pass)) console.error(`  FAIL ${c.name}: ${c.detail}`);
+        if (godot && !godot.passed) console.error(JSON.stringify(godot, null, 2));
+        console.error("  No output published for " + job.id);
+      }
+      if (godot) for (const r of godot.results) r.path = job.outputs[0];
+      records.push({ character: job.id, input: job.input, outputs: passed ? job.outputs : [], passed, summary, verification, godot });
     }
-    records.push({
-      character: job.character,
-      inPath: job.inPath,
-      outPath: job.outPath,
-      backupPath,
-      syncedPaths,
-      outputBytes: glb.length,
-      elapsedMs: ms,
-      summary,
-      verification,
-    });
+  } finally {
+    fs.rmSync(temp, { recursive: true, force: true });
   }
 
-  const cppResult = opts.skipVerify ? null : runCppCheckIfAvailable();
-  if (cppResult?.available && !cppResult.passed) anyFail = true;
-  const { jsonPath, mdPath } = writeReports(opts.reportDir, records, cppResult);
-  console.log(`QA report written: ${mdPath} (JSON: ${jsonPath})`);
-  process.exit(anyFail ? 1 : 0);
+  const report = { generatedAt: new Date().toISOString(), baselineCommit: "4a8c29d", passed: !failed, results: records };
+  atomicWrite(join(reportDir, "meshy_alpha_rig_report.json"), JSON.stringify(report, null, 2) + "\n");
+  const lines = [
+    "# Meshy Auto-Rigging Report — 4a8c29d Contract", "",
+    `Generated: ${report.generatedAt}`, "",
+    "| Character | Bones | Sockets | Triangles | Checks | Khronos errors | Godot | Result |",
+    "|---|---:|---:|---:|---:|---:|---|---|",
+    ...records.map(r => `| ${r.character} | ${r.summary.boneCount} | ${r.summary.socketCount} | ${r.summary.outputTriangles} | ${r.verification.passCount}/${r.verification.totalChecks} | ${r.verification.khronosErrors} | ${r.godot ? (r.godot.passed ? "PASS" : "FAIL") : "SKIPPED"} | ${r.passed ? "PASS" : "FAIL"} |`),
+    "",
+  ];
+  atomicWrite(join(reportDir, "meshy_alpha_rig_report.md"), lines.join("\n"));
+  console.log("QA report: " + join(reportDir, "meshy_alpha_rig_report.md"));
+  if (failed) process.exitCode = 1;
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
+main().catch(err => {
+  console.error(err.message || err);
+  process.exitCode = 1;
 });

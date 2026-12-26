@@ -1,7 +1,7 @@
 # CyberSkate — Game Director Vision, Cross-Pod Specs & Quality Bar
 
 **Author:** Game Director (`ce1b33c7-f06e-4522-beac-1883d0104285`)
-**Status:** LOCKED (v1.6 — 50-Character Playable Roster Target, 20-Archetype Living Street NPC Ecosystem, Rival Crews & JSRF/BRC North Star)
+**Status:** LOCKED (v2.0 — "Close to Perfection" JSRF+ Full-Game Pillars: Deep JSRF Mechanics, 14 Stages, Crew/World Loops, Full Wardrobe & FX, Creation Tools)
 **Source of Truth:** `/workspace/CyberSkate/CyberSkate-full-source.txt` (all 231 files, extracted to `/workspace/CyberSkate/code/`)
 **Board:** `/workspace/CyberSkate/STUDIO_BOARD.md`
 
@@ -288,3 +288,47 @@ Before marking the CyberSkate build complete, every pod must pass these checks:
 4. **Pod 4 (Rigging & Motion):** Canonical 16-bone humanoid skeleton + 14 mandatory attachment sockets, full clip set, transition blend matrix, fluidity QA pass report, and `rig_manifest.json` are verified with zero seam pops or missing states.
 5. **Cross-Pod Integration:** All manifests resolve to real files on disk with zero broken paths, and the WebDemo + C++ engine align on all core IDs (characters, tricks, zones, animations, audio cues).
 6. **JSRF & BRC Gold-Standard Tie-Breaker Check:** Every pod's output—physics, trick transitions, rail/wall-ride chaining, camera flow, cel-shading, UI energy, and audio—must pass a hands-on JSRF / Bomb Rush Cyberfunk feel-and-punch comparison before final sign-off.
+
+---
+
+## 7. Full-Game "Close to Perfection" Pillars (LOCKED — v2.0)
+
+> **ZERO BARE MINIMUM MANDATE:** CyberSkate must match and exceed *Jet Set Radio Future (JSRF)* in look, feel, movement states, moves, and tricks. Keep the active alpha sprint moving cleanly on `main` (`4a8c29d` — roller skates only, full-quality 3D models, zero bails, zero regressions), while designing every architecture layer and roadmap milestone to support all five pillars below without cutting corners.
+
+### 7A. Deep JSRF Research & Authenticity Mandate (Fixer + Pod 1 + Pod 4)
+Before tuning or expanding locomotion, tricks, or camera systems, **Fixer**, **Pod 1**, and **Pod 4** must benchmark against exact *Jet Set Radio Future* mechanics and surpass them:
+- **Exact Movement States & Moves:** Rhythmic inline stride & skate-pump acceleration, crouch-preload jump, **Boost Dash** (ground & air momentum burst tied to paint/boost gauge), rhythmic **3-hit trick-combo chains** (ground, air, and mid-grind), grind-speed boost timing, **wall-ride & billboard-ride jump chaining**, **power-pole spirals / vertical grind launches**, vert/half-pipe air transfers, manual/cess-slide combo linking, 180/360 spin-grabs, and zero-bail flow recovery.
+- **Feel & Visual Polish:** Snappy quaternion-slerped transitions (`4a8c29d` baseline), unmistakable air-trick holds, dynamic camera FOV & speed-line pull on Boost Dash, cel-shaded rim/shadow pop, and kinetic audio feedback on every state change.
+
+### 7B. 14 Unique Stages (Varied Times of Day & Atmospheres)
+Every stage is densely hand-crafted with **rideable walls and billboards, abundant interconnected grind rails, and power poles** across four distinct lighting moods (**Broad Daylight, Sunset, Night Time, Nightclub / Indoor**):
+1. **Night-Market Lot** (Night Time — *Alpha Showcase Hub*, lanterns, stalls, chained rails, billboard wall-rides)
+2. **Neon Downtown Core** (Night Time — towering vertical JP/EN billboards, skybridges, twin-rail plazas)
+3. **Sunburst Boulevard** (Broad Daylight — bright coastal avenue, palm-lined power poles, glass wall-rides)
+4. **Neo-Market Arcade Strip** (Sunset — golden-hour shopping concourse, neon-sign grind loops, rooftop drops)
+5. **Harbor Container Docks** (Broad Daylight — stacked 20/40 ft containers, gantry crane rails, pier jumps)
+6. **Pier 07 Sunset Boardwalk** (Sunset — amber-lit boardwalk, waterfront billboards, steel cable rails)
+7. **Harbor Line Subway & Maglev** (Night Time / Underground — station rails, moving-train transfer lines, tiled wall-rides)
+8. **Club Pulse Underground** (Nightclub — strobe/laser dancefloor, elevated DJ-booth rails, bass-reactive neon walls)
+9. **Industrial Power Grid** (Sunset — substation power poles, pipeline grinds, half-pipe cooling bowls)
+10. **Chrome Highway Overpass** (Night Time — multi-tier highway rails, overhead highway gantry billboards, high-speed boosts)
+11. **Residential Back-Alleys** (Broad Daylight — tight vertical wall-ride corridors, clothesline/utility-pole chains)
+12. **Temple Rooftops** (Sunset — shrine rooftops, cable bridges, vert ramps, high-altitude power poles)
+13. **Skyline Spire District** (Night Time — skyscraper-to-skyscraper billboard transfers, massive rail drops)
+14. **All-City Stadium Arena** (Nightclub / Floodlit Finale — concert-lit mega-bowl, multi-ring rails, finale mural walls)
+
+### 7C. Skaters, Story, Crew & Living World Loops
+- **Captivating Story & Dialogue:** Full campaign script (`docs/STORY_SCRIPT.md`) with expressive JSRF/BRC character banter and pirate-radio broadcasts.
+- **Every Skater Detailed to the Last One:** Every playable character (scaling toward the 50-character target) has a full-quality 3D model, distinct silhouette, and **unique stat profile** (Speed, Acceleration, Air/Tricks, Grind Balance, Boost/Paint Capacity, Graffiti Style).
+- **Dynamic Core Loops:** Fluid trick chains, Boost Dash economy, graffiti territory tagging, rival crew turf wars (all 20 crews), and high-speed street races.
+- **Skate With Your Crew:** Players can **skate around the city alongside AI crew members** who ride, carve, grind, and tag with them in free-roam and crew runs.
+- **World Skater Challenges & Recruitment:** Players can **challenge random skaters encountered in the world** (trick battles, races, follow-the-line) to get to know them, build rep, and **recruit them to join** the crew.
+
+### 7D. Full Wardrobe & Visual FX Customization
+- **Modular Wardrobe Slots (Full-Quality):** Unique **skates, jackets, hoodies, shirts, pants, glasses, shades, and jewelry** — built on the `4a8c29d` split-mesh/socket architecture so garments and skates swap cleanly with spinning wheels and secondary cloth bones intact.
+- **Color & Custom Clothing Creation:** Per-piece **clothing color picker** plus tools to **create unique custom clothing** (custom palettes, patterns, and decals applied onto wardrobe pieces).
+- **Custom Visual FX:** Selectable and customizable **skate trails, trick trails, and speed/blur lines** (color, style, intensity) so every rider's movement signature feels personal.
+
+### 7E. In-Game Creation Tools
+- **Custom Graffiti Creator:** Draw, layer, recolor, and save custom tags/throw-ups/pieces/murals and spray them directly onto rideable walls and billboards in any stage.
+- **Custom Stage Maker:** Build custom skate parks from modular rails, rideable walls & billboards, power poles, ramps, boost pads, and lighting/time-of-day presets (Daylight, Sunset, Night, Nightclub), then skate and share them.

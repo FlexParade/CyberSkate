@@ -1,0 +1,314 @@
+{
+  "generatedAt": "2026-12-26T10:19:45.368Z",
+  "baselineCommit": "4a8c29d",
+  "passed": true,
+  "results": [
+    {
+      "character": "kira",
+      "input": "/workspace/CyberSkate/meshy/processed/kira.glb",
+      "outputs": [
+        "/workspace/CyberSkate/models/meshy/kira.glb",
+        "/workspace/CyberSkate/godot/assets/models/characters/kira.glb",
+        "/workspace/CyberSkate/unity/Assets/StreamingAssets/characters/kira.glb"
+      ],
+      "passed": true,
+      "summary": {
+        "character": "kira",
+        "mode": "4a8c29d_region_autorig",
+        "template": "chrom",
+        "boneCount": 65,
+        "socketCount": 31,
+        "vertexCount": 13892,
+        "inputTriangles": 12000,
+        "outputTriangles": 12000,
+        "splitTriangles": {
+          "body": 9129,
+          "jacket": 1434,
+          "skates": 1437
+        },
+        "separatedBoundaryTriangles": 570,
+        "regionCounts": {
+          "skate_l": 362,
+          "leg_l": 493,
+          "coat": 722,
+          "skate_r": 370,
+          "leg_r": 581,
+          "torso": 1308,
+          "arm_l": 437,
+          "head": 1264,
+          "arm_r": 431
+        },
+        "materialCount": 1,
+        "imageCount": 3,
+        "normInfo": {
+          "originalBounds": {
+            "min": [
+              -0.4396986663341522,
+              2.391799682754936e-7,
+              -0.19024088978767395
+            ],
+            "max": [
+              0.43969830870628357,
+              1.6599993705749512,
+              0.19024059176445007
+            ],
+            "size": [
+              0.8793969750404358,
+              1.659999131394983,
+              0.380481481552124
+            ],
+            "center": [
+              -1.7881393432617188e-7,
+              0.8299998048774597,
+              -1.4901161193847656e-7
+            ],
+            "totalVerts": 13471
+          },
+          "normalizedBounds": {
+            "min": [
+              -0.439698725938797,
+              0,
+              -0.12590081989765167
+            ],
+            "max": [
+              0.439698725938797,
+              1.659999966621399,
+              0.25458085536956787
+            ],
+            "size": [
+              0.879397451877594,
+              1.659999966621399,
+              0.38048167526721954
+            ],
+            "center": [
+              0,
+              0.8299999833106995,
+              0.0643400177359581
+            ],
+            "totalVerts": 13471
+          },
+          "appliedRotationYDeg": 180,
+          "resolvedFacing": "+z",
+          "appliedScale": 1.000000523256308
+        }
+      },
+      "verification": {
+        "passed": true,
+        "passCount": 23,
+        "totalChecks": 23,
+        "bleed": {
+          "coatLeg": 0,
+          "armCoatHip": 0,
+          "crossFinger": 0,
+          "oppositeSide": 0,
+          "invalidCoat": 0,
+          "invalidSkate": 0,
+          "bridgingTriangles": 0
+        },
+        "activeFingers": [
+          "IndexL",
+          "IndexR",
+          "MiddleL",
+          "MiddleR",
+          "PinkyL",
+          "PinkyR",
+          "RingL",
+          "RingR",
+          "ThumbL",
+          "ThumbR"
+        ],
+        "triangles": 12000,
+        "khronosErrors": 0,
+        "khronosWarnings": 4,
+        "stress": {
+          "rest": {
+            "pass": true,
+            "nonFinite": 0,
+            "maxDisplacement": 0,
+            "isolatedMovement": 0
+          },
+          "armsWide": {
+            "pass": true,
+            "nonFinite": 0,
+            "maxDisplacement": 0.78827,
+            "isolatedMovement": 1e-7
+          },
+          "armsOverhead": {
+            "pass": true,
+            "nonFinite": 0,
+            "maxDisplacement": 1.07679,
+            "isolatedMovement": 1e-7
+          },
+          "wideStride": {
+            "pass": true,
+            "nonFinite": 0,
+            "maxDisplacement": 0.8165,
+            "isolatedMovement": 1e-7
+          },
+          "deepCrouch": {
+            "pass": true,
+            "nonFinite": 0,
+            "maxDisplacement": 0.65473,
+            "isolatedMovement": 1e-7
+          },
+          "railGrind": {
+            "pass": true,
+            "nonFinite": 0,
+            "maxDisplacement": 0.48886,
+            "isolatedMovement": 0
+          },
+          "grab": {
+            "pass": true,
+            "nonFinite": 0,
+            "maxDisplacement": 0.17637,
+            "isolatedMovement": 0
+          },
+          "coatSway": {
+            "pass": true,
+            "nonFinite": 0,
+            "maxDisplacement": 0.35797,
+            "isolatedMovement": 1e-7
+          }
+        },
+        "checks": [
+          {
+            "name": "65-bone contract hierarchy",
+            "pass": true,
+            "detail": "65 skin bones"
+          },
+          {
+            "name": "hierarchy parity with chrom",
+            "pass": true,
+            "detail": "Names, parents and skin joint order"
+          },
+          {
+            "name": "hierarchy parity with blaze",
+            "pass": true,
+            "detail": "Names, parents and skin joint order"
+          },
+          {
+            "name": "hierarchy parity with talia",
+            "pass": true,
+            "detail": "Names, parents and skin joint order"
+          },
+          {
+            "name": "hierarchy parity with volt",
+            "pass": true,
+            "detail": "Names, parents and skin joint order"
+          },
+          {
+            "name": "local-X hinge axes match reference template",
+            "pass": true,
+            "detail": "template=chrom, max angle=4.21e-8 rad"
+          },
+          {
+            "name": "finger bones follow local -Y",
+            "pass": true,
+            "detail": "max error=1.11e-16"
+          },
+          {
+            "name": "inverse bind matrices",
+            "pass": true,
+            "detail": "max error=6.02e-8"
+          },
+          {
+            "name": "runtime wheel parents",
+            "pass": true,
+            "detail": "LeftFoot and RightFoot present; engines create four runtime wheels"
+          },
+          {
+            "name": "wardrobe and VFX sockets",
+            "pass": true,
+            "detail": "31 non-skin attachment nodes"
+          },
+          {
+            "name": "normalized finite skin weights",
+            "pass": true,
+            "detail": "0 invalid weights"
+          },
+          {
+            "name": "split body, jacket and skates",
+            "pass": true,
+            "detail": "body, jacket, skates"
+          },
+          {
+            "name": "zero coatLeg",
+            "pass": true,
+            "detail": "0"
+          },
+          {
+            "name": "zero armCoatHip",
+            "pass": true,
+            "detail": "0"
+          },
+          {
+            "name": "zero crossFinger",
+            "pass": true,
+            "detail": "0"
+          },
+          {
+            "name": "zero oppositeSide",
+            "pass": true,
+            "detail": "0"
+          },
+          {
+            "name": "zero invalidCoat",
+            "pass": true,
+            "detail": "0"
+          },
+          {
+            "name": "zero invalidSkate",
+            "pass": true,
+            "detail": "0"
+          },
+          {
+            "name": "zero bridgingTriangles",
+            "pass": true,
+            "detail": "0"
+          },
+          {
+            "name": "grounded full-height mesh",
+            "pass": true,
+            "detail": "minY=0.00000, height=1.66000"
+          },
+          {
+            "name": "all input triangles preserved",
+            "pass": true,
+            "detail": "12000/12000"
+          },
+          {
+            "name": "pose stress and isolated deformation",
+            "pass": true,
+            "detail": "{\"rest\":{\"pass\":true,\"nonFinite\":0,\"maxDisplacement\":0,\"isolatedMovement\":0},\"armsWide\":{\"pass\":true,\"nonFinite\":0,\"maxDisplacement\":0.78827,\"isolatedMovement\":1e-7},\"armsOverhead\":{\"pass\":true,\"nonFinite\":0,\"maxDisplacement\":1.07679,\"isolatedMovement\":1e-7},\"wideStride\":{\"pass\":true,\"nonFinite\":0,\"maxDisplacement\":0.8165,\"isolatedMovement\":1e-7},\"deepCrouch\":{\"pass\":true,\"nonFinite\":0,\"maxDisplacement\":0.65473,\"isolatedMovement\":1e-7},\"railGrind\":{\"pass\":true,\"nonFinite\":0,\"maxDisplacement\":0.48886,\"isolatedMovement\":0},\"grab\":{\"pass\":true,\"nonFinite\":0,\"maxDisplacement\":0.17637,\"isolatedMovement\":0},\"coatSway\":{\"pass\":true,\"nonFinite\":0,\"maxDisplacement\":0.35797,\"isolatedMovement\":1e-7}}"
+          },
+          {
+            "name": "Khronos glTF validator",
+            "pass": true,
+            "detail": "{\"errors\":0,\"warnings\":4,\"errorDetails\":[],\"warningCodes\":[\"MESH_PRIMITIVE_GENERATED_TANGENT_SPACE\",\"NODE_SKINNED_MESH_NON_ROOT\"]}"
+          }
+        ]
+      },
+      "godot": {
+        "failures": [],
+        "passed": true,
+        "results": [
+          {
+            "bones": 65,
+            "coat_moved": true,
+            "direct_fingers": 30,
+            "fingers_moved": true,
+            "godot_skeleton_entries": 96,
+            "passed": true,
+            "path": "/workspace/CyberSkate/models/meshy/kira.glb",
+            "sockets": 31,
+            "surfaces_including_wheels": 7,
+            "wheels": 4
+          }
+        ],
+        "exitCode": 0,
+        "errors": [],
+        "knownHeadlessRendererMessages": 1
+      }
+    }
+  ]
+}

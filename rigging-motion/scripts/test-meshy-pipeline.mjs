@@ -1,263 +1,214 @@
 #!/usr/bin/env node
-// CyberSkate Pod 4 — Automated End-to-End Self-Test for Meshy Auto-Rigging Pipeline
-// Generates realistic synthetic unrigged Meshy GLBs (with real embedded PNG PBR textures,
-// UVs, normals, Meshy +Z orientation, arbitrary scale/offset) for Chrom, Blaze, Talia, Volt, Kira
-// PLUS a synthetic pre-rigged Mixamo/Meshy GLB (Case B) for Chrom, runs the pipeline & verifies all checks.
-import { writeFileSync, mkdirSync, rmSync, existsSync } from "node:fs";
-import { join } from "node:path";
-import { deflateSync } from "node:zlib";
-import { execFileSync } from "node:child_process";
-import {
-  RIGGING_ROOT,
-  loadSpec,
-  rigMeshyGlbBuffer,
-  verifyRiggedGlb,
-} from "./lib/meshy-rig-core.mjs";
+// End-to-end synthetic Kira parity, deformation and locked-hero tests for 4a8c29d.
+import fs from "node:fs";
+import os from "node:os";
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { spawnSync } from "node:child_process";
+import * as THREE from "three";
+import { GlbWriter, parseGlbFull } from "./lib/meshy-rig-core.mjs";
+import { loadContract, rigAlphaGlbBuffer } from "./lib/meshy-alpha-rig.mjs";
+import { verifyAlphaGlb, verifyGodot } from "./lib/alpha-rig-verify.mjs";
+import { LOCKED_HEROES, assertUnlocked } from "./lib/locked-heroes.mjs";
 
-// Minimal valid 2x2 RGBA PNG generator (pure Node, using zlib.deflateSync)
-function makePng2x2(rgba = [0, 240, 255, 255]) {
-  const crcTable = new Uint32Array(256);
-  for (let n = 0; n < 256; n++) {
-    let c = n;
-    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
-    crcTable[n] = c >>> 0;
-  }
-  const crc32 = (buf) => {
-    let c = 0xffffffff;
-    for (let i = 0; i < buf.length; i++) c = crcTable[(c ^ buf[i]) & 0xff] ^ (c >>> 8);
-    return (c ^ 0xffffffff) >>> 0;
-  };
-  const chunk = (type, data) => {
-    const t = Buffer.from(type, "ascii");
-    const len = Buffer.alloc(4); len.writeUInt32BE(data.length, 0);
-    const crc = Buffer.alloc(4); crc.writeUInt32BE(crc32(Buffer.concat([t, data])), 0);
-    return Buffer.concat([len, t, data, crc]);
-  };
-  const sig = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
-  const ihdr = Buffer.alloc(13);
-  ihdr.writeUInt32BE(2, 0); ihdr.writeUInt32BE(2, 4);
-  ihdr[8] = 8; ihdr[9] = 6; // 8-bit RGBA
-  const raw = Buffer.from([
-    0, ...rgba, ...rgba,
-    0, ...rgba, ...rgba,
-  ]);
-  return Buffer.concat([sig, chunk("IHDR", ihdr), chunk("IDAT", deflateSync(raw)), chunk("IEND", Buffer.alloc(0))]);
-}
+const here = dirname(fileURLToPath(import.meta.url));
+const rigRoot = resolve(here, "..");
+const root = resolve(rigRoot, "..");
+const cli = join(here, "rig-meshy-character.mjs");
+const tmp = fs.mkdtempSync(join(os.tmpdir(), "cyberskate-kira-test-"));
+const contract = loadContract();
+const hash = p => createHash("sha256").update(fs.readFileSync(p)).digest("hex");
+let assertions = 0;
+function ok(value, message) { assert.ok(value, message); assertions++; }
 
-// Generate a realistic multi-part humanoid mesh (torso, head, arms, legs, shoes) in Meshy +Z orientation,
-// with arbitrary scale (~2.15x) and non-zero offset (0.4, -0.85, 0.3) + UVs + normals + embedded PNG texture.
-function buildSyntheticMeshyGlb({ preRigged = false, color = [40, 220, 255, 255] } = {}) {
-  const pos = [];
-  const norm = [];
-  const uv = [];
-  const idx = [];
-  const joints = [];
-  const weights = [];
-
-  const SCALE = 2.15;
-  const OX = 0.4, OY = -0.85, OZ = 0.3;
-
-  function addBox(cx, cy, cz, hx, hy, hz, jointIdx = 0) {
-    // Transform from canonical (-Z forward, Y up) into Meshy (+Z forward = 180 deg Y) + arbitrary scale/offset
-    const toMeshy = (x, y, z) => [(-x) * SCALE + OX, y * SCALE + OY, (-z) * SCALE + OZ];
-    const faces = [
-      { n: [0, 0, 1], c: [[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]] },
-      { n: [0, 0,-1], c: [[1,-1,-1],[-1,-1,-1],[-1,1,-1],[1,1,-1]] },
-      { n: [1, 0, 0], c: [[1,-1,1],[1,-1,-1],[1,1,-1],[1,1,1]] },
-      { n: [-1,0, 0], c: [[-1,-1,-1],[-1,-1,1],[-1,1,1],[-1,1,-1]] },
-      { n: [0, 1, 0], c: [[-1,1,1],[1,1,1],[1,1,-1],[-1,1,-1]] },
-      { n: [0,-1, 0], c: [[-1,-1,-1],[1,-1,-1],[1,-1,1],[-1,-1,1]] },
-    ];
-    for (const f of faces) {
-      const base = pos.length / 3;
-      const uvs = [[0,0],[1,0],[1,1],[0,1]];
-      for (let k = 0; k < 4; k++) {
-        const [sx, sy, sz] = f.c[k];
-        const p = toMeshy(cx + sx * hx, cy + sy * hy, cz + sz * hz);
-        pos.push(...p);
-        norm.push(-f.n[0], f.n[1], -f.n[2]);
-        uv.push(...uvs[k]);
-        if (preRigged) {
-          joints.push(jointIdx, 0, 0, 0);
-          weights.push(1, 0, 0, 0);
-        }
-      }
-      idx.push(base, base + 1, base + 2, base, base + 2, base + 3);
+function heroFiles() {
+  const files = [];
+  for (const dir of ["godot/assets/models/characters", "models/meshy", "models/characters", "models/characters/_procedural_backup", "unity/Assets/StreamingAssets/characters"]) {
+    for (const id of LOCKED_HEROES) {
+      const p = join(root, dir, id + ".glb");
+      if (fs.existsSync(p)) files.push(p);
     }
   }
-
-  // Build humanoid silhouette in canonical meters (height 1.75m: soles y=0, head top y=1.75)
-  // Mixamo joint indices when preRigged: 0:Hips, 1:Spine2, 2:Head, 3:LeftArm, 4:LeftForeArm, 5:RightArm, 6:RightForeArm, 7:LeftUpLeg, 8:LeftLeg, 9:LeftFoot, 10:RightUpLeg, 11:RightLeg, 12:RightFoot
-  addBox(0, 0.88, 0, 0.16, 0.10, 0.11, 0);       // pelvis/hips
-  addBox(0, 1.18, 0, 0.18, 0.22, 0.12, 1);       // chest/torso
-  addBox(0, 1.59, 0, 0.11, 0.16, 0.11, 2);       // head (top at 1.75)
-  // Left arm (-X) & Right arm (+X)
-  addBox(-0.36, 1.15, -0.02, 0.05, 0.16, 0.05, 3);
-  addBox(-0.36, 0.84, -0.02, 0.04, 0.15, 0.04, 4);
-  addBox(0.36, 1.15, -0.02, 0.05, 0.16, 0.05, 5);
-  addBox(0.36, 0.84, -0.02, 0.04, 0.15, 0.04, 6);
-  // Left leg (-X) & Right leg (+X)
-  addBox(-0.12, 0.60, 0, 0.07, 0.20, 0.07, 7);
-  addBox(-0.12, 0.24, 0, 0.055, 0.18, 0.055, 8);
-  addBox(-0.12, 0.04, -0.05, 0.06, 0.04, 0.11, 9); // sole at y=0.00
-  addBox(0.12, 0.60, 0, 0.07, 0.20, 0.07, 10);
-  addBox(0.12, 0.24, 0, 0.055, 0.18, 0.055, 11);
-  addBox(0.12, 0.04, -0.05, 0.06, 0.04, 0.11, 12); // sole at y=0.00
-
-  const chunks = [];
-  let byteLen = 0;
-  const bvs = [];
-  const accs = [];
-  const addBuf = (u8, target) => {
-    const pad = (4 - (byteLen % 4)) % 4;
-    if (pad) { chunks.push(new Uint8Array(pad)); byteLen += pad; }
-    chunks.push(u8);
-    const bv = { buffer: 0, byteOffset: byteLen, byteLength: u8.byteLength };
-    if (target) bv.target = target;
-    byteLen += u8.byteLength;
-    bvs.push(bv);
-    return bvs.length - 1;
-  };
-  const addAcc = (typed, compType, type, count, target, minmax = false) => {
-    const bv = addBuf(new Uint8Array(typed.buffer, typed.byteOffset, typed.byteLength), target);
-    const acc = { bufferView: bv, componentType: compType, count, type };
-    if (minmax) {
-      const min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
-      for (let i = 0; i < count; i++) for (let k = 0; k < 3; k++) {
-        const v = typed[i * 3 + k]; if (v < min[k]) min[k] = v; if (v > max[k]) max[k] = v;
-      }
-      acc.min = min.map(Math.fround); acc.max = max.map(Math.fround);
-    }
-    accs.push(acc);
-    return accs.length - 1;
-  };
-
-  const vCount = pos.length / 3;
-  const pAcc = addAcc(new Float32Array(pos), 5126, "VEC3", vCount, 34962, true);
-  const nAcc = addAcc(new Float32Array(norm), 5126, "VEC3", vCount, 34962, false);
-  const uAcc = addAcc(new Float32Array(uv), 5126, "VEC2", vCount, 34962, false);
-  const iAcc = addAcc(new Uint16Array(idx), 5123, "SCALAR", idx.length, 34963, false);
-
-  const pngBytes = makePng2x2(color);
-  const imgBv = addBuf(new Uint8Array(pngBytes), undefined);
-
-  const attrs = { POSITION: pAcc, NORMAL: nAcc, TEXCOORD_0: uAcc };
-  const nodes = [];
-  let skins;
-  if (preRigged) {
-    attrs.JOINTS_0 = addAcc(new Uint16Array(joints), 5123, "VEC4", vCount, 34962, false);
-    attrs.WEIGHTS_0 = addAcc(new Float32Array(weights), 5126, "VEC4", vCount, 34962, false);
-    const mixamoNames = [
-      "mixamorig:Hips", "mixamorig:Spine2", "mixamorig:Head",
-      "mixamorig:LeftArm", "mixamorig:LeftForeArm",
-      "mixamorig:RightArm", "mixamorig:RightForeArm",
-      "mixamorig:LeftUpLeg", "mixamorig:LeftLeg", "mixamorig:LeftFoot",
-      "mixamorig:RightUpLeg", "mixamorig:RightLeg", "mixamorig:RightFoot",
-    ];
-    mixamoNames.forEach((n) => nodes.push({ name: n }));
-    nodes.push({ name: "meshy_prerigged_mesh", mesh: 0, skin: 0 });
-    skins = [{ joints: mixamoNames.map((_, i) => i) }];
-  } else {
-    nodes.push({ name: "meshy_static_mesh", mesh: 0 });
-  }
-
-  const pad = (4 - (byteLen % 4)) % 4;
-  if (pad) { chunks.push(new Uint8Array(pad)); byteLen += pad; }
-
-  const json = {
-    asset: { version: "2.0", generator: "synthetic-meshy-test" },
-    scene: 0,
-    scenes: [{ nodes: preRigged ? [0, nodes.length - 1] : [0] }],
-    nodes,
-    meshes: [{ name: "meshy_character", primitives: [{ attributes: attrs, indices: iAcc, material: 0, mode: 4 }] }],
-    materials: [{
-      name: "meshy_pbr_mat",
-      pbrMetallicRoughness: { baseColorTexture: { index: 0 }, metallicFactor: 0.1, roughnessFactor: 0.65 },
-    }],
-    textures: [{ sampler: 0, source: 0 }],
-    samplers: [{ magFilter: 9729, minFilter: 9987 }],
-    images: [{ bufferView: imgBv, mimeType: "image/png" }],
-    ...(skins ? { skins } : {}),
-    buffers: [{ byteLength: byteLen }],
-    bufferViews: bvs,
-    accessors: accs,
-  };
-
-  let js = Buffer.from(JSON.stringify(json), "utf8");
-  const jpad = (4 - (js.length % 4)) % 4;
-  if (jpad) js = Buffer.concat([js, Buffer.alloc(jpad, 0x20)]);
-  const bin = Buffer.concat(chunks.map((c) => Buffer.from(c.buffer, c.byteOffset, c.byteLength)));
-  const total = 12 + 8 + js.length + 8 + bin.length;
-  const hdr = Buffer.alloc(12); hdr.writeUInt32LE(0x46546c67, 0); hdr.writeUInt32LE(2, 4); hdr.writeUInt32LE(total, 8);
-  const jh = Buffer.alloc(8); jh.writeUInt32LE(js.length, 0); jh.writeUInt32LE(0x4e4f534a, 4);
-  const bh = Buffer.alloc(8); bh.writeUInt32LE(bin.length, 0); bh.writeUInt32LE(0x004e4942, 4);
-  return Buffer.concat([hdr, jh, js, bh, bin]);
+  return files;
 }
 
-async function run() {
-  const spec = loadSpec();
-  const tmpDir = join(RIGGING_ROOT, "qa", "_meshy_selftest_tmp");
-  mkdirSync(tmpDir, { recursive: true });
+function syntheticKira() {
+  const writer = new GlbWriter();
+  const j = writer.json;
+  j.materials = [{ name: "synthetic_pbr", pbrMetallicRoughness: { baseColorFactor: [.2, .7, .8, 1], metallicFactor: 0, roughnessFactor: .7 } }];
+  const roots = [];
 
-  const testCases = [
-    { id: "chrom", preRigged: false, color: [0, 240, 255, 255] },
-    { id: "blaze", preRigged: false, color: [255, 90, 20, 255] },
-    { id: "talia", preRigged: false, color: [230, 50, 180, 255] },
-    { id: "volt",  preRigged: false, color: [255, 230, 0, 255] },
-    { id: "kira",  preRigged: false, color: [160, 80, 255, 255] },
-    { id: "chrom", preRigged: true,  color: [0, 240, 255, 255], label: "chrom (Case B pre-rigged Mixamo)" },
-  ];
-
-  let totalChecks = 0, totalPass = 0, totalFail = 0;
-
-  for (const tc of testCases) {
-    const label = tc.label || `${tc.id} (Case A static Meshy)`;
-    const rawGlb = buildSyntheticMeshyGlb({ preRigged: tc.preRigged, color: tc.color });
-    const { glb, summary } = rigMeshyGlbBuffer(rawGlb, { spec, character: tc.id, facing: "+z" });
-    const outFile = join(tmpDir, `${tc.id}_${tc.preRigged ? "caseB" : "caseA"}.glb`);
-    writeFileSync(outFile, glb);
-
-    const ver = await verifyRiggedGlb(glb, tc.id, { spec, expectTextures: 1 });
-    totalChecks += ver.totalChecks;
-    totalPass += ver.passCount;
-    totalFail += ver.failCount;
-
-    console.log(
-      `[${ver.passed ? "PASS" : "FAIL"}] ${label} | mode=${summary.mode} | bones=${summary.boneCount} | sockets=${summary.socketCount} | height=${ver.stats.heightM}m | khronosErr=${ver.stats.khronosErrors} | checks=${ver.passCount}/${ver.totalChecks}`
-    );
-    if (!ver.passed) {
-      for (const c of ver.checks.filter((x) => !x.pass)) {
-        console.error(`   FAIL ${c.name}: ${c.detail}`);
-      }
+  // Build in canonical character space, then convert to a scaled, offset Meshy +Z source.
+  function part(name, geometry, center, direction = null) {
+    const g = geometry.index ? geometry : geometry;
+    const q = direction ? new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), direction.clone().normalize()) : new THREE.Quaternion();
+    const pos = [], nor = [], uv = [];
+    const p = g.attributes.position, n = g.attributes.normal, t = g.attributes.uv;
+    for (let i = 0; i < p.count; i++) {
+      const v = new THREE.Vector3().fromBufferAttribute(p, i).applyQuaternion(q).add(center);
+      const nn = new THREE.Vector3().fromBufferAttribute(n, i).applyQuaternion(q);
+      pos.push(-v.x * 2 + .4, v.y * 2 - .7, -v.z * 2 + .3);
+      nor.push(-nn.x, nn.y, -nn.z);
+      uv.push(t ? t.getX(i) : 0, t ? t.getY(i) : 0);
     }
+    const indices = g.index ? new Uint32Array(g.index.array) : Uint32Array.from({ length: p.count }, (_, i) => i);
+    const primitive = {
+      attributes: {
+        POSITION: writer.addAccessor(new Float32Array(pos), 5126, "VEC3", p.count, 34962, true),
+        NORMAL: writer.addAccessor(new Float32Array(nor), 5126, "VEC3", p.count, 34962, false),
+        TEXCOORD_0: writer.addAccessor(new Float32Array(uv), 5126, "VEC2", p.count, 34962, false),
+      },
+      indices: writer.addAccessor(indices, 5125, "SCALAR", indices.length, 34963, false),
+      material: 0, mode: 4,
+    };
+    const mesh = j.meshes.push({ name, primitives: [primitive] }) - 1;
+    roots.push(j.nodes.push({ name, mesh }) - 1);
+  }
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  function ellipsoid(name, c, scale) {
+    const g = new THREE.SphereGeometry(1, 16, 12);
+    g.scale(...scale);
+    part(name, g, V(...c));
+  }
+  function limb(name, a, b, radius) {
+    const A = V(...a), B = V(...b);
+    const length = A.distanceTo(B);
+    part(name, new THREE.CylinderGeometry(radius, radius, length, 12, Math.max(4, Math.ceil(length / .025))), A.clone().add(B).multiplyScalar(.5), B.clone().sub(A));
+  }
+  function box(name, c, size) {
+    part(name, new THREE.BoxGeometry(...size, 6, 12, 3), V(...c));
   }
 
-  // Also test CLI end-to-end on one synthetic file
-  const cliIn = join(tmpDir, "chrom_cli_in.glb");
-  const cliOut = join(tmpDir, "chrom_cli_out.glb");
-  writeFileSync(cliIn, buildSyntheticMeshyGlb({ preRigged: false }));
-  const cliStdout = execFileSync(
-    process.execPath,
-    [
-      join(RIGGING_ROOT, "scripts", "rig-meshy-character.mjs"),
-      "--character", "chrom",
-      "--in", cliIn,
-      "--out", cliOut,
-      "--no-backup",
-      "--report-dir", join(RIGGING_ROOT, "qa"),
-    ],
-    { encoding: "utf8" }
-  );
-  console.log("--- CLI E2E Output ---\n" + cliStdout.trim());
+  ellipsoid("body_pelvis", [0, .94, 0], [.16, .13, .10]);
+  ellipsoid("body_shirt", [0, 1.20, 0], [.17, .25, .11]);
+  limb("body_neck", [0, 1.40, 0], [0, 1.51, 0], .045);
+  ellipsoid("body_head", [0, 1.61, 0], [.10, .14, .10]);
 
-  // Clean up temporary synthetic GLBs
-  if (existsSync(tmpDir)) rmSync(tmpDir, { recursive: true, force: true });
-
-  console.log(`\nSelf-test complete: ${totalPass}/${totalChecks} checks passed, ${totalFail} failed.`);
-  process.exit(totalFail === 0 ? 0 : 1);
+  for (const sign of [1, -1]) {
+    const side = sign > 0 ? "left" : "right";
+    limb("body_arm_" + side, [sign * .19, 1.38, 0], [sign * .29, 1.11, 0], .052);
+    limb("body_forearm_" + side, [sign * .29, 1.11, 0], [sign * .36, .91, 0], .043);
+    box("body_hand_" + side, [sign * .385, .825, 0], [.105, .18, .035]);
+    limb("body_pants_" + side, [sign * .09, .91, 0], [sign * .12, .51, 0], .065);
+    limb("body_pants_lower_" + side, [sign * .12, .51, 0], [sign * .13, .14, 0], .052);
+    box("skates_" + side, [sign * .13, .075, -.045], [.10, .15, .25]);
+    box("coat_front_" + side, [sign * .235, .72, -.13], [.10, .66, .018]);
+    box("coat_back_" + side, [sign * .12, .72, .15], [.20, .66, .018]);
+  }
+  j.scenes = [{ nodes: roots }];
+  j.scene = 0;
+  return writer.toGlb();
 }
 
-run().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+function run(args) {
+  return spawnSync(process.execPath, [cli, ...args], { cwd: rigRoot, encoding: "utf8", timeout: 120000, maxBuffer: 10 * 1024 * 1024 });
+}
+
+try {
+  const before = new Map(heroFiles().map(p => [p, hash(p)]));
+  const inputDir = join(tmp, "input"), outputDir = join(tmp, "output"), reports = join(tmp, "reports");
+  fs.mkdirSync(inputDir);
+  const input = syntheticKira();
+  const inputPath = join(inputDir, "kira.glb");
+  fs.writeFileSync(inputPath, input);
+
+  const result = run(["--character", "kira", "--in", inputPath, "--output-dir", outputDir, "--coat", "long", "--report-dir", reports]);
+  if (result.status !== 0) console.error(result.stdout, result.stderr);
+  ok(result.status === 0, "Synthetic Kira CLI pipeline succeeds");
+  const outputPath = join(outputDir, "kira.glb");
+  const output = fs.readFileSync(outputPath);
+  const report = JSON.parse(fs.readFileSync(join(reports, "meshy_alpha_rig_report.json"), "utf8"));
+  const v = await verifyAlphaGlb(output, { contract, requireAllFingers: true, inputTriangles: report.results[0].summary.inputTriangles });
+  if (!v.passed) console.error(v.checks.filter(c => !c.pass));
+  ok(v.passed, "Synthetic Kira passes all parity and stress checks");
+  ok(v.khronosErrors === 0, "Khronos reports zero errors");
+  ok(Object.values(v.bleed).every(n => n === 0), "No weight bleed");
+  ok(report.results[0].godot?.passed, "Headless Godot loads and animates Kira");
+
+  const { json: g } = parseGlbFull(output);
+  const names = g.skins[0].joints.map(i => g.nodes[i].name);
+  ok(names.length === 65, "65 deform bones");
+  ok(names.filter(n => n.startsWith("coat")).length === 8, "Eight coat bones");
+  ok(names.filter(n => n.startsWith("finger")).length === 30, "Thirty finger bones");
+  ok(g.extras.cyberskate.forward === "-Z", "Meshy +Z converted to -Z");
+  for (const slot of ["skates", "jackets", "hoodies", "shirts", "pants", "glasses", "shades", "jewelry"]) {
+    ok(contract.wardrobe.slots[slot], "Wardrobe slot " + slot);
+    for (const s of contract.wardrobe.slots[slot].sockets) ok(g.nodes.some(n => n.name === s), "Wardrobe socket " + s);
+  }
+
+  // Reprocessing an already normalized character must not turn it around again.
+  const again = rigAlphaGlbBuffer(output, { character: "kira", coat: "long" });
+  ok(again.summary.normInfo.resolvedFacing === "-z", "Normalized output retains forward direction");
+
+  for (const id of LOCKED_HEROES) {
+    const r = run(["--character", id, "--in", inputPath, "--output-dir", outputDir, "--skip-godot", "--report-dir", reports]);
+    ok(r.status !== 0 && /Refusing/.test(r.stderr), "Explicit locked hero refused: " + id);
+    ok(!fs.existsSync(join(outputDir, id + ".glb")), "No locked output created: " + id);
+  }
+  const upper = run(["--character", "CHROM", "--in", inputPath, "--out", join(outputDir, "upper.glb")]);
+  ok(upper.status !== 0 && /Refusing/.test(upper.stderr), "Locked names are case-insensitive");
+  const disguised = run(["--character", "kira", "--in", inputPath, "--out", join(root, "godot/assets/models/characters/chrom.glb")]);
+  ok(disguised.status !== 0 && /Refusing/.test(disguised.stderr), "Custom output cannot overwrite a locked hero");
+  const link = join(tmp, "alias.glb");
+  fs.symlinkSync(join(root, "godot/assets/models/characters/volt.glb"), link);
+  const linked = run(["--character", "kira", "--in", inputPath, "--out", link]);
+  ok(linked.status !== 0 && /Refusing/.test(linked.stderr), "Symlink to locked hero refused");
+
+  // The override is checked without writing any hero asset.
+  assert.doesNotThrow(() => assertUnlocked("chrom", [join(outputDir, "chrom.glb")], true));
+  assertions++;
+
+  fs.writeFileSync(join(inputDir, "chrom.glb"), input);
+  const batchOut = join(tmp, "batch");
+  const batch = run(["--all", "--meshy-dir", inputDir, "--output-dir", batchOut, "--coat", "long", "--skip-godot", "--report-dir", join(tmp, "batch-reports")]);
+  if (batch.status !== 0) console.error(batch.stdout, batch.stderr);
+  ok(batch.status === 0, "Batch processes new characters");
+  ok(fs.existsSync(join(batchOut, "kira.glb")) && !fs.existsSync(join(batchOut, "chrom.glb")), "Batch skips locked heroes");
+
+  const legacy = spawnSync(process.execPath, [join(here, "rig-godot-full-characters.mjs"), "--character", "blaze", "--in", inputPath, "--output-dir", outputDir], { encoding: "utf8" });
+  ok(legacy.status !== 0 && /Refusing/.test(legacy.stderr), "Legacy batch entry point is guarded");
+
+  // Ensure the verifier actually detects cross-region weight contamination.
+  const corrupted = Buffer.from(output);
+  {
+    const { json, bin } = parseGlbFull(corrupted);
+    const pr = json.meshes[0].primitives.find(p => p.extras?.cyberskateRole === "jacket");
+    const ja = json.accessors[pr.attributes.JOINTS_0], wa = json.accessors[pr.attributes.WEIGHTS_0];
+    const jv = json.bufferViews[ja.bufferView], wv = json.bufferViews[wa.bufferView];
+    const jo = (jv.byteOffset || 0) + (ja.byteOffset || 0), wo = (wv.byteOffset || 0) + (wa.byteOffset || 0);
+    bin.writeUInt16LE(names.indexOf("coatFrontL01"), jo);
+    bin.writeUInt16LE(names.indexOf("LeftUpLeg"), jo + 2);
+    for (let k = 0; k < 4; k++) bin.writeFloatLE(k < 2 ? .5 : 0, wo + k * 4);
+  }
+  const bad = await verifyAlphaGlb(corrupted, { contract });
+  ok(!bad.passed && bad.bleed.coatLeg > 0, "Verifier detects injected coat-to-leg bleed");
+
+  const refs = LOCKED_HEROES.map(id => join(root, contract.references[id].path));
+  const referenceGodot = verifyGodot(refs, { contract, checkSockets: false });
+  if (!referenceGodot.passed) console.error(referenceGodot);
+  ok(referenceGodot.passed, "All four unchanged reference heroes load and animate in Godot");
+
+  for (const [p, h] of before) ok(hash(p) === h, "Hero unchanged: " + p);
+
+  const summary = {
+    generatedAt: new Date().toISOString(), baselineCommit: "4a8c29d", passed: true,
+    assertions, syntheticKira: {
+      checks: v.passCount + "/" + v.totalChecks, bleed: v.bleed,
+      activeFingers: v.activeFingers, triangles: v.triangles,
+      khronosErrors: v.khronosErrors, khronosWarnings: v.khronosWarnings,
+      stress: v.stress, godot: report.results[0].godot.results.map(r => ({ ...r, path: "synthetic/kira.glb" })),
+    },
+    referenceGodot: referenceGodot.results.map(r => ({ ...r, path: r.path.slice(root.length + 1) })),
+    protectedHeroFiles: before.size,
+  };
+  fs.mkdirSync(join(rigRoot, "qa"), { recursive: true });
+  fs.writeFileSync(join(rigRoot, "qa", "kira_synthetic_parity_report.json"), JSON.stringify(summary, null, 2) + "\n");
+  console.log(`PASS: ${assertions} assertions; synthetic Kira ${v.passCount}/${v.totalChecks} checks; Khronos errors=${v.khronosErrors}; Godot 4.3 passed.`);
+} catch (err) {
+  console.error(err.stack || err);
+  process.exitCode = 1;
+} finally {
+  fs.rmSync(tmp, { recursive: true, force: true });
+}

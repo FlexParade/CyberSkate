@@ -1,0 +1,6713 @@
+{
+  "schema_version": 1,
+  "atmospheres_supported": [
+    "broad_daylight",
+    "sunset",
+    "night_time",
+    "nightclub"
+  ],
+  "stage_maker": {
+    "reusable_across_stages": 14,
+    "coordinate_space": "asset-local",
+    "default_snap_grid_m": 1.0,
+    "preserve_existing_placements": true
+  },
+  "readability_note": "Saturated base albedo and contrasting structural colors remain visible with emission disabled.",
+  "baseline": "4a8c29d",
+  "coordinate_system": "right-handed, Y-up, meters; bottom-center pivots",
+  "display_front": "+Z",
+  "ramp_entry": "+Z",
+  "ramp_launch": "-Z",
+  "integration_note": "Additive Stage Maker kits. Attach the supplied collision, grind, wall-ride and spiral metadata when placing these assets.",
+  "shared_textures": [],
+  "asset_count": 12,
+  "total_unique_triangles": 11604,
+  "texture_storage": "embedded",
+  "assets": [
+    {
+      "id": "daylight_tram_spiral_tower",
+      "path": "res://assets/arena/kits/daylight/daylight_tram_spiral_tower.glb",
+      "node": "daylight_tram_spiral_tower",
+      "category": "props",
+      "tri_count": 1154,
+      "material_count": 1,
+      "materials": [
+        "Arena_CelPalette"
+      ],
+      "bounds": {
+        "min": [
+          -2.4,
+          0.0,
+          -1.503022
+        ],
+        "max": [
+          2.4,
+          7.85,
+          1.503022
+        ],
+        "size": [
+          4.8,
+          7.85,
+          3.006044
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "daylight_tram_spiral_tower",
+      "multimesh_ready": true,
+      "integration": "additional",
+      "placements": [],
+      "sha256": "276d7a8b28ce21e42b473a16bfcd1b32ab5f9debc3f257887951cfd1f8fc75bb",
+      "kit": "daylight",
+      "preferred_atmosphere": "broad_daylight",
+      "unity_path": "StreamingAssets/arena/kits/daylight/daylight_tram_spiral_tower.glb",
+      "textures_embedded": true,
+      "snap_grid_m": 0.5,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": false,
+      "stage_maker_reusable": true,
+      "stage_maker_category": "power_poles",
+      "stage_maker_tags": [
+        "power_pole",
+        "spiral",
+        "vertical_launch",
+        "chainable"
+      ],
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "wallride_normal": null,
+      "wallride_normals": [],
+      "spiral_radius_m": 0.95,
+      "graffiti_zone_uv": null,
+      "chain_attachments": [
+        {
+          "id": "base",
+          "type": "power_pole",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "direction": [
+            0,
+            -1,
+            0
+          ]
+        },
+        {
+          "id": "top",
+          "type": "vertical_launch",
+          "position": [
+            0.0,
+            6.2,
+            0.0
+          ],
+          "direction": [
+            0,
+            1,
+            0
+          ]
+        }
+      ],
+      "chain_snap_tolerance_m": 0.25,
+      "height_reference": "Rail centerline, matching the controller grind path.",
+      "readability": {
+        "base_albedo_contrast_p90_p10": 3.432,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 6,
+        "textured_display": false,
+        "saturated_area_fraction": 0.927,
+        "bright_area_fraction": 1.0
+      },
+      "grind_splines": [],
+      "colliders": [
+        {
+          "type": "cylinder",
+          "center": [
+            0.0,
+            3.1,
+            0.0
+          ],
+          "radius": 0.33,
+          "height": 6.2
+        }
+      ],
+      "collision": {
+        "type": "pole",
+        "radius": 0.33,
+        "height": 6.2
+      },
+      "spiral": {
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pole_radius_m": 0.33,
+        "radius_m": 0.95,
+        "min_height_m": 0.0,
+        "max_height_m": 6.2,
+        "pitch_m_per_turn": 2.066667,
+        "turns": 3,
+        "directions": [
+          "clockwise",
+          "counterclockwise"
+        ],
+        "snap_distance_m": 0.85,
+        "points": [
+          [
+            0.95,
+            0.0,
+            0.0
+          ],
+          [
+            0.877686,
+            0.129167,
+            0.363549
+          ],
+          [
+            0.671751,
+            0.258333,
+            0.671751
+          ],
+          [
+            0.363549,
+            0.3875,
+            0.877686
+          ],
+          [
+            0.0,
+            0.516667,
+            0.95
+          ],
+          [
+            -0.363549,
+            0.645833,
+            0.877686
+          ],
+          [
+            -0.671751,
+            0.775,
+            0.671751
+          ],
+          [
+            -0.877686,
+            0.904167,
+            0.363549
+          ],
+          [
+            -0.95,
+            1.033333,
+            0.0
+          ],
+          [
+            -0.877686,
+            1.1625,
+            -0.363549
+          ],
+          [
+            -0.671751,
+            1.291667,
+            -0.671751
+          ],
+          [
+            -0.363549,
+            1.420833,
+            -0.877686
+          ],
+          [
+            0.0,
+            1.55,
+            -0.95
+          ],
+          [
+            0.363549,
+            1.679167,
+            -0.877686
+          ],
+          [
+            0.671751,
+            1.808333,
+            -0.671751
+          ],
+          [
+            0.877686,
+            1.9375,
+            -0.363549
+          ],
+          [
+            0.95,
+            2.066667,
+            0.0
+          ],
+          [
+            0.877686,
+            2.195833,
+            0.363549
+          ],
+          [
+            0.671751,
+            2.325,
+            0.671751
+          ],
+          [
+            0.363549,
+            2.454167,
+            0.877686
+          ],
+          [
+            0.0,
+            2.583333,
+            0.95
+          ],
+          [
+            -0.363549,
+            2.7125,
+            0.877686
+          ],
+          [
+            -0.671751,
+            2.841667,
+            0.671751
+          ],
+          [
+            -0.877686,
+            2.970833,
+            0.363549
+          ],
+          [
+            -0.95,
+            3.1,
+            0.0
+          ],
+          [
+            -0.877686,
+            3.229167,
+            -0.363549
+          ],
+          [
+            -0.671751,
+            3.358333,
+            -0.671751
+          ],
+          [
+            -0.363549,
+            3.4875,
+            -0.877686
+          ],
+          [
+            0.0,
+            3.616667,
+            -0.95
+          ],
+          [
+            0.363549,
+            3.745833,
+            -0.877686
+          ],
+          [
+            0.671751,
+            3.875,
+            -0.671751
+          ],
+          [
+            0.877686,
+            4.004167,
+            -0.363549
+          ],
+          [
+            0.95,
+            4.133333,
+            0.0
+          ],
+          [
+            0.877686,
+            4.2625,
+            0.363549
+          ],
+          [
+            0.671751,
+            4.391667,
+            0.671751
+          ],
+          [
+            0.363549,
+            4.520833,
+            0.877686
+          ],
+          [
+            0.0,
+            4.65,
+            0.95
+          ],
+          [
+            -0.363549,
+            4.779167,
+            0.877686
+          ],
+          [
+            -0.671751,
+            4.908333,
+            0.671751
+          ],
+          [
+            -0.877686,
+            5.0375,
+            0.363549
+          ],
+          [
+            -0.95,
+            5.166667,
+            0.0
+          ],
+          [
+            -0.877686,
+            5.295833,
+            -0.363549
+          ],
+          [
+            -0.671751,
+            5.425,
+            -0.671751
+          ],
+          [
+            -0.363549,
+            5.554167,
+            -0.877686
+          ],
+          [
+            0.0,
+            5.683333,
+            -0.95
+          ],
+          [
+            0.363549,
+            5.8125,
+            -0.877686
+          ],
+          [
+            0.671751,
+            5.941667,
+            -0.671751
+          ],
+          [
+            0.877686,
+            6.070833,
+            -0.363549
+          ],
+          [
+            0.95,
+            6.2,
+            0.0
+          ]
+        ],
+        "note": "Overhead tram hardware begins above the spiral exit."
+      }
+    },
+    {
+      "id": "daylight_skybridge_rail_curved",
+      "path": "res://assets/arena/kits/daylight/daylight_skybridge_rail_curved.glb",
+      "node": "daylight_skybridge_rail_curved",
+      "category": "ramps",
+      "tri_count": 1488,
+      "material_count": 1,
+      "materials": [
+        "Arena_CelPalette"
+      ],
+      "bounds": {
+        "min": [
+          -5.417439,
+          0.0,
+          -1.787972
+        ],
+        "max": [
+          5.417439,
+          5.336603,
+          1.787972
+        ],
+        "size": [
+          10.834878,
+          5.336603,
+          3.575944
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "daylight_skybridge_rail_curved",
+      "multimesh_ready": true,
+      "integration": "additional",
+      "placements": [],
+      "sha256": "ac2178b1ed327c12ba849c6fecd19308c3a26c4aa31e017ff7eb39b8db7d764c",
+      "kit": "daylight",
+      "preferred_atmosphere": "broad_daylight",
+      "unity_path": "StreamingAssets/arena/kits/daylight/daylight_skybridge_rail_curved.glb",
+      "textures_embedded": true,
+      "snap_grid_m": 1.0,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": false,
+      "stage_maker_reusable": true,
+      "stage_maker_category": "grind_rails",
+      "stage_maker_tags": [
+        "grind_rail",
+        "chainable"
+      ],
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "wallride_normal": null,
+      "wallride_normals": [],
+      "spiral_radius_m": null,
+      "graffiti_zone_uv": null,
+      "chain_attachments": [
+        {
+          "id": "skybridge_center_start",
+          "type": "grind_rail",
+          "position": [
+            -4.794255,
+            3.2,
+            0.686202
+          ],
+          "outward_tangent": [
+            -0.896791,
+            0.0,
+            0.442454
+          ],
+          "travel_tangent": [
+            0.896791,
+            0.0,
+            -0.442454
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "skybridge_center_end",
+          "type": "grind_rail",
+          "position": [
+            4.794255,
+            3.2,
+            0.686202
+          ],
+          "outward_tangent": [
+            0.896791,
+            0.0,
+            0.442454
+          ],
+          "travel_tangent": [
+            0.896791,
+            0.0,
+            0.442454
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "skybridge_inner_start",
+          "type": "grind_rail",
+          "position": [
+            -4.257299,
+            3.2,
+            1.669095
+          ],
+          "outward_tangent": [
+            -0.896791,
+            0.0,
+            0.442455
+          ],
+          "travel_tangent": [
+            0.896791,
+            0.0,
+            -0.442455
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "skybridge_inner_end",
+          "type": "grind_rail",
+          "position": [
+            4.257299,
+            3.2,
+            1.669095
+          ],
+          "outward_tangent": [
+            0.896791,
+            0.0,
+            0.442455
+          ],
+          "travel_tangent": [
+            0.896791,
+            0.0,
+            0.442455
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "skybridge_outer_start",
+          "type": "grind_rail",
+          "position": [
+            -5.331212,
+            3.2,
+            -0.29669
+          ],
+          "outward_tangent": [
+            -0.896791,
+            0.0,
+            0.442454
+          ],
+          "travel_tangent": [
+            0.896791,
+            0.0,
+            -0.442454
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "skybridge_outer_end",
+          "type": "grind_rail",
+          "position": [
+            5.331212,
+            3.2,
+            -0.29669
+          ],
+          "outward_tangent": [
+            0.896791,
+            0.0,
+            0.442454
+          ],
+          "travel_tangent": [
+            0.896791,
+            0.0,
+            0.442454
+          ],
+          "bidirectional": true
+        }
+      ],
+      "chain_snap_tolerance_m": 0.25,
+      "height_reference": "Rail centerline, matching the controller grind path.",
+      "readability": {
+        "base_albedo_contrast_p90_p10": 4.666,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 9,
+        "textured_display": false,
+        "saturated_area_fraction": 0.7337,
+        "bright_area_fraction": 1.0
+      },
+      "grind_splines": [
+        {
+          "id": "skybridge_center",
+          "points": [
+            [
+              -4.794255,
+              3.2,
+              0.686202
+            ],
+            [
+              -4.047146,
+              3.2,
+              0.317597
+            ],
+            [
+              -3.271947,
+              3.2,
+              0.012458
+            ],
+            [
+              -2.47404,
+              3.2,
+              -0.227096
+            ],
+            [
+              -1.658961,
+              3.2,
+              -0.399405
+            ],
+            [
+              -0.832369,
+              3.2,
+              -0.50327
+            ],
+            [
+              0.0,
+              3.2,
+              -0.537972
+            ],
+            [
+              0.832369,
+              3.2,
+              -0.50327
+            ],
+            [
+              1.658961,
+              3.2,
+              -0.399405
+            ],
+            [
+              2.47404,
+              3.2,
+              -0.227096
+            ],
+            [
+              3.271947,
+              3.2,
+              0.012458
+            ],
+            [
+              4.047146,
+              3.2,
+              0.317597
+            ],
+            [
+              4.794255,
+              3.2,
+              0.686202
+            ]
+          ],
+          "radius": 0.09,
+          "closed": false,
+          "bidirectional": true
+        },
+        {
+          "id": "skybridge_inner",
+          "points": [
+            [
+              -4.257299,
+              3.2,
+              1.669095
+            ],
+            [
+              -3.593865,
+              3.2,
+              1.341773
+            ],
+            [
+              -2.905489,
+              3.2,
+              1.07081
+            ],
+            [
+              -2.196947,
+              3.2,
+              0.858085
+            ],
+            [
+              -1.473158,
+              3.2,
+              0.705076
+            ],
+            [
+              -0.739144,
+              3.2,
+              0.612843
+            ],
+            [
+              0.0,
+              3.2,
+              0.582028
+            ],
+            [
+              0.739144,
+              3.2,
+              0.612843
+            ],
+            [
+              1.473158,
+              3.2,
+              0.705076
+            ],
+            [
+              2.196947,
+              3.2,
+              0.858085
+            ],
+            [
+              2.905489,
+              3.2,
+              1.07081
+            ],
+            [
+              3.593865,
+              3.2,
+              1.341773
+            ],
+            [
+              4.257299,
+              3.2,
+              1.669095
+            ]
+          ],
+          "radius": 0.065,
+          "closed": false,
+          "bidirectional": true
+        },
+        {
+          "id": "skybridge_outer",
+          "points": [
+            [
+              -5.331212,
+              3.2,
+              -0.29669
+            ],
+            [
+              -4.500426,
+              3.2,
+              -0.706579
+            ],
+            [
+              -3.638405,
+              3.2,
+              -1.045893
+            ],
+            [
+              -2.751132,
+              3.2,
+              -1.312278
+            ],
+            [
+              -1.844765,
+              3.2,
+              -1.503885
+            ],
+            [
+              -0.925595,
+              3.2,
+              -1.619383
+            ],
+            [
+              0.0,
+              3.2,
+              -1.657972
+            ],
+            [
+              0.925595,
+              3.2,
+              -1.619383
+            ],
+            [
+              1.844765,
+              3.2,
+              -1.503885
+            ],
+            [
+              2.751132,
+              3.2,
+              -1.312278
+            ],
+            [
+              3.638405,
+              3.2,
+              -1.045893
+            ],
+            [
+              4.500426,
+              3.2,
+              -0.706579
+            ],
+            [
+              5.331212,
+              3.2,
+              -0.29669
+            ]
+          ],
+          "radius": 0.065,
+          "closed": false,
+          "bidirectional": true
+        }
+      ],
+      "colliders": [
+        {
+          "type": "convex",
+          "points": [
+            [
+              -4.218945,
+              2.15,
+              1.739301
+            ],
+            [
+              -3.561488,
+              2.15,
+              1.414929
+            ],
+            [
+              -4.532803,
+              2.15,
+              -0.779735
+            ],
+            [
+              -5.369566,
+              2.15,
+              -0.366897
+            ],
+            [
+              -4.218945,
+              1.85,
+              1.739301
+            ],
+            [
+              -3.561488,
+              1.85,
+              1.414929
+            ],
+            [
+              -4.532803,
+              1.85,
+              -0.779735
+            ],
+            [
+              -5.369566,
+              1.85,
+              -0.366897
+            ]
+          ]
+        },
+        {
+          "type": "convex",
+          "points": [
+            [
+              -3.561488,
+              2.15,
+              1.414929
+            ],
+            [
+              -2.879313,
+              2.15,
+              1.146407
+            ],
+            [
+              -3.664581,
+              2.15,
+              -1.12149
+            ],
+            [
+              -4.532803,
+              2.15,
+              -0.779735
+            ],
+            [
+              -3.561488,
+              1.85,
+              1.414929
+            ],
+            [
+              -2.879313,
+              1.85,
+              1.146407
+            ],
+            [
+              -3.664581,
+              1.85,
+              -1.12149
+            ],
+            [
+              -4.532803,
+              1.85,
+              -0.779735
+            ]
+          ]
+        },
+        {
+          "type": "convex",
+          "points": [
+            [
+              -2.879313,
+              2.15,
+              1.146407
+            ],
+            [
+              -2.177155,
+              2.15,
+              0.935598
+            ],
+            [
+              -2.770924,
+              2.15,
+              -1.389791
+            ],
+            [
+              -3.664581,
+              2.15,
+              -1.12149
+            ],
+            [
+              -2.879313,
+              1.85,
+              1.146407
+            ],
+            [
+              -2.177155,
+              1.85,
+              0.935598
+            ],
+            [
+              -2.770924,
+              1.85,
+              -1.389791
+            ],
+            [
+              -3.664581,
+              1.85,
+              -1.12149
+            ]
+          ]
+        },
+        {
+          "type": "convex",
+          "points": [
+            [
+              -2.177155,
+              2.15,
+              0.935598
+            ],
+            [
+              -1.459886,
+              2.15,
+              0.783967
+            ],
+            [
+              -1.858037,
+              2.15,
+              -1.582776
+            ],
+            [
+              -2.770924,
+              2.15,
+              -1.389791
+            ],
+            [
+              -2.177155,
+              1.85,
+              0.935598
+            ],
+            [
+              -1.459886,
+              1.85,
+              0.783967
+            ],
+            [
+              -1.858037,
+              1.85,
+              -1.582776
+            ],
+            [
+              -2.770924,
+              1.85,
+              -1.389791
+            ]
+          ]
+        },
+        {
+          "type": "convex",
+          "points": [
+            [
+              -1.459886,
+              2.15,
+              0.783967
+            ],
+            [
+              -0.732485,
+              2.15,
+              0.692566
+            ],
+            [
+              -0.932253,
+              2.15,
+              -1.699106
+            ],
+            [
+              -1.858037,
+              2.15,
+              -1.582776
+            ],
+            [
+              -1.459886,
+              1.85,
+              0.783967
+            ],
+            [
+              -0.732485,
+              1.85,
+              0.692566
+            ],
+            [
+              -0.932253,
+              1.85,
+              -1.699106
+            ],
+            [
+              -1.858037,
+              1.85,
+              -1.582776
+            ]
+          ]
+        },
+        {
+          "type": "convex",
+          "points": [
+            [
+              -0.732485,
+              2.15,
+              0.692566
+            ],
+            [
+              0.0,
+              2.15,
+              0.662028
+            ],
+            [
+              0.0,
+              2.15,
+              -1.737972
+            ],
+            [
+              -0.932253,
+              2.15,
+              -1.699106
+            ],
+            [
+              -0.732485,
+              1.85,
+              0.692566
+            ],
+            [
+              0.0,
+              1.85,
+              0.662028
+            ],
+            [
+              0.0,
+              1.85,
+              -1.737972
+            ],
+            [
+              -0.932253,
+              1.85,
+              -1.699106
+            ]
+          ]
+        },
+        {
+          "type": "convex",
+          "points": [
+            [
+              0.0,
+              2.15,
+              0.662028
+            ],
+            [
+              0.732485,
+              2.15,
+              0.692566
+            ],
+            [
+              0.932253,
+              2.15,
+              -1.699106
+            ],
+            [
+              0.0,
+              2.15,
+              -1.737972
+            ],
+            [
+              0.0,
+              1.85,
+              0.662028
+            ],
+            [
+              0.732485,
+              1.85,
+              0.692566
+            ],
+            [
+              0.932253,
+              1.85,
+              -1.699106
+            ],
+            [
+              0.0,
+              1.85,
+              -1.737972
+            ]
+          ]
+        },
+        {
+          "type": "convex",
+          "points": [
+            [
+              0.732485,
+              2.15,
+              0.692566
+            ],
+            [
+              1.459886,
+              2.15,
+              0.783967
+            ],
+            [
+              1.858037,
+              2.15,
+              -1.582776
+            ],
+            [
+              0.932253,
+              2.15,
+              -1.699106
+            ],
+            [
+              0.732485,
+              1.85,
+              0.692566
+            ],
+            [
+              1.459886,
+              1.85,
+              0.783967
+            ],
+            [
+              1.858037,
+              1.85,
+              -1.582776
+            ],
+            [
+              0.932253,
+              1.85,
+              -1.699106
+            ]
+          ]
+        },
+        {
+          "type": "convex",
+          "points": [
+            [
+              1.459886,
+              2.15,
+              0.783967
+            ],
+            [
+              2.177155,
+              2.15,
+              0.935598
+            ],
+            [
+              2.770924,
+              2.15,
+              -1.389791
+            ],
+            [
+              1.858037,
+              2.15,
+              -1.582776
+            ],
+            [
+              1.459886,
+              1.85,
+              0.783967
+            ],
+            [
+              2.177155,
+              1.85,
+              0.935598
+            ],
+            [
+              2.770924,
+              1.85,
+              -1.389791
+            ],
+            [
+              1.858037,
+              1.85,
+              -1.582776
+            ]
+          ]
+        },
+        {
+          "type": "convex",
+          "points": [
+            [
+              2.177155,
+              2.15,
+              0.935598
+            ],
+            [
+              2.879313,
+              2.15,
+              1.146407
+            ],
+            [
+              3.664581,
+              2.15,
+              -1.12149
+            ],
+            [
+              2.770924,
+              2.15,
+              -1.389791
+            ],
+            [
+              2.177155,
+              1.85,
+              0.935598
+            ],
+            [
+              2.879313,
+              1.85,
+              1.146407
+            ],
+            [
+              3.664581,
+              1.85,
+              -1.12149
+            ],
+            [
+              2.770924,
+              1.85,
+              -1.389791
+            ]
+          ]
+        },
+        {
+          "type": "convex",
+          "points": [
+            [
+              2.879313,
+              2.15,
+              1.146407
+            ],
+            [
+              3.561488,
+              2.15,
+              1.414929
+            ],
+            [
+              4.532803,
+              2.15,
+              -0.779735
+            ],
+            [
+              3.664581,
+              2.15,
+              -1.12149
+            ],
+            [
+              2.879313,
+              1.85,
+              1.146407
+            ],
+            [
+              3.561488,
+              1.85,
+              1.414929
+            ],
+            [
+              4.532803,
+              1.85,
+              -0.779735
+            ],
+            [
+              3.664581,
+              1.85,
+              -1.12149
+            ]
+          ]
+        },
+        {
+          "type": "convex",
+          "points": [
+            [
+              3.561488,
+              2.15,
+              1.414929
+            ],
+            [
+              4.218945,
+              2.15,
+              1.739301
+            ],
+            [
+              5.369566,
+              2.15,
+              -0.366897
+            ],
+            [
+              4.532803,
+              2.15,
+              -0.779735
+            ],
+            [
+              3.561488,
+              1.85,
+              1.414929
+            ],
+            [
+              4.218945,
+              1.85,
+              1.739301
+            ],
+            [
+              5.369566,
+              1.85,
+              -0.366897
+            ],
+            [
+              4.532803,
+              1.85,
+              -0.779735
+            ]
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -3.731008,
+            0.94,
+            1.107264
+          ],
+          "size": [
+            0.32,
+            1.88,
+            0.32
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -4.424201,
+            0.94,
+            -0.444987
+          ],
+          "size": [
+            0.32,
+            1.88,
+            0.32
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            3.731008,
+            0.94,
+            1.107264
+          ],
+          "size": [
+            0.32,
+            1.88,
+            0.32
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            4.424201,
+            0.94,
+            -0.444987
+          ],
+          "size": [
+            0.32,
+            1.88,
+            0.32
+          ]
+        }
+      ],
+      "deck_height_m": 2.15,
+      "curve_radius_m": 10.0,
+      "collision": {
+        "type": "grind_polyline",
+        "points": [
+          [
+            -4.794255,
+            3.2,
+            0.686202
+          ],
+          [
+            -4.047146,
+            3.2,
+            0.317597
+          ],
+          [
+            -3.271947,
+            3.2,
+            0.012458
+          ],
+          [
+            -2.47404,
+            3.2,
+            -0.227096
+          ],
+          [
+            -1.658961,
+            3.2,
+            -0.399405
+          ],
+          [
+            -0.832369,
+            3.2,
+            -0.50327
+          ],
+          [
+            0.0,
+            3.2,
+            -0.537972
+          ],
+          [
+            0.832369,
+            3.2,
+            -0.50327
+          ],
+          [
+            1.658961,
+            3.2,
+            -0.399405
+          ],
+          [
+            2.47404,
+            3.2,
+            -0.227096
+          ],
+          [
+            3.271947,
+            3.2,
+            0.012458
+          ],
+          [
+            4.047146,
+            3.2,
+            0.317597
+          ],
+          [
+            4.794255,
+            3.2,
+            0.686202
+          ]
+        ],
+        "radius": 0.09
+      }
+    },
+    {
+      "id": "daylight_vert_bowl_quarter",
+      "path": "res://assets/arena/kits/daylight/daylight_vert_bowl_quarter.glb",
+      "node": "daylight_vert_bowl_quarter",
+      "category": "ramps",
+      "tri_count": 260,
+      "material_count": 1,
+      "materials": [
+        "Arena_CelPalette"
+      ],
+      "bounds": {
+        "min": [
+          -3.018,
+          0.0,
+          -3.045
+        ],
+        "max": [
+          3.018,
+          3.575,
+          3.045
+        ],
+        "size": [
+          6.036,
+          3.575,
+          6.09
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "daylight_vert_bowl_quarter",
+      "multimesh_ready": true,
+      "integration": "additional",
+      "placements": [],
+      "sha256": "66eb74566d90dfe68b4d231af09878062a571e2fbb8f22574cd01cf3e9ea61ae",
+      "kit": "daylight",
+      "preferred_atmosphere": "broad_daylight",
+      "unity_path": "StreamingAssets/arena/kits/daylight/daylight_vert_bowl_quarter.glb",
+      "textures_embedded": true,
+      "snap_grid_m": 1.0,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": false,
+      "stage_maker_reusable": true,
+      "stage_maker_category": "ramps",
+      "stage_maker_tags": [
+        "ramp",
+        "launch",
+        "chainable",
+        "grind_rail",
+        "graffiti_spot"
+      ],
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "wallride_normal": null,
+      "wallride_normals": [],
+      "spiral_radius_m": null,
+      "graffiti_zone_uv": {
+        "center": [
+          0.0,
+          1.8,
+          -2.961
+        ],
+        "width": 5.2,
+        "height": 2.6,
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "right": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "uv_set": 1,
+        "min": [
+          0,
+          0
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "top_left": [
+          0,
+          0
+        ],
+        "top_right": [
+          1,
+          0
+        ],
+        "bottom_right": [
+          1,
+          1
+        ],
+        "bottom_left": [
+          0,
+          1
+        ],
+        "origin": "top-left"
+      },
+      "chain_attachments": [
+        {
+          "id": "entry",
+          "type": "ground",
+          "position": [
+            0,
+            0.0,
+            3.045
+          ],
+          "outward_tangent": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "launch",
+          "type": "air_transfer",
+          "position": [
+            0,
+            3.5,
+            -2.955
+          ],
+          "outward_tangent": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "id": "steel_coping_start",
+          "type": "grind_rail",
+          "position": [
+            -3.0,
+            3.5,
+            -0.555
+          ],
+          "outward_tangent": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "travel_tangent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "steel_coping_end",
+          "type": "grind_rail",
+          "position": [
+            3.0,
+            3.5,
+            -0.555
+          ],
+          "outward_tangent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "travel_tangent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        }
+      ],
+      "chain_snap_tolerance_m": 0.25,
+      "height_reference": "Rail centerline, matching the controller grind path.",
+      "readability": {
+        "base_albedo_contrast_p90_p10": 2.232,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 8,
+        "textured_display": false,
+        "saturated_area_fraction": 0.6495,
+        "bright_area_fraction": 1.0
+      },
+      "grind_splines": [
+        {
+          "id": "steel_coping",
+          "points": [
+            [
+              -3.0,
+              3.5,
+              -0.555
+            ],
+            [
+              3.0,
+              3.5,
+              -0.555
+            ]
+          ],
+          "radius": 0.075,
+          "closed": false,
+          "bidirectional": true
+        }
+      ],
+      "colliders": [
+        {
+          "type": "profile_extrusion",
+          "width": 6.0,
+          "profile_zy": [
+            [
+              3.045,
+              0.0
+            ],
+            [
+              2.445,
+              0.0
+            ],
+            [
+              2.053421,
+              0.025665
+            ],
+            [
+              1.668543,
+              0.102223
+            ],
+            [
+              1.29695,
+              0.228361
+            ],
+            [
+              0.945,
+              0.401924
+            ],
+            [
+              0.618716,
+              0.61994
+            ],
+            [
+              0.32368,
+              0.87868
+            ],
+            [
+              0.06494,
+              1.173716
+            ],
+            [
+              -0.153076,
+              1.5
+            ],
+            [
+              -0.326639,
+              1.85195
+            ],
+            [
+              -0.452777,
+              2.223543
+            ],
+            [
+              -0.529335,
+              2.608421
+            ],
+            [
+              -0.555,
+              3.0
+            ],
+            [
+              -0.555,
+              3.5
+            ],
+            [
+              -2.955,
+              3.5
+            ]
+          ]
+        }
+      ],
+      "riding_profile_zy": [
+        [
+          3.045,
+          0.0
+        ],
+        [
+          2.445,
+          0.0
+        ],
+        [
+          2.053421,
+          0.025665
+        ],
+        [
+          1.668543,
+          0.102223
+        ],
+        [
+          1.29695,
+          0.228361
+        ],
+        [
+          0.945,
+          0.401924
+        ],
+        [
+          0.618716,
+          0.61994
+        ],
+        [
+          0.32368,
+          0.87868
+        ],
+        [
+          0.06494,
+          1.173716
+        ],
+        [
+          -0.153076,
+          1.5
+        ],
+        [
+          -0.326639,
+          1.85195
+        ],
+        [
+          -0.452777,
+          2.223543
+        ],
+        [
+          -0.529335,
+          2.608421
+        ],
+        [
+          -0.555,
+          3.0
+        ],
+        [
+          -0.555,
+          3.5
+        ],
+        [
+          -2.955,
+          3.5
+        ]
+      ],
+      "collision": {
+        "type": "profile_extrusion",
+        "width": 6.0,
+        "profile_zy": [
+          [
+            3.045,
+            0.0
+          ],
+          [
+            2.445,
+            0.0
+          ],
+          [
+            2.053421,
+            0.025665
+          ],
+          [
+            1.668543,
+            0.102223
+          ],
+          [
+            1.29695,
+            0.228361
+          ],
+          [
+            0.945,
+            0.401924
+          ],
+          [
+            0.618716,
+            0.61994
+          ],
+          [
+            0.32368,
+            0.87868
+          ],
+          [
+            0.06494,
+            1.173716
+          ],
+          [
+            -0.153076,
+            1.5
+          ],
+          [
+            -0.326639,
+            1.85195
+          ],
+          [
+            -0.452777,
+            2.223543
+          ],
+          [
+            -0.529335,
+            2.608421
+          ],
+          [
+            -0.555,
+            3.0
+          ],
+          [
+            -0.555,
+            3.5
+          ],
+          [
+            -2.955,
+            3.5
+          ]
+        ]
+      },
+      "graffiti_zones": [
+        {
+          "center": [
+            0.0,
+            1.8,
+            -2.961
+          ],
+          "width": 5.2,
+          "height": 2.6,
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "right": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "up": [
+            0,
+            1,
+            0
+          ],
+          "uv_set": 1,
+          "min": [
+            0,
+            0
+          ],
+          "max": [
+            1,
+            1
+          ],
+          "top_left": [
+            0,
+            0
+          ],
+          "top_right": [
+            1,
+            0
+          ],
+          "bottom_right": [
+            1,
+            1
+          ],
+          "bottom_left": [
+            0,
+            1
+          ],
+          "origin": "top-left"
+        }
+      ],
+      "coping": {
+        "spline": "steel_coping",
+        "material": "steel"
+      }
+    },
+    {
+      "id": "daylight_vinyl_billboard",
+      "path": "res://assets/arena/kits/daylight/daylight_vinyl_billboard.glb",
+      "node": "daylight_vinyl_billboard",
+      "category": "billboards",
+      "tri_count": 268,
+      "material_count": 2,
+      "materials": [
+        "Arena_CelPalette",
+        "Arena_Display"
+      ],
+      "bounds": {
+        "min": [
+          -4.3,
+          0.0,
+          -1.125
+        ],
+        "max": [
+          4.3,
+          5.505,
+          1.125
+        ],
+        "size": [
+          8.6,
+          5.505,
+          2.25
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "daylight_vinyl_billboard",
+      "multimesh_ready": true,
+      "integration": "additional",
+      "placements": [],
+      "sha256": "22514b3966fc37ed7c23cdad9fcaa925f0687db53726e6329c97ce7403e66fce",
+      "kit": "daylight",
+      "preferred_atmosphere": "broad_daylight",
+      "unity_path": "StreamingAssets/arena/kits/daylight/daylight_vinyl_billboard.glb",
+      "textures_embedded": true,
+      "snap_grid_m": 1.0,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": false,
+      "stage_maker_reusable": true,
+      "stage_maker_category": "rideable_walls",
+      "stage_maker_tags": [
+        "grind_rail",
+        "chainable",
+        "rideable_wall",
+        "wallride",
+        "graffiti_spot",
+        "sign"
+      ],
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "wallride_normal": [
+        0,
+        0,
+        1
+      ],
+      "wallride_normals": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "spiral_radius_m": null,
+      "graffiti_zone_uv": {
+        "center": [
+          0.0,
+          2.58,
+          0.53
+        ],
+        "width": 7.8,
+        "height": 3.9,
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "right": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "uv_set": 0,
+        "min": [
+          0,
+          0
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "top_left": [
+          0,
+          0
+        ],
+        "top_right": [
+          1,
+          0
+        ],
+        "bottom_right": [
+          1,
+          1
+        ],
+        "bottom_left": [
+          0,
+          1
+        ],
+        "origin": "top-left"
+      },
+      "chain_attachments": [
+        {
+          "id": "billboard_top_start",
+          "type": "grind_rail",
+          "position": [
+            -4.0,
+            5.43,
+            0.525
+          ],
+          "outward_tangent": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "travel_tangent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "billboard_top_end",
+          "type": "grind_rail",
+          "position": [
+            4.0,
+            5.43,
+            0.525
+          ],
+          "outward_tangent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "travel_tangent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "side_0_left",
+          "type": "wallride",
+          "position": [
+            -4.0,
+            2.5,
+            0.53
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "outward_tangent": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "side_0_right",
+          "type": "wallride",
+          "position": [
+            4.0,
+            2.5,
+            0.53
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "outward_tangent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "side_1_left",
+          "type": "wallride",
+          "position": [
+            -4.0,
+            2.5,
+            0.14
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "outward_tangent": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "side_1_right",
+          "type": "wallride",
+          "position": [
+            4.0,
+            2.5,
+            0.14
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "outward_tangent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        }
+      ],
+      "chain_snap_tolerance_m": 0.25,
+      "height_reference": "Rail centerline, matching the controller grind path.",
+      "readability": {
+        "base_albedo_contrast_p90_p10": 3.432,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 7,
+        "textured_display": true,
+        "saturated_area_fraction": 0.9801,
+        "bright_area_fraction": 1.0
+      },
+      "grind_splines": [
+        {
+          "id": "billboard_top",
+          "points": [
+            [
+              -4.0,
+              5.43,
+              0.525
+            ],
+            [
+              4.0,
+              5.43,
+              0.525
+            ]
+          ],
+          "radius": 0.075,
+          "closed": false,
+          "bidirectional": true
+        }
+      ],
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            2.5,
+            0.325
+          ],
+          "size": [
+            8.0,
+            4.8,
+            0.36
+          ]
+        }
+      ],
+      "display_faces": [
+        {
+          "center": [
+            0.0,
+            2.58,
+            0.53
+          ],
+          "width": 7.8,
+          "height": 3.9,
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "uv_range": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "center": [
+            0.0,
+            2.58,
+            0.14
+          ],
+          "width": 7.8,
+          "height": 3.9,
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "uv_range": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "graffiti_zones": [
+        {
+          "center": [
+            0.0,
+            2.58,
+            0.53
+          ],
+          "width": 7.8,
+          "height": 3.9,
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "right": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "up": [
+            0,
+            1,
+            0
+          ],
+          "uv_set": 0,
+          "min": [
+            0,
+            0
+          ],
+          "max": [
+            1,
+            1
+          ],
+          "top_left": [
+            0,
+            0
+          ],
+          "top_right": [
+            1,
+            0
+          ],
+          "bottom_right": [
+            1,
+            1
+          ],
+          "bottom_left": [
+            0,
+            1
+          ],
+          "origin": "top-left"
+        },
+        {
+          "center": [
+            0.0,
+            2.58,
+            0.14
+          ],
+          "width": 7.8,
+          "height": 3.9,
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "right": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "up": [
+            0,
+            1,
+            0
+          ],
+          "uv_set": 0,
+          "min": [
+            0,
+            0
+          ],
+          "max": [
+            1,
+            1
+          ],
+          "top_left": [
+            0,
+            0
+          ],
+          "top_right": [
+            1,
+            0
+          ],
+          "bottom_right": [
+            1,
+            1
+          ],
+          "bottom_left": [
+            0,
+            1
+          ],
+          "origin": "top-left"
+        }
+      ],
+      "wallride_planes": [
+        {
+          "center": [
+            0.0,
+            2.5,
+            0.53
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "width": 8.0,
+          "height": 5.0
+        },
+        {
+          "center": [
+            0.0,
+            2.5,
+            0.14
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "width": 8.0,
+          "height": 5.0
+        }
+      ],
+      "billboard_uv": {
+        "uv_set": 0,
+        "projection": "planar",
+        "range": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "origin": "top-left",
+        "replaceable": true
+      },
+      "collision": {
+        "type": "grind_polyline",
+        "points": [
+          [
+            -4.0,
+            5.43,
+            0.525
+          ],
+          [
+            4.0,
+            5.43,
+            0.525
+          ]
+        ],
+        "radius": 0.075
+      }
+    },
+    {
+      "id": "sunset_harbor_crane_gantry",
+      "path": "res://assets/arena/kits/sunset/sunset_harbor_crane_gantry.glb",
+      "node": "sunset_harbor_crane_gantry",
+      "category": "props",
+      "tri_count": 1130,
+      "material_count": 1,
+      "materials": [
+        "Arena_CelPalette"
+      ],
+      "bounds": {
+        "min": [
+          -5.248641,
+          0.0,
+          -2.075
+        ],
+        "max": [
+          5.248641,
+          7.85,
+          2.075
+        ],
+        "size": [
+          10.497283,
+          7.85,
+          4.15
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "sunset_harbor_crane_gantry",
+      "multimesh_ready": true,
+      "integration": "additional",
+      "placements": [],
+      "sha256": "7f4668bcc2d38bf2077cbe1023a461235f6fbf478b3e80357cca5b8d132416f9",
+      "kit": "sunset",
+      "preferred_atmosphere": "sunset",
+      "unity_path": "StreamingAssets/arena/kits/sunset/sunset_harbor_crane_gantry.glb",
+      "textures_embedded": true,
+      "snap_grid_m": 1.0,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": false,
+      "stage_maker_reusable": true,
+      "stage_maker_category": "grind_rails",
+      "stage_maker_tags": [
+        "grind_rail",
+        "chainable"
+      ],
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "wallride_normal": null,
+      "wallride_normals": [],
+      "spiral_radius_m": null,
+      "graffiti_zone_uv": null,
+      "chain_attachments": [
+        {
+          "id": "crane_girder_start",
+          "type": "grind_rail",
+          "position": [
+            -4.973642,
+            3.2,
+            0.0
+          ],
+          "outward_tangent": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "travel_tangent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "crane_girder_end",
+          "type": "grind_rail",
+          "position": [
+            5.026358,
+            3.2,
+            0.0
+          ],
+          "outward_tangent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "travel_tangent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "crane_upper_jib_start",
+          "type": "grind_rail",
+          "position": [
+            -2.773642,
+            7.25,
+            -1.35
+          ],
+          "outward_tangent": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "travel_tangent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "crane_upper_jib_end",
+          "type": "grind_rail",
+          "position": [
+            5.226358,
+            7.25,
+            -1.35
+          ],
+          "outward_tangent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "travel_tangent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        }
+      ],
+      "chain_snap_tolerance_m": 0.25,
+      "height_reference": "Rail centerline, matching the controller grind path.",
+      "readability": {
+        "base_albedo_contrast_p90_p10": 3.326,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 7,
+        "textured_display": false,
+        "saturated_area_fraction": 0.9543,
+        "bright_area_fraction": 1.0
+      },
+      "grind_splines": [
+        {
+          "id": "crane_girder",
+          "points": [
+            [
+              -4.973642,
+              3.2,
+              0.0
+            ],
+            [
+              5.026358,
+              3.2,
+              0.0
+            ]
+          ],
+          "radius": 0.09,
+          "closed": false,
+          "bidirectional": true
+        },
+        {
+          "id": "crane_upper_jib",
+          "points": [
+            [
+              -2.773642,
+              7.25,
+              -1.35
+            ],
+            [
+              5.226358,
+              7.25,
+              -1.35
+            ]
+          ],
+          "radius": 0.075,
+          "closed": false,
+          "bidirectional": true
+        }
+      ],
+      "colliders": [
+        {
+          "type": "capsule",
+          "start": [
+            -3.573642,
+            0.3,
+            -1.65
+          ],
+          "end": [
+            -3.573642,
+            2.85,
+            -0.55
+          ],
+          "radius": 0.22
+        },
+        {
+          "type": "capsule",
+          "start": [
+            -3.573642,
+            0.3,
+            1.65
+          ],
+          "end": [
+            -3.573642,
+            2.85,
+            0.55
+          ],
+          "radius": 0.22
+        },
+        {
+          "type": "capsule",
+          "start": [
+            3.626358,
+            0.3,
+            -1.65
+          ],
+          "end": [
+            3.626358,
+            2.85,
+            -0.55
+          ],
+          "radius": 0.22
+        },
+        {
+          "type": "capsule",
+          "start": [
+            3.626358,
+            0.3,
+            1.65
+          ],
+          "end": [
+            3.626358,
+            2.85,
+            0.55
+          ],
+          "radius": 0.22
+        },
+        {
+          "type": "box",
+          "center": [
+            0.026358,
+            2.83,
+            0.0
+          ],
+          "size": [
+            10,
+            0.55,
+            1.42
+          ]
+        }
+      ],
+      "collision": {
+        "type": "grind_polyline",
+        "points": [
+          [
+            -4.973642,
+            3.2,
+            0.0
+          ],
+          [
+            5.026358,
+            3.2,
+            0.0
+          ]
+        ],
+        "radius": 0.09
+      }
+    },
+    {
+      "id": "sunset_container_wallride_stack",
+      "path": "res://assets/arena/kits/sunset/sunset_container_wallride_stack.glb",
+      "node": "sunset_container_wallride_stack",
+      "category": "props",
+      "tri_count": 1338,
+      "material_count": 1,
+      "materials": [
+        "Arena_CelPalette"
+      ],
+      "bounds": {
+        "min": [
+          -6.05,
+          0.0,
+          -1.3
+        ],
+        "max": [
+          6.05,
+          5.39,
+          1.3
+        ],
+        "size": [
+          12.1,
+          5.39,
+          2.6
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "sunset_container_wallride_stack",
+      "multimesh_ready": true,
+      "integration": "additional",
+      "placements": [],
+      "sha256": "d15fba80c3aa51e51ad434a2729c171f38606a55190d49833b610c0896c23bbd",
+      "kit": "sunset",
+      "preferred_atmosphere": "sunset",
+      "unity_path": "StreamingAssets/arena/kits/sunset/sunset_container_wallride_stack.glb",
+      "textures_embedded": true,
+      "snap_grid_m": 1.0,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": false,
+      "stage_maker_reusable": true,
+      "stage_maker_category": "rideable_walls",
+      "stage_maker_tags": [
+        "grind_rail",
+        "chainable",
+        "rideable_wall",
+        "wallride",
+        "graffiti_spot"
+      ],
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "wallride_normal": [
+        0,
+        0,
+        1
+      ],
+      "wallride_normals": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "spiral_radius_m": null,
+      "graffiti_zone_uv": {
+        "center": [
+          -3.0,
+          1.3,
+          1.265
+        ],
+        "width": 3.6,
+        "height": 1.78,
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "right": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "uv_set": 1,
+        "min": [
+          0,
+          0
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "top_left": [
+          0,
+          0
+        ],
+        "top_right": [
+          1,
+          0
+        ],
+        "bottom_right": [
+          1,
+          1
+        ],
+        "bottom_left": [
+          0,
+          1
+        ],
+        "origin": "top-left"
+      },
+      "chain_attachments": [
+        {
+          "id": "upper_container_edge_start",
+          "type": "grind_rail",
+          "position": [
+            -4.5,
+            5.3,
+            1.16
+          ],
+          "outward_tangent": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "travel_tangent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "upper_container_edge_end",
+          "type": "grind_rail",
+          "position": [
+            1.5,
+            5.3,
+            1.16
+          ],
+          "outward_tangent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "travel_tangent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "lower_container_edge_start",
+          "type": "grind_rail",
+          "position": [
+            1.5,
+            2.7,
+            1.16
+          ],
+          "outward_tangent": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "travel_tangent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "lower_container_edge_end",
+          "type": "grind_rail",
+          "position": [
+            6.0,
+            2.7,
+            1.16
+          ],
+          "outward_tangent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "travel_tangent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "side_0_left",
+          "type": "wallride",
+          "position": [
+            -6.0,
+            1.3,
+            1.265
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "outward_tangent": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "side_0_right",
+          "type": "wallride",
+          "position": [
+            6.0,
+            1.3,
+            1.265
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "outward_tangent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "side_1_left",
+          "type": "wallride",
+          "position": [
+            -4.5,
+            3.9,
+            1.265
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "outward_tangent": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "side_1_right",
+          "type": "wallride",
+          "position": [
+            1.5,
+            3.9,
+            1.265
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "outward_tangent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "side_2_left",
+          "type": "wallride",
+          "position": [
+            -6.0,
+            1.3,
+            -1.26
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "outward_tangent": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "side_2_right",
+          "type": "wallride",
+          "position": [
+            6.0,
+            1.3,
+            -1.26
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "outward_tangent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        }
+      ],
+      "chain_snap_tolerance_m": 0.25,
+      "height_reference": "Rail centerline, matching the controller grind path.",
+      "readability": {
+        "base_albedo_contrast_p90_p10": 3.326,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 10,
+        "textured_display": false,
+        "saturated_area_fraction": 0.9218,
+        "bright_area_fraction": 1.0
+      },
+      "grind_splines": [
+        {
+          "id": "upper_container_edge",
+          "points": [
+            [
+              -4.5,
+              5.3,
+              1.16
+            ],
+            [
+              1.5,
+              5.3,
+              1.16
+            ]
+          ],
+          "radius": 0.09,
+          "closed": false,
+          "bidirectional": true
+        },
+        {
+          "id": "lower_container_edge",
+          "points": [
+            [
+              1.5,
+              2.7,
+              1.16
+            ],
+            [
+              6.0,
+              2.7,
+              1.16
+            ]
+          ],
+          "radius": 0.09,
+          "closed": false,
+          "bidirectional": true
+        }
+      ],
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -3.0,
+            1.3,
+            0.0
+          ],
+          "size": [
+            6.0,
+            2.6,
+            2.32
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            3.0,
+            1.3,
+            0.0
+          ],
+          "size": [
+            6.0,
+            2.6,
+            2.32
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.5,
+            3.9,
+            0.0
+          ],
+          "size": [
+            6.0,
+            2.6,
+            2.32
+          ]
+        }
+      ],
+      "graffiti_zones": [
+        {
+          "center": [
+            -3.0,
+            1.3,
+            1.265
+          ],
+          "width": 3.6,
+          "height": 1.78,
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "right": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "up": [
+            0,
+            1,
+            0
+          ],
+          "uv_set": 1,
+          "min": [
+            0,
+            0
+          ],
+          "max": [
+            1,
+            1
+          ],
+          "top_left": [
+            0,
+            0
+          ],
+          "top_right": [
+            1,
+            0
+          ],
+          "bottom_right": [
+            1,
+            1
+          ],
+          "bottom_left": [
+            0,
+            1
+          ],
+          "origin": "top-left"
+        }
+      ],
+      "wallride_planes": [
+        {
+          "center": [
+            0.0,
+            1.3,
+            1.265
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "width": 12.0,
+          "height": 2.6
+        },
+        {
+          "center": [
+            -1.5,
+            3.9,
+            1.265
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "width": 6.0,
+          "height": 2.6
+        },
+        {
+          "center": [
+            0.0,
+            1.3,
+            -1.26
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "width": 12.0,
+          "height": 2.6
+        }
+      ],
+      "collision": {
+        "type": "grind_polyline",
+        "points": [
+          [
+            -4.5,
+            5.3,
+            1.16
+          ],
+          [
+            1.5,
+            5.3,
+            1.16
+          ]
+        ],
+        "radius": 0.09
+      }
+    },
+    {
+      "id": "sunset_highway_overpass_transfer",
+      "path": "res://assets/arena/kits/sunset/sunset_highway_overpass_transfer.glb",
+      "node": "sunset_highway_overpass_transfer",
+      "category": "ramps",
+      "tri_count": 956,
+      "material_count": 1,
+      "materials": [
+        "Arena_CelPalette"
+      ],
+      "bounds": {
+        "min": [
+          -3.630785,
+          0.0,
+          -5.645872
+        ],
+        "max": [
+          3.630785,
+          4.065,
+          5.645872
+        ],
+        "size": [
+          7.261569,
+          4.065,
+          11.291743
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "sunset_highway_overpass_transfer",
+      "multimesh_ready": true,
+      "integration": "additional",
+      "placements": [],
+      "sha256": "f678caa6ab04cf4acd020dc8ac21af1b1b43ccd3c2adc8620495973d71c05da1",
+      "kit": "sunset",
+      "preferred_atmosphere": "sunset",
+      "unity_path": "StreamingAssets/arena/kits/sunset/sunset_highway_overpass_transfer.glb",
+      "textures_embedded": true,
+      "snap_grid_m": 1.0,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": false,
+      "stage_maker_reusable": true,
+      "stage_maker_category": "ramps",
+      "stage_maker_tags": [
+        "ramp",
+        "launch",
+        "chainable",
+        "grind_rail"
+      ],
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "wallride_normal": null,
+      "wallride_normals": [],
+      "spiral_radius_m": null,
+      "graffiti_zone_uv": null,
+      "chain_attachments": [
+        {
+          "id": "entry",
+          "type": "ground",
+          "position": [
+            -1.310785,
+            0.0,
+            5.618961
+          ],
+          "outward_tangent": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "id": "launch",
+          "type": "air_transfer",
+          "position": [
+            1.515127,
+            3.2,
+            -4.660843
+          ],
+          "outward_tangent": [
+            0.410365,
+            0.0,
+            -0.911922
+          ]
+        },
+        {
+          "id": "overpass_coping_start",
+          "type": "grind_rail",
+          "position": [
+            -0.308716,
+            3.2,
+            -5.481572
+          ],
+          "outward_tangent": [
+            -0.911922,
+            0.0,
+            -0.410365
+          ],
+          "travel_tangent": [
+            0.911922,
+            0.0,
+            0.410365
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "overpass_coping_end",
+          "type": "grind_rail",
+          "position": [
+            3.33897,
+            3.2,
+            -3.840114
+          ],
+          "outward_tangent": [
+            0.911922,
+            0.0,
+            0.410365
+          ],
+          "travel_tangent": [
+            0.911922,
+            0.0,
+            0.410365
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "overpass_left_start",
+          "type": "grind_rail",
+          "position": [
+            -3.470785,
+            0.8,
+            5.618961
+          ],
+          "outward_tangent": [
+            -0.026478,
+            -0.335871,
+            0.941536
+          ],
+          "travel_tangent": [
+            0.026478,
+            0.335871,
+            -0.941536
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "overpass_left_end",
+          "type": "grind_rail",
+          "position": [
+            -0.454624,
+            4.0,
+            -5.547231
+          ],
+          "outward_tangent": [
+            0.410364,
+            0.0,
+            -0.911922
+          ],
+          "travel_tangent": [
+            0.410364,
+            0.0,
+            -0.911922
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "overpass_right_start",
+          "type": "grind_rail",
+          "position": [
+            0.849215,
+            0.8,
+            5.618961
+          ],
+          "outward_tangent": [
+            -0.025592,
+            -0.414178,
+            0.909836
+          ],
+          "travel_tangent": [
+            0.025592,
+            0.414178,
+            -0.909836
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "overpass_right_end",
+          "type": "grind_rail",
+          "position": [
+            3.484877,
+            4.0,
+            -3.774455
+          ],
+          "outward_tangent": [
+            0.410364,
+            0.0,
+            -0.911922
+          ],
+          "travel_tangent": [
+            0.410364,
+            0.0,
+            -0.911922
+          ],
+          "bidirectional": true
+        }
+      ],
+      "chain_snap_tolerance_m": 0.25,
+      "height_reference": "Rail centerline, matching the controller grind path.",
+      "readability": {
+        "base_albedo_contrast_p90_p10": 3.827,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 8,
+        "textured_display": false,
+        "saturated_area_fraction": 0.9073,
+        "bright_area_fraction": 0.9555
+      },
+      "grind_splines": [
+        {
+          "id": "overpass_coping",
+          "points": [
+            [
+              -0.308716,
+              3.2,
+              -5.481572
+            ],
+            [
+              3.33897,
+              3.2,
+              -3.840114
+            ]
+          ],
+          "radius": 0.085,
+          "closed": false,
+          "bidirectional": true
+        },
+        {
+          "id": "overpass_left",
+          "points": [
+            [
+              -3.470785,
+              0.8,
+              5.618961
+            ],
+            [
+              -3.439251,
+              1.2,
+              4.497653
+            ],
+            [
+              -3.344744,
+              1.6,
+              3.377484
+            ],
+            [
+              -3.187547,
+              2.0,
+              2.259542
+            ],
+            [
+              -2.968102,
+              2.4,
+              1.144814
+            ],
+            [
+              -2.686986,
+              2.8,
+              0.03415
+            ],
+            [
+              -2.344868,
+              3.2,
+              -1.071761
+            ],
+            [
+              -1.942472,
+              3.6,
+              -2.172403
+            ],
+            [
+              -1.480535,
+              4.0,
+              -3.267427
+            ],
+            [
+              -0.454624,
+              4.0,
+              -5.547231
+            ]
+          ],
+          "radius": 0.065,
+          "closed": false,
+          "bidirectional": true
+        },
+        {
+          "id": "overpass_right",
+          "points": [
+            [
+              0.849215,
+              0.8,
+              5.618961
+            ],
+            [
+              0.873931,
+              1.2,
+              4.740269
+            ],
+            [
+              0.948175,
+              1.6,
+              3.860438
+            ],
+            [
+              1.072227,
+              2.0,
+              2.978379
+            ],
+            [
+              1.246532,
+              2.4,
+              2.093107
+            ],
+            [
+              1.471666,
+              2.8,
+              1.203771
+            ],
+            [
+              1.748299,
+              3.2,
+              0.309683
+            ],
+            [
+              2.077152,
+              3.6,
+              -0.589676
+            ],
+            [
+              2.458966,
+              4.0,
+              -1.494651
+            ],
+            [
+              3.484877,
+              4.0,
+              -3.774455
+            ]
+          ],
+          "radius": 0.065,
+          "closed": false,
+          "bidirectional": true
+        }
+      ],
+      "colliders": [
+        {
+          "type": "convex",
+          "points": [
+            [
+              -3.310785,
+              0.0,
+              5.618961
+            ],
+            [
+              -3.279503,
+              0.4,
+              4.506638
+            ],
+            [
+              -3.630785,
+              0.0,
+              5.618961
+            ],
+            [
+              -3.598998,
+              0.4,
+              4.488667
+            ],
+            [
+              -3.310785,
+              0.72,
+              5.618961
+            ],
+            [
+              -3.279503,
+              1.12,
+              4.506638
+            ],
+            [
+              -3.630785,
+              0.72,
+              5.618961
+            ],
+            [
+              -3.598998,
+              1.12,
+              4.488667
+            ]
+          ]
+        },
+        {
+          "type": "convex",
+          "points": [
+            [
+              0.689215,
+              0.0,
+              5.618961
+            ],
+            [
+              0.714184,
+              0.4,
+              4.731283
+            ],
+            [
+              1.009215,
+              0.0,
+              5.618961
+            ],
+            [
+              1.033679,
+              0.4,
+              4.749255
+            ],
+            [
+              0.689215,
+              0.72,
+              5.618961
+            ],
+            [
+              0.714184,
+              1.12,
+              4.731283
+            ],
+            [
+              1.009215,
+              0.72,
+              5.618961
+            ],
+            [
+              1.033679,
+              1.12,
+              4.749255
+            ]
+          ]
+        },
+        {
+          "type": "convex",
+          "points": [
+            [
+              -3.279503,
+              0.4,
+              4.506638
+            ],
+            [
+              -3.185747,
+              0.8,
+              3.395371
+            ],
+            [
+              -3.598998,
+              0.4,
+              4.488667
+            ],
+            [
+              -3.503741,
+              0.8,
+              3.359597
+            ],
+            [
+              -3.279503,
+              1.12,
+              4.506638
+            ],
+            [
+              -3.185747,
+              1.52,
+              3.395371
+            ],
+            [
+              -3.598998,
+              1.12,
+              4.488667
+            ],
+            [
+              -3.503741,
+              1.52,
+              3.359597
+            ]
+          ]
+        },
+        {
+          "type": "convex",
+          "points": [
+            [
+              0.714184,
+              0.4,
+              4.731283
+            ],
+            [
+              0.789178,
+              0.8,
+              3.84255
+            ],
+            [
+              1.033679,
+              0.4,
+              4.749255
+            ],
+            [
+              1.107172,
+              0.8,
+              3.878325
+            ],
+            [
+              0.714184,
+              1.12,
+              4.731283
+            ],
+            [
+              0.789178,
+              1.52,
+              3.84255
+            ],
+            [
+              1.033679,
+              1.12,
+              4.749255
+            ],
+            [
+              1.107172,
+              1.52,
+              3.878325
+            ]
+          ]
+        },
+        {
+          "type": "convex",
+          "points": [
+            [
+              -3.185747,
+              0.8,
+              3.395371
+            ],
+            [
+              -3.029777,
+              1.2,
+              2.286166
+            ],
+            [
+              -3.503741,
+              0.8,
+              3.359597
+            ],
+            [
+              -3.345316,
+              1.2,
+              2.232919
+            ],
+            [
+              -3.185747,
+              1.52,
+              3.395371
+            ],
+            [
+              -3.029777,
+              1.92,
+              2.286166
+            ],
+            [
+              -3.503741,
+              1.52,
+              3.359597
+            ],
+            [
+              -3.345316,
+              1.92,
+              2.232919
+            ]
+          ]
+        },
+        {
+          "type": "convex",
+          "points": [
+            [
+              0.789178,
+              0.8,
+              3.84255
+            ],
+            [
+              0.914458,
+              1.2,
+              2.951756
+            ],
+            [
+              1.107172,
+              0.8,
+              3.878325
+            ],
+            [
+              1.229997,
+              1.2,
+              3.005003
+            ],
+            [
+              0.789178,
+              1.52,
+              3.84255
+            ],
+            [
+              0.914458,
+              1.92,
+              2.951756
+            ],
+            [
+              1.107172,
+              1.52,
+              3.878325
+            ],
+            [
+              1.229997,
+              1.92,
+              3.005003
+            ]
+          ]
+        },
+        {
+          "type": "convex",
+          "points": [
+            [
+              -3.029777,
+              1.2,
+              2.286166
+            ],
+            [
+              -2.812004,
+              1.6,
+              1.179936
+            ],
+            [
+              -3.345316,
+              1.2,
+              2.232919
+            ],
+            [
+              -3.124199,
+              1.6,
+              1.109693
+            ],
+            [
+              -3.029777,
+              1.92,
+              2.286166
+            ],
+            [
+              -2.812004,
+              2.32,
+              1.179936
+            ],
+            [
+              -3.345316,
+              1.92,
+              2.232919
+            ],
+            [
+              -3.124199,
+              2.32,
+              1.109693
+            ]
+          ]
+        },
+        {
+          "type": "convex",
+          "points": [
+            [
+              0.914458,
+              1.2,
+              2.951756
+            ],
+            [
+              1.090435,
+              1.6,
+              2.057985
+            ],
+            [
+              1.229997,
+              1.2,
+              3.005003
+            ],
+            [
+              1.40263,
+              1.6,
+              2.128229
+            ],
+            [
+              0.914458,
+              1.92,
+              2.951756
+            ],
+            [
+              1.090435,
+              2.32,
+              2.057985
+            ],
+            [
+              1.229997,
+              1.92,
+              3.005003
+            ],
+            [
+              1.40263,
+              2.32,
+              2.128229
+            ]
+          ]
+        },
+        {
+          "type": "convex",
+          "points": [
+            [
+              -2.812004,
+              1.6,
+              1.179936
+            ],
+            [
+              -2.532962,
+              2.0,
+              0.07747
+            ],
+            [
+              -3.124199,
+              1.6,
+              1.109693
+            ],
+            [
+              -2.84101,
+              2.0,
+              -0.009169
+            ],
+            [
+              -2.812004,
+              2.32,
+              1.179936
+            ],
+            [
+              -2.532962,
+              2.72,
+              0.07747
+            ],
+            [
+              -3.124199,
+              2.32,
+              1.109693
+            ],
+            [
+              -2.84101,
+              2.72,
+              -0.009169
+            ]
+          ]
+        },
+        {
+          "type": "convex",
+          "points": [
+            [
+              1.090435,
+              1.6,
+              2.057985
+            ],
+            [
+              1.317642,
+              2.0,
+              1.160452
+            ],
+            [
+              1.40263,
+              1.6,
+              2.128229
+            ],
+            [
+              1.62569,
+              2.0,
+              1.247091
+            ],
+            [
+              1.090435,
+              2.32,
+              2.057985
+            ],
+            [
+              1.317642,
+              2.72,
+              1.160452
+            ],
+            [
+              1.40263,
+              2.32,
+              2.128229
+            ],
+            [
+              1.62569,
+              2.72,
+              1.247091
+            ]
+          ]
+        },
+        {
+          "type": "convex",
+          "points": [
+            [
+              -2.532962,
+              2.0,
+              0.07747
+            ],
+            [
+              -2.193269,
+              2.4,
+              -1.020596
+            ],
+            [
+              -2.84101,
+              2.0,
+              -0.009169
+            ],
+            [
+              -2.496467,
+              2.4,
+              -1.122926
+            ],
+            [
+              -2.532962,
+              2.72,
+              0.07747
+            ],
+            [
+              -2.193269,
+              3.12,
+              -1.020596
+            ],
+            [
+              -2.84101,
+              2.72,
+              -0.009169
+            ],
+            [
+              -2.496467,
+              3.12,
+              -1.122926
+            ]
+          ]
+        },
+        {
+          "type": "convex",
+          "points": [
+            [
+              1.317642,
+              2.0,
+              1.160452
+            ],
+            [
+              1.5967,
+              2.4,
+              0.258518
+            ],
+            [
+              1.62569,
+              2.0,
+              1.247091
+            ],
+            [
+              1.899897,
+              2.4,
+              0.360847
+            ],
+            [
+              1.317642,
+              2.72,
+              1.160452
+            ],
+            [
+              1.5967,
+              3.12,
+              0.258518
+            ],
+            [
+              1.62569,
+              2.72,
+              1.247091
+            ],
+            [
+              1.899897,
+              3.12,
+              0.360847
+            ]
+          ]
+        },
+        {
+          "type": "convex",
+          "points": [
+            [
+              -2.193269,
+              2.4,
+              -1.020596
+            ],
+            [
+              -1.793597,
+              2.8,
+              -2.113783
+            ],
+            [
+              -2.496467,
+              2.4,
+              -1.122926
+            ],
+            [
+              -2.091347,
+              2.8,
+              -2.231022
+            ],
+            [
+              -2.193269,
+              3.12,
+              -1.020596
+            ],
+            [
+              -1.793597,
+              3.52,
+              -2.113783
+            ],
+            [
+              -2.496467,
+              3.12,
+              -1.122926
+            ],
+            [
+              -2.091347,
+              3.52,
+              -2.231022
+            ]
+          ]
+        },
+        {
+          "type": "convex",
+          "points": [
+            [
+              1.5967,
+              2.4,
+              0.258518
+            ],
+            [
+              1.928277,
+              2.8,
+              -0.648295
+            ],
+            [
+              1.899897,
+              2.4,
+              0.360847
+            ],
+            [
+              2.226027,
+              2.8,
+              -0.531056
+            ],
+            [
+              1.5967,
+              3.12,
+              0.258518
+            ],
+            [
+              1.928277,
+              3.52,
+              -0.648295
+            ],
+            [
+              1.899897,
+              3.12,
+              0.360847
+            ],
+            [
+              2.226027,
+              3.52,
+              -0.531056
+            ]
+          ]
+        },
+        {
+          "type": "convex",
+          "points": [
+            [
+              -1.793597,
+              2.8,
+              -2.113783
+            ],
+            [
+              -1.334628,
+              3.2,
+              -3.201769
+            ],
+            [
+              -2.091347,
+              2.8,
+              -2.231022
+            ],
+            [
+              -1.626443,
+              3.2,
+              -3.333085
+            ],
+            [
+              -1.793597,
+              3.52,
+              -2.113783
+            ],
+            [
+              -1.334628,
+              3.92,
+              -3.201769
+            ],
+            [
+              -2.091347,
+              3.52,
+              -2.231022
+            ],
+            [
+              -1.626443,
+              3.92,
+              -3.333085
+            ]
+          ]
+        },
+        {
+          "type": "convex",
+          "points": [
+            [
+              1.928277,
+              2.8,
+              -0.648295
+            ],
+            [
+              2.313058,
+              3.2,
+              -1.56031
+            ],
+            [
+              2.226027,
+              2.8,
+              -0.531056
+            ],
+            [
+              2.604873,
+              3.2,
+              -1.428993
+            ],
+            [
+              1.928277,
+              3.52,
+              -0.648295
+            ],
+            [
+              2.313058,
+              3.92,
+              -1.56031
+            ],
+            [
+              2.226027,
+              3.52,
+              -0.531056
+            ],
+            [
+              2.604873,
+              3.92,
+              -1.428993
+            ]
+          ]
+        },
+        {
+          "type": "convex",
+          "points": [
+            [
+              -1.334628,
+              3.2,
+              -3.201769
+            ],
+            [
+              -0.308716,
+              3.2,
+              -5.481572
+            ],
+            [
+              -1.626443,
+              3.2,
+              -3.333085
+            ],
+            [
+              -0.600531,
+              3.2,
+              -5.612889
+            ],
+            [
+              -1.334628,
+              3.92,
+              -3.201769
+            ],
+            [
+              -0.308716,
+              3.92,
+              -5.481572
+            ],
+            [
+              -1.626443,
+              3.92,
+              -3.333085
+            ],
+            [
+              -0.600531,
+              3.92,
+              -5.612889
+            ]
+          ]
+        },
+        {
+          "type": "convex",
+          "points": [
+            [
+              2.313058,
+              3.2,
+              -1.56031
+            ],
+            [
+              3.33897,
+              3.2,
+              -3.840114
+            ],
+            [
+              2.604873,
+              3.2,
+              -1.428993
+            ],
+            [
+              3.630785,
+              3.2,
+              -3.708797
+            ],
+            [
+              2.313058,
+              3.92,
+              -1.56031
+            ],
+            [
+              3.33897,
+              3.92,
+              -3.840114
+            ],
+            [
+              2.604873,
+              3.92,
+              -1.428993
+            ],
+            [
+              3.630785,
+              3.92,
+              -3.708797
+            ]
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2.003504,
+            0.81,
+            0.22638
+          ],
+          "size": [
+            0.48,
+            1.62,
+            0.48
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0.788184,
+            0.81,
+            1.011542
+          ],
+          "size": [
+            0.48,
+            1.62,
+            0.48
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -0.833071,
+            1.41,
+            -2.976068
+          ],
+          "size": [
+            0.48,
+            2.82,
+            0.48
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.811501,
+            1.41,
+            -1.78601
+          ],
+          "size": [
+            0.48,
+            2.82,
+            0.48
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0.192841,
+            1.41,
+            -5.255872
+          ],
+          "size": [
+            0.48,
+            2.82,
+            0.48
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2.837413,
+            1.41,
+            -4.065814
+          ],
+          "size": [
+            0.48,
+            2.82,
+            0.48
+          ]
+        },
+        {
+          "type": "trimesh",
+          "triangles": [
+            [
+              [
+                -3.310785,
+                0.0,
+                5.618961
+              ],
+              [
+                0.689215,
+                0.0,
+                5.618961
+              ],
+              [
+                0.714184,
+                0.4,
+                4.731283
+              ]
+            ],
+            [
+              [
+                -3.310785,
+                0.0,
+                5.618961
+              ],
+              [
+                0.714184,
+                0.4,
+                4.731283
+              ],
+              [
+                -3.279503,
+                0.4,
+                4.506638
+              ]
+            ],
+            [
+              [
+                -3.279503,
+                0.4,
+                4.506638
+              ],
+              [
+                0.714184,
+                0.4,
+                4.731283
+              ],
+              [
+                0.789178,
+                0.8,
+                3.84255
+              ]
+            ],
+            [
+              [
+                -3.279503,
+                0.4,
+                4.506638
+              ],
+              [
+                0.789178,
+                0.8,
+                3.84255
+              ],
+              [
+                -3.185747,
+                0.8,
+                3.395371
+              ]
+            ],
+            [
+              [
+                -3.185747,
+                0.8,
+                3.395371
+              ],
+              [
+                0.789178,
+                0.8,
+                3.84255
+              ],
+              [
+                0.914458,
+                1.2,
+                2.951756
+              ]
+            ],
+            [
+              [
+                -3.185747,
+                0.8,
+                3.395371
+              ],
+              [
+                0.914458,
+                1.2,
+                2.951756
+              ],
+              [
+                -3.029777,
+                1.2,
+                2.286166
+              ]
+            ],
+            [
+              [
+                -3.029777,
+                1.2,
+                2.286166
+              ],
+              [
+                0.914458,
+                1.2,
+                2.951756
+              ],
+              [
+                1.090435,
+                1.6,
+                2.057985
+              ]
+            ],
+            [
+              [
+                -3.029777,
+                1.2,
+                2.286166
+              ],
+              [
+                1.090435,
+                1.6,
+                2.057985
+              ],
+              [
+                -2.812004,
+                1.6,
+                1.179936
+              ]
+            ],
+            [
+              [
+                -2.812004,
+                1.6,
+                1.179936
+              ],
+              [
+                1.090435,
+                1.6,
+                2.057985
+              ],
+              [
+                1.317642,
+                2.0,
+                1.160452
+              ]
+            ],
+            [
+              [
+                -2.812004,
+                1.6,
+                1.179936
+              ],
+              [
+                1.317642,
+                2.0,
+                1.160452
+              ],
+              [
+                -2.532962,
+                2.0,
+                0.07747
+              ]
+            ],
+            [
+              [
+                -2.532962,
+                2.0,
+                0.07747
+              ],
+              [
+                1.317642,
+                2.0,
+                1.160452
+              ],
+              [
+                1.5967,
+                2.4,
+                0.258518
+              ]
+            ],
+            [
+              [
+                -2.532962,
+                2.0,
+                0.07747
+              ],
+              [
+                1.5967,
+                2.4,
+                0.258518
+              ],
+              [
+                -2.193269,
+                2.4,
+                -1.020596
+              ]
+            ],
+            [
+              [
+                -2.193269,
+                2.4,
+                -1.020596
+              ],
+              [
+                1.5967,
+                2.4,
+                0.258518
+              ],
+              [
+                1.928277,
+                2.8,
+                -0.648295
+              ]
+            ],
+            [
+              [
+                -2.193269,
+                2.4,
+                -1.020596
+              ],
+              [
+                1.928277,
+                2.8,
+                -0.648295
+              ],
+              [
+                -1.793597,
+                2.8,
+                -2.113783
+              ]
+            ],
+            [
+              [
+                -1.793597,
+                2.8,
+                -2.113783
+              ],
+              [
+                1.928277,
+                2.8,
+                -0.648295
+              ],
+              [
+                2.313058,
+                3.2,
+                -1.56031
+              ]
+            ],
+            [
+              [
+                -1.793597,
+                2.8,
+                -2.113783
+              ],
+              [
+                2.313058,
+                3.2,
+                -1.56031
+              ],
+              [
+                -1.334628,
+                3.2,
+                -3.201769
+              ]
+            ],
+            [
+              [
+                -1.334628,
+                3.2,
+                -3.201769
+              ],
+              [
+                2.313058,
+                3.2,
+                -1.56031
+              ],
+              [
+                3.33897,
+                3.2,
+                -3.840114
+              ]
+            ],
+            [
+              [
+                -1.334628,
+                3.2,
+                -3.201769
+              ],
+              [
+                3.33897,
+                3.2,
+                -3.840114
+              ],
+              [
+                -0.308716,
+                3.2,
+                -5.481572
+              ]
+            ]
+          ]
+        }
+      ],
+      "collision": {
+        "type": "trimesh",
+        "triangles": [
+          [
+            [
+              -3.310785,
+              0.0,
+              5.618961
+            ],
+            [
+              0.689215,
+              0.0,
+              5.618961
+            ],
+            [
+              0.714184,
+              0.4,
+              4.731283
+            ]
+          ],
+          [
+            [
+              -3.310785,
+              0.0,
+              5.618961
+            ],
+            [
+              0.714184,
+              0.4,
+              4.731283
+            ],
+            [
+              -3.279503,
+              0.4,
+              4.506638
+            ]
+          ],
+          [
+            [
+              -3.279503,
+              0.4,
+              4.506638
+            ],
+            [
+              0.714184,
+              0.4,
+              4.731283
+            ],
+            [
+              0.789178,
+              0.8,
+              3.84255
+            ]
+          ],
+          [
+            [
+              -3.279503,
+              0.4,
+              4.506638
+            ],
+            [
+              0.789178,
+              0.8,
+              3.84255
+            ],
+            [
+              -3.185747,
+              0.8,
+              3.395371
+            ]
+          ],
+          [
+            [
+              -3.185747,
+              0.8,
+              3.395371
+            ],
+            [
+              0.789178,
+              0.8,
+              3.84255
+            ],
+            [
+              0.914458,
+              1.2,
+              2.951756
+            ]
+          ],
+          [
+            [
+              -3.185747,
+              0.8,
+              3.395371
+            ],
+            [
+              0.914458,
+              1.2,
+              2.951756
+            ],
+            [
+              -3.029777,
+              1.2,
+              2.286166
+            ]
+          ],
+          [
+            [
+              -3.029777,
+              1.2,
+              2.286166
+            ],
+            [
+              0.914458,
+              1.2,
+              2.951756
+            ],
+            [
+              1.090435,
+              1.6,
+              2.057985
+            ]
+          ],
+          [
+            [
+              -3.029777,
+              1.2,
+              2.286166
+            ],
+            [
+              1.090435,
+              1.6,
+              2.057985
+            ],
+            [
+              -2.812004,
+              1.6,
+              1.179936
+            ]
+          ],
+          [
+            [
+              -2.812004,
+              1.6,
+              1.179936
+            ],
+            [
+              1.090435,
+              1.6,
+              2.057985
+            ],
+            [
+              1.317642,
+              2.0,
+              1.160452
+            ]
+          ],
+          [
+            [
+              -2.812004,
+              1.6,
+              1.179936
+            ],
+            [
+              1.317642,
+              2.0,
+              1.160452
+            ],
+            [
+              -2.532962,
+              2.0,
+              0.07747
+            ]
+          ],
+          [
+            [
+              -2.532962,
+              2.0,
+              0.07747
+            ],
+            [
+              1.317642,
+              2.0,
+              1.160452
+            ],
+            [
+              1.5967,
+              2.4,
+              0.258518
+            ]
+          ],
+          [
+            [
+              -2.532962,
+              2.0,
+              0.07747
+            ],
+            [
+              1.5967,
+              2.4,
+              0.258518
+            ],
+            [
+              -2.193269,
+              2.4,
+              -1.020596
+            ]
+          ],
+          [
+            [
+              -2.193269,
+              2.4,
+              -1.020596
+            ],
+            [
+              1.5967,
+              2.4,
+              0.258518
+            ],
+            [
+              1.928277,
+              2.8,
+              -0.648295
+            ]
+          ],
+          [
+            [
+              -2.193269,
+              2.4,
+              -1.020596
+            ],
+            [
+              1.928277,
+              2.8,
+              -0.648295
+            ],
+            [
+              -1.793597,
+              2.8,
+              -2.113783
+            ]
+          ],
+          [
+            [
+              -1.793597,
+              2.8,
+              -2.113783
+            ],
+            [
+              1.928277,
+              2.8,
+              -0.648295
+            ],
+            [
+              2.313058,
+              3.2,
+              -1.56031
+            ]
+          ],
+          [
+            [
+              -1.793597,
+              2.8,
+              -2.113783
+            ],
+            [
+              2.313058,
+              3.2,
+              -1.56031
+            ],
+            [
+              -1.334628,
+              3.2,
+              -3.201769
+            ]
+          ],
+          [
+            [
+              -1.334628,
+              3.2,
+              -3.201769
+            ],
+            [
+              2.313058,
+              3.2,
+              -1.56031
+            ],
+            [
+              3.33897,
+              3.2,
+              -3.840114
+            ]
+          ],
+          [
+            [
+              -1.334628,
+              3.2,
+              -3.201769
+            ],
+            [
+              3.33897,
+              3.2,
+              -3.840114
+            ],
+            [
+              -0.308716,
+              3.2,
+              -5.481572
+            ]
+          ]
+        ]
+      },
+      "transfer": {
+        "entry": [
+          -1.310785,
+          0.0,
+          5.618961
+        ],
+        "exit": [
+          1.515127,
+          3.2,
+          -4.660843
+        ],
+        "entry_direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "exit_direction": [
+          0.410365,
+          0.0,
+          -0.911922
+        ],
+        "width": 4.0,
+        "centerline": [
+          [
+            -1.310785,
+            0.0,
+            5.618961
+          ],
+          [
+            -1.28266,
+            0.4,
+            4.618961
+          ],
+          [
+            -1.198285,
+            0.8,
+            3.618961
+          ],
+          [
+            -1.05766,
+            1.2,
+            2.618961
+          ],
+          [
+            -0.860785,
+            1.6,
+            1.618961
+          ],
+          [
+            -0.60766,
+            2.0,
+            0.618961
+          ],
+          [
+            -0.298285,
+            2.4,
+            -0.381039
+          ],
+          [
+            0.06734,
+            2.8,
+            -1.381039
+          ],
+          [
+            0.489215,
+            3.2,
+            -2.381039
+          ],
+          [
+            1.515127,
+            3.2,
+            -4.660843
+          ]
+        ],
+        "angle_degrees": 24.228
+      },
+      "coping": {
+        "spline": "overpass_coping",
+        "material": "steel"
+      }
+    },
+    {
+      "id": "sunset_pier_rail_chain",
+      "path": "res://assets/arena/kits/sunset/sunset_pier_rail_chain.glb",
+      "node": "sunset_pier_rail_chain",
+      "category": "ramps",
+      "tri_count": 1092,
+      "material_count": 1,
+      "materials": [
+        "Arena_CelPalette"
+      ],
+      "bounds": {
+        "min": [
+          -1.5,
+          0.0,
+          -4.0
+        ],
+        "max": [
+          1.5,
+          1.14,
+          4.0
+        ],
+        "size": [
+          3.0,
+          1.14,
+          8.0
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "sunset_pier_rail_chain",
+      "multimesh_ready": true,
+      "integration": "additional",
+      "placements": [],
+      "sha256": "950d66d0647472fa3db1829ed8e5eaf8223e077f3a51a8572d32f55f826c886e",
+      "kit": "sunset",
+      "preferred_atmosphere": "sunset",
+      "unity_path": "StreamingAssets/arena/kits/sunset/sunset_pier_rail_chain.glb",
+      "textures_embedded": true,
+      "snap_grid_m": 1.0,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": false,
+      "stage_maker_reusable": true,
+      "stage_maker_category": "grind_rails",
+      "stage_maker_tags": [
+        "grind_rail",
+        "chainable"
+      ],
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "wallride_normal": null,
+      "wallride_normals": [],
+      "spiral_radius_m": null,
+      "graffiti_zone_uv": null,
+      "chain_attachments": [
+        {
+          "id": "pier_main_start",
+          "type": "grind_rail",
+          "position": [
+            0.0,
+            1.05,
+            4.0
+          ],
+          "outward_tangent": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "travel_tangent": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "pier_main_end",
+          "type": "grind_rail",
+          "position": [
+            0.0,
+            1.05,
+            -4.0
+          ],
+          "outward_tangent": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "travel_tangent": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "bidirectional": true
+        }
+      ],
+      "chain_snap_tolerance_m": 0.25,
+      "height_reference": "Rail centerline, matching the controller grind path.",
+      "readability": {
+        "base_albedo_contrast_p90_p10": 1.811,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 7,
+        "textured_display": false,
+        "saturated_area_fraction": 0.9655,
+        "bright_area_fraction": 1.0
+      },
+      "grind_splines": [
+        {
+          "id": "pier_main",
+          "points": [
+            [
+              0.0,
+              1.05,
+              4.0
+            ],
+            [
+              0.0,
+              1.05,
+              -4.0
+            ]
+          ],
+          "radius": 0.09,
+          "closed": false,
+          "bidirectional": true
+        }
+      ],
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            0.2,
+            0.0
+          ],
+          "size": [
+            3.0,
+            0.16,
+            8.0
+          ]
+        }
+      ],
+      "deck_height_m": 0.34,
+      "module_length_m": 8.0,
+      "collision": {
+        "type": "grind_polyline",
+        "points": [
+          [
+            0.0,
+            1.05,
+            4.0
+          ],
+          [
+            0.0,
+            1.05,
+            -4.0
+          ]
+        ],
+        "radius": 0.09
+      }
+    },
+    {
+      "id": "nightclub_dj_booth_perimeter",
+      "path": "res://assets/arena/kits/nightclub/nightclub_dj_booth_perimeter.glb",
+      "node": "nightclub_dj_booth_perimeter",
+      "category": "props",
+      "tri_count": 1140,
+      "material_count": 1,
+      "materials": [
+        "Arena_CelPalette"
+      ],
+      "bounds": {
+        "min": [
+          -4.008,
+          0.0,
+          -3.754
+        ],
+        "max": [
+          4.008,
+          2.297469,
+          3.754
+        ],
+        "size": [
+          8.016,
+          2.297469,
+          7.508
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "nightclub_dj_booth_perimeter",
+      "multimesh_ready": true,
+      "integration": "additional",
+      "placements": [],
+      "sha256": "27666725598024cc2a701dfd3aed9b7505c897b51e7df55e6f66e9ffed1bde10",
+      "kit": "nightclub",
+      "preferred_atmosphere": "nightclub",
+      "unity_path": "StreamingAssets/arena/kits/nightclub/nightclub_dj_booth_perimeter.glb",
+      "textures_embedded": true,
+      "snap_grid_m": 1.0,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": false,
+      "stage_maker_reusable": true,
+      "stage_maker_category": "grind_rails",
+      "stage_maker_tags": [
+        "grind_rail",
+        "chainable",
+        "rideable_wall",
+        "wallride"
+      ],
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "wallride_normal": [
+        0,
+        0,
+        1
+      ],
+      "wallride_normals": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "spiral_radius_m": null,
+      "graffiti_zone_uv": null,
+      "chain_attachments": [
+        {
+          "id": "dj_three_sided_perimeter_start",
+          "type": "grind_rail",
+          "position": [
+            -3.8,
+            2.1,
+            -1.054
+          ],
+          "outward_tangent": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "travel_tangent": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "dj_three_sided_perimeter_end",
+          "type": "grind_rail",
+          "position": [
+            3.8,
+            2.1,
+            -1.054
+          ],
+          "outward_tangent": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "travel_tangent": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "side_0_left",
+          "type": "wallride",
+          "position": [
+            -4.0,
+            0.525,
+            3.754
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "outward_tangent": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "side_0_right",
+          "type": "wallride",
+          "position": [
+            4.0,
+            0.525,
+            3.754
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "outward_tangent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        }
+      ],
+      "chain_snap_tolerance_m": 0.25,
+      "height_reference": "Rail centerline, matching the controller grind path.",
+      "readability": {
+        "base_albedo_contrast_p90_p10": 1.593,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 11,
+        "textured_display": false,
+        "saturated_area_fraction": 0.9925,
+        "bright_area_fraction": 0.9932
+      },
+      "grind_splines": [
+        {
+          "id": "dj_three_sided_perimeter",
+          "points": [
+            [
+              -3.8,
+              2.1,
+              -1.054
+            ],
+            [
+              -3.8,
+              2.1,
+              3.146
+            ],
+            [
+              -3.769552,
+              2.1,
+              3.299073
+            ],
+            [
+              -3.682843,
+              2.1,
+              3.428843
+            ],
+            [
+              -3.553073,
+              2.1,
+              3.515552
+            ],
+            [
+              -3.4,
+              2.1,
+              3.546
+            ],
+            [
+              3.4,
+              2.1,
+              3.546
+            ],
+            [
+              3.553073,
+              2.1,
+              3.515552
+            ],
+            [
+              3.682843,
+              2.1,
+              3.428843
+            ],
+            [
+              3.769552,
+              2.1,
+              3.299073
+            ],
+            [
+              3.8,
+              2.1,
+              3.146
+            ],
+            [
+              3.8,
+              2.1,
+              -1.054
+            ]
+          ],
+          "radius": 0.09,
+          "closed": false,
+          "bidirectional": true
+        }
+      ],
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            0.525,
+            1.246
+          ],
+          "size": [
+            8.0,
+            1.05,
+            5.0
+          ]
+        },
+        {
+          "type": "convex",
+          "points": [
+            [
+              -1.3,
+              0.0,
+              -3.754
+            ],
+            [
+              1.3,
+              0.0,
+              -3.754
+            ],
+            [
+              -1.3,
+              0.0,
+              -1.254
+            ],
+            [
+              1.3,
+              0.0,
+              -1.254
+            ],
+            [
+              -1.3,
+              1.05,
+              -1.254
+            ],
+            [
+              1.3,
+              1.05,
+              -1.254
+            ]
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            1.57,
+            1.796
+          ],
+          "size": [
+            3.4,
+            1.04,
+            1.0
+          ]
+        }
+      ],
+      "wallride_planes": [
+        {
+          "center": [
+            0.0,
+            0.525,
+            3.754
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "width": 8,
+          "height": 1.05
+        }
+      ],
+      "deck_height_m": 1.05,
+      "access": {
+        "entry": [
+          0.0,
+          0.0,
+          -3.754
+        ],
+        "exit": [
+          0.0,
+          1.05,
+          -1.254
+        ],
+        "width": 2.6
+      },
+      "collision": {
+        "type": "grind_polyline",
+        "points": [
+          [
+            -3.8,
+            2.1,
+            -1.054
+          ],
+          [
+            -3.8,
+            2.1,
+            3.146
+          ],
+          [
+            -3.769552,
+            2.1,
+            3.299073
+          ],
+          [
+            -3.682843,
+            2.1,
+            3.428843
+          ],
+          [
+            -3.553073,
+            2.1,
+            3.515552
+          ],
+          [
+            -3.4,
+            2.1,
+            3.546
+          ],
+          [
+            3.4,
+            2.1,
+            3.546
+          ],
+          [
+            3.553073,
+            2.1,
+            3.515552
+          ],
+          [
+            3.682843,
+            2.1,
+            3.428843
+          ],
+          [
+            3.769552,
+            2.1,
+            3.299073
+          ],
+          [
+            3.8,
+            2.1,
+            3.146
+          ],
+          [
+            3.8,
+            2.1,
+            -1.054
+          ]
+        ],
+        "radius": 0.09
+      }
+    },
+    {
+      "id": "nightclub_speaker_wall_ride",
+      "path": "res://assets/arena/kits/nightclub/nightclub_speaker_wall_ride.glb",
+      "node": "nightclub_speaker_wall_ride",
+      "category": "props",
+      "tri_count": 1194,
+      "material_count": 1,
+      "materials": [
+        "Arena_CelPalette"
+      ],
+      "bounds": {
+        "min": [
+          -3.606,
+          0.0,
+          -0.925
+        ],
+        "max": [
+          3.606,
+          6.21,
+          0.925
+        ],
+        "size": [
+          7.212,
+          6.21,
+          1.85
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "nightclub_speaker_wall_ride",
+      "multimesh_ready": true,
+      "integration": "additional",
+      "placements": [],
+      "sha256": "2443958189585da65bbc0902cda2d65abf6cebe7ec4b1fff47225def88c184c3",
+      "kit": "nightclub",
+      "preferred_atmosphere": "nightclub",
+      "unity_path": "StreamingAssets/arena/kits/nightclub/nightclub_speaker_wall_ride.glb",
+      "textures_embedded": true,
+      "snap_grid_m": 1.0,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": false,
+      "stage_maker_reusable": true,
+      "stage_maker_category": "rideable_walls",
+      "stage_maker_tags": [
+        "grind_rail",
+        "chainable",
+        "rideable_wall",
+        "wallride",
+        "graffiti_spot"
+      ],
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "wallride_normal": [
+        0,
+        0,
+        1
+      ],
+      "wallride_normals": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          -1
+        ]
+      ],
+      "spiral_radius_m": null,
+      "graffiti_zone_uv": {
+        "center": [
+          0.0,
+          3.0,
+          0.91
+        ],
+        "width": 2.2,
+        "height": 1.82,
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "right": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "uv_set": 1,
+        "min": [
+          0,
+          0
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "top_left": [
+          0,
+          0
+        ],
+        "top_right": [
+          1,
+          0
+        ],
+        "bottom_right": [
+          1,
+          1
+        ],
+        "bottom_left": [
+          0,
+          1
+        ],
+        "origin": "top-left"
+      },
+      "chain_attachments": [
+        {
+          "id": "speaker_top_start",
+          "type": "grind_rail",
+          "position": [
+            -3.6,
+            6.12,
+            0.795
+          ],
+          "outward_tangent": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "travel_tangent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "speaker_top_end",
+          "type": "grind_rail",
+          "position": [
+            3.6,
+            6.12,
+            0.795
+          ],
+          "outward_tangent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "travel_tangent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "side_0_left",
+          "type": "wallride",
+          "position": [
+            -3.6,
+            3.0,
+            0.925
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "outward_tangent": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "side_0_right",
+          "type": "wallride",
+          "position": [
+            3.6,
+            3.0,
+            0.925
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "outward_tangent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "side_1_left",
+          "type": "wallride",
+          "position": [
+            3.6,
+            3.0,
+            -0.631
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "outward_tangent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "side_1_right",
+          "type": "wallride",
+          "position": [
+            -3.6,
+            3.0,
+            -0.631
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "outward_tangent": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        }
+      ],
+      "chain_snap_tolerance_m": 0.25,
+      "height_reference": "Rail centerline, matching the controller grind path.",
+      "readability": {
+        "base_albedo_contrast_p90_p10": 1.984,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 12,
+        "textured_display": false,
+        "saturated_area_fraction": 0.9851,
+        "bright_area_fraction": 0.9684
+      },
+      "grind_splines": [
+        {
+          "id": "speaker_top",
+          "points": [
+            [
+              -3.6,
+              6.12,
+              0.795
+            ],
+            [
+              3.6,
+              6.12,
+              0.795
+            ]
+          ],
+          "radius": 0.09,
+          "closed": false,
+          "bidirectional": true
+        }
+      ],
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            3.0,
+            0.125
+          ],
+          "size": [
+            7.2,
+            6.0,
+            1.5
+          ]
+        }
+      ],
+      "graffiti_zones": [
+        {
+          "center": [
+            0.0,
+            3.0,
+            0.91
+          ],
+          "width": 2.2,
+          "height": 1.82,
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "right": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "up": [
+            0,
+            1,
+            0
+          ],
+          "uv_set": 1,
+          "min": [
+            0,
+            0
+          ],
+          "max": [
+            1,
+            1
+          ],
+          "top_left": [
+            0,
+            0
+          ],
+          "top_right": [
+            1,
+            0
+          ],
+          "bottom_right": [
+            1,
+            1
+          ],
+          "bottom_left": [
+            0,
+            1
+          ],
+          "origin": "top-left"
+        },
+        {
+          "center": [
+            0.0,
+            3.0,
+            -0.631
+          ],
+          "width": 6.6,
+          "height": 5.2,
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "right": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "up": [
+            0,
+            1,
+            0
+          ],
+          "uv_set": 1,
+          "min": [
+            0,
+            0
+          ],
+          "max": [
+            1,
+            1
+          ],
+          "top_left": [
+            0,
+            0
+          ],
+          "top_right": [
+            1,
+            0
+          ],
+          "bottom_right": [
+            1,
+            1
+          ],
+          "bottom_left": [
+            0,
+            1
+          ],
+          "origin": "top-left"
+        }
+      ],
+      "wallride_planes": [
+        {
+          "center": [
+            0.0,
+            3.0,
+            0.925
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "width": 7.2,
+          "height": 6.0
+        },
+        {
+          "center": [
+            0.0,
+            3.0,
+            -0.631
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "width": 7.2,
+          "height": 6.0
+        }
+      ],
+      "collision": {
+        "type": "grind_polyline",
+        "points": [
+          [
+            -3.6,
+            6.12,
+            0.795
+          ],
+          [
+            3.6,
+            6.12,
+            0.795
+          ]
+        ],
+        "radius": 0.09
+      }
+    },
+    {
+      "id": "nightclub_light_truss_skyrail",
+      "path": "res://assets/arena/kits/nightclub/nightclub_light_truss_skyrail.glb",
+      "node": "nightclub_light_truss_skyrail",
+      "category": "ramps",
+      "tri_count": 1368,
+      "material_count": 1,
+      "materials": [
+        "Arena_CelPalette"
+      ],
+      "bounds": {
+        "min": [
+          -5.15,
+          0.0,
+          -0.75
+        ],
+        "max": [
+          5.15,
+          4.76,
+          0.75
+        ],
+        "size": [
+          10.3,
+          4.76,
+          1.5
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "nightclub_light_truss_skyrail",
+      "multimesh_ready": true,
+      "integration": "additional",
+      "placements": [],
+      "sha256": "3e79a33cc403aabd4a863d7353ed6949651b6ab2eb21dd57d887113897c63760",
+      "kit": "nightclub",
+      "preferred_atmosphere": "nightclub",
+      "unity_path": "StreamingAssets/arena/kits/nightclub/nightclub_light_truss_skyrail.glb",
+      "textures_embedded": true,
+      "snap_grid_m": 1.0,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": false,
+      "stage_maker_reusable": true,
+      "stage_maker_category": "grind_rails",
+      "stage_maker_tags": [
+        "grind_rail",
+        "chainable",
+        "lighting"
+      ],
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "wallride_normal": null,
+      "wallride_normals": [],
+      "spiral_radius_m": null,
+      "graffiti_zone_uv": null,
+      "chain_attachments": [
+        {
+          "id": "light_truss_skyrail_start",
+          "type": "grind_rail",
+          "position": [
+            -4.6,
+            3.2,
+            0.0
+          ],
+          "outward_tangent": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "travel_tangent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "light_truss_skyrail_end",
+          "type": "grind_rail",
+          "position": [
+            4.6,
+            3.2,
+            0.0
+          ],
+          "outward_tangent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "travel_tangent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        }
+      ],
+      "chain_snap_tolerance_m": 0.25,
+      "height_reference": "Rail centerline, matching the controller grind path.",
+      "readability": {
+        "base_albedo_contrast_p90_p10": 3.839,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 10,
+        "textured_display": false,
+        "saturated_area_fraction": 0.9208,
+        "bright_area_fraction": 1.0
+      },
+      "grind_splines": [
+        {
+          "id": "light_truss_skyrail",
+          "points": [
+            [
+              -4.6,
+              3.2,
+              0.0
+            ],
+            [
+              4.6,
+              3.2,
+              0.0
+            ]
+          ],
+          "radius": 0.09,
+          "closed": false,
+          "bidirectional": true
+        }
+      ],
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -4.6,
+            0.12,
+            0.0
+          ],
+          "size": [
+            1.1,
+            0.24,
+            1.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -4.6,
+            2.4,
+            0.0
+          ],
+          "size": [
+            0.68,
+            4.8,
+            0.68
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            4.6,
+            0.12,
+            0.0
+          ],
+          "size": [
+            1.1,
+            0.24,
+            1.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            4.6,
+            2.4,
+            0.0
+          ],
+          "size": [
+            0.68,
+            4.8,
+            0.68
+          ]
+        }
+      ],
+      "lighting_pods": [
+        {
+          "position": [
+            -3.6,
+            1.857508,
+            0.209991
+          ],
+          "direction": [
+            0.0,
+            -0.649968,
+            0.759962
+          ],
+          "color": "pink_glow"
+        },
+        {
+          "position": [
+            -2.16,
+            1.857508,
+            0.209991
+          ],
+          "direction": [
+            0.0,
+            -0.649968,
+            0.759962
+          ],
+          "color": "cyan_glow"
+        },
+        {
+          "position": [
+            -0.72,
+            1.857508,
+            0.209991
+          ],
+          "direction": [
+            0.0,
+            -0.649968,
+            0.759962
+          ],
+          "color": "yellow_glow"
+        },
+        {
+          "position": [
+            0.72,
+            1.857508,
+            0.209991
+          ],
+          "direction": [
+            0.0,
+            -0.649968,
+            0.759962
+          ],
+          "color": "pink_glow"
+        },
+        {
+          "position": [
+            2.16,
+            1.857508,
+            0.209991
+          ],
+          "direction": [
+            0.0,
+            -0.649968,
+            0.759962
+          ],
+          "color": "cyan_glow"
+        },
+        {
+          "position": [
+            3.6,
+            1.857508,
+            0.209991
+          ],
+          "direction": [
+            0.0,
+            -0.649968,
+            0.759962
+          ],
+          "color": "yellow_glow"
+        }
+      ],
+      "suspension": {
+        "type": "suspended_between_towers",
+        "clearance_m": 1.7
+      },
+      "collision": {
+        "type": "grind_polyline",
+        "points": [
+          [
+            -4.6,
+            3.2,
+            0.0
+          ],
+          [
+            4.6,
+            3.2,
+            0.0
+          ]
+        ],
+        "radius": 0.09
+      }
+    },
+    {
+      "id": "nightclub_neon_floor_ramp",
+      "path": "res://assets/arena/kits/nightclub/nightclub_neon_floor_ramp.glb",
+      "node": "nightclub_neon_floor_ramp",
+      "category": "ramps",
+      "tri_count": 216,
+      "material_count": 1,
+      "materials": [
+        "Arena_CelPalette"
+      ],
+      "bounds": {
+        "min": [
+          -2.045,
+          0.0,
+          -3.003
+        ],
+        "max": [
+          2.045,
+          1.865,
+          3.003
+        ],
+        "size": [
+          4.09,
+          1.865,
+          6.006
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "nightclub_neon_floor_ramp",
+      "multimesh_ready": true,
+      "integration": "additional",
+      "placements": [],
+      "sha256": "58c735ce23d7bf719720eee56b63338f24664eb97646a6f57d86dcef520a2bb8",
+      "kit": "nightclub",
+      "preferred_atmosphere": "nightclub",
+      "unity_path": "StreamingAssets/arena/kits/nightclub/nightclub_neon_floor_ramp.glb",
+      "textures_embedded": true,
+      "snap_grid_m": 1.0,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": false,
+      "stage_maker_reusable": true,
+      "stage_maker_category": "ramps",
+      "stage_maker_tags": [
+        "ramp",
+        "launch",
+        "chainable",
+        "grind_rail"
+      ],
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "wallride_normal": null,
+      "wallride_normals": [],
+      "spiral_radius_m": null,
+      "graffiti_zone_uv": null,
+      "chain_attachments": [
+        {
+          "id": "entry",
+          "type": "ground",
+          "position": [
+            0,
+            0.0,
+            3.003
+          ],
+          "outward_tangent": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "launch",
+          "type": "air_transfer",
+          "position": [
+            0,
+            1.8,
+            -2.997
+          ],
+          "outward_tangent": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "id": "neon_ramp_lip_start",
+          "type": "grind_rail",
+          "position": [
+            -2.0,
+            1.8,
+            -2.197
+          ],
+          "outward_tangent": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "travel_tangent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "neon_ramp_lip_end",
+          "type": "grind_rail",
+          "position": [
+            2.0,
+            1.8,
+            -2.197
+          ],
+          "outward_tangent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "travel_tangent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        }
+      ],
+      "chain_snap_tolerance_m": 0.25,
+      "height_reference": "Rail centerline, matching the controller grind path.",
+      "readability": {
+        "base_albedo_contrast_p90_p10": 3.838,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 7,
+        "textured_display": false,
+        "saturated_area_fraction": 0.9839,
+        "bright_area_fraction": 1.0
+      },
+      "grind_splines": [
+        {
+          "id": "neon_ramp_lip",
+          "points": [
+            [
+              -2.0,
+              1.8,
+              -2.197
+            ],
+            [
+              2.0,
+              1.8,
+              -2.197
+            ]
+          ],
+          "radius": 0.065,
+          "closed": false,
+          "bidirectional": true
+        }
+      ],
+      "colliders": [
+        {
+          "type": "profile_extrusion",
+          "width": 4.0,
+          "profile_zy": [
+            [
+              3.003,
+              0.0
+            ],
+            [
+              -2.197,
+              1.8
+            ],
+            [
+              -2.997,
+              1.8
+            ]
+          ]
+        }
+      ],
+      "riding_profile_zy": [
+        [
+          3.003,
+          0.0
+        ],
+        [
+          -2.197,
+          1.8
+        ],
+        [
+          -2.997,
+          1.8
+        ]
+      ],
+      "collision": {
+        "type": "profile_extrusion",
+        "width": 4.0,
+        "profile_zy": [
+          [
+            3.003,
+            0.0
+          ],
+          [
+            -2.197,
+            1.8
+          ],
+          [
+            -2.997,
+            1.8
+          ]
+        ]
+      },
+      "entry_flush": true
+    }
+  ]
+}

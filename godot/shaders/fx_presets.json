@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "owner": "Art & UI Director",
+  "renderer": "gl_compatibility (WebGL2)",
+  "notes": "Preset values are plain data for ShaderMaterial.set_shader_parameter. Colors are hex sRGB.",
+  "lighting_kits": {
+    "broad_daylight": {
+      "shadow_tint": "#6E7FA8",
+      "shadow_strength": 0.28,
+      "ambient_tint": "#FFFFFF",
+      "rim_color": "#FFF4D6",
+      "rim_strength": 0.35,
+      "outline_color": "#1A1830"
+    },
+    "sunset": {
+      "shadow_tint": "#4A2A5E",
+      "shadow_strength": 0.38,
+      "ambient_tint": "#FFE2CC",
+      "rim_color": "#FFB347",
+      "rim_strength": 0.6,
+      "outline_color": "#1C1024"
+    },
+    "night_time": {
+      "shadow_tint": "#1B1538",
+      "shadow_strength": 0.42,
+      "ambient_tint": "#FFFFFF",
+      "rim_color": "#00E5FF",
+      "rim_strength": 0.55,
+      "outline_color": "#0E0D18"
+    },
+    "nightclub": {
+      "shadow_tint": "#2A0F45",
+      "shadow_strength": 0.5,
+      "ambient_tint": "#F0D8FF",
+      "rim_color": "#FF3D9A",
+      "rim_strength": 0.8,
+      "outline_color": "#0A0714"
+    }
+  },
+  "lighting_kit_default": "night_time",
+  "lighting_kit_uniforms": {
+    "cel_toon": [
+      "shadow_tint",
+      "shadow_strength",
+      "ambient_tint",
+      "rim_color",
+      "rim_strength"
+    ],
+    "ink_outline": [
+      "outline_color"
+    ]
+  },
+  "wardrobe_color_uniforms": {
+    "cel_toon": [
+      "primary_tint",
+      "secondary_tint",
+      "accent_tint",
+      "palette_mask",
+      "use_palette_mask",
+      "tint_strength",
+      "emissive_tint"
+    ],
+    "ink_outline": [
+      "outline_tint"
+    ]
+  },
+  "rider_palettes": {
+    "chrom": {
+      "primary": "#9B4DFF",
+      "accent": "#00E5FF"
+    },
+    "blaze": {
+      "primary": "#FFC21A",
+      "accent": "#FF8A00"
+    },
+    "talia": {
+      "primary": "#2E8BFF",
+      "accent": "#DDEEFF"
+    },
+    "volt": {
+      "primary": "#29B6FF",
+      "accent": "#B8FF00"
+    }
+  },
+  "fx_common_uniforms": [
+    "fx_primary",
+    "fx_secondary",
+    "fx_accent",
+    "fx_intensity",
+    "fx_style",
+    "fx_scroll_scale"
+  ],
+  "fx_styles": {
+    "0": "streaks",
+    "1": "dashed / bold wedges",
+    "2": "solid ribbon",
+    "3": "dotted / double ring"
+  },
+  "fx_presets": {
+    "skate_trail_rider": {
+      "shader": "boost_trail.gdshader",
+      "fx_style": 0,
+      "fx_intensity": 1,
+      "note": "trail_color/trail_accent follow rider palette"
+    },
+    "boost_trail_dash": {
+      "shader": "boost_trail.gdshader",
+      "fx_style": 2,
+      "fx_intensity": 1.4,
+      "boost_amount": 1
+    },
+    "trick_trail_dash": {
+      "shader": "boost_trail.gdshader",
+      "fx_style": 1,
+      "fx_intensity": 1.2
+    },
+    "trick_trail_dots": {
+      "shader": "boost_trail.gdshader",
+      "fx_style": 3,
+      "fx_intensity": 1.1
+    },
+    "grind_sparks_hot": {
+      "shader": "grind_sparks.gdshader",
+      "fx_style": 0,
+      "fx_intensity": 1
+    },
+    "wheel_sparks_contact": {
+      "shader": "wheel_sparks.gdshader",
+      "fx_style": 0,
+      "fx_intensity": 1
+    },
+    "speed_lines_cruise": {
+      "shader": "speed_lines.gdshader",
+      "fx_style": 0,
+      "line_count": 48,
+      "line_width": 0.22
+    },
+    "speed_lines_boost": {
+      "shader": "speed_lines.gdshader",
+      "fx_style": 1,
+      "line_count": 40,
+      "line_width": 0.3
+    },
+    "blur_lines_dashed": {
+      "shader": "speed_lines.gdshader",
+      "fx_style": 2,
+      "line_count": 56,
+      "line_width": 0.18
+    }
+  }
+}

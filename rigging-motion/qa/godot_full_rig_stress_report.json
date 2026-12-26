@@ -1,0 +1,470 @@
+{
+  "generatedAt": "2026-12-20T00:33:06.456Z",
+  "allPassed": true,
+  "results": [
+    {
+      "charId": "chrom",
+      "passed": true,
+      "bytesIdentical": true,
+      "tris": 12000,
+      "verts": 13492,
+      "textures": [
+        "2048x2048 JPG",
+        "2048x2048 PNG",
+        "2048x2048 PNG"
+      ],
+      "totalBones": 62,
+      "sockets": 37,
+      "socketBoardOk": true,
+      "khronosErrorsMeshy": 0,
+      "khronosErrorsGodot": 0,
+      "coatVertsWithLegWeight": 0,
+      "legVertsWithCoatWeight": 0,
+      "crossFingerBleedVerts": 0,
+      "badWeightSumVerts": 0,
+      "parentOrderOk": true,
+      "toeLVerts": 709,
+      "toeRVerts": 1176,
+      "toeMaxDispMm": 57.9,
+      "fingerVertCounts": {
+        "indexR": 14,
+        "thumbR": 15,
+        "middleR": 16,
+        "pinkyR": 12,
+        "ringR": 18,
+        "pinkyL": 14,
+        "indexL": 15,
+        "thumbL": 17,
+        "ringL": 18,
+        "middleL": 14
+      },
+      "fingerCurlMaxDispMm": {
+        "thumbL": 29.3,
+        "indexL": 32.5,
+        "middleL": 86.2,
+        "ringL": 100.7,
+        "pinkyL": 99.1,
+        "thumbR": 28.1,
+        "indexR": 45.2,
+        "middleR": 46.5,
+        "ringR": 10.3,
+        "pinkyR": 41.2
+      },
+      "legIsoCoatStretch": {
+        "edges": 2868,
+        "min": 1,
+        "p50": 1,
+        "p95": 1,
+        "p99": 1,
+        "max": 1
+      },
+      "poseMetrics": {
+        "wide_skate_stride": {
+          "nanCount": 0,
+          "coatStretch": {
+            "edges": 2934,
+            "min": 0.548,
+            "p50": 1.009,
+            "p95": 1.145,
+            "p99": 1.342,
+            "max": 3.472
+          },
+          "legStretch": {
+            "edges": 11079,
+            "min": 0.233,
+            "p50": 0.997,
+            "p95": 1.105,
+            "p99": 1.539,
+            "max": 29.804
+          }
+        },
+        "deep_crouch": {
+          "nanCount": 0,
+          "coatStretch": {
+            "edges": 2934,
+            "min": 0.587,
+            "p50": 1.014,
+            "p95": 1.155,
+            "p99": 1.374,
+            "max": 3.443
+          },
+          "legStretch": {
+            "edges": 11079,
+            "min": 0.214,
+            "p50": 0.993,
+            "p95": 1.277,
+            "p99": 2.355,
+            "max": 34.823
+          }
+        },
+        "rail_grind": {
+          "nanCount": 0,
+          "coatStretch": {
+            "edges": 2934,
+            "min": 0.189,
+            "p50": 1.01,
+            "p95": 1.132,
+            "p99": 1.343,
+            "max": 6.632
+          },
+          "legStretch": {
+            "edges": 11079,
+            "min": 0.249,
+            "p50": 0.996,
+            "p95": 1.142,
+            "p99": 1.663,
+            "max": 29.666
+          }
+        }
+      }
+    },
+    {
+      "charId": "blaze",
+      "passed": true,
+      "bytesIdentical": true,
+      "tris": 12000,
+      "verts": 13792,
+      "textures": [
+        "2048x2048 JPG",
+        "2048x2048 PNG",
+        "2048x2048 PNG"
+      ],
+      "totalBones": 71,
+      "sockets": 37,
+      "socketBoardOk": true,
+      "khronosErrorsMeshy": 0,
+      "khronosErrorsGodot": 0,
+      "coatVertsWithLegWeight": 0,
+      "legVertsWithCoatWeight": 0,
+      "crossFingerBleedVerts": 0,
+      "badWeightSumVerts": 0,
+      "parentOrderOk": true,
+      "toeLVerts": 1238,
+      "toeRVerts": 1066,
+      "toeMaxDispMm": 70.8,
+      "fingerVertCounts": {
+        "pinkyR": 12,
+        "ringR": 9,
+        "thumbR": 10,
+        "middleR": 11,
+        "indexR": 12,
+        "pinkyL": 14,
+        "ringL": 10,
+        "middleL": 8,
+        "indexL": 10,
+        "thumbL": 9
+      },
+      "fingerCurlMaxDispMm": {
+        "thumbL": 41.7,
+        "indexL": 18.2,
+        "middleL": 18.7,
+        "ringL": 36.6,
+        "pinkyL": 102.6,
+        "thumbR": 52.7,
+        "indexR": 7.2,
+        "middleR": 28,
+        "ringR": 14.3,
+        "pinkyR": 24.5
+      },
+      "legIsoCoatStretch": {
+        "edges": 1080,
+        "min": 1,
+        "p50": 1,
+        "p95": 1,
+        "p99": 1,
+        "max": 1
+      },
+      "poseMetrics": {
+        "wide_skate_stride": {
+          "nanCount": 0,
+          "coatStretch": {
+            "edges": 1194,
+            "min": 0.532,
+            "p50": 1.002,
+            "p95": 1.095,
+            "p99": 1.266,
+            "max": 2.072
+          },
+          "legStretch": {
+            "edges": 10290,
+            "min": 0.064,
+            "p50": 1,
+            "p95": 1.157,
+            "p99": 3.791,
+            "max": 42.264
+          }
+        },
+        "deep_crouch": {
+          "nanCount": 0,
+          "coatStretch": {
+            "edges": 1194,
+            "min": 0.534,
+            "p50": 1.001,
+            "p95": 1.1,
+            "p99": 1.293,
+            "max": 1.864
+          },
+          "legStretch": {
+            "edges": 10290,
+            "min": 0.133,
+            "p50": 1,
+            "p95": 1.392,
+            "p99": 5.968,
+            "max": 42.259
+          }
+        },
+        "rail_grind": {
+          "nanCount": 0,
+          "coatStretch": {
+            "edges": 1194,
+            "min": 0.526,
+            "p50": 1.002,
+            "p95": 1.184,
+            "p99": 1.491,
+            "max": 1.862
+          },
+          "legStretch": {
+            "edges": 10290,
+            "min": 0.404,
+            "p50": 1,
+            "p95": 1.202,
+            "p99": 7.964,
+            "max": 53.757
+          }
+        }
+      }
+    },
+    {
+      "charId": "talia",
+      "passed": true,
+      "bytesIdentical": true,
+      "tris": 12000,
+      "verts": 14099,
+      "textures": [
+        "2048x2048 JPG",
+        "2048x2048 PNG",
+        "2048x2048 PNG"
+      ],
+      "totalBones": 64,
+      "sockets": 37,
+      "socketBoardOk": true,
+      "khronosErrorsMeshy": 0,
+      "khronosErrorsGodot": 0,
+      "coatVertsWithLegWeight": 0,
+      "legVertsWithCoatWeight": 0,
+      "crossFingerBleedVerts": 0,
+      "badWeightSumVerts": 0,
+      "parentOrderOk": true,
+      "toeLVerts": 1606,
+      "toeRVerts": 1692,
+      "toeMaxDispMm": 50.7,
+      "fingerVertCounts": {
+        "middleR": 9,
+        "thumbR": 12,
+        "ringR": 10,
+        "pinkyR": 10,
+        "indexL": 17,
+        "thumbL": 17,
+        "ringL": 18,
+        "pinkyL": 17,
+        "middleL": 17,
+        "indexR": 12
+      },
+      "fingerCurlMaxDispMm": {
+        "thumbL": 20.7,
+        "indexL": 33.5,
+        "middleL": 10,
+        "ringL": 27.6,
+        "pinkyL": 23.9,
+        "thumbR": 125,
+        "indexR": 89.2,
+        "middleR": 108.3,
+        "ringR": 25,
+        "pinkyR": 4.4
+      },
+      "legIsoCoatStretch": {
+        "edges": 477,
+        "min": 1,
+        "p50": 1,
+        "p95": 1,
+        "p99": 1,
+        "max": 1
+      },
+      "poseMetrics": {
+        "wide_skate_stride": {
+          "nanCount": 0,
+          "coatStretch": {
+            "edges": 564,
+            "min": 0.842,
+            "p50": 1.002,
+            "p95": 1.085,
+            "p99": 1.197,
+            "max": 1.354
+          },
+          "legStretch": {
+            "edges": 12561,
+            "min": 0.474,
+            "p50": 1,
+            "p95": 1.141,
+            "p99": 2.201,
+            "max": 42.504
+          }
+        },
+        "deep_crouch": {
+          "nanCount": 0,
+          "coatStretch": {
+            "edges": 564,
+            "min": 0.792,
+            "p50": 1.001,
+            "p95": 1.122,
+            "p99": 1.404,
+            "max": 1.557
+          },
+          "legStretch": {
+            "edges": 12561,
+            "min": 0.271,
+            "p50": 1,
+            "p95": 1.308,
+            "p99": 2.617,
+            "max": 46.492
+          }
+        },
+        "rail_grind": {
+          "nanCount": 0,
+          "coatStretch": {
+            "edges": 564,
+            "min": 0.561,
+            "p50": 1.002,
+            "p95": 1.201,
+            "p99": 1.408,
+            "max": 1.788
+          },
+          "legStretch": {
+            "edges": 12561,
+            "min": 0.471,
+            "p50": 1,
+            "p95": 1.178,
+            "p99": 2.257,
+            "max": 67.496
+          }
+        }
+      }
+    },
+    {
+      "charId": "volt",
+      "passed": true,
+      "bytesIdentical": true,
+      "tris": 12000,
+      "verts": 12851,
+      "textures": [
+        "2048x2048 JPG",
+        "2048x2048 PNG",
+        "2048x2048 PNG"
+      ],
+      "totalBones": 62,
+      "sockets": 37,
+      "socketBoardOk": true,
+      "khronosErrorsMeshy": 0,
+      "khronosErrorsGodot": 0,
+      "coatVertsWithLegWeight": 0,
+      "legVertsWithCoatWeight": 0,
+      "crossFingerBleedVerts": 0,
+      "badWeightSumVerts": 0,
+      "parentOrderOk": true,
+      "toeLVerts": 1193,
+      "toeRVerts": 1272,
+      "toeMaxDispMm": 72.3,
+      "fingerVertCounts": {
+        "ringR": 13,
+        "pinkyR": 13,
+        "middleR": 12,
+        "thumbR": 8,
+        "indexR": 17,
+        "pinkyL": 17,
+        "ringL": 16,
+        "middleL": 16,
+        "indexL": 14,
+        "thumbL": 14
+      },
+      "fingerCurlMaxDispMm": {
+        "thumbL": 4.6,
+        "indexL": 1.8,
+        "middleL": 2.6,
+        "ringL": 4,
+        "pinkyL": 6.6,
+        "thumbR": 3.1,
+        "indexR": 0.5,
+        "middleR": 0.3,
+        "ringR": 0,
+        "pinkyR": 59.3
+      },
+      "legIsoCoatStretch": {
+        "edges": 5469,
+        "min": 1,
+        "p50": 1,
+        "p95": 1,
+        "p99": 1,
+        "max": 1
+      },
+      "poseMetrics": {
+        "wide_skate_stride": {
+          "nanCount": 0,
+          "coatStretch": {
+            "edges": 5511,
+            "min": 0.406,
+            "p50": 1.01,
+            "p95": 1.152,
+            "p99": 1.32,
+            "max": 2.799
+          },
+          "legStretch": {
+            "edges": 11100,
+            "min": 0.3,
+            "p50": 0.999,
+            "p95": 1.108,
+            "p99": 1.457,
+            "max": 7.812
+          }
+        },
+        "deep_crouch": {
+          "nanCount": 0,
+          "coatStretch": {
+            "edges": 5511,
+            "min": 0.324,
+            "p50": 1.012,
+            "p95": 1.161,
+            "p99": 1.361,
+            "max": 2.715
+          },
+          "legStretch": {
+            "edges": 11100,
+            "min": 0.292,
+            "p50": 1,
+            "p95": 1.257,
+            "p99": 2.08,
+            "max": 7.646
+          }
+        },
+        "rail_grind": {
+          "nanCount": 0,
+          "coatStretch": {
+            "edges": 5511,
+            "min": 0.482,
+            "p50": 1.007,
+            "p95": 1.135,
+            "p99": 1.327,
+            "max": 2.963
+          },
+          "legStretch": {
+            "edges": 11100,
+            "min": 0.416,
+            "p50": 1,
+            "p95": 1.141,
+            "p99": 1.537,
+            "max": 8.374
+          }
+        }
+      }
+    }
+  ]
+}

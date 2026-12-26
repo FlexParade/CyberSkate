@@ -1,0 +1,608 @@
+{
+  "version": 1,
+  "base": "4a8c29d",
+  "bus": "Master",
+  "playlist": "sequential loop, only these four tracks",
+  "mix": {
+    "music_db": -8.5,
+    "sfx_db": -1.5,
+    "loop_db_min": -6.0,
+    "loop_db_max": -4.0
+  },
+  "music": [
+    {
+      "index": 0,
+      "title": "All I Need Is One Night",
+      "path": "music/alpha_01_all_i_need_is_one_night.ogg",
+      "source": "godot/assets/audio/music/alpha_01_all_i_need_is_one_night.ogg",
+      "format": "Ogg Vorbis",
+      "loop": false,
+      "duration_sec": 209.854,
+      "sha256": "a4071fdd813a7f9cfa38c2f2dfa83992abc38358efffe475fbe0ed766c957f27"
+    },
+    {
+      "index": 1,
+      "title": "Untitled Track",
+      "path": "music/alpha_02_untitled.ogg",
+      "source": "godot/assets/audio/music/alpha_02_untitled.ogg",
+      "format": "Ogg Vorbis",
+      "loop": false,
+      "duration_sec": 111.594,
+      "sha256": "1e6d06d3c4c2a1b13ea67d95504a904e9b8655079c85a50478cc3aff48cd3b73"
+    },
+    {
+      "index": 2,
+      "title": "Iceman",
+      "path": "music/alpha_03_iceman.ogg",
+      "source": "godot/assets/audio/music/alpha_03_iceman.ogg",
+      "format": "Ogg Vorbis",
+      "loop": false,
+      "duration_sec": 209.201,
+      "sha256": "1b0340d01410921bd9cba7e84e1aa699f48c4295488d86fb0e5782ef599ff234"
+    },
+    {
+      "index": 3,
+      "title": "Spankin",
+      "path": "music/alpha_04_spankin.ogg",
+      "source": "godot/assets/audio/music/alpha_04_spankin.ogg",
+      "format": "Ogg Vorbis",
+      "loop": false,
+      "duration_sec": 78.401,
+      "sha256": "fb96df9b94ca30283968a5e95606efcf19f5a03e2b05e1671e73be9665617172"
+    }
+  ],
+  "sfx": {
+    "jump": {
+      "path": "sfx/jump.wav",
+      "source": "godot/assets/audio/sfx/jump.wav",
+      "format": "PCM WAV",
+      "loop": false,
+      "duration_sec": 0.45,
+      "sha256": "ab7af81df2bc164389b598b6195ac15bf17db81ae279dee3a498d7b74ff800e7",
+      "sample_rate": 44100,
+      "channels": 1,
+      "bits": 16
+    },
+    "grind_metal_loop": {
+      "path": "sfx/grind_metal_loop.wav",
+      "source": "godot/assets/audio/sfx/grind_metal_loop.wav",
+      "format": "PCM WAV",
+      "loop": true,
+      "duration_sec": 2.0,
+      "sha256": "22d6912c417b250c703d52674a8a1d1bae7dea64cb86b76bf1fc69dac4aead0f",
+      "sample_rate": 44100,
+      "channels": 1,
+      "bits": 16
+    },
+    "grind_concrete_loop": {
+      "path": "sfx/grind_concrete_loop.wav",
+      "source": "godot/assets/audio/sfx/grind_concrete_loop.wav",
+      "format": "PCM WAV",
+      "loop": true,
+      "duration_sec": 2.0,
+      "sha256": "5c65e0347490d00d2496ebb98ec97047a3066c5a5f2429a8ff7554a94a1f77ba",
+      "sample_rate": 44100,
+      "channels": 1,
+      "bits": 16
+    },
+    "wallride_loop": {
+      "path": "sfx/wallride_loop.wav",
+      "source": "godot/assets/audio/sfx/wallride_loop.wav",
+      "format": "PCM WAV",
+      "loop": true,
+      "duration_sec": 2.0,
+      "sha256": "97d616922c8a380a192f15e9d500f633b3ddb8ab4f61fee41136854be4de4e24",
+      "sample_rate": 44100,
+      "channels": 1,
+      "bits": 16
+    },
+    "boost": {
+      "path": "sfx/boost.wav",
+      "source": "godot/assets/audio/sfx/boost.wav",
+      "format": "PCM WAV",
+      "loop": false,
+      "duration_sec": 1.4,
+      "sha256": "d3dafb4f0863be7a14c10ccab10e5b2f4b9a3ba573575fab94120e568bffaf66",
+      "sample_rate": 44100,
+      "channels": 1,
+      "bits": 16
+    },
+    "trick_pop": {
+      "path": "sfx/trick_pop.wav",
+      "source": "godot/assets/audio/sfx/trick_pop.wav",
+      "format": "PCM WAV",
+      "loop": false,
+      "duration_sec": 0.4,
+      "sha256": "f4288cc62d05b9bb5c495496a864dc218538e3f7d18161eec1a3daf2c1750e8d",
+      "sample_rate": 44100,
+      "channels": 1,
+      "bits": 16
+    },
+    "trick_complete": {
+      "path": "sfx/trick_complete.wav",
+      "source": "godot/assets/audio/sfx/trick_complete.wav",
+      "format": "PCM WAV",
+      "loop": false,
+      "duration_sec": 0.6,
+      "sha256": "c64d3429de7d63796dd133acfbc7de0cda1464e0650a00d7ab327500aef9df42",
+      "sample_rate": 44100,
+      "channels": 1,
+      "bits": 16
+    },
+    "graffiti_spray": {
+      "path": "sfx/graffiti_spray.wav",
+      "source": "godot/assets/audio/sfx/graffiti_spray.wav",
+      "format": "PCM WAV",
+      "loop": false,
+      "duration_sec": 1.9,
+      "sha256": "c26c4df4498c7fdf0af5221eea638c5e86819c1e19cdab53a11940353dcb6495",
+      "sample_rate": 44100,
+      "channels": 1,
+      "bits": 16
+    },
+    "combo_up": {
+      "path": "sfx/combo_up.wav",
+      "source": "godot/assets/audio/sfx/combo_up.wav",
+      "format": "PCM WAV",
+      "loop": false,
+      "duration_sec": 0.28,
+      "sha256": "1b92d90e91958f81f9bbae99076e489ccb411bc00b9a1211d32bee755775be9a",
+      "sample_rate": 44100,
+      "channels": 1,
+      "bits": 16
+    },
+    "police_alert": {
+      "path": "sfx/police_alert.wav",
+      "source": "godot/assets/audio/sfx/police_alert.wav",
+      "format": "PCM WAV",
+      "loop": false,
+      "duration_sec": 1.7,
+      "sha256": "4285163d805cca1d94228e4134e44cb784bce85112bc75df3aa72ae9ca81d301",
+      "sample_rate": 44100,
+      "channels": 1,
+      "bits": 16
+    },
+    "spray_can_rattle": {
+      "path": "sfx/spray_can_rattle.wav",
+      "source": "godot/assets/audio/sfx/spray_can_rattle.wav",
+      "format": "PCM WAV",
+      "loop": false,
+      "duration_sec": 0.65,
+      "sha256": "459557bde7e76a6567fe1d4a6561be4c3a7c91304adaa79378e6cb7e18c541ce",
+      "sample_rate": 44100,
+      "channels": 1,
+      "bits": 16,
+      "generator": "assets/audio/generate_v2_jsrf_audio.py",
+      "bank": "graffiti",
+      "cues": [
+        "spray_can_rattle"
+      ],
+      "description": "Metallic spray-can bearing rattles before spraying."
+    },
+    "pole_spiral_loop": {
+      "path": "sfx/pole_spiral_loop.wav",
+      "source": "godot/assets/audio/sfx/pole_spiral_loop.wav",
+      "format": "PCM WAV",
+      "loop": true,
+      "duration_sec": 2.0,
+      "sha256": "3f237275fa3940b6aabb000c3dd63440864cb4b70c47b84ad2f670115702d8d1",
+      "sample_rate": 44100,
+      "channels": 1,
+      "bits": 16,
+      "generator": "assets/audio/generate_v2_jsrf_audio.py",
+      "bank": "movement",
+      "cues": [
+        "pole_spiral_loop"
+      ],
+      "description": "Looping electric power-pole hum and centrifugal air."
+    },
+    "trick_combo_hit_1": {
+      "path": "sfx/trick_combo_hit_1.wav",
+      "source": "godot/assets/audio/sfx/trick_combo_hit_1.wav",
+      "format": "PCM WAV",
+      "loop": false,
+      "duration_sec": 0.36,
+      "sha256": "012b57da0aa9260f80da2b1fb1d26e3620b590662a53e79d3c1bcfc24ceb50d4",
+      "sample_rate": 44100,
+      "channels": 1,
+      "bits": 16,
+      "generator": "assets/audio/generate_v2_jsrf_audio.py",
+      "bank": "tricks",
+      "cues": [
+        "trick_combo_1"
+      ],
+      "description": "Funky synth combo hit 1, E4 root."
+    },
+    "trick_combo_hit_2": {
+      "path": "sfx/trick_combo_hit_2.wav",
+      "source": "godot/assets/audio/sfx/trick_combo_hit_2.wav",
+      "format": "PCM WAV",
+      "loop": false,
+      "duration_sec": 0.42,
+      "sha256": "4eb45f1cb51a921e9b12b4f2ed7efdbfde03d16ab047c8739c92e7b4ed335d3a",
+      "sample_rate": 44100,
+      "channels": 1,
+      "bits": 16,
+      "generator": "assets/audio/generate_v2_jsrf_audio.py",
+      "bank": "tricks",
+      "cues": [
+        "trick_combo_2"
+      ],
+      "description": "Brighter funky synth combo hit 2, B4, a fifth above."
+    },
+    "trick_combo_hit_3": {
+      "path": "sfx/trick_combo_hit_3.wav",
+      "source": "godot/assets/audio/sfx/trick_combo_hit_3.wav",
+      "format": "PCM WAV",
+      "loop": false,
+      "duration_sec": 0.78,
+      "sha256": "d1704b22e9ff9cca56939a0f0a5b307d8ee2db1c216b686c8f52fa6f96473923",
+      "sample_rate": 44100,
+      "channels": 1,
+      "bits": 16,
+      "generator": "assets/audio/generate_v2_jsrf_audio.py",
+      "bank": "tricks",
+      "cues": [
+        "trick_combo_3"
+      ],
+      "description": "Celebratory octave combo hit 3 with sparkling chord."
+    },
+    "grind_boost_burst": {
+      "path": "sfx/grind_boost_burst.wav",
+      "source": "godot/assets/audio/sfx/grind_boost_burst.wav",
+      "format": "PCM WAV",
+      "loop": false,
+      "duration_sec": 0.45,
+      "sha256": "726ffeef6b96b0ca2a8a8b4e3581431b95dddd5bb353bcb51f9554472f266af4",
+      "sample_rate": 44100,
+      "channels": 1,
+      "bits": 16,
+      "generator": "assets/audio/generate_v2_jsrf_audio.py",
+      "bank": "movement",
+      "cues": [
+        "grind_boost"
+      ],
+      "description": "Rhythmic sparks and turbo kick for timed grind boosts."
+    },
+    "challenge_sting": {
+      "path": "sfx/challenge_sting.wav",
+      "source": "godot/assets/audio/sfx/challenge_sting.wav",
+      "format": "PCM WAV",
+      "loop": false,
+      "duration_sec": 1.4,
+      "sha256": "0c4a17f3f7c9d1103c32203e20b80fc0de94c2581407ba3736550938486c6437",
+      "sample_rate": 44100,
+      "channels": 1,
+      "bits": 16,
+      "generator": "assets/audio/generate_v2_jsrf_audio.py",
+      "bank": "challenges",
+      "cues": [
+        "challenge_offer",
+        "challenge_start"
+      ],
+      "description": "Funky brass-synth sting for crew and random skater challenges."
+    },
+    "ui_equip": {
+      "path": "sfx/ui_equip.wav",
+      "source": "godot/assets/audio/sfx/ui_equip.wav",
+      "format": "PCM WAV",
+      "loop": false,
+      "duration_sec": 0.32,
+      "sha256": "2297ef498e415a1f948089b99597443c36376d420a85d2bb31773fac92811fea",
+      "sample_rate": 44100,
+      "channels": 1,
+      "bits": 16,
+      "generator": "assets/audio/generate_v2_jsrf_audio.py",
+      "bank": "ui",
+      "cues": [
+        "ui_equip"
+      ],
+      "description": "Wardrobe equip/swap mechanical latch and upbeat synth confirmation.",
+      "volume_db": -5.0,
+      "cooldown_ms": 100,
+      "pitch_variance": 0.02,
+      "helper": "PlayUiEquip"
+    },
+    "ui_swatch": {
+      "path": "sfx/ui_swatch.wav",
+      "source": "godot/assets/audio/sfx/ui_swatch.wav",
+      "format": "PCM WAV",
+      "loop": false,
+      "duration_sec": 0.16,
+      "sha256": "80f2b98da5fa191054e24f558973397f6b96cf9aa5aa6fd75aad9f9f16b0daaf",
+      "sample_rate": 44100,
+      "channels": 1,
+      "bits": 16,
+      "generator": "assets/audio/generate_v2_jsrf_audio.py",
+      "bank": "ui",
+      "cues": [
+        "ui_swatch"
+      ],
+      "description": "Tactile color-picker swatch pop with bright harmonic sheen.",
+      "volume_db": -8.0,
+      "cooldown_ms": 40,
+      "pitch_variance": 0.03,
+      "helper": "PlayUiSwatch"
+    },
+    "ui_dialogue_blip": {
+      "path": "sfx/ui_dialogue_blip.wav",
+      "source": "godot/assets/audio/sfx/ui_dialogue_blip.wav",
+      "format": "PCM WAV",
+      "loop": false,
+      "duration_sec": 0.09,
+      "sha256": "0b38b1d9037e4bbc24720fcbb3f0b6571d66955617b74bab1c976b44f2d4ec14",
+      "sample_rate": 44100,
+      "channels": 1,
+      "bits": 16,
+      "generator": "assets/audio/generate_v2_jsrf_audio.py",
+      "bank": "ui",
+      "cues": [
+        "ui_dialogue_blip"
+      ],
+      "description": "Short vowel-like dialogue syllable for lightly pitch-varied speech.",
+      "volume_db": -10.0,
+      "cooldown_ms": 40,
+      "pitch_variance": 0.06,
+      "helper": "PlayUiDialogueBlip"
+    },
+    "crew_recruit_fanfare": {
+      "path": "sfx/crew_recruit_fanfare.wav",
+      "source": "godot/assets/audio/sfx/crew_recruit_fanfare.wav",
+      "format": "PCM WAV",
+      "loop": false,
+      "duration_sec": 1.65,
+      "sha256": "30f84264ef2ca81114824c1b45e0006dd2ea6791a6f31be14b44b7d42bd1d04b",
+      "sample_rate": 44100,
+      "channels": 1,
+      "bits": 16,
+      "generator": "assets/audio/generate_v2_jsrf_audio.py",
+      "bank": "ui",
+      "cues": [
+        "crew_recruit_fanfare"
+      ],
+      "description": "Celebratory funky brass-synth arpeggio and chime fanfare for recruiting a crew member.",
+      "volume_db": -1.5,
+      "cooldown_ms": 1200,
+      "pitch_variance": 0.005,
+      "helper": "PlayCrewRecruitFanfare",
+      "duck": [
+        -5.0,
+        1.15,
+        0.5
+      ]
+    },
+    "graffiti_stamp": {
+      "path": "sfx/graffiti_stamp.wav",
+      "source": "godot/assets/audio/sfx/graffiti_stamp.wav",
+      "format": "PCM WAV",
+      "loop": false,
+      "duration_sec": 0.55,
+      "sha256": "12812676db089be0a54484c6421d782c178d320418e2454c11751bd0ddcb4ed7",
+      "sample_rate": 44100,
+      "channels": 1,
+      "bits": 16,
+      "generator": "assets/audio/generate_v2_jsrf_audio.py",
+      "bank": "graffiti",
+      "cues": [
+        "graffiti_stamp"
+      ],
+      "description": "Stencil stamp thump, quick aerosol burst, and neon tag chime.",
+      "volume_db": -2.0,
+      "cooldown_ms": 150,
+      "pitch_variance": 0.025,
+      "helper": "PlayGraffitiStamp",
+      "duck": [
+        -2.5,
+        0.2,
+        0.3
+      ]
+    },
+    "stage_snap": {
+      "path": "sfx/stage_snap.wav",
+      "source": "godot/assets/audio/sfx/stage_snap.wav",
+      "format": "PCM WAV",
+      "loop": false,
+      "duration_sec": 0.22,
+      "sha256": "d0100df6e2158a99c847c38ba28eb21347fc7e39e215054677b5312fd3ea7b38",
+      "sample_rate": 44100,
+      "channels": 1,
+      "bits": 16,
+      "generator": "assets/audio/generate_v2_jsrf_audio.py",
+      "bank": "creator",
+      "cues": [
+        "stage_snap"
+      ],
+      "description": "Stage Maker magnetic ratchet snap lock and resonant tick.",
+      "volume_db": -5.0,
+      "cooldown_ms": 80,
+      "pitch_variance": 0.03,
+      "helper": "PlayStageSnap"
+    },
+    "stage_delete": {
+      "path": "sfx/stage_delete.wav",
+      "source": "godot/assets/audio/sfx/stage_delete.wav",
+      "format": "PCM WAV",
+      "loop": false,
+      "duration_sec": 0.34,
+      "sha256": "763c0161d7e202d82c90f5b9cf169840b7b5b5fbf93d48fb034dccdacdf54954",
+      "sample_rate": 44100,
+      "channels": 1,
+      "bits": 16,
+      "generator": "assets/audio/generate_v2_jsrf_audio.py",
+      "bank": "creator",
+      "cues": [
+        "stage_delete"
+      ],
+      "description": "Stage Maker descending cyber-whoosh for deleting a prop.",
+      "volume_db": -5.0,
+      "cooldown_ms": 100,
+      "pitch_variance": 0.03,
+      "helper": "PlayStageDelete"
+    }
+  },
+  "existing": {},
+  "extensions": {
+    "definition": "unity/Assets/Scripts/SkateAudio.cs",
+    "default_stage": "night_market_lot",
+    "stage_count": 14,
+    "atmospheres": [
+      "broad_daylight",
+      "sunset",
+      "night_time",
+      "nightclub"
+    ],
+    "default_playlist": "music (alpha_01..04) for every stage",
+    "default_ambience": null,
+    "sfx_banks": [
+      "tricks",
+      "movement",
+      "graffiti",
+      "challenges",
+      "ui",
+      "creator"
+    ],
+    "upgrade": "Use the public SkateAudio methods; SFX are addressed by manifest id.",
+    "ambience_activation": "Silent until set_stage() or set_atmosphere(); then crossfades over 1.5 seconds.",
+    "stages": {
+      "night_market_lot": {
+        "name": "Night-Market Lot",
+        "atmosphere": "night_time",
+        "ambience": "ambient/amb_night_time.ogg"
+      },
+      "neon_downtown_core": {
+        "name": "Neon Downtown Core",
+        "atmosphere": "night_time",
+        "ambience": "ambient/amb_night_time.ogg"
+      },
+      "sunburst_boulevard": {
+        "name": "Sunburst Boulevard",
+        "atmosphere": "broad_daylight",
+        "ambience": "ambient/amb_broad_daylight.ogg"
+      },
+      "neo_market_arcade_strip": {
+        "name": "Neo-Market Arcade Strip",
+        "atmosphere": "sunset",
+        "ambience": "ambient/amb_sunset.ogg"
+      },
+      "harbor_container_docks": {
+        "name": "Harbor Container Docks",
+        "atmosphere": "broad_daylight",
+        "ambience": "ambient/amb_broad_daylight.ogg"
+      },
+      "pier_07_sunset_boardwalk": {
+        "name": "Pier 07 Sunset Boardwalk",
+        "atmosphere": "sunset",
+        "ambience": "ambient/amb_sunset.ogg"
+      },
+      "harbor_line_subway_maglev": {
+        "name": "Harbor Line Subway & Maglev",
+        "atmosphere": "night_time",
+        "ambience": "ambient/amb_night_time.ogg"
+      },
+      "club_pulse_underground": {
+        "name": "Club Pulse Underground",
+        "atmosphere": "nightclub",
+        "ambience": "ambient/amb_nightclub.ogg"
+      },
+      "industrial_power_grid": {
+        "name": "Industrial Power Grid",
+        "atmosphere": "sunset",
+        "ambience": "ambient/amb_sunset.ogg"
+      },
+      "chrome_highway_overpass": {
+        "name": "Chrome Highway Overpass",
+        "atmosphere": "night_time",
+        "ambience": "ambient/amb_night_time.ogg"
+      },
+      "residential_back_alleys": {
+        "name": "Residential Back-Alleys",
+        "atmosphere": "broad_daylight",
+        "ambience": "ambient/amb_broad_daylight.ogg"
+      },
+      "temple_rooftops": {
+        "name": "Temple Rooftops",
+        "atmosphere": "sunset",
+        "ambience": "ambient/amb_sunset.ogg"
+      },
+      "skyline_spire_district": {
+        "name": "Skyline Spire District",
+        "atmosphere": "night_time",
+        "ambience": "ambient/amb_night_time.ogg"
+      },
+      "all_city_stadium_arena": {
+        "name": "All-City Stadium Arena",
+        "atmosphere": "nightclub",
+        "ambience": "ambient/amb_nightclub.ogg"
+      }
+    }
+  },
+  "ambient": {
+    "amb_broad_daylight": {
+      "path": "ambient/amb_broad_daylight.ogg",
+      "source": "godot/assets/audio/ambient/amb_broad_daylight.ogg",
+      "format": "Ogg Vorbis",
+      "loop": true,
+      "duration_sec": 12.0,
+      "sha256": "c3946947aa98224a4bc1b3bd8479fe0f483c48b0a63eb2a3d24f791d2daafbfd",
+      "sample_rate": 44100,
+      "channels": 2,
+      "generator": "assets/audio/generate_v2_jsrf_audio.py",
+      "atmosphere": "broad_daylight",
+      "name": "Broad Daylight",
+      "description": "Open sunlit city air, distant street wash, and subtle airy shimmer.",
+      "volume_db": -20.0,
+      "lufs": -16.2
+    },
+    "amb_sunset": {
+      "path": "ambient/amb_sunset.ogg",
+      "source": "godot/assets/audio/ambient/amb_sunset.ogg",
+      "format": "Ogg Vorbis",
+      "loop": true,
+      "duration_sec": 12.0,
+      "sha256": "91e33d7c48f098fd53b9a5ea3956f372dd74ad10947c27c28e838846450e712f",
+      "sample_rate": 44100,
+      "channels": 2,
+      "generator": "assets/audio/generate_v2_jsrf_audio.py",
+      "atmosphere": "sunset",
+      "name": "Sunset",
+      "description": "Warm coastal breeze, gentle distant water, and low dock resonance.",
+      "volume_db": -20.0,
+      "lufs": -16.1
+    },
+    "amb_night_time": {
+      "path": "ambient/amb_night_time.ogg",
+      "source": "godot/assets/audio/ambient/amb_night_time.ogg",
+      "format": "Ogg Vorbis",
+      "loop": true,
+      "duration_sec": 12.0,
+      "sha256": "23c3c328bf6a155b92c2aedd822731dfb0fc8d1b6ff74859975f12c38f30d89a",
+      "sample_rate": 44100,
+      "channels": 2,
+      "generator": "assets/audio/generate_v2_jsrf_audio.py",
+      "atmosphere": "night_time",
+      "name": "Night Time",
+      "description": "Neon sign hum, distant monorail, night city air, and rain-slicked hush.",
+      "volume_db": -20.0,
+      "lufs": -16.1
+    },
+    "amb_nightclub": {
+      "path": "ambient/amb_nightclub.ogg",
+      "source": "godot/assets/audio/ambient/amb_nightclub.ogg",
+      "format": "Ogg Vorbis",
+      "loop": true,
+      "duration_sec": 12.0,
+      "sha256": "3fc69ca726aee1a28e25f4bd439588c9104924e5f6cf1328561d24dedee50755",
+      "sample_rate": 44100,
+      "channels": 2,
+      "generator": "assets/audio/generate_v2_jsrf_audio.py",
+      "atmosphere": "nightclub",
+      "name": "Nightclub",
+      "description": "Muffled distant sub-bass pulse and interior neon club room tone.",
+      "volume_db": -22.0,
+      "lufs": -16.1
+    }
+  },
+  "zero_bails": true,
+  "base_path": "Application.streamingAssetsPath + /audio/",
+  "zero_bails_note": "Zero bails: bail audio is omitted entirely from Unity."
+}

@@ -1,13 +1,32 @@
 using System;
 using System.Collections.Generic;
+using System.Collections;
 using System.IO;
+using UnityEngine.Networking;
 using GLTFast;
 using UnityEngine;
 
 // Separate Unity build. The Godot 4 project is not used by this scene.
 public class SkateGame : MonoBehaviour
 {
-    static readonly string[] Riders = { "chrom", "blaze", "talia", "volt" };
+    // Core 4 roller-skate riders (Chrom, Blaze, Talia, Volt) + dynamically discovered incoming full-quality GLBs.
+    static readonly string[] CoreRiders = { "chrom", "blaze", "talia", "volt" };
+    readonly List<string> riders = new List<string>(CoreRiders);
+
+    struct AlphaTrack
+    {
+        public string file;
+        public string title;
+        public AlphaTrack(string f, string t) { file = f; title = t; }
+    }
+
+    static readonly AlphaTrack[] AlphaPlaylist =
+    {
+        new AlphaTrack("alpha_01_all_i_need_is_one_night.ogg", "All I Need Is One Night"),
+        new AlphaTrack("alpha_02_untitled.ogg", "Untitled Track"),
+        new AlphaTrack("alpha_03_iceman.ogg", "Iceman"),
+        new AlphaTrack("alpha_04_spankin.ogg", "Spankin"),
+    };
     static readonly string[] Tricks =
     {
         "360", "540", "720", "900", "1080", "1260",
@@ -116,6 +135,16 @@ public class SkateGame : MonoBehaviour
     float steerYaw;
     float prevYaw;
     Vector3 lastFlat;
+    AudioSource musicSource;
+    AudioSource rollSource;
+    AudioSource sfxSource;
+    AudioClip landClip;
+    readonly List<string> availableTracks = new List<string>();
+    readonly List<string> availableTrackTitles = new List<string>();
+    int trackIndex = -1;
+    bool radioMuted;
+    string currentTrackTitle = "";
+    bool wasAirborne;
 
     const float Cruise = 12f;
     const float Boost = 18f;
@@ -162,8 +191,11 @@ public class SkateGame : MonoBehaviour
         visual.SetParent(transform, false);
         pose = visual.gameObject.AddComponent<SkatePose>();
 
+        DiscoverExtraCharacterGlbs();
+        SetupAlphaAudio();
         BuildArena();
         _ = LoadRider(0);
+        SkateAudio.EnsureInstance();
     }
 
     void BuildArena()
@@ -375,7 +407,7 @@ public class SkateGame : MonoBehaviour
     async System.Threading.Tasks.Task LoadRider(int index)
     {
         rider = index;
-        status = "Loading " + Riders[index] + "…";
+        status = "Loading " + riders[index] + "…";
         for (int i = visual.childCount - 1; i >= 0; i--)
             Destroy(visual.GetChild(i).gameObject);
         if (loaded != null)
@@ -385,7 +417,7 @@ public class SkateGame : MonoBehaviour
         }
         pose.ready = false;
 
-        string path = Path.Combine(Application.streamingAssetsPath, "characters", Riders[index] + ".glb");
+        string path = Path.Combine(Application.streamingAssetsPath, "characters", riders[index] + ".glb");
         var gltf = new GltfImport();
         bool ok = await gltf.Load(new Uri(path).AbsoluteUri);
         if (!ok)
@@ -393,13 +425,13 @@ public class SkateGame : MonoBehaviour
             status = "Could not load " + path;
             return;
         }
-        var holder = new GameObject(Riders[index]);
+        var holder = new GameObject(riders[index]);
         holder.transform.SetParent(visual, false);
         ok = await gltf.InstantiateMainSceneAsync(holder.transform);
         loaded = gltf;
         if (!ok)
         {
-            status = "Instantiated nothing for " + Riders[index];
+            status = "Instantiated nothing for " + riders[index];
             return;
         }
         foreach (var col in holder.GetComponentsInChildren<Collider>())
@@ -416,8 +448,8 @@ public class SkateGame : MonoBehaviour
         Colorize(holder, RiderColor(index));
         pose.Bind(holder.transform, RiderColor(index));
         status = pose.ready
-            ? Riders[index].ToUpper() + "  ·  A jump  B boost  X trick  Y back/180  V shuffle  stick steer  1-4"
-            : Riders[index] + " loaded, but the skeleton was not found";
+            ? riders[index].ToUpper() + "  ·  A jump  B boost  X trick  Y back/180  V shuffle  stick steer  1-4"
+            : riders[index] + " loaded, but the skeleton was not found";
     }
 
     static void Colorize(GameObject holder, Color accent)
@@ -475,11 +507,22 @@ public class SkateGame : MonoBehaviour
 
     void Update()
     {
-        for (int i = 0; i < Riders.Length; i++)
+        for (int i = 0; i < Math.Min(riders.Count, 9); i++)
         {
             if (Input.GetKeyDown(KeyCode.Alpha1 + i))
                 _ = LoadRider(i);
         }
+        if (Input.GetKeyDown(KeyCode.JoystickButton4))
+            _ = LoadRider((rider - 1 + riders.Count) % riders.Count);
+        else if (Input.GetKeyDown(KeyCode.JoystickButton5))
+            _ = LoadRider((rider + 1) % riders.Count);
+
+        if (Input.GetKeyDown(KeyCode.RightBracket) || Input.GetKeyDown(KeyCode.N))
+            CycleRadioTrack(1);
+        else if (Input.GetKeyDown(KeyCode.LeftBracket))
+            CycleRadioTrack(-1);
+        else if (Input.GetKeyDown(KeyCode.M))
+            ToggleRadioMute();
 
         float dt = Mathf.Min(Time.deltaTime, 0.05f);
         ReadStick(out float sx, out float sy);
@@ -584,6 +627,7 @@ public class SkateGame : MonoBehaviour
         fakie = backwards;
         DrivePose(dt, wish.sqrMagnitude > 0.04f);
         if (grounded || grinding || wallriding) pose.SpinWheels(Mathf.Abs(speed), dt);
+        UpdateAlphaAudio();
         FollowCamera();
     }
 
@@ -1074,10 +1118,13 @@ public class SkateGame : MonoBehaviour
     {
         switch (index)
         {
+            case 0: return new Color(0.15f, 0.95f, 1f);
             case 1: return new Color(1f, 0.35f, 0.05f);
             case 2: return new Color(0.85f, 0.2f, 0.9f);
             case 3: return new Color(0.4f, 0.85f, 1f);
-            default: return new Color(0.15f, 0.95f, 1f);
+            case 4: return new Color(0.2f, 1f, 0.55f);
+            case 5: return new Color(1f, 0.25f, 0.65f);
+            default: return Color.HSVToRGB((index * 0.23f) % 1f, 0.82f, 1f);
         }
     }
 
@@ -1100,9 +1147,169 @@ public class SkateGame : MonoBehaviour
         string trick = trickT > 0f ? "\n<b>" + trickName + "</b>" : "";
         string back = backwards ? "  ·  backwards" : "";
         string lockNote = comboLock ? "  ·  combo locked" : "";
-        GUI.Label(new Rect(24, 18, 1100, 180),
+        string radio = !string.IsNullOrEmpty(currentTrackTitle)
+            ? "   ♪ " + currentTrackTitle + (radioMuted ? " [MUTE]" : "")
+            : "";
+        GUI.Label(new Rect(24, 18, 1200, 180),
             status + "\n" + clip + "  ·  " + diag + back + lockNote + trick + "\n" +
             (Mathf.RoundToInt(speed * 10f) / 10f) + " m/s   cans " + cans +
-            "   combo " + comboScore + "   score " + totalScore, style);
+            "   combo " + comboScore + "   score " + totalScore + radio, style);
+    }
+
+    void DiscoverExtraCharacterGlbs()
+    {
+        string charDir = Path.Combine(Application.streamingAssetsPath, "characters");
+        if (!Directory.Exists(charDir)) return;
+        string[] files = Directory.GetFiles(charDir, "*.glb");
+        Array.Sort(files, StringComparer.OrdinalIgnoreCase);
+        for (int i = 0; i < files.Length; i++)
+        {
+            string id = Path.GetFileNameWithoutExtension(files[i]).ToLowerInvariant();
+            if (!riders.Contains(id))
+                riders.Add(id);
+        }
+    }
+
+    void SetupAlphaAudio()
+    {
+        if (FindObjectOfType<AudioListener>() == null && Camera.main != null)
+            Camera.main.gameObject.AddComponent<AudioListener>();
+
+        musicSource = gameObject.AddComponent<AudioSource>();
+        musicSource.playOnAwake = false;
+        musicSource.loop = false;
+        musicSource.volume = 0.42f;
+
+        rollSource = gameObject.AddComponent<AudioSource>();
+        rollSource.playOnAwake = false;
+        rollSource.loop = true;
+        rollSource.volume = 0f;
+
+        sfxSource = gameObject.AddComponent<AudioSource>();
+        sfxSource.playOnAwake = false;
+        sfxSource.loop = false;
+        sfxSource.volume = 0.65f;
+
+        // Discover alpha_01..04.ogg in StreamingAssets/audio/music/ or StreamingAssets/audio/ (graceful zero-error fallback).
+        availableTracks.Clear();
+        availableTrackTitles.Clear();
+        for (int i = 0; i < AlphaPlaylist.Length; i++)
+        {
+            string p1 = Path.Combine(Application.streamingAssetsPath, "audio", "music", AlphaPlaylist[i].file);
+            string p2 = Path.Combine(Application.streamingAssetsPath, "audio", AlphaPlaylist[i].file);
+            if (File.Exists(p1))
+            {
+                availableTracks.Add(p1);
+                availableTrackTitles.Add(AlphaPlaylist[i].title);
+            }
+            else if (File.Exists(p2))
+            {
+                availableTracks.Add(p2);
+                availableTrackTitles.Add(AlphaPlaylist[i].title);
+            }
+        }
+        if (availableTracks.Count > 0)
+            CycleRadioTrack(1);
+
+        string rollPath = Path.Combine(Application.streamingAssetsPath, "audio", "roll.wav");
+        if (File.Exists(rollPath)) StartCoroutine(LoadSfxClip(rollPath, AudioType.WAV, true));
+        string landPath = Path.Combine(Application.streamingAssetsPath, "audio", "land.wav");
+        if (File.Exists(landPath)) StartCoroutine(LoadSfxClip(landPath, AudioType.WAV, false));
+    }
+
+    void CycleRadioTrack(int step)
+    {
+        if (availableTracks.Count == 0 || musicSource == null) return;
+        trackIndex = (trackIndex + step + availableTracks.Count) % availableTracks.Count;
+        currentTrackTitle = availableTrackTitles[trackIndex];
+        StartCoroutine(PlayTrackCoroutine(availableTracks[trackIndex]));
+    }
+
+    void ToggleRadioMute()
+    {
+        radioMuted = !radioMuted;
+        if (musicSource != null)
+            musicSource.mute = radioMuted;
+    }
+
+    IEnumerator PlayTrackCoroutine(string filePath)
+    {
+        using (var req = UnityWebRequestMultimedia.GetAudioClip(new Uri(filePath).AbsoluteUri, AudioType.OGGVORBIS))
+        {
+            yield return req.SendWebRequest();
+            if (req.result == UnityWebRequest.Result.Success && musicSource != null)
+            {
+                var clip = DownloadHandlerAudioClip.GetContent(req);
+                if (clip != null)
+                {
+                    musicSource.clip = clip;
+                    musicSource.mute = radioMuted;
+                    musicSource.Play();
+                }
+            }
+        }
+    }
+
+    IEnumerator LoadSfxClip(string filePath, AudioType type, bool isRoll)
+    {
+        using (var req = UnityWebRequestMultimedia.GetAudioClip(new Uri(filePath).AbsoluteUri, type))
+        {
+            yield return req.SendWebRequest();
+            if (req.result == UnityWebRequest.Result.Success)
+            {
+                var clip = DownloadHandlerAudioClip.GetContent(req);
+                if (clip != null)
+                {
+                    if (isRoll && rollSource != null)
+                    {
+                        rollSource.clip = clip;
+                        rollSource.Play();
+                    }
+                    else
+                    {
+                        landClip = clip;
+                    }
+                }
+            }
+        }
+    }
+
+    void UpdateAlphaAudio()
+    {
+        // Auto-advance playlist when track finishes.
+        if (musicSource != null && availableTracks.Count > 0 && musicSource.clip != null && !musicSource.isPlaying && musicSource.time <= 0.01f)
+            CycleRadioTrack(1);
+
+        // Skate roll & grind loop pitch/volume parity with Godot skater_controller.gd.
+        if (rollSource != null && rollSource.clip != null)
+        {
+            bool moving = (grounded || grinding || wallriding) && speed > 1.2f;
+            if (moving)
+            {
+                float t = Mathf.Clamp01(speed / Boost);
+                rollSource.volume = Mathf.Lerp(0.08f, 0.36f, t) * (grinding ? 1.35f : 1f);
+                rollSource.pitch = Mathf.Clamp(0.8f + speed / 18f, 0.75f, 1.85f);
+            }
+            else
+            {
+                rollSource.volume = 0f;
+            }
+        }
+
+        // Clean zero-bail landing thud parity.
+        bool airborne = !grounded && !grinding && !wallriding && !poling && !inPipe;
+        if (airborne)
+        {
+            wasAirborne = true;
+        }
+        else if (wasAirborne)
+        {
+            wasAirborne = false;
+            if (sfxSource != null && landClip != null)
+            {
+                sfxSource.pitch = UnityEngine.Random.Range(0.92f, 1.08f);
+                sfxSource.PlayOneShot(landClip, 0.7f);
+            }
+        }
     }
 }

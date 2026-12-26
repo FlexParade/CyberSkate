@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "owner": "Art & UI Director",
+  "baseline": "4a8c29d",
+  "note": "Texture/decal manifest only. 3D mesh kit manifest is arena_manifest.json (3D Environment & Prop Modeler). All textures verified crisp JSRF/BRC art, byte-identical to assets/arena sources, power-of-two, filenames and UV layouts unchanged so GLB relative image URIs and night_market_arena.gd loads keep working.",
+  "textures": [
+    {
+      "path": "res://assets/arena/billboards/bb_cyberskate_nightmarket.png",
+      "width": 1024,
+      "height": 512,
+      "mode": "RGBA",
+      "has_transparency": false,
+      "power_of_two": true,
+      "matches_assets_source": true,
+      "emissive_pair": "assets/arena/billboards/bb_cyberskate_nightmarket_emissive.png"
+    },
+    {
+      "path": "res://assets/arena/billboards/bb_cyberskate_nightmarket_emissive.png",
+      "width": 1024,
+      "height": 512,
+      "mode": "RGB",
+      "has_transparency": false,
+      "power_of_two": true,
+      "matches_assets_source": true,
+      "emissive_pair": null
+    },
+    {
+      "path": "res://assets/arena/billboards/bb_neon_phantoms.png",
+      "width": 1024,
+      "height": 512,
+      "mode": "RGBA",
+      "has_transparency": false,
+      "power_of_two": true,
+      "matches_assets_source": true,
+      "emissive_pair": "assets/arena/billboards/bb_neon_phantoms_emissive.png"
+    },
+    {
+      "path": "res://assets/arena/billboards/bb_neon_phantoms_emissive.png",
+      "width": 1024,
+      "height": 512,
+      "mode": "RGB",
+      "has_transparency": false,
+      "power_of_two": true,
+      "matches_assets_source": true,
+      "emissive_pair": null
+    },
+    {
+      "path": "res://assets/arena/billboards/bb_ramen_synth_ad.png",
+      "width": 1024,
+      "height": 512,
+      "mode": "RGBA",
+      "has_transparency": false,
+      "power_of_two": true,
+      "matches_assets_source": true,
+      "emissive_pair": "assets/arena/billboards/bb_ramen_synth_ad_emissive.png"
+    },
+    {
+      "path": "res://assets/arena/billboards/bb_ramen_synth_ad_emissive.png",
+      "width": 1024,
+      "height": 512,
+      "mode": "RGB",
+      "has_transparency": false,
+      "power_of_two": true,
+      "matches_assets_source": true,
+      "emissive_pair": null
+    },
+    {
+      "path": "res://assets/arena/billboards/bb_skate_or_die.png",
+      "width": 1024,
+      "height": 512,
+      "mode": "RGBA",
+      "has_transparency": false,
+      "power_of_two": true,
+      "matches_assets_source": true,
+      "emissive_pair": "assets/arena/billboards/bb_skate_or_die_emissive.png"
+    },
+    {
+      "path": "res://assets/arena/billboards/bb_skate_or_die_emissive.png",
+      "width": 1024,
+      "height": 512,
+      "mode": "RGB",
+      "has_transparency": false,
+      "power_of_two": true,
+      "matches_assets_source": true,
+      "emissive_pair": null
+    },
+    {
+      "path": "res://assets/arena/billboards/bb_volt_vandals.png",
+      "width": 1024,
+      "height": 512,
+      "mode": "RGBA",
+      "has_transparency": false,
+      "power_of_two": true,
+      "matches_assets_source": true,
+      "emissive_pair": "assets/arena/billboards/bb_volt_vandals_emissive.png"
+    },
+    {
+      "path": "res://assets/arena/billboards/bb_volt_vandals_emissive.png",
+      "width": 1024,
+      "height": 512,
+      "mode": "RGB",
+      "has_transparency": false,
+      "power_of_two": true,
+      "matches_assets_source": true,
+      "emissive_pair": null
+    },
+    {
+      "path": "res://assets/arena/billboards/bb_zeno_tag.png",
+      "width": 1024,
+      "height": 512,
+      "mode": "RGBA",
+      "has_transparency": false,
+      "power_of_two": true,
+      "matches_assets_source": true,
+      "emissive_pair": "assets/arena/billboards/bb_zeno_tag_emissive.png"
+    },
+    {
+      "path": "res://assets/arena/billboards/bb_zeno_tag_emissive.png",
+      "width": 1024,
+      "height": 512,
+      "mode": "RGB",
+      "has_transparency": false,
+      "power_of_two": true,
+      "matches_assets_source": true,
+      "emissive_pair": null
+    },
+    {
+      "path": "res://assets/arena/props/crate_shipping_cel.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_transparency": false,
+      "power_of_two": true,
+      "matches_assets_source": true,
+      "emissive_pair": null
+    },
+    {
+      "path": "res://assets/arena/props/prop_sticker_bomb_decal.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_transparency": true,
+      "power_of_two": true,
+      "matches_assets_source": true,
+      "emissive_pair": null
+    },
+    {
+      "path": "res://assets/arena/props/rail_grind_cel.png",
+      "width": 512,
+      "height": 128,
+      "mode": "RGBA",
+      "has_transparency": false,
+      "power_of_two": true,
+      "matches_assets_source": true,
+      "emissive_pair": null
+    },
+    {
+      "path": "res://assets/arena/props/rail_hazard_yellow.png",
+      "width": 512,
+      "height": 128,
+      "mode": "RGBA",
+      "has_transparency": false,
+      "power_of_two": true,
+      "matches_assets_source": true,
+      "emissive_pair": null
+    },
+    {
+      "path": "res://assets/arena/props/vending_neon_front.png",
+      "width": 512,
+      "height": 1024,
+      "mode": "RGBA",
+      "has_transparency": false,
+      "power_of_two": true,
+      "matches_assets_source": true,
+      "emissive_pair": null
+    },
+    {
+      "path": "res://assets/arena/ramps/boost_pad_chevrons.png",
+      "width": 512,
+      "height": 1024,
+      "mode": "RGBA",
+      "has_transparency": true,
+      "power_of_two": true,
+      "matches_assets_source": true,
+      "emissive_pair": null
+    },
+    {
+      "path": "res://assets/arena/ramps/boost_pad_emissive.png",
+      "width": 512,
+      "height": 1024,
+      "mode": "RGB",
+      "has_transparency": false,
+      "power_of_two": true,
+      "matches_assets_source": true,
+      "emissive_pair": null
+    },
+    {
+      "path": "res://assets/arena/ramps/ramp_surface_cel.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_transparency": false,
+      "power_of_two": true,
+      "matches_assets_source": true,
+      "emissive_pair": null
+    },
+    {
+      "path": "res://assets/arena/ramps/speed_arrow_decal.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_transparency": true,
+      "power_of_two": true,
+      "matches_assets_source": true,
+      "emissive_pair": null
+    }
+  ],
+  "referenced_by_arena_glb_images": [
+    "../arena_palette.png",
+    "../arena_palette_emissive.png",
+    "bb_cyberskate_nightmarket.png",
+    "bb_cyberskate_nightmarket_emissive.png",
+    "bb_neon_phantoms.png",
+    "bb_neon_phantoms_emissive.png",
+    "bb_ramen_synth_ad.png",
+    "bb_ramen_synth_ad_emissive.png",
+    "bb_skate_or_die.png",
+    "bb_skate_or_die_emissive.png",
+    "bb_volt_vandals.png",
+    "bb_volt_vandals_emissive.png",
+    "bb_zeno_tag.png",
+    "bb_zeno_tag_emissive.png",
+    "boost_pad_chevrons.png",
+    "boost_pad_emissive.png",
+    "crate_shipping_cel.png",
+    "ramp_surface_cel.png",
+    "vending_neon_front.png"
+  ]
+}

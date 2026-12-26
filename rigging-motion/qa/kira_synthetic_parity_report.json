@@ -1,0 +1,148 @@
+{
+  "generatedAt": "2026-12-26T10:20:28.457Z",
+  "baselineCommit": "4a8c29d",
+  "passed": true,
+  "assertions": 72,
+  "syntheticKira": {
+    "checks": "24/24",
+    "bleed": {
+      "coatLeg": 0,
+      "armCoatHip": 0,
+      "crossFinger": 0,
+      "oppositeSide": 0,
+      "invalidCoat": 0,
+      "invalidSkate": 0,
+      "bridgingTriangles": 0
+    },
+    "activeFingers": [
+      "IndexL",
+      "IndexR",
+      "MiddleL",
+      "MiddleR",
+      "PinkyL",
+      "PinkyR",
+      "RingL",
+      "RingR",
+      "ThumbL",
+      "ThumbR"
+    ],
+    "triangles": 7968,
+    "khronosErrors": 0,
+    "khronosWarnings": 1,
+    "stress": {
+      "rest": {
+        "pass": true,
+        "nonFinite": 0,
+        "maxDisplacement": 0,
+        "isolatedMovement": 0
+      },
+      "armsWide": {
+        "pass": true,
+        "nonFinite": 0,
+        "maxDisplacement": 0.71672,
+        "isolatedMovement": 1e-7
+      },
+      "armsOverhead": {
+        "pass": true,
+        "nonFinite": 0,
+        "maxDisplacement": 0.97906,
+        "isolatedMovement": 1e-7
+      },
+      "wideStride": {
+        "pass": true,
+        "nonFinite": 0,
+        "maxDisplacement": 0.82491,
+        "isolatedMovement": 1e-7
+      },
+      "deepCrouch": {
+        "pass": true,
+        "nonFinite": 0,
+        "maxDisplacement": 0.52546,
+        "isolatedMovement": 1e-7
+      },
+      "railGrind": {
+        "pass": true,
+        "nonFinite": 0,
+        "maxDisplacement": 0.49526,
+        "isolatedMovement": 0
+      },
+      "grab": {
+        "pass": true,
+        "nonFinite": 0,
+        "maxDisplacement": 0.21726,
+        "isolatedMovement": 0
+      },
+      "coatSway": {
+        "pass": true,
+        "nonFinite": 0,
+        "maxDisplacement": 0.27337,
+        "isolatedMovement": 1e-7
+      }
+    },
+    "godot": [
+      {
+        "bones": 65,
+        "coat_moved": true,
+        "direct_fingers": 30,
+        "fingers_moved": true,
+        "godot_skeleton_entries": 96,
+        "passed": true,
+        "path": "synthetic/kira.glb",
+        "sockets": 31,
+        "surfaces_including_wheels": 7,
+        "wheels": 4
+      }
+    ]
+  },
+  "referenceGodot": [
+    {
+      "bones": 65,
+      "coat_moved": true,
+      "direct_fingers": 30,
+      "fingers_moved": true,
+      "godot_skeleton_entries": 65,
+      "passed": true,
+      "path": "godot/assets/models/characters/chrom.glb",
+      "sockets": 0,
+      "surfaces_including_wheels": 7,
+      "wheels": 4
+    },
+    {
+      "bones": 65,
+      "coat_moved": true,
+      "direct_fingers": 30,
+      "fingers_moved": true,
+      "godot_skeleton_entries": 65,
+      "passed": true,
+      "path": "godot/assets/models/characters/blaze.glb",
+      "sockets": 0,
+      "surfaces_including_wheels": 7,
+      "wheels": 4
+    },
+    {
+      "bones": 65,
+      "coat_moved": true,
+      "direct_fingers": 30,
+      "fingers_moved": true,
+      "godot_skeleton_entries": 65,
+      "passed": true,
+      "path": "godot/assets/models/characters/talia.glb",
+      "sockets": 0,
+      "surfaces_including_wheels": 7,
+      "wheels": 4
+    },
+    {
+      "bones": 65,
+      "coat_moved": true,
+      "direct_fingers": 30,
+      "fingers_moved": true,
+      "godot_skeleton_entries": 65,
+      "passed": true,
+      "path": "godot/assets/models/characters/volt.glb",
+      "sockets": 0,
+      "surfaces_including_wheels": 7,
+      "wheels": 4
+    }
+  ],
+  "protectedHeroFiles": 20
+}

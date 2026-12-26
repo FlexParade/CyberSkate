@@ -1,0 +1,6986 @@
+{
+  "schema_version": 1,
+  "atmospheres_supported": [
+    "broad_daylight",
+    "sunset",
+    "night_time",
+    "nightclub"
+  ],
+  "stage_maker": {
+    "reusable_across_stages": 14,
+    "coordinate_space": "asset-local",
+    "default_snap_grid_m": 1.0,
+    "preserve_existing_placements": true
+  },
+  "readability_note": "Saturated base albedo and contrasting structural colors remain visible with emission disabled.",
+  "baseline": "4a8c29d",
+  "coordinate_system": "right-handed, Y-up, meters; bottom-center pivots",
+  "display_front": "+Z",
+  "ramp_entry": "+Z",
+  "ramp_launch": "-Z",
+  "integration_note": "Visual replacements for procedural arena meshes. Lead Gameplay Engineer must attach these assets in night_market_arena.gd and retain the existing gameplay collision and trigger data.",
+  "shared_textures": [
+    "res://assets/arena/arena_palette.png",
+    "res://assets/arena/arena_palette_emissive.png"
+  ],
+  "asset_count": 35,
+  "total_unique_triangles": 23798,
+  "assets": [
+    {
+      "id": "ramp_launch_2p2",
+      "path": "res://assets/arena/ramps/ramp_launch_2p2.glb",
+      "node": "ramp_launch_2p2",
+      "category": "ramps",
+      "tri_count": 454,
+      "material_count": 2,
+      "materials": [
+        "Arena_CelPalette",
+        "Arena_Display"
+      ],
+      "bounds": {
+        "min": [
+          -2.75,
+          0.0,
+          -3.75
+        ],
+        "max": [
+          2.75,
+          2.2,
+          3.75
+        ],
+        "size": [
+          5.5,
+          2.2,
+          7.5
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "ramp_launch_2p2",
+      "multimesh_ready": true,
+      "integration": "existing",
+      "placements": [
+        {
+          "position": [
+            -14.0,
+            0.0,
+            22.0
+          ],
+          "rotation_y_degrees": -12,
+          "source": "_build_ramps"
+        }
+      ],
+      "sha256": "53861dbcce112c46070c7e9f0f427f20676616bb8af2068d322572dd9f9a3b82",
+      "collision": {
+        "type": "convex",
+        "points": [
+          [
+            -2.75,
+            0,
+            3.75
+          ],
+          [
+            2.75,
+            0,
+            3.75
+          ],
+          [
+            -2.75,
+            0,
+            -3.75
+          ],
+          [
+            2.75,
+            0,
+            -3.75
+          ],
+          [
+            -2.75,
+            2.2,
+            -3.75
+          ],
+          [
+            2.75,
+            2.2,
+            -3.75
+          ]
+        ]
+      },
+      "riding_profile_zy": [
+        [
+          3.75,
+          0
+        ],
+        [
+          -3.75,
+          2.2
+        ]
+      ],
+      "surface_note": "Exact planar collision surface from night_market_arena.gd.",
+      "snap_grid_m": 1.0,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": true,
+      "stage_maker_reusable": true,
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "stage_maker_tags": [
+        "ramp",
+        "launch",
+        "chainable"
+      ],
+      "stage_maker_category": "ramps",
+      "chain_attachments": [
+        {
+          "id": "entry",
+          "type": "ground",
+          "position": [
+            0,
+            0,
+            3.75
+          ],
+          "outward_tangent": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "launch",
+          "type": "air_transfer",
+          "position": [
+            0,
+            2.2,
+            -3.75
+          ],
+          "outward_tangent": [
+            0,
+            0,
+            -1
+          ]
+        }
+      ],
+      "readability": {
+        "base_albedo_contrast_p90_p10": 5.981,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 8,
+        "textured_display": true
+      }
+    },
+    {
+      "id": "ramp_launch_2p3",
+      "path": "res://assets/arena/ramps/ramp_launch_2p3.glb",
+      "node": "ramp_launch_2p3",
+      "category": "ramps",
+      "tri_count": 454,
+      "material_count": 2,
+      "materials": [
+        "Arena_CelPalette",
+        "Arena_Display"
+      ],
+      "bounds": {
+        "min": [
+          -2.75,
+          0.0,
+          -3.75
+        ],
+        "max": [
+          2.75,
+          2.3,
+          3.75
+        ],
+        "size": [
+          5.5,
+          2.3,
+          7.5
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "ramp_launch_2p3",
+      "multimesh_ready": true,
+      "integration": "existing",
+      "placements": [
+        {
+          "position": [
+            -19.0,
+            0.0,
+            -24.0
+          ],
+          "rotation_y_degrees": -30,
+          "source": "_build_ramps"
+        },
+        {
+          "position": [
+            19.0,
+            0.0,
+            -24.0
+          ],
+          "rotation_y_degrees": 30,
+          "source": "_build_ramps"
+        }
+      ],
+      "sha256": "3e2fa45830e5d5fcc4cbbaf72ec850d0ef330c5fa9df937bdf1e6827d4d13763",
+      "collision": {
+        "type": "convex",
+        "points": [
+          [
+            -2.75,
+            0,
+            3.75
+          ],
+          [
+            2.75,
+            0,
+            3.75
+          ],
+          [
+            -2.75,
+            0,
+            -3.75
+          ],
+          [
+            2.75,
+            0,
+            -3.75
+          ],
+          [
+            -2.75,
+            2.3,
+            -3.75
+          ],
+          [
+            2.75,
+            2.3,
+            -3.75
+          ]
+        ]
+      },
+      "riding_profile_zy": [
+        [
+          3.75,
+          0
+        ],
+        [
+          -3.75,
+          2.3
+        ]
+      ],
+      "surface_note": "Exact planar collision surface from night_market_arena.gd.",
+      "snap_grid_m": 1.0,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": true,
+      "stage_maker_reusable": true,
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "stage_maker_tags": [
+        "ramp",
+        "launch",
+        "chainable"
+      ],
+      "stage_maker_category": "ramps",
+      "chain_attachments": [
+        {
+          "id": "entry",
+          "type": "ground",
+          "position": [
+            0,
+            0,
+            3.75
+          ],
+          "outward_tangent": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "launch",
+          "type": "air_transfer",
+          "position": [
+            0,
+            2.3,
+            -3.75
+          ],
+          "outward_tangent": [
+            0,
+            0,
+            -1
+          ]
+        }
+      ],
+      "readability": {
+        "base_albedo_contrast_p90_p10": 5.981,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 8,
+        "textured_display": true
+      }
+    },
+    {
+      "id": "ramp_launch_2p0",
+      "path": "res://assets/arena/ramps/ramp_launch_2p0.glb",
+      "node": "ramp_launch_2p0",
+      "category": "ramps",
+      "tri_count": 450,
+      "material_count": 2,
+      "materials": [
+        "Arena_CelPalette",
+        "Arena_Display"
+      ],
+      "bounds": {
+        "min": [
+          -2.5,
+          0.0,
+          -3.5
+        ],
+        "max": [
+          2.5,
+          2.0,
+          3.5
+        ],
+        "size": [
+          5.0,
+          2.0,
+          7.0
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "ramp_launch_2p0",
+      "multimesh_ready": true,
+      "integration": "existing",
+      "placements": [
+        {
+          "position": [
+            24.0,
+            0.0,
+            22.0
+          ],
+          "rotation_y_degrees": 145,
+          "source": "_build_ramps"
+        }
+      ],
+      "sha256": "62f9f6f44bf29b0e83be48792ddf74bfdf01cfb80afbfaafc6be6875699ef482",
+      "collision": {
+        "type": "convex",
+        "points": [
+          [
+            -2.5,
+            0,
+            3.5
+          ],
+          [
+            2.5,
+            0,
+            3.5
+          ],
+          [
+            -2.5,
+            0,
+            -3.5
+          ],
+          [
+            2.5,
+            0,
+            -3.5
+          ],
+          [
+            -2.5,
+            2.0,
+            -3.5
+          ],
+          [
+            2.5,
+            2.0,
+            -3.5
+          ]
+        ]
+      },
+      "riding_profile_zy": [
+        [
+          3.5,
+          0
+        ],
+        [
+          -3.5,
+          2.0
+        ]
+      ],
+      "surface_note": "Exact planar collision surface from night_market_arena.gd.",
+      "snap_grid_m": 1.0,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": true,
+      "stage_maker_reusable": true,
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "stage_maker_tags": [
+        "ramp",
+        "launch",
+        "chainable"
+      ],
+      "stage_maker_category": "ramps",
+      "chain_attachments": [
+        {
+          "id": "entry",
+          "type": "ground",
+          "position": [
+            0,
+            0,
+            3.5
+          ],
+          "outward_tangent": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "launch",
+          "type": "air_transfer",
+          "position": [
+            0,
+            2.0,
+            -3.5
+          ],
+          "outward_tangent": [
+            0,
+            0,
+            -1
+          ]
+        }
+      ],
+      "readability": {
+        "base_albedo_contrast_p90_p10": 5.981,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 8,
+        "textured_display": true
+      }
+    },
+    {
+      "id": "ramp_quarterpipe",
+      "path": "res://assets/arena/ramps/ramp_quarterpipe.glb",
+      "node": "ramp_quarterpipe",
+      "category": "ramps",
+      "tri_count": 606,
+      "material_count": 2,
+      "materials": [
+        "Arena_CelPalette",
+        "Arena_Display"
+      ],
+      "bounds": {
+        "min": [
+          -3.0,
+          0.0,
+          -3.0
+        ],
+        "max": [
+          3.0,
+          3.0,
+          3.0
+        ],
+        "size": [
+          6.0,
+          3.0,
+          6.0
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "ramp_quarterpipe",
+      "multimesh_ready": true,
+      "integration": "additional",
+      "placements": [],
+      "sha256": "55a506c3907f2a1ca765fc13e839f8fab9585cc9fda2edeee113fdffbd6f4e0f",
+      "collision": {
+        "type": "profile_extrusion",
+        "width": 6.0,
+        "profile_zy": [
+          [
+            3.0,
+            0.0
+          ],
+          [
+            2.399579515787763,
+            0.025665415878568854
+          ],
+          [
+            1.8094323925284046,
+            0.10222252113279506
+          ],
+          [
+            1.239656211120587,
+            0.22836140246613978
+          ],
+          [
+            0.7000000000000006,
+            0.4019237886466839
+          ],
+          [
+            0.1996974265598852,
+            0.6199399791262945
+          ],
+          [
+            -0.25269119345811797,
+            0.8786796564403573
+          ],
+          [
+            -0.6494253653396815,
+            1.173715712973838
+          ],
+          [
+            -0.9837168574084174,
+            1.4999999999999996
+          ],
+          [
+            -1.2498458495519182,
+            1.8519497029047305
+          ],
+          [
+            -1.4432588009297138,
+            2.223542864692438
+          ],
+          [
+            -1.5606463623195275,
+            2.608421423339845
+          ],
+          [
+            -1.5999999999999996,
+            2.9999999999999996
+          ],
+          [
+            -3.0,
+            3.0
+          ]
+        ]
+      },
+      "riding_profile_zy": [
+        [
+          3.0,
+          0.0
+        ],
+        [
+          2.399579515787763,
+          0.025665415878568854
+        ],
+        [
+          1.8094323925284046,
+          0.10222252113279506
+        ],
+        [
+          1.239656211120587,
+          0.22836140246613978
+        ],
+        [
+          0.7000000000000006,
+          0.4019237886466839
+        ],
+        [
+          0.1996974265598852,
+          0.6199399791262945
+        ],
+        [
+          -0.25269119345811797,
+          0.8786796564403573
+        ],
+        [
+          -0.6494253653396815,
+          1.173715712973838
+        ],
+        [
+          -0.9837168574084174,
+          1.4999999999999996
+        ],
+        [
+          -1.2498458495519182,
+          1.8519497029047305
+        ],
+        [
+          -1.4432588009297138,
+          2.223542864692438
+        ],
+        [
+          -1.5606463623195275,
+          2.608421423339845
+        ],
+        [
+          -1.5999999999999996,
+          2.9999999999999996
+        ],
+        [
+          -3.0,
+          3.0
+        ]
+      ],
+      "surface_note": "New quarter-pipe; requires the supplied profile collider when placed.",
+      "snap_grid_m": 1.0,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": false,
+      "stage_maker_reusable": true,
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "stage_maker_tags": [
+        "ramp",
+        "launch",
+        "chainable"
+      ],
+      "stage_maker_category": "ramps",
+      "chain_attachments": [
+        {
+          "id": "entry",
+          "type": "ground",
+          "position": [
+            0,
+            0.0,
+            3.0
+          ],
+          "outward_tangent": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "launch",
+          "type": "air_transfer",
+          "position": [
+            0,
+            3.0,
+            -3.0
+          ],
+          "outward_tangent": [
+            0,
+            0,
+            -1
+          ]
+        }
+      ],
+      "readability": {
+        "base_albedo_contrast_p90_p10": 5.981,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 8,
+        "textured_display": true
+      }
+    },
+    {
+      "id": "boost_pad",
+      "path": "res://assets/arena/ramps/boost_pad.glb",
+      "node": "boost_pad",
+      "category": "ramps",
+      "tri_count": 70,
+      "material_count": 2,
+      "materials": [
+        "Arena_CelPalette",
+        "Arena_Display"
+      ],
+      "bounds": {
+        "min": [
+          -1.7,
+          0.0,
+          -2.6
+        ],
+        "max": [
+          1.7,
+          0.03,
+          2.6
+        ],
+        "size": [
+          3.4,
+          0.03,
+          5.2
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "boost_pad",
+      "multimesh_ready": true,
+      "integration": "existing",
+      "placements": [
+        {
+          "position": [
+            0.0,
+            0.0,
+            14.0
+          ],
+          "rotation_y_degrees": 0,
+          "source": "_build_boost_pads"
+        },
+        {
+          "position": [
+            0.0,
+            0.0,
+            -24.0
+          ],
+          "rotation_y_degrees": 0,
+          "source": "_build_boost_pads"
+        },
+        {
+          "position": [
+            -16.0,
+            0.0,
+            4.0
+          ],
+          "rotation_y_degrees": 0,
+          "source": "_build_boost_pads"
+        },
+        {
+          "position": [
+            16.0,
+            0.0,
+            4.0
+          ],
+          "rotation_y_degrees": 0,
+          "source": "_build_boost_pads"
+        },
+        {
+          "position": [
+            -24.0,
+            0.0,
+            -12.0
+          ],
+          "rotation_y_degrees": 90,
+          "source": "_build_boost_pads"
+        },
+        {
+          "position": [
+            24.0,
+            0.0,
+            -12.0
+          ],
+          "rotation_y_degrees": -90,
+          "source": "_build_boost_pads"
+        }
+      ],
+      "sha256": "6e82c93f62f0b51eba576b9f078db2f137ff4fc2a0e78fa300afdc12d890cb93",
+      "collision": {
+        "type": "trigger_radius",
+        "radius": 2.6
+      },
+      "surface_note": "Top remains at the original boost-pad height of 0.03 m.",
+      "snap_grid_m": 1.0,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": true,
+      "stage_maker_reusable": true,
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "stage_maker_tags": [
+        "boost"
+      ],
+      "stage_maker_category": "boost_pads",
+      "chain_attachments": [
+        {
+          "id": "entry",
+          "type": "ground",
+          "position": [
+            0,
+            0,
+            2.6
+          ],
+          "outward_tangent": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "exit",
+          "type": "ground",
+          "position": [
+            0,
+            0,
+            -2.6
+          ],
+          "outward_tangent": [
+            0,
+            0,
+            -1
+          ]
+        }
+      ],
+      "readability": {
+        "base_albedo_contrast_p90_p10": 1.0,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 3,
+        "textured_display": true
+      }
+    },
+    {
+      "id": "rail_twin_center_left",
+      "path": "res://assets/arena/ramps/rail_twin_center_left.glb",
+      "node": "rail_twin_center_left",
+      "category": "ramps",
+      "tri_count": 1144,
+      "material_count": 1,
+      "materials": [
+        "Arena_CelPalette"
+      ],
+      "bounds": {
+        "min": [
+          -0.19,
+          0.0,
+          -22.006355
+        ],
+        "max": [
+          0.19,
+          2.195,
+          22.006355
+        ],
+        "size": [
+          0.38,
+          2.195,
+          44.012711
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "rail_twin_center_left",
+      "multimesh_ready": true,
+      "integration": "existing",
+      "placements": [
+        {
+          "position": [
+            -2.1,
+            0.0,
+            -12.0
+          ],
+          "rotation_y_degrees": 0,
+          "source": "Rail_Twin Center Left"
+        }
+      ],
+      "sha256": "9b15ffc553ce5a1406ea7d70b0206759811c3216fcba45698f5ea15f9c7f0464",
+      "collision": {
+        "type": "grind_polyline",
+        "points": [
+          [
+            0.0,
+            1.15,
+            22.0
+          ],
+          [
+            0.0,
+            1.3958780928473946,
+            18.333333333333336
+          ],
+          [
+            0.0,
+            1.6249999999999998,
+            14.666666666666668
+          ],
+          [
+            0.0,
+            1.82175144212722,
+            11.0
+          ],
+          [
+            0.0,
+            1.9727241335952166,
+            7.333333333333334
+          ],
+          [
+            0.0,
+            2.067629534974615,
+            3.6666666666666643
+          ],
+          [
+            0.0,
+            2.0999999999999996,
+            0.0
+          ],
+          [
+            0.0,
+            2.067629534974615,
+            -3.666666666666668
+          ],
+          [
+            0.0,
+            1.9727241335952166,
+            -7.333333333333332
+          ],
+          [
+            0.0,
+            1.82175144212722,
+            -11.0
+          ],
+          [
+            0.0,
+            1.6249999999999998,
+            -14.666666666666671
+          ],
+          [
+            0.0,
+            1.3958780928473948,
+            -18.33333333333333
+          ],
+          [
+            0.0,
+            1.1500000000000001,
+            -22.0
+          ]
+        ],
+        "radius": 0.095
+      },
+      "height_reference": "Rail centerline, matching the controller grind path.",
+      "support_count": 7,
+      "source_world_points": [
+        [
+          -2.1,
+          1.15,
+          10.0
+        ],
+        [
+          -2.1,
+          1.3958780928473946,
+          6.333333333333334
+        ],
+        [
+          -2.1,
+          1.6249999999999998,
+          2.666666666666667
+        ],
+        [
+          -2.1,
+          1.82175144212722,
+          -1.0
+        ],
+        [
+          -2.1,
+          1.9727241335952166,
+          -4.666666666666666
+        ],
+        [
+          -2.1,
+          2.067629534974615,
+          -8.333333333333336
+        ],
+        [
+          -2.1,
+          2.0999999999999996,
+          -12.0
+        ],
+        [
+          -2.1,
+          2.067629534974615,
+          -15.666666666666668
+        ],
+        [
+          -2.1,
+          1.9727241335952166,
+          -19.333333333333332
+        ],
+        [
+          -2.1,
+          1.82175144212722,
+          -23.0
+        ],
+        [
+          -2.1,
+          1.6249999999999998,
+          -26.66666666666667
+        ],
+        [
+          -2.1,
+          1.3958780928473948,
+          -30.33333333333333
+        ],
+        [
+          -2.1,
+          1.1500000000000001,
+          -34.0
+        ]
+      ],
+      "snap_grid_m": 1.0,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": true,
+      "stage_maker_reusable": true,
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "stage_maker_tags": [
+        "grind_rail",
+        "chainable"
+      ],
+      "stage_maker_category": "grind_rails",
+      "chain_attachments": [
+        {
+          "id": "start",
+          "type": "grind_rail",
+          "position": [
+            0.0,
+            1.15,
+            22.0
+          ],
+          "outward_tangent": [
+            0.0,
+            -0.066907,
+            0.997759
+          ],
+          "travel_tangent": [
+            0.0,
+            0.066907,
+            -0.997759
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "end",
+          "type": "grind_rail",
+          "position": [
+            0.0,
+            1.15,
+            -22.0
+          ],
+          "outward_tangent": [
+            0.0,
+            -0.066907,
+            -0.997759
+          ],
+          "travel_tangent": [
+            0.0,
+            -0.066907,
+            -0.997759
+          ],
+          "bidirectional": true
+        }
+      ],
+      "chain_snap_tolerance_m": 0.25,
+      "readability": {
+        "base_albedo_contrast_p90_p10": 3.838,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 5,
+        "textured_display": false
+      }
+    },
+    {
+      "id": "rail_twin_center_right",
+      "path": "res://assets/arena/ramps/rail_twin_center_right.glb",
+      "node": "rail_twin_center_right",
+      "category": "ramps",
+      "tri_count": 1144,
+      "material_count": 1,
+      "materials": [
+        "Arena_CelPalette"
+      ],
+      "bounds": {
+        "min": [
+          -0.19,
+          0.0,
+          -22.006355
+        ],
+        "max": [
+          0.19,
+          2.195,
+          22.006355
+        ],
+        "size": [
+          0.38,
+          2.195,
+          44.012711
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "rail_twin_center_right",
+      "multimesh_ready": true,
+      "integration": "existing",
+      "placements": [
+        {
+          "position": [
+            2.1,
+            0.0,
+            -12.0
+          ],
+          "rotation_y_degrees": 0,
+          "source": "Rail_Twin Center Right"
+        }
+      ],
+      "sha256": "0e7579a17c5f008c03465ea4f780e032c5c789c50684a382e467f1dbeda74afc",
+      "collision": {
+        "type": "grind_polyline",
+        "points": [
+          [
+            0.0,
+            1.15,
+            22.0
+          ],
+          [
+            0.0,
+            1.3958780928473946,
+            18.333333333333336
+          ],
+          [
+            0.0,
+            1.6249999999999998,
+            14.666666666666668
+          ],
+          [
+            0.0,
+            1.82175144212722,
+            11.0
+          ],
+          [
+            0.0,
+            1.9727241335952166,
+            7.333333333333334
+          ],
+          [
+            0.0,
+            2.067629534974615,
+            3.6666666666666643
+          ],
+          [
+            0.0,
+            2.0999999999999996,
+            0.0
+          ],
+          [
+            0.0,
+            2.067629534974615,
+            -3.666666666666668
+          ],
+          [
+            0.0,
+            1.9727241335952166,
+            -7.333333333333332
+          ],
+          [
+            0.0,
+            1.82175144212722,
+            -11.0
+          ],
+          [
+            0.0,
+            1.6249999999999998,
+            -14.666666666666671
+          ],
+          [
+            0.0,
+            1.3958780928473948,
+            -18.33333333333333
+          ],
+          [
+            0.0,
+            1.1500000000000001,
+            -22.0
+          ]
+        ],
+        "radius": 0.095
+      },
+      "height_reference": "Rail centerline, matching the controller grind path.",
+      "support_count": 7,
+      "source_world_points": [
+        [
+          2.1,
+          1.15,
+          10.0
+        ],
+        [
+          2.1,
+          1.3958780928473946,
+          6.333333333333334
+        ],
+        [
+          2.1,
+          1.6249999999999998,
+          2.666666666666667
+        ],
+        [
+          2.1,
+          1.82175144212722,
+          -1.0
+        ],
+        [
+          2.1,
+          1.9727241335952166,
+          -4.666666666666666
+        ],
+        [
+          2.1,
+          2.067629534974615,
+          -8.333333333333336
+        ],
+        [
+          2.1,
+          2.0999999999999996,
+          -12.0
+        ],
+        [
+          2.1,
+          2.067629534974615,
+          -15.666666666666668
+        ],
+        [
+          2.1,
+          1.9727241335952166,
+          -19.333333333333332
+        ],
+        [
+          2.1,
+          1.82175144212722,
+          -23.0
+        ],
+        [
+          2.1,
+          1.6249999999999998,
+          -26.66666666666667
+        ],
+        [
+          2.1,
+          1.3958780928473948,
+          -30.33333333333333
+        ],
+        [
+          2.1,
+          1.1500000000000001,
+          -34.0
+        ]
+      ],
+      "snap_grid_m": 1.0,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": true,
+      "stage_maker_reusable": true,
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "stage_maker_tags": [
+        "grind_rail",
+        "chainable"
+      ],
+      "stage_maker_category": "grind_rails",
+      "chain_attachments": [
+        {
+          "id": "start",
+          "type": "grind_rail",
+          "position": [
+            0.0,
+            1.15,
+            22.0
+          ],
+          "outward_tangent": [
+            0.0,
+            -0.066907,
+            0.997759
+          ],
+          "travel_tangent": [
+            0.0,
+            0.066907,
+            -0.997759
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "end",
+          "type": "grind_rail",
+          "position": [
+            0.0,
+            1.15,
+            -22.0
+          ],
+          "outward_tangent": [
+            0.0,
+            -0.066907,
+            -0.997759
+          ],
+          "travel_tangent": [
+            0.0,
+            -0.066907,
+            -0.997759
+          ],
+          "bidirectional": true
+        }
+      ],
+      "chain_snap_tolerance_m": 0.25,
+      "readability": {
+        "base_albedo_contrast_p90_p10": 3.838,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 5,
+        "textured_display": false
+      }
+    },
+    {
+      "id": "rail_east_circuit",
+      "path": "res://assets/arena/ramps/rail_east_circuit.glb",
+      "node": "rail_east_circuit",
+      "category": "ramps",
+      "tri_count": 1464,
+      "material_count": 1,
+      "materials": [
+        "Arena_CelPalette"
+      ],
+      "bounds": {
+        "min": [
+          -13.681917,
+          0.0,
+          -26.369135
+        ],
+        "max": [
+          13.681917,
+          1.895,
+          26.369135
+        ],
+        "size": [
+          27.363834,
+          1.895,
+          52.73827
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "rail_east_circuit",
+      "multimesh_ready": true,
+      "integration": "existing",
+      "placements": [
+        {
+          "position": [
+            20.503475,
+            0.0,
+            -9.576888
+          ],
+          "rotation_y_degrees": 0,
+          "source": "Rail_East Neon Circuit"
+        }
+      ],
+      "sha256": "2b70664c00c5cb75b9d281443069bd7557e8d9156f189efe373c09b886049b50",
+      "collision": {
+        "type": "grind_polyline",
+        "points": [
+          [
+            5.849326650176103,
+            1.35,
+            26.31302657943029
+          ],
+          [
+            8.441592812080255,
+            1.5222075445642904,
+            22.771241124614185
+          ],
+          [
+            10.562954712188247,
+            1.6681980515339465,
+            18.6960436719911
+          ],
+          [
+            12.154459600484305,
+            1.765745789630079,
+            14.200684156273807
+          ],
+          [
+            13.171879478990437,
+            1.8,
+            9.410088836271601
+          ],
+          [
+            13.586940199973714,
+            1.765745789630079,
+            4.457388588103464
+          ],
+          [
+            13.388107205882104,
+            1.6681980515339465,
+            -0.5197808083014763
+          ],
+          [
+            12.580906075257847,
+            1.5222075445642906,
+            -5.383103574198708
+          ],
+          [
+            11.187768966641979,
+            1.35,
+            -9.99742773422308
+          ],
+          [
+            9.247411227801301,
+            1.1777924554357098,
+            -14.234520996334386
+          ],
+          [
+            6.813755494337602,
+            1.0318019484660537,
+            -17.976634333427903
+          ],
+          [
+            3.954433177030918,
+            0.9342542103699212,
+            -21.11977423450434
+          ],
+          [
+            0.7489049816562137,
+            0.9000000000000001,
+            -23.57659268938056
+          ],
+          [
+            -2.7137473078811887,
+            0.9342542103699212,
+            -25.278814594125897
+          ],
+          [
+            -6.3372964166376615,
+            1.0318019484660537,
+            -26.17913511950932
+          ],
+          [
+            -10.021043739265611,
+            1.1777924554357093,
+            -26.2525343144964
+          ],
+          [
+            -13.662617759136456,
+            1.35,
+            -25.49697241190116
+          ]
+        ],
+        "radius": 0.095
+      },
+      "height_reference": "Rail centerline, matching the controller grind path.",
+      "support_count": 9,
+      "source_world_points": [
+        [
+          26.352801868097057,
+          1.35,
+          16.736138371440926
+        ],
+        [
+          28.94506803000121,
+          1.5222075445642904,
+          13.194352916624823
+        ],
+        [
+          31.0664299301092,
+          1.6681980515339465,
+          9.119155464001738
+        ],
+        [
+          32.65793481840526,
+          1.765745789630079,
+          4.623795948284444
+        ],
+        [
+          33.67535469691139,
+          1.8,
+          -0.1667993717177625
+        ],
+        [
+          34.09041541789467,
+          1.765745789630079,
+          -5.119499619885899
+        ],
+        [
+          33.89158242380306,
+          1.6681980515339465,
+          -10.09666901629084
+        ],
+        [
+          33.0843812931788,
+          1.5222075445642906,
+          -14.959991782188071
+        ],
+        [
+          31.691244184562933,
+          1.35,
+          -19.574315942212444
+        ],
+        [
+          29.750886445722255,
+          1.1777924554357098,
+          -23.81140920432375
+        ],
+        [
+          27.317230712258556,
+          1.0318019484660537,
+          -27.553522541417266
+        ],
+        [
+          24.457908394951872,
+          0.9342542103699212,
+          -30.696662442493704
+        ],
+        [
+          21.252380199577168,
+          0.9000000000000001,
+          -33.153480897369924
+        ],
+        [
+          17.789727910039765,
+          0.9342542103699212,
+          -34.85570280211526
+        ],
+        [
+          14.166178801283293,
+          1.0318019484660537,
+          -35.75602332749868
+        ],
+        [
+          10.482431478655343,
+          1.1777924554357093,
+          -35.829422522485764
+        ],
+        [
+          6.840857458784497,
+          1.35,
+          -35.073860619890525
+        ]
+      ],
+      "snap_grid_m": 1.0,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": true,
+      "stage_maker_reusable": true,
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "stage_maker_tags": [
+        "grind_rail",
+        "chainable"
+      ],
+      "stage_maker_category": "grind_rails",
+      "chain_attachments": [
+        {
+          "id": "start",
+          "type": "grind_rail",
+          "position": [
+            5.849327,
+            1.35,
+            26.313027
+          ],
+          "outward_tangent": [
+            -0.590162,
+            -0.039205,
+            0.806332
+          ],
+          "travel_tangent": [
+            0.590162,
+            0.039205,
+            -0.806332
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "end",
+          "type": "grind_rail",
+          "position": [
+            -13.662618,
+            1.35,
+            -25.496972
+          ],
+          "outward_tangent": [
+            -0.978099,
+            0.046254,
+            0.202938
+          ],
+          "travel_tangent": [
+            -0.978099,
+            0.046254,
+            0.202938
+          ],
+          "bidirectional": true
+        }
+      ],
+      "chain_snap_tolerance_m": 0.25,
+      "readability": {
+        "base_albedo_contrast_p90_p10": 4.129,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 5,
+        "textured_display": false
+      }
+    },
+    {
+      "id": "rail_west_scurve",
+      "path": "res://assets/arena/ramps/rail_west_scurve.glb",
+      "node": "rail_west_scurve",
+      "category": "ramps",
+      "tri_count": 1304,
+      "material_count": 1,
+      "materials": [
+        "Arena_CelPalette"
+      ],
+      "bounds": {
+        "min": [
+          -6.039567,
+          0.0,
+          -30.04932
+        ],
+        "max": [
+          6.039567,
+          1.895,
+          30.04932
+        ],
+        "size": [
+          12.079135,
+          1.895,
+          60.09864
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "rail_west_scurve",
+      "multimesh_ready": true,
+      "integration": "existing",
+      "placements": [
+        {
+          "position": [
+            -22.0,
+            0.0,
+            2.0
+          ],
+          "rotation_y_degrees": 0,
+          "source": "Rail_West Market S-Curve"
+        }
+      ],
+      "sha256": "ceb7f4dda14a37b11397d318243cc4e04fce5df44fdd3a8a573ff0ed5bfdd8b7",
+      "collision": {
+        "type": "grind_polyline",
+        "points": [
+          [
+            0.0,
+            1.8000000000000003,
+            30.0
+          ],
+          [
+            2.6033024347053484,
+            1.7912247692636383,
+            25.714285714285715
+          ],
+          [
+            4.690988894808179,
+            1.7653391037658466,
+            21.42857142857143
+          ],
+          [
+            5.849567473090943,
+            1.7236410188638107,
+            17.142857142857146
+          ],
+          [
+            5.849567473090943,
+            1.668221430650557,
+            12.857142857142858
+          ],
+          [
+            4.690988894808179,
+            1.6018593086911452,
+            8.57142857142857
+          ],
+          [
+            2.6033024347053484,
+            1.52788232688471,
+            4.285714285714288
+          ],
+          [
+            0.0,
+            1.4500000000000002,
+            0.0
+          ],
+          [
+            -2.6033024347053484,
+            1.37211767311529,
+            -4.285714285714285
+          ],
+          [
+            -4.690988894808179,
+            1.2981406913088547,
+            -8.571428571428577
+          ],
+          [
+            -5.849567473090943,
+            1.2317785693494434,
+            -12.857142857142861
+          ],
+          [
+            -5.849567473090943,
+            1.1763589811361896,
+            -17.14285714285714
+          ],
+          [
+            -4.690988894808179,
+            1.1346608962341533,
+            -21.428571428571423
+          ],
+          [
+            -2.6033024347053484,
+            1.1087752307363616,
+            -25.714285714285715
+          ],
+          [
+            0.0,
+            1.1,
+            -30.0
+          ]
+        ],
+        "radius": 0.095
+      },
+      "height_reference": "Rail centerline, matching the controller grind path.",
+      "support_count": 8,
+      "source_world_points": [
+        [
+          -22.0,
+          1.8000000000000003,
+          32.0
+        ],
+        [
+          -19.39669756529465,
+          1.7912247692636383,
+          27.714285714285715
+        ],
+        [
+          -17.30901110519182,
+          1.7653391037658466,
+          23.42857142857143
+        ],
+        [
+          -16.150432526909057,
+          1.7236410188638107,
+          19.142857142857146
+        ],
+        [
+          -16.150432526909057,
+          1.668221430650557,
+          14.857142857142858
+        ],
+        [
+          -17.30901110519182,
+          1.6018593086911452,
+          10.57142857142857
+        ],
+        [
+          -19.39669756529465,
+          1.52788232688471,
+          6.285714285714288
+        ],
+        [
+          -22.0,
+          1.4500000000000002,
+          2.0
+        ],
+        [
+          -24.60330243470535,
+          1.37211767311529,
+          -2.2857142857142847
+        ],
+        [
+          -26.69098889480818,
+          1.2981406913088547,
+          -6.5714285714285765
+        ],
+        [
+          -27.849567473090943,
+          1.2317785693494434,
+          -10.857142857142861
+        ],
+        [
+          -27.849567473090943,
+          1.1763589811361896,
+          -15.142857142857139
+        ],
+        [
+          -26.69098889480818,
+          1.1346608962341533,
+          -19.428571428571423
+        ],
+        [
+          -24.60330243470535,
+          1.1087752307363616,
+          -23.714285714285715
+        ],
+        [
+          -22.0,
+          1.1,
+          -28.0
+        ]
+      ],
+      "snap_grid_m": 1.0,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": true,
+      "stage_maker_reusable": true,
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "stage_maker_tags": [
+        "grind_rail",
+        "chainable"
+      ],
+      "stage_maker_category": "grind_rails",
+      "chain_attachments": [
+        {
+          "id": "start",
+          "type": "grind_rail",
+          "position": [
+            0.0,
+            1.8,
+            30.0
+          ],
+          "outward_tangent": [
+            -0.519161,
+            0.00175,
+            0.854675
+          ],
+          "travel_tangent": [
+            0.519161,
+            -0.00175,
+            -0.854675
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "end",
+          "type": "grind_rail",
+          "position": [
+            0.0,
+            1.1,
+            -30.0
+          ],
+          "outward_tangent": [
+            0.519161,
+            -0.00175,
+            -0.854675
+          ],
+          "travel_tangent": [
+            0.519161,
+            -0.00175,
+            -0.854675
+          ],
+          "bidirectional": true
+        }
+      ],
+      "chain_snap_tolerance_m": 0.25,
+      "readability": {
+        "base_albedo_contrast_p90_p10": 3.838,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 5,
+        "textured_display": false
+      }
+    },
+    {
+      "id": "rail_north_skyline",
+      "path": "res://assets/arena/ramps/rail_north_skyline.glb",
+      "node": "rail_north_skyline",
+      "category": "ramps",
+      "tri_count": 504,
+      "material_count": 1,
+      "materials": [
+        "Arena_CelPalette"
+      ],
+      "bounds": {
+        "min": [
+          -24.015617,
+          0.0,
+          -1.663753
+        ],
+        "max": [
+          24.015617,
+          2.395,
+          1.663753
+        ],
+        "size": [
+          48.031235,
+          2.395,
+          3.327506
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "rail_north_skyline",
+      "multimesh_ready": true,
+      "integration": "existing",
+      "placements": [
+        {
+          "position": [
+            0.0,
+            0.0,
+            -45.526247
+          ],
+          "rotation_y_degrees": 0,
+          "source": "Rail_North Skyline Rail"
+        }
+      ],
+      "sha256": "6160f826c3c587083f70b4dd500d84a5f37a6e2327a8437bf1cdd6303686f62f",
+      "collision": {
+        "type": "grind_polyline",
+        "points": [
+          [
+            -24.0,
+            1.1,
+            1.526247148596994
+          ],
+          [
+            -12.0,
+            1.9,
+            -0.47375285140300605
+          ],
+          [
+            0.0,
+            2.3,
+            -1.473752851403006
+          ],
+          [
+            12.0,
+            1.9,
+            -0.47375285140300605
+          ],
+          [
+            24.0,
+            1.1,
+            1.526247148596994
+          ]
+        ],
+        "radius": 0.095
+      },
+      "height_reference": "Rail centerline, matching the controller grind path.",
+      "support_count": 3,
+      "source_world_points": [
+        [
+          -24.0,
+          1.1,
+          -44.0
+        ],
+        [
+          -12.0,
+          1.9,
+          -46.0
+        ],
+        [
+          0.0,
+          2.3,
+          -47.0
+        ],
+        [
+          12.0,
+          1.9,
+          -46.0
+        ],
+        [
+          24.0,
+          1.1,
+          -44.0
+        ]
+      ],
+      "snap_grid_m": 1.0,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": true,
+      "stage_maker_reusable": true,
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "stage_maker_tags": [
+        "grind_rail",
+        "chainable"
+      ],
+      "stage_maker_category": "grind_rails",
+      "chain_attachments": [
+        {
+          "id": "start",
+          "type": "grind_rail",
+          "position": [
+            -24.0,
+            1.1,
+            1.526247
+          ],
+          "outward_tangent": [
+            -0.984268,
+            -0.065618,
+            0.164045
+          ],
+          "travel_tangent": [
+            0.984268,
+            0.065618,
+            -0.164045
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "end",
+          "type": "grind_rail",
+          "position": [
+            24.0,
+            1.1,
+            1.526247
+          ],
+          "outward_tangent": [
+            0.984268,
+            -0.065618,
+            0.164045
+          ],
+          "travel_tangent": [
+            0.984268,
+            -0.065618,
+            0.164045
+          ],
+          "bidirectional": true
+        }
+      ],
+      "chain_snap_tolerance_m": 0.25,
+      "readability": {
+        "base_albedo_contrast_p90_p10": 1.158,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 5,
+        "textured_display": false
+      }
+    },
+    {
+      "id": "rail_south_plaza",
+      "path": "res://assets/arena/ramps/rail_south_plaza.glb",
+      "node": "rail_south_plaza",
+      "category": "ramps",
+      "tri_count": 480,
+      "material_count": 1,
+      "materials": [
+        "Arena_CelPalette"
+      ],
+      "bounds": {
+        "min": [
+          -16.018631,
+          0.0,
+          -1.158635
+        ],
+        "max": [
+          16.018631,
+          1.34499,
+          1.158635
+        ],
+        "size": [
+          32.037262,
+          1.34499,
+          2.31727
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "rail_south_plaza",
+      "multimesh_ready": true,
+      "integration": "existing",
+      "placements": [
+        {
+          "position": [
+            0.0,
+            0.0,
+            35.031365
+          ],
+          "rotation_y_degrees": 0,
+          "source": "Rail_South Plaza Rail"
+        }
+      ],
+      "sha256": "3bb9a8954e89faf494be95742366fe3fc93fb545374247ce6022680dfcf01f5c",
+      "collision": {
+        "type": "grind_polyline",
+        "points": [
+          [
+            -16.0,
+            0.95,
+            -1.0313650131570355
+          ],
+          [
+            -6.0,
+            1.25,
+            0.9686349868429645
+          ],
+          [
+            6.0,
+            1.25,
+            0.9686349868429645
+          ],
+          [
+            16.0,
+            0.95,
+            -1.0313650131570355
+          ]
+        ],
+        "radius": 0.095
+      },
+      "height_reference": "Rail centerline, matching the controller grind path.",
+      "support_count": 3,
+      "source_world_points": [
+        [
+          -16.0,
+          0.95,
+          34.0
+        ],
+        [
+          -6.0,
+          1.25,
+          36.0
+        ],
+        [
+          6.0,
+          1.25,
+          36.0
+        ],
+        [
+          16.0,
+          0.95,
+          34.0
+        ]
+      ],
+      "snap_grid_m": 1.0,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": true,
+      "stage_maker_reusable": true,
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "stage_maker_tags": [
+        "grind_rail",
+        "chainable"
+      ],
+      "stage_maker_category": "grind_rails",
+      "chain_attachments": [
+        {
+          "id": "start",
+          "type": "grind_rail",
+          "position": [
+            -16.0,
+            0.95,
+            -1.031365
+          ],
+          "outward_tangent": [
+            -0.980157,
+            -0.029405,
+            -0.196031
+          ],
+          "travel_tangent": [
+            0.980157,
+            0.029405,
+            0.196031
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "end",
+          "type": "grind_rail",
+          "position": [
+            16.0,
+            0.95,
+            -1.031365
+          ],
+          "outward_tangent": [
+            0.980157,
+            -0.029405,
+            -0.196031
+          ],
+          "travel_tangent": [
+            0.980157,
+            -0.029405,
+            -0.196031
+          ],
+          "bidirectional": true
+        }
+      ],
+      "chain_snap_tolerance_m": 0.25,
+      "readability": {
+        "base_albedo_contrast_p90_p10": 1.448,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 5,
+        "textured_display": false
+      }
+    },
+    {
+      "id": "rail_low_flatbar_046",
+      "path": "res://assets/arena/ramps/rail_low_flatbar_046.glb",
+      "node": "rail_low_flatbar_046",
+      "category": "ramps",
+      "tri_count": 432,
+      "material_count": 1,
+      "materials": [
+        "Arena_CelPalette"
+      ],
+      "bounds": {
+        "min": [
+          -0.19,
+          0.0,
+          -4.0
+        ],
+        "max": [
+          0.19,
+          0.555,
+          4.0
+        ],
+        "size": [
+          0.38,
+          0.555,
+          8.0
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "rail_low_flatbar_046",
+      "multimesh_ready": true,
+      "integration": "additional",
+      "placements": [],
+      "sha256": "2f9d8b7e4a2a9db36d929f019cbe0558f4506325c75dee0262e8cbc720ae2541",
+      "collision": {
+        "type": "grind_polyline",
+        "points": [
+          [
+            0.0,
+            0.46,
+            4.0
+          ],
+          [
+            0.0,
+            0.46,
+            -4.0
+          ]
+        ],
+        "radius": 0.095
+      },
+      "height_reference": "Rail centerline, matching the controller grind path.",
+      "support_count": 3,
+      "snap_grid_m": 1.0,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": false,
+      "stage_maker_reusable": true,
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "stage_maker_tags": [
+        "grind_rail",
+        "chainable"
+      ],
+      "stage_maker_category": "grind_rails",
+      "chain_attachments": [
+        {
+          "id": "start",
+          "type": "grind_rail",
+          "position": [
+            0.0,
+            0.46,
+            4.0
+          ],
+          "outward_tangent": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "travel_tangent": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "end",
+          "type": "grind_rail",
+          "position": [
+            0.0,
+            0.46,
+            -4.0
+          ],
+          "outward_tangent": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "travel_tangent": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "bidirectional": true
+        }
+      ],
+      "chain_snap_tolerance_m": 0.25,
+      "readability": {
+        "base_albedo_contrast_p90_p10": 3.838,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 5,
+        "textured_display": false
+      }
+    },
+    {
+      "id": "rail_mid_street_105",
+      "path": "res://assets/arena/ramps/rail_mid_street_105.glb",
+      "node": "rail_mid_street_105",
+      "category": "ramps",
+      "tri_count": 432,
+      "material_count": 1,
+      "materials": [
+        "Arena_CelPalette"
+      ],
+      "bounds": {
+        "min": [
+          -0.19,
+          0.0,
+          -5.0
+        ],
+        "max": [
+          0.19,
+          1.145,
+          5.0
+        ],
+        "size": [
+          0.38,
+          1.145,
+          10.0
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "rail_mid_street_105",
+      "multimesh_ready": true,
+      "integration": "additional",
+      "placements": [],
+      "sha256": "7d0c417aebd01bf2690115774d374df052f411e456a4e7ee17096dd333826324",
+      "collision": {
+        "type": "grind_polyline",
+        "points": [
+          [
+            0.0,
+            1.05,
+            5.0
+          ],
+          [
+            0.0,
+            1.05,
+            -5.0
+          ]
+        ],
+        "radius": 0.095
+      },
+      "height_reference": "Rail centerline, matching the controller grind path.",
+      "support_count": 3,
+      "snap_grid_m": 1.0,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": false,
+      "stage_maker_reusable": true,
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "stage_maker_tags": [
+        "grind_rail",
+        "chainable"
+      ],
+      "stage_maker_category": "grind_rails",
+      "chain_attachments": [
+        {
+          "id": "start",
+          "type": "grind_rail",
+          "position": [
+            0.0,
+            1.05,
+            5.0
+          ],
+          "outward_tangent": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "travel_tangent": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "end",
+          "type": "grind_rail",
+          "position": [
+            0.0,
+            1.05,
+            -5.0
+          ],
+          "outward_tangent": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "travel_tangent": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "bidirectional": true
+        }
+      ],
+      "chain_snap_tolerance_m": 0.25,
+      "readability": {
+        "base_albedo_contrast_p90_p10": 3.838,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 5,
+        "textured_display": false
+      }
+    },
+    {
+      "id": "rail_sky_320",
+      "path": "res://assets/arena/ramps/rail_sky_320.glb",
+      "node": "rail_sky_320",
+      "category": "ramps",
+      "tri_count": 872,
+      "material_count": 1,
+      "materials": [
+        "Arena_CelPalette"
+      ],
+      "bounds": {
+        "min": [
+          -0.43,
+          0.0,
+          -6.0
+        ],
+        "max": [
+          0.43,
+          3.295,
+          6.0
+        ],
+        "size": [
+          0.86,
+          3.295,
+          12.0
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "rail_sky_320",
+      "multimesh_ready": true,
+      "integration": "additional",
+      "placements": [],
+      "sha256": "629a454c0dc6d8945e11938ac66dd4c636165a23abfe19ba7646570f37352068",
+      "collision": {
+        "type": "grind_polyline",
+        "points": [
+          [
+            0.18,
+            3.2,
+            6.0
+          ],
+          [
+            0.18,
+            3.2,
+            -6.0
+          ]
+        ],
+        "radius": 0.095
+      },
+      "height_reference": "Rail centerline, matching the controller grind path.",
+      "support_count": 4,
+      "snap_grid_m": 1.0,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": false,
+      "stage_maker_reusable": true,
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "stage_maker_tags": [
+        "grind_rail",
+        "chainable"
+      ],
+      "stage_maker_category": "grind_rails",
+      "chain_attachments": [
+        {
+          "id": "start",
+          "type": "grind_rail",
+          "position": [
+            0.18,
+            3.2,
+            6.0
+          ],
+          "outward_tangent": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "travel_tangent": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "end",
+          "type": "grind_rail",
+          "position": [
+            0.18,
+            3.2,
+            -6.0
+          ],
+          "outward_tangent": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "travel_tangent": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "bidirectional": true
+        }
+      ],
+      "chain_snap_tolerance_m": 0.25,
+      "readability": {
+        "base_albedo_contrast_p90_p10": 3.851,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 6,
+        "textured_display": false
+      }
+    },
+    {
+      "id": "billboard_cyberskate_nightmarket",
+      "path": "res://assets/arena/billboards/billboard_cyberskate_nightmarket.glb",
+      "node": "billboard_cyberskate_nightmarket",
+      "category": "billboards",
+      "tri_count": 750,
+      "material_count": 2,
+      "materials": [
+        "Arena_CelPalette",
+        "Arena_Display"
+      ],
+      "bounds": {
+        "min": [
+          -9.0,
+          0.0,
+          -0.35
+        ],
+        "max": [
+          9.0,
+          5.6,
+          0.35
+        ],
+        "size": [
+          18.0,
+          5.6,
+          0.7
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "billboard_cyberskate_nightmarket",
+      "multimesh_ready": true,
+      "integration": "existing",
+      "placements": [
+        {
+          "position": [
+            -13.5,
+            0.0,
+            -8.0
+          ],
+          "rotation_y_degrees": 90,
+          "source": "_build_wallride_billboards"
+        }
+      ],
+      "sha256": "95a672315faa948a482344800e929266bb780b92f55860939759a992d6bdd11f",
+      "display_faces": [
+        {
+          "center": [
+            0,
+            3,
+            0.35
+          ],
+          "width": 17.72,
+          "height": 4.92,
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "uv_range": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "center": [
+            0,
+            3,
+            -0.35
+          ],
+          "width": 17.72,
+          "height": 4.92,
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "uv_range": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "collision": {
+        "type": "box",
+        "center": [
+          0,
+          3,
+          0
+        ],
+        "size": [
+          18,
+          5.2,
+          0.7
+        ]
+      },
+      "wallride_planes": [
+        {
+          "center": [
+            0,
+            3,
+            0.38
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "width": 18,
+          "height": 5.2
+        },
+        {
+          "center": [
+            0,
+            3,
+            -0.38
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "width": 18,
+          "height": 5.2
+        }
+      ],
+      "surface_note": "Artwork and neon perimeter fill the physical box collider at z=+/-0.35 m. The controller's wall-ride reference planes remain at z=+/-0.38 m. A ground plinth fills the space below the original raised collider.",
+      "taggable": false,
+      "snap_grid_m": 1.0,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": true,
+      "stage_maker_reusable": true,
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "stage_maker_tags": [
+        "rideable_wall",
+        "wallride",
+        "graffiti_spot",
+        "chainable"
+      ],
+      "stage_maker_category": "rideable_walls",
+      "wallride_normal": [
+        0,
+        0,
+        1
+      ],
+      "wallride_normals": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          -1
+        ]
+      ],
+      "chain_attachments": [
+        {
+          "id": "side_0_left",
+          "type": "wallride",
+          "position": [
+            -9.0,
+            3.0,
+            0.38
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "outward_tangent": [
+            -1.0,
+            -0.0,
+            -0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "side_0_right",
+          "type": "wallride",
+          "position": [
+            9.0,
+            3.0,
+            0.38
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "outward_tangent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "side_1_left",
+          "type": "wallride",
+          "position": [
+            9.0,
+            3.0,
+            -0.38
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "outward_tangent": [
+            1.0,
+            -0.0,
+            -0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "side_1_right",
+          "type": "wallride",
+          "position": [
+            -9.0,
+            3.0,
+            -0.38
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "outward_tangent": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        }
+      ],
+      "chain_snap_tolerance_m": 0.25,
+      "graffiti_zone_uv": {
+        "center": [
+          0.0,
+          3.0,
+          0.35
+        ],
+        "width": 17.72,
+        "height": 4.92,
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "right": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "uv_set": 0,
+        "min": [
+          0,
+          0
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "top_left": [
+          0,
+          0
+        ],
+        "top_right": [
+          1,
+          0
+        ],
+        "bottom_right": [
+          1,
+          1
+        ],
+        "bottom_left": [
+          0,
+          1
+        ],
+        "origin": "top-left"
+      },
+      "graffiti_zones": [
+        {
+          "center": [
+            0.0,
+            3.0,
+            0.35
+          ],
+          "width": 17.72,
+          "height": 4.92,
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "right": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "up": [
+            0,
+            1,
+            0
+          ],
+          "uv_set": 0,
+          "min": [
+            0,
+            0
+          ],
+          "max": [
+            1,
+            1
+          ],
+          "top_left": [
+            0,
+            0
+          ],
+          "top_right": [
+            1,
+            0
+          ],
+          "bottom_right": [
+            1,
+            1
+          ],
+          "bottom_left": [
+            0,
+            1
+          ],
+          "origin": "top-left"
+        },
+        {
+          "center": [
+            0.0,
+            3.0,
+            -0.35
+          ],
+          "width": 17.72,
+          "height": 4.92,
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "right": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "up": [
+            0,
+            1,
+            0
+          ],
+          "uv_set": 0,
+          "min": [
+            0,
+            0
+          ],
+          "max": [
+            1,
+            1
+          ],
+          "top_left": [
+            0,
+            0
+          ],
+          "top_right": [
+            1,
+            0
+          ],
+          "bottom_right": [
+            1,
+            1
+          ],
+          "bottom_left": [
+            0,
+            1
+          ],
+          "origin": "top-left"
+        }
+      ],
+      "readability": {
+        "base_albedo_contrast_p90_p10": 6.912,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 8,
+        "textured_display": true
+      }
+    },
+    {
+      "id": "billboard_neon_phantoms",
+      "path": "res://assets/arena/billboards/billboard_neon_phantoms.glb",
+      "node": "billboard_neon_phantoms",
+      "category": "billboards",
+      "tri_count": 750,
+      "material_count": 2,
+      "materials": [
+        "Arena_CelPalette",
+        "Arena_Display"
+      ],
+      "bounds": {
+        "min": [
+          -9.0,
+          0.0,
+          -0.35
+        ],
+        "max": [
+          9.0,
+          5.6,
+          0.35
+        ],
+        "size": [
+          18.0,
+          5.6,
+          0.7
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "billboard_neon_phantoms",
+      "multimesh_ready": true,
+      "integration": "existing",
+      "placements": [
+        {
+          "position": [
+            13.5,
+            0.0,
+            -8.0
+          ],
+          "rotation_y_degrees": -90,
+          "source": "_build_wallride_billboards"
+        }
+      ],
+      "sha256": "a39bb916f5ae87feadc5903c8341c2eb86d14b8394f466ca8e18982f6e7a567c",
+      "display_faces": [
+        {
+          "center": [
+            0,
+            3,
+            0.35
+          ],
+          "width": 17.72,
+          "height": 4.92,
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "uv_range": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "center": [
+            0,
+            3,
+            -0.35
+          ],
+          "width": 17.72,
+          "height": 4.92,
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "uv_range": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "collision": {
+        "type": "box",
+        "center": [
+          0,
+          3,
+          0
+        ],
+        "size": [
+          18,
+          5.2,
+          0.7
+        ]
+      },
+      "wallride_planes": [
+        {
+          "center": [
+            0,
+            3,
+            0.38
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "width": 18,
+          "height": 5.2
+        },
+        {
+          "center": [
+            0,
+            3,
+            -0.38
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "width": 18,
+          "height": 5.2
+        }
+      ],
+      "surface_note": "Artwork and neon perimeter fill the physical box collider at z=+/-0.35 m. The controller's wall-ride reference planes remain at z=+/-0.38 m. A ground plinth fills the space below the original raised collider.",
+      "taggable": false,
+      "snap_grid_m": 1.0,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": true,
+      "stage_maker_reusable": true,
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "stage_maker_tags": [
+        "rideable_wall",
+        "wallride",
+        "graffiti_spot",
+        "chainable"
+      ],
+      "stage_maker_category": "rideable_walls",
+      "wallride_normal": [
+        0,
+        0,
+        1
+      ],
+      "wallride_normals": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          -1
+        ]
+      ],
+      "chain_attachments": [
+        {
+          "id": "side_0_left",
+          "type": "wallride",
+          "position": [
+            -9.0,
+            3.0,
+            0.38
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "outward_tangent": [
+            -1.0,
+            -0.0,
+            -0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "side_0_right",
+          "type": "wallride",
+          "position": [
+            9.0,
+            3.0,
+            0.38
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "outward_tangent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "side_1_left",
+          "type": "wallride",
+          "position": [
+            9.0,
+            3.0,
+            -0.38
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "outward_tangent": [
+            1.0,
+            -0.0,
+            -0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "side_1_right",
+          "type": "wallride",
+          "position": [
+            -9.0,
+            3.0,
+            -0.38
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "outward_tangent": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        }
+      ],
+      "chain_snap_tolerance_m": 0.25,
+      "graffiti_zone_uv": {
+        "center": [
+          0.0,
+          3.0,
+          0.35
+        ],
+        "width": 17.72,
+        "height": 4.92,
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "right": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "uv_set": 0,
+        "min": [
+          0,
+          0
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "top_left": [
+          0,
+          0
+        ],
+        "top_right": [
+          1,
+          0
+        ],
+        "bottom_right": [
+          1,
+          1
+        ],
+        "bottom_left": [
+          0,
+          1
+        ],
+        "origin": "top-left"
+      },
+      "graffiti_zones": [
+        {
+          "center": [
+            0.0,
+            3.0,
+            0.35
+          ],
+          "width": 17.72,
+          "height": 4.92,
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "right": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "up": [
+            0,
+            1,
+            0
+          ],
+          "uv_set": 0,
+          "min": [
+            0,
+            0
+          ],
+          "max": [
+            1,
+            1
+          ],
+          "top_left": [
+            0,
+            0
+          ],
+          "top_right": [
+            1,
+            0
+          ],
+          "bottom_right": [
+            1,
+            1
+          ],
+          "bottom_left": [
+            0,
+            1
+          ],
+          "origin": "top-left"
+        },
+        {
+          "center": [
+            0.0,
+            3.0,
+            -0.35
+          ],
+          "width": 17.72,
+          "height": 4.92,
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "right": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "up": [
+            0,
+            1,
+            0
+          ],
+          "uv_set": 0,
+          "min": [
+            0,
+            0
+          ],
+          "max": [
+            1,
+            1
+          ],
+          "top_left": [
+            0,
+            0
+          ],
+          "top_right": [
+            1,
+            0
+          ],
+          "bottom_right": [
+            1,
+            1
+          ],
+          "bottom_left": [
+            0,
+            1
+          ],
+          "origin": "top-left"
+        }
+      ],
+      "readability": {
+        "base_albedo_contrast_p90_p10": 3.902,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 8,
+        "textured_display": true
+      }
+    },
+    {
+      "id": "billboard_skate_or_die",
+      "path": "res://assets/arena/billboards/billboard_skate_or_die.glb",
+      "node": "billboard_skate_or_die",
+      "category": "billboards",
+      "tri_count": 766,
+      "material_count": 2,
+      "materials": [
+        "Arena_CelPalette",
+        "Arena_Display"
+      ],
+      "bounds": {
+        "min": [
+          -10.0,
+          0.0,
+          -0.35
+        ],
+        "max": [
+          10.0,
+          5.9,
+          0.35
+        ],
+        "size": [
+          20.0,
+          5.9,
+          0.7
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "billboard_skate_or_die",
+      "multimesh_ready": true,
+      "integration": "existing",
+      "placements": [
+        {
+          "position": [
+            0.0,
+            0.0,
+            -39.5
+          ],
+          "rotation_y_degrees": 0,
+          "source": "_build_wallride_billboards"
+        }
+      ],
+      "sha256": "8116ed503522547d5169d3ce9ec42fea5d3091c2a480ec15f5ce48e7c68f3171",
+      "display_faces": [
+        {
+          "center": [
+            0,
+            3.2,
+            0.35
+          ],
+          "width": 19.72,
+          "height": 5.12,
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "uv_range": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "center": [
+            0,
+            3.2,
+            -0.35
+          ],
+          "width": 19.72,
+          "height": 5.12,
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "uv_range": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "collision": {
+        "type": "box",
+        "center": [
+          0,
+          3.2,
+          0
+        ],
+        "size": [
+          20,
+          5.4,
+          0.7
+        ]
+      },
+      "wallride_planes": [
+        {
+          "center": [
+            0,
+            3.2,
+            0.38
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "width": 20,
+          "height": 5.4
+        },
+        {
+          "center": [
+            0,
+            3.2,
+            -0.38
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "width": 20,
+          "height": 5.4
+        }
+      ],
+      "surface_note": "Artwork and neon perimeter fill the physical box collider at z=+/-0.35 m. The controller's wall-ride reference planes remain at z=+/-0.38 m. A ground plinth fills the space below the original raised collider.",
+      "taggable": false,
+      "snap_grid_m": 1.0,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": true,
+      "stage_maker_reusable": true,
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "stage_maker_tags": [
+        "rideable_wall",
+        "wallride",
+        "graffiti_spot",
+        "chainable"
+      ],
+      "stage_maker_category": "rideable_walls",
+      "wallride_normal": [
+        0,
+        0,
+        1
+      ],
+      "wallride_normals": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          -1
+        ]
+      ],
+      "chain_attachments": [
+        {
+          "id": "side_0_left",
+          "type": "wallride",
+          "position": [
+            -10.0,
+            3.2,
+            0.38
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "outward_tangent": [
+            -1.0,
+            -0.0,
+            -0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "side_0_right",
+          "type": "wallride",
+          "position": [
+            10.0,
+            3.2,
+            0.38
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "outward_tangent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "side_1_left",
+          "type": "wallride",
+          "position": [
+            10.0,
+            3.2,
+            -0.38
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "outward_tangent": [
+            1.0,
+            -0.0,
+            -0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "side_1_right",
+          "type": "wallride",
+          "position": [
+            -10.0,
+            3.2,
+            -0.38
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "outward_tangent": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        }
+      ],
+      "chain_snap_tolerance_m": 0.25,
+      "graffiti_zone_uv": {
+        "center": [
+          0.0,
+          3.2,
+          0.35
+        ],
+        "width": 19.72,
+        "height": 5.12,
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "right": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "uv_set": 0,
+        "min": [
+          0,
+          0
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "top_left": [
+          0,
+          0
+        ],
+        "top_right": [
+          1,
+          0
+        ],
+        "bottom_right": [
+          1,
+          1
+        ],
+        "bottom_left": [
+          0,
+          1
+        ],
+        "origin": "top-left"
+      },
+      "graffiti_zones": [
+        {
+          "center": [
+            0.0,
+            3.2,
+            0.35
+          ],
+          "width": 19.72,
+          "height": 5.12,
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "right": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "up": [
+            0,
+            1,
+            0
+          ],
+          "uv_set": 0,
+          "min": [
+            0,
+            0
+          ],
+          "max": [
+            1,
+            1
+          ],
+          "top_left": [
+            0,
+            0
+          ],
+          "top_right": [
+            1,
+            0
+          ],
+          "bottom_right": [
+            1,
+            1
+          ],
+          "bottom_left": [
+            0,
+            1
+          ],
+          "origin": "top-left"
+        },
+        {
+          "center": [
+            0.0,
+            3.2,
+            -0.35
+          ],
+          "width": 19.72,
+          "height": 5.12,
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "right": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "up": [
+            0,
+            1,
+            0
+          ],
+          "uv_set": 0,
+          "min": [
+            0,
+            0
+          ],
+          "max": [
+            1,
+            1
+          ],
+          "top_left": [
+            0,
+            0
+          ],
+          "top_right": [
+            1,
+            0
+          ],
+          "bottom_right": [
+            1,
+            1
+          ],
+          "bottom_left": [
+            0,
+            1
+          ],
+          "origin": "top-left"
+        }
+      ],
+      "readability": {
+        "base_albedo_contrast_p90_p10": 3.902,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 8,
+        "textured_display": true
+      }
+    },
+    {
+      "id": "billboard_volt_vandals",
+      "path": "res://assets/arena/billboards/billboard_volt_vandals.glb",
+      "node": "billboard_volt_vandals",
+      "category": "billboards",
+      "tri_count": 742,
+      "material_count": 2,
+      "materials": [
+        "Arena_CelPalette",
+        "Arena_Display"
+      ],
+      "bounds": {
+        "min": [
+          -8.0,
+          0.0,
+          -0.35
+        ],
+        "max": [
+          8.0,
+          5.5,
+          0.35
+        ],
+        "size": [
+          16.0,
+          5.5,
+          0.7
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "billboard_volt_vandals",
+      "multimesh_ready": true,
+      "integration": "existing",
+      "placements": [
+        {
+          "position": [
+            32.0,
+            0.0,
+            14.0
+          ],
+          "rotation_y_degrees": -90,
+          "source": "_build_wallride_billboards"
+        }
+      ],
+      "sha256": "6caf09431c822ca809221babda02862e5398e11bfb314dcf569ea8c856930a4e",
+      "display_faces": [
+        {
+          "center": [
+            0,
+            3,
+            0.35
+          ],
+          "width": 15.72,
+          "height": 4.72,
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "uv_range": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "center": [
+            0,
+            3,
+            -0.35
+          ],
+          "width": 15.72,
+          "height": 4.72,
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "uv_range": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "collision": {
+        "type": "box",
+        "center": [
+          0,
+          3,
+          0
+        ],
+        "size": [
+          16,
+          5,
+          0.7
+        ]
+      },
+      "wallride_planes": [
+        {
+          "center": [
+            0,
+            3,
+            0.38
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "width": 16,
+          "height": 5
+        },
+        {
+          "center": [
+            0,
+            3,
+            -0.38
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "width": 16,
+          "height": 5
+        }
+      ],
+      "surface_note": "Artwork and neon perimeter fill the physical box collider at z=+/-0.35 m. The controller's wall-ride reference planes remain at z=+/-0.38 m. A ground plinth fills the space below the original raised collider.",
+      "taggable": false,
+      "snap_grid_m": 1.0,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": true,
+      "stage_maker_reusable": true,
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "stage_maker_tags": [
+        "rideable_wall",
+        "wallride",
+        "graffiti_spot",
+        "chainable"
+      ],
+      "stage_maker_category": "rideable_walls",
+      "wallride_normal": [
+        0,
+        0,
+        1
+      ],
+      "wallride_normals": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          -1
+        ]
+      ],
+      "chain_attachments": [
+        {
+          "id": "side_0_left",
+          "type": "wallride",
+          "position": [
+            -8.0,
+            3.0,
+            0.38
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "outward_tangent": [
+            -1.0,
+            -0.0,
+            -0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "side_0_right",
+          "type": "wallride",
+          "position": [
+            8.0,
+            3.0,
+            0.38
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "outward_tangent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "side_1_left",
+          "type": "wallride",
+          "position": [
+            8.0,
+            3.0,
+            -0.38
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "outward_tangent": [
+            1.0,
+            -0.0,
+            -0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "side_1_right",
+          "type": "wallride",
+          "position": [
+            -8.0,
+            3.0,
+            -0.38
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "outward_tangent": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        }
+      ],
+      "chain_snap_tolerance_m": 0.25,
+      "graffiti_zone_uv": {
+        "center": [
+          0.0,
+          3.0,
+          0.35
+        ],
+        "width": 15.72,
+        "height": 4.72,
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "right": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "uv_set": 0,
+        "min": [
+          0,
+          0
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "top_left": [
+          0,
+          0
+        ],
+        "top_right": [
+          1,
+          0
+        ],
+        "bottom_right": [
+          1,
+          1
+        ],
+        "bottom_left": [
+          0,
+          1
+        ],
+        "origin": "top-left"
+      },
+      "graffiti_zones": [
+        {
+          "center": [
+            0.0,
+            3.0,
+            0.35
+          ],
+          "width": 15.72,
+          "height": 4.72,
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "right": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "up": [
+            0,
+            1,
+            0
+          ],
+          "uv_set": 0,
+          "min": [
+            0,
+            0
+          ],
+          "max": [
+            1,
+            1
+          ],
+          "top_left": [
+            0,
+            0
+          ],
+          "top_right": [
+            1,
+            0
+          ],
+          "bottom_right": [
+            1,
+            1
+          ],
+          "bottom_left": [
+            0,
+            1
+          ],
+          "origin": "top-left"
+        },
+        {
+          "center": [
+            0.0,
+            3.0,
+            -0.35
+          ],
+          "width": 15.72,
+          "height": 4.72,
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "right": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "up": [
+            0,
+            1,
+            0
+          ],
+          "uv_set": 0,
+          "min": [
+            0,
+            0
+          ],
+          "max": [
+            1,
+            1
+          ],
+          "top_left": [
+            0,
+            0
+          ],
+          "top_right": [
+            1,
+            0
+          ],
+          "bottom_right": [
+            1,
+            1
+          ],
+          "bottom_left": [
+            0,
+            1
+          ],
+          "origin": "top-left"
+        }
+      ],
+      "readability": {
+        "base_albedo_contrast_p90_p10": 4.788,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 8,
+        "textured_display": true
+      }
+    },
+    {
+      "id": "billboard_ramen_synth_ad",
+      "path": "res://assets/arena/billboards/billboard_ramen_synth_ad.glb",
+      "node": "billboard_ramen_synth_ad",
+      "category": "billboards",
+      "tri_count": 742,
+      "material_count": 2,
+      "materials": [
+        "Arena_CelPalette",
+        "Arena_Display"
+      ],
+      "bounds": {
+        "min": [
+          -8.0,
+          0.0,
+          -0.35
+        ],
+        "max": [
+          8.0,
+          5.5,
+          0.35
+        ],
+        "size": [
+          16.0,
+          5.5,
+          0.7
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "billboard_ramen_synth_ad",
+      "multimesh_ready": true,
+      "integration": "existing",
+      "placements": [
+        {
+          "position": [
+            -32.0,
+            0.0,
+            14.0
+          ],
+          "rotation_y_degrees": 90,
+          "source": "_build_wallride_billboards"
+        }
+      ],
+      "sha256": "b6f0cf33a2286ca403f4b3a3bc6b0312078b001dd44db711937f2a4dde13c6d9",
+      "display_faces": [
+        {
+          "center": [
+            0,
+            3,
+            0.35
+          ],
+          "width": 15.72,
+          "height": 4.72,
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "uv_range": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "center": [
+            0,
+            3,
+            -0.35
+          ],
+          "width": 15.72,
+          "height": 4.72,
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "uv_range": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "collision": {
+        "type": "box",
+        "center": [
+          0,
+          3,
+          0
+        ],
+        "size": [
+          16,
+          5,
+          0.7
+        ]
+      },
+      "wallride_planes": [
+        {
+          "center": [
+            0,
+            3,
+            0.38
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "width": 16,
+          "height": 5
+        },
+        {
+          "center": [
+            0,
+            3,
+            -0.38
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "width": 16,
+          "height": 5
+        }
+      ],
+      "surface_note": "Artwork and neon perimeter fill the physical box collider at z=+/-0.35 m. The controller's wall-ride reference planes remain at z=+/-0.38 m. A ground plinth fills the space below the original raised collider.",
+      "taggable": false,
+      "snap_grid_m": 1.0,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": true,
+      "stage_maker_reusable": true,
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "stage_maker_tags": [
+        "rideable_wall",
+        "wallride",
+        "graffiti_spot",
+        "chainable"
+      ],
+      "stage_maker_category": "rideable_walls",
+      "wallride_normal": [
+        0,
+        0,
+        1
+      ],
+      "wallride_normals": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          -1
+        ]
+      ],
+      "chain_attachments": [
+        {
+          "id": "side_0_left",
+          "type": "wallride",
+          "position": [
+            -8.0,
+            3.0,
+            0.38
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "outward_tangent": [
+            -1.0,
+            -0.0,
+            -0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "side_0_right",
+          "type": "wallride",
+          "position": [
+            8.0,
+            3.0,
+            0.38
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "outward_tangent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "side_1_left",
+          "type": "wallride",
+          "position": [
+            8.0,
+            3.0,
+            -0.38
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "outward_tangent": [
+            1.0,
+            -0.0,
+            -0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "side_1_right",
+          "type": "wallride",
+          "position": [
+            -8.0,
+            3.0,
+            -0.38
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "outward_tangent": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        }
+      ],
+      "chain_snap_tolerance_m": 0.25,
+      "graffiti_zone_uv": {
+        "center": [
+          0.0,
+          3.0,
+          0.35
+        ],
+        "width": 15.72,
+        "height": 4.72,
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "right": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "uv_set": 0,
+        "min": [
+          0,
+          0
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "top_left": [
+          0,
+          0
+        ],
+        "top_right": [
+          1,
+          0
+        ],
+        "bottom_right": [
+          1,
+          1
+        ],
+        "bottom_left": [
+          0,
+          1
+        ],
+        "origin": "top-left"
+      },
+      "graffiti_zones": [
+        {
+          "center": [
+            0.0,
+            3.0,
+            0.35
+          ],
+          "width": 15.72,
+          "height": 4.72,
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "right": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "up": [
+            0,
+            1,
+            0
+          ],
+          "uv_set": 0,
+          "min": [
+            0,
+            0
+          ],
+          "max": [
+            1,
+            1
+          ],
+          "top_left": [
+            0,
+            0
+          ],
+          "top_right": [
+            1,
+            0
+          ],
+          "bottom_right": [
+            1,
+            1
+          ],
+          "bottom_left": [
+            0,
+            1
+          ],
+          "origin": "top-left"
+        },
+        {
+          "center": [
+            0.0,
+            3.0,
+            -0.35
+          ],
+          "width": 15.72,
+          "height": 4.72,
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "right": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "up": [
+            0,
+            1,
+            0
+          ],
+          "uv_set": 0,
+          "min": [
+            0,
+            0
+          ],
+          "max": [
+            1,
+            1
+          ],
+          "top_left": [
+            0,
+            0
+          ],
+          "top_right": [
+            1,
+            0
+          ],
+          "bottom_right": [
+            1,
+            1
+          ],
+          "bottom_left": [
+            0,
+            1
+          ],
+          "origin": "top-left"
+        }
+      ],
+      "readability": {
+        "base_albedo_contrast_p90_p10": 7.459,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 8,
+        "textured_display": true
+      }
+    },
+    {
+      "id": "billboard_zeno_tag",
+      "path": "res://assets/arena/billboards/billboard_zeno_tag.glb",
+      "node": "billboard_zeno_tag",
+      "category": "billboards",
+      "tri_count": 750,
+      "material_count": 2,
+      "materials": [
+        "Arena_CelPalette",
+        "Arena_Display"
+      ],
+      "bounds": {
+        "min": [
+          -9.0,
+          0.0,
+          -0.35
+        ],
+        "max": [
+          9.0,
+          5.5,
+          0.35
+        ],
+        "size": [
+          18.0,
+          5.5,
+          0.7
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "billboard_zeno_tag",
+      "multimesh_ready": true,
+      "integration": "existing",
+      "placements": [
+        {
+          "position": [
+            0.0,
+            0.0,
+            44.0
+          ],
+          "rotation_y_degrees": 180,
+          "source": "_build_wallride_billboards"
+        }
+      ],
+      "sha256": "eb6f5d0a918ee3e521496dee1a31bd1a49f109d934fe23a214f9ad83c44d4c88",
+      "display_faces": [
+        {
+          "center": [
+            0,
+            3,
+            0.35
+          ],
+          "width": 17.72,
+          "height": 4.72,
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "uv_range": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "center": [
+            0,
+            3,
+            -0.35
+          ],
+          "width": 17.72,
+          "height": 4.72,
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "uv_range": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "collision": {
+        "type": "box",
+        "center": [
+          0,
+          3,
+          0
+        ],
+        "size": [
+          18,
+          5,
+          0.7
+        ]
+      },
+      "wallride_planes": [
+        {
+          "center": [
+            0,
+            3,
+            0.38
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "width": 18,
+          "height": 5
+        },
+        {
+          "center": [
+            0,
+            3,
+            -0.38
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "width": 18,
+          "height": 5
+        }
+      ],
+      "surface_note": "Artwork and neon perimeter fill the physical box collider at z=+/-0.35 m. The controller's wall-ride reference planes remain at z=+/-0.38 m. A ground plinth fills the space below the original raised collider.",
+      "taggable": true,
+      "snap_grid_m": 1.0,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": true,
+      "stage_maker_reusable": true,
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "stage_maker_tags": [
+        "rideable_wall",
+        "wallride",
+        "graffiti_spot",
+        "chainable"
+      ],
+      "stage_maker_category": "rideable_walls",
+      "wallride_normal": [
+        0,
+        0,
+        1
+      ],
+      "wallride_normals": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          -1
+        ]
+      ],
+      "chain_attachments": [
+        {
+          "id": "side_0_left",
+          "type": "wallride",
+          "position": [
+            -9.0,
+            3.0,
+            0.38
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "outward_tangent": [
+            -1.0,
+            -0.0,
+            -0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "side_0_right",
+          "type": "wallride",
+          "position": [
+            9.0,
+            3.0,
+            0.38
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "outward_tangent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "side_1_left",
+          "type": "wallride",
+          "position": [
+            9.0,
+            3.0,
+            -0.38
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "outward_tangent": [
+            1.0,
+            -0.0,
+            -0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "side_1_right",
+          "type": "wallride",
+          "position": [
+            -9.0,
+            3.0,
+            -0.38
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "outward_tangent": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        }
+      ],
+      "chain_snap_tolerance_m": 0.25,
+      "graffiti_zone_uv": {
+        "center": [
+          0.0,
+          3.0,
+          0.35
+        ],
+        "width": 17.72,
+        "height": 4.72,
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "right": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "uv_set": 0,
+        "min": [
+          0,
+          0
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "top_left": [
+          0,
+          0
+        ],
+        "top_right": [
+          1,
+          0
+        ],
+        "bottom_right": [
+          1,
+          1
+        ],
+        "bottom_left": [
+          0,
+          1
+        ],
+        "origin": "top-left"
+      },
+      "graffiti_zones": [
+        {
+          "center": [
+            0.0,
+            3.0,
+            0.35
+          ],
+          "width": 17.72,
+          "height": 4.72,
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "right": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "up": [
+            0,
+            1,
+            0
+          ],
+          "uv_set": 0,
+          "min": [
+            0,
+            0
+          ],
+          "max": [
+            1,
+            1
+          ],
+          "top_left": [
+            0,
+            0
+          ],
+          "top_right": [
+            1,
+            0
+          ],
+          "bottom_right": [
+            1,
+            1
+          ],
+          "bottom_left": [
+            0,
+            1
+          ],
+          "origin": "top-left"
+        },
+        {
+          "center": [
+            0.0,
+            3.0,
+            -0.35
+          ],
+          "width": 17.72,
+          "height": 4.72,
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "right": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "up": [
+            0,
+            1,
+            0
+          ],
+          "uv_set": 0,
+          "min": [
+            0,
+            0
+          ],
+          "max": [
+            1,
+            1
+          ],
+          "top_left": [
+            0,
+            0
+          ],
+          "top_right": [
+            1,
+            0
+          ],
+          "bottom_right": [
+            1,
+            1
+          ],
+          "bottom_left": [
+            0,
+            1
+          ],
+          "origin": "top-left"
+        }
+      ],
+      "readability": {
+        "base_albedo_contrast_p90_p10": 8.032,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 8,
+        "textured_display": true
+      }
+    },
+    {
+      "id": "billboard_rooftop",
+      "path": "res://assets/arena/billboards/billboard_rooftop.glb",
+      "node": "billboard_rooftop",
+      "category": "billboards",
+      "tri_count": 850,
+      "material_count": 2,
+      "materials": [
+        "Arena_CelPalette",
+        "Arena_Display"
+      ],
+      "bounds": {
+        "min": [
+          -4.2,
+          0.0,
+          -1.1125
+        ],
+        "max": [
+          4.2,
+          5.99,
+          1.1125
+        ],
+        "size": [
+          8.4,
+          5.99,
+          2.225
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "billboard_rooftop",
+      "multimesh_ready": true,
+      "integration": "additional",
+      "placements": [],
+      "sha256": "0c1059d40dabf29ee6548479f49615c2966473a91a92c5b2d388ea750f474cb1",
+      "display_faces": [
+        {
+          "center": [
+            0.0,
+            3.5,
+            0.4425
+          ],
+          "width": 8.0,
+          "height": 4.0,
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "uv_range": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "kind": "rooftop billboard",
+      "collision": {
+        "type": "box",
+        "center": [
+          0.0,
+          2.995,
+          0.0
+        ],
+        "size": [
+          8.4,
+          5.99,
+          2.2249999999999996
+        ]
+      },
+      "snap_grid_m": 1.0,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": false,
+      "stage_maker_reusable": true,
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "stage_maker_tags": [
+        "sign",
+        "graffiti_spot"
+      ],
+      "stage_maker_category": "signs",
+      "graffiti_zone_uv": {
+        "center": [
+          0.0,
+          3.5,
+          0.4425
+        ],
+        "width": 8.0,
+        "height": 4.0,
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "right": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "uv_set": 0,
+        "min": [
+          0,
+          0
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "top_left": [
+          0,
+          0
+        ],
+        "top_right": [
+          1,
+          0
+        ],
+        "bottom_right": [
+          1,
+          1
+        ],
+        "bottom_left": [
+          0,
+          1
+        ],
+        "origin": "top-left"
+      },
+      "graffiti_zones": [
+        {
+          "center": [
+            0.0,
+            3.5,
+            0.4425
+          ],
+          "width": 8.0,
+          "height": 4.0,
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "right": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "up": [
+            0,
+            1,
+            0
+          ],
+          "uv_set": 0,
+          "min": [
+            0,
+            0
+          ],
+          "max": [
+            1,
+            1
+          ],
+          "top_left": [
+            0,
+            0
+          ],
+          "top_right": [
+            1,
+            0
+          ],
+          "bottom_right": [
+            1,
+            1
+          ],
+          "bottom_left": [
+            0,
+            1
+          ],
+          "origin": "top-left"
+        }
+      ],
+      "readability": {
+        "base_albedo_contrast_p90_p10": 3.902,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 7,
+        "textured_display": true
+      }
+    },
+    {
+      "id": "billboard_street_sign",
+      "path": "res://assets/arena/billboards/billboard_street_sign.glb",
+      "node": "billboard_street_sign",
+      "category": "billboards",
+      "tri_count": 348,
+      "material_count": 2,
+      "materials": [
+        "Arena_CelPalette",
+        "Arena_Display"
+      ],
+      "bounds": {
+        "min": [
+          -1.85,
+          0.0,
+          -0.425
+        ],
+        "max": [
+          1.85,
+          3.8,
+          0.425
+        ],
+        "size": [
+          3.7,
+          3.8,
+          0.85
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "billboard_street_sign",
+      "multimesh_ready": true,
+      "integration": "additional",
+      "placements": [],
+      "sha256": "5e000b3cb7d15f7ed6a63c8deab3bf31f928192ca4bead25f48b7a56dd8d8b1a",
+      "display_faces": [
+        {
+          "center": [
+            0.0,
+            2.65,
+            0.165
+          ],
+          "width": 3.2,
+          "height": 1.6,
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "uv_range": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "center": [
+            0.0,
+            2.65,
+            -0.165
+          ],
+          "width": 3.2,
+          "height": 1.6,
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "uv_range": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "kind": "street sign",
+      "collision": {
+        "type": "box",
+        "center": [
+          0.0,
+          1.9000000000000001,
+          0.0
+        ],
+        "size": [
+          3.7,
+          3.8000000000000003,
+          0.85
+        ]
+      },
+      "snap_grid_m": 1.0,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": false,
+      "stage_maker_reusable": true,
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "stage_maker_tags": [
+        "sign",
+        "graffiti_spot"
+      ],
+      "stage_maker_category": "signs",
+      "graffiti_zone_uv": {
+        "center": [
+          0.0,
+          2.65,
+          0.165
+        ],
+        "width": 3.2,
+        "height": 1.6,
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "right": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "uv_set": 0,
+        "min": [
+          0,
+          0
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "top_left": [
+          0,
+          0
+        ],
+        "top_right": [
+          1,
+          0
+        ],
+        "bottom_right": [
+          1,
+          1
+        ],
+        "bottom_left": [
+          0,
+          1
+        ],
+        "origin": "top-left"
+      },
+      "graffiti_zones": [
+        {
+          "center": [
+            0.0,
+            2.65,
+            0.165
+          ],
+          "width": 3.2,
+          "height": 1.6,
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "right": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "up": [
+            0,
+            1,
+            0
+          ],
+          "uv_set": 0,
+          "min": [
+            0,
+            0
+          ],
+          "max": [
+            1,
+            1
+          ],
+          "top_left": [
+            0,
+            0
+          ],
+          "top_right": [
+            1,
+            0
+          ],
+          "bottom_right": [
+            1,
+            1
+          ],
+          "bottom_left": [
+            0,
+            1
+          ],
+          "origin": "top-left"
+        },
+        {
+          "center": [
+            0.0,
+            2.65,
+            -0.165
+          ],
+          "width": 3.2,
+          "height": 1.6,
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "right": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "up": [
+            0,
+            1,
+            0
+          ],
+          "uv_set": 0,
+          "min": [
+            0,
+            0
+          ],
+          "max": [
+            1,
+            1
+          ],
+          "top_left": [
+            0,
+            0
+          ],
+          "top_right": [
+            1,
+            0
+          ],
+          "bottom_right": [
+            1,
+            1
+          ],
+          "bottom_left": [
+            0,
+            1
+          ],
+          "origin": "top-left"
+        }
+      ],
+      "readability": {
+        "base_albedo_contrast_p90_p10": 11.431,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 6,
+        "textured_display": true
+      }
+    },
+    {
+      "id": "wall_graffiti_taggable",
+      "path": "res://assets/arena/billboards/wall_graffiti_taggable.glb",
+      "node": "wall_graffiti_taggable",
+      "category": "billboards",
+      "tri_count": 544,
+      "material_count": 2,
+      "materials": [
+        "Arena_CelPalette",
+        "Arena_Display"
+      ],
+      "bounds": {
+        "min": [
+          -4.0,
+          0.0,
+          -0.3
+        ],
+        "max": [
+          4.0,
+          3.6,
+          0.3
+        ],
+        "size": [
+          8.0,
+          3.6,
+          0.6
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "wall_graffiti_taggable",
+      "multimesh_ready": true,
+      "integration": "additional",
+      "placements": [],
+      "sha256": "7db8f2d8306a060e85bd7de01cd4163537562659cada5119d22b5419cc3f0e19",
+      "taggable_surface": {
+        "center": [
+          0,
+          1.85,
+          0.3
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "width": 7.4,
+        "height": 2.9,
+        "uv_range": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "display_faces": [
+        {
+          "center": [
+            0,
+            1.85,
+            -0.3
+          ],
+          "width": 7.4,
+          "height": 2.9,
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "uv_range": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "collision": {
+        "type": "box",
+        "center": [
+          0,
+          1.8,
+          0
+        ],
+        "size": [
+          8.0,
+          3.6,
+          0.6
+        ]
+      },
+      "snap_grid_m": 1.0,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": false,
+      "stage_maker_reusable": true,
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "stage_maker_tags": [
+        "rideable_wall",
+        "wallride",
+        "graffiti_spot",
+        "chainable"
+      ],
+      "wallride_planes": [
+        {
+          "center": [
+            0,
+            1.8,
+            0.3
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "width": 8.0,
+          "height": 3.6
+        },
+        {
+          "center": [
+            0,
+            1.8,
+            -0.3
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "width": 8.0,
+          "height": 3.6
+        }
+      ],
+      "stage_maker_category": "graffiti_spots",
+      "wallride_normal": [
+        0,
+        0,
+        1
+      ],
+      "wallride_normals": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          -1
+        ]
+      ],
+      "chain_attachments": [
+        {
+          "id": "side_0_left",
+          "type": "wallride",
+          "position": [
+            -4.0,
+            1.8,
+            0.3
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "outward_tangent": [
+            -1.0,
+            -0.0,
+            -0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "side_0_right",
+          "type": "wallride",
+          "position": [
+            4.0,
+            1.8,
+            0.3
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "outward_tangent": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "side_1_left",
+          "type": "wallride",
+          "position": [
+            4.0,
+            1.8,
+            -0.3
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "outward_tangent": [
+            1.0,
+            -0.0,
+            -0.0
+          ],
+          "bidirectional": true
+        },
+        {
+          "id": "side_1_right",
+          "type": "wallride",
+          "position": [
+            -4.0,
+            1.8,
+            -0.3
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "outward_tangent": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "bidirectional": true
+        }
+      ],
+      "chain_snap_tolerance_m": 0.25,
+      "graffiti_zone_uv": {
+        "center": [
+          0.0,
+          1.85,
+          0.3
+        ],
+        "width": 7.4,
+        "height": 2.9,
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "right": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "uv_set": 1,
+        "min": [
+          0,
+          0
+        ],
+        "max": [
+          1,
+          1
+        ],
+        "top_left": [
+          0,
+          0
+        ],
+        "top_right": [
+          1,
+          0
+        ],
+        "bottom_right": [
+          1,
+          1
+        ],
+        "bottom_left": [
+          0,
+          1
+        ],
+        "origin": "top-left"
+      },
+      "graffiti_zones": [
+        {
+          "center": [
+            0.0,
+            1.85,
+            0.3
+          ],
+          "width": 7.4,
+          "height": 2.9,
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "right": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "up": [
+            0,
+            1,
+            0
+          ],
+          "uv_set": 1,
+          "min": [
+            0,
+            0
+          ],
+          "max": [
+            1,
+            1
+          ],
+          "top_left": [
+            0,
+            0
+          ],
+          "top_right": [
+            1,
+            0
+          ],
+          "bottom_right": [
+            1,
+            1
+          ],
+          "bottom_left": [
+            0,
+            1
+          ],
+          "origin": "top-left"
+        },
+        {
+          "center": [
+            0.0,
+            1.85,
+            -0.3
+          ],
+          "width": 7.4,
+          "height": 2.9,
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "right": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "up": [
+            0,
+            1,
+            0
+          ],
+          "uv_set": 1,
+          "min": [
+            0,
+            0
+          ],
+          "max": [
+            1,
+            1
+          ],
+          "top_left": [
+            0,
+            0
+          ],
+          "top_right": [
+            1,
+            0
+          ],
+          "bottom_right": [
+            1,
+            1
+          ],
+          "bottom_left": [
+            0,
+            1
+          ],
+          "origin": "top-left"
+        }
+      ],
+      "readability": {
+        "base_albedo_contrast_p90_p10": 12.223,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 6,
+        "textured_display": true
+      }
+    },
+    {
+      "id": "prop_kiosk",
+      "path": "res://assets/arena/props/prop_kiosk.glb",
+      "node": "prop_kiosk",
+      "category": "props",
+      "tri_count": 1188,
+      "material_count": 2,
+      "materials": [
+        "Arena_CelPalette",
+        "Arena_Display"
+      ],
+      "bounds": {
+        "min": [
+          -1.8,
+          0.0,
+          -1.2
+        ],
+        "max": [
+          1.8,
+          3.2,
+          1.2
+        ],
+        "size": [
+          3.6,
+          3.2,
+          2.4
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "prop_kiosk",
+      "multimesh_ready": true,
+      "integration": "existing",
+      "placements": [
+        {
+          "position": [
+            -42.0,
+            0.0,
+            -24.0
+          ],
+          "rotation_y_degrees": 0,
+          "source": "_build_night_market_props"
+        },
+        {
+          "position": [
+            -42.0,
+            0.0,
+            0.0
+          ],
+          "rotation_y_degrees": 0,
+          "source": "_build_night_market_props"
+        },
+        {
+          "position": [
+            42.0,
+            0.0,
+            -24.0
+          ],
+          "rotation_y_degrees": 0,
+          "source": "_build_night_market_props"
+        },
+        {
+          "position": [
+            42.0,
+            0.0,
+            0.0
+          ],
+          "rotation_y_degrees": 0,
+          "source": "_build_night_market_props"
+        },
+        {
+          "position": [
+            -24.0,
+            0.0,
+            42.0
+          ],
+          "rotation_y_degrees": 0,
+          "source": "_build_night_market_props"
+        },
+        {
+          "position": [
+            24.0,
+            0.0,
+            42.0
+          ],
+          "rotation_y_degrees": 0,
+          "source": "_build_night_market_props"
+        }
+      ],
+      "sha256": "ebc172f2cfe492c567aa74d7f40098714f820f64830ba2877efdfa4adec6e630",
+      "display_faces": [
+        {
+          "center": [
+            1.2,
+            1.91,
+            0.908
+          ],
+          "width": 0.72,
+          "height": 1.4,
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "uv_range": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "collision": {
+        "type": "box",
+        "center": [
+          0,
+          1.6,
+          0
+        ],
+        "size": [
+          3.6,
+          3.2,
+          2.4
+        ]
+      },
+      "snap_grid_m": 0.5,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": true,
+      "stage_maker_reusable": true,
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "stage_maker_tags": [
+        "decoration"
+      ],
+      "stage_maker_category": "street_props",
+      "readability": {
+        "base_albedo_contrast_p90_p10": 5.476,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 14,
+        "textured_display": true
+      }
+    },
+    {
+      "id": "prop_shipping_crate",
+      "path": "res://assets/arena/props/prop_shipping_crate.glb",
+      "node": "prop_shipping_crate",
+      "category": "props",
+      "tri_count": 1300,
+      "material_count": 2,
+      "materials": [
+        "Arena_CelPalette",
+        "Arena_Display"
+      ],
+      "bounds": {
+        "min": [
+          -2.25,
+          0.0,
+          -1.1
+        ],
+        "max": [
+          2.25,
+          2.2,
+          1.1
+        ],
+        "size": [
+          4.5,
+          2.2,
+          2.2
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "prop_shipping_crate",
+      "multimesh_ready": true,
+      "integration": "existing",
+      "placements": [
+        {
+          "position": [
+            -36.0,
+            0.0,
+            -38.0
+          ],
+          "rotation_y_degrees": 0,
+          "source": "_build_night_market_props"
+        },
+        {
+          "position": [
+            36.0,
+            0.0,
+            -38.0
+          ],
+          "rotation_y_degrees": 0,
+          "source": "_build_night_market_props"
+        },
+        {
+          "position": [
+            -44.0,
+            0.0,
+            28.0
+          ],
+          "rotation_y_degrees": 0,
+          "source": "_build_night_market_props"
+        },
+        {
+          "position": [
+            44.0,
+            0.0,
+            28.0
+          ],
+          "rotation_y_degrees": 0,
+          "source": "_build_night_market_props"
+        }
+      ],
+      "sha256": "03ce48000c5bb91afc0a55481a1804ef7dc9a59e55a3b684e8b05083b8a547cf",
+      "display_faces": [
+        {
+          "center": [
+            0,
+            1.1,
+            -1.0650000000000002
+          ],
+          "width": 2.05,
+          "height": 2.05,
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "uv_range": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "center": [
+            0,
+            1.1,
+            1.0650000000000002
+          ],
+          "width": 2.05,
+          "height": 2.05,
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "uv_range": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "collision": {
+        "type": "box",
+        "center": [
+          0,
+          1.1,
+          0
+        ],
+        "size": [
+          4.5,
+          2.2,
+          2.2
+        ]
+      },
+      "snap_grid_m": 0.5,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": true,
+      "stage_maker_reusable": true,
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "stage_maker_tags": [
+        "decoration"
+      ],
+      "stage_maker_category": "street_props",
+      "readability": {
+        "base_albedo_contrast_p90_p10": 1.937,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 9,
+        "textured_display": true
+      }
+    },
+    {
+      "id": "prop_vending_machine",
+      "path": "res://assets/arena/props/prop_vending_machine.glb",
+      "node": "prop_vending_machine",
+      "category": "props",
+      "tri_count": 402,
+      "material_count": 2,
+      "materials": [
+        "Arena_CelPalette",
+        "Arena_Display"
+      ],
+      "bounds": {
+        "min": [
+          -0.6,
+          0.0,
+          -0.45
+        ],
+        "max": [
+          0.6,
+          2.2,
+          0.45
+        ],
+        "size": [
+          1.2,
+          2.2,
+          0.9
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "prop_vending_machine",
+      "multimesh_ready": true,
+      "integration": "additional",
+      "placements": [],
+      "sha256": "61594052914ccadff67cba82b499332ca49ade9d2e427bbe59e4a53912322c94",
+      "display_faces": [
+        {
+          "center": [
+            0,
+            1.16,
+            0.391
+          ],
+          "width": 1.02,
+          "height": 1.88,
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "uv_range": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "collision": {
+        "type": "box",
+        "center": [
+          0,
+          1.1,
+          0
+        ],
+        "size": [
+          1.2,
+          2.2,
+          0.9
+        ]
+      },
+      "snap_grid_m": 0.5,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": false,
+      "stage_maker_reusable": true,
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "stage_maker_tags": [
+        "decoration"
+      ],
+      "stage_maker_category": "street_props",
+      "readability": {
+        "base_albedo_contrast_p90_p10": 4.397,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 5,
+        "textured_display": true
+      }
+    },
+    {
+      "id": "prop_barrier",
+      "path": "res://assets/arena/props/prop_barrier.glb",
+      "node": "prop_barrier",
+      "category": "props",
+      "tri_count": 272,
+      "material_count": 1,
+      "materials": [
+        "Arena_CelPalette"
+      ],
+      "bounds": {
+        "min": [
+          -1.2,
+          0.0,
+          -0.3
+        ],
+        "max": [
+          1.2,
+          1.0,
+          0.3
+        ],
+        "size": [
+          2.4,
+          1.0,
+          0.6
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "prop_barrier",
+      "multimesh_ready": true,
+      "integration": "additional",
+      "placements": [],
+      "sha256": "668c75cb7f511dccba9cc10a2f180c1605d0572f64103d986f252c2fb455e56e",
+      "collision": {
+        "type": "box",
+        "center": [
+          0,
+          0.5,
+          0
+        ],
+        "size": [
+          2.4,
+          1.0,
+          0.6
+        ]
+      },
+      "snap_grid_m": 0.5,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": false,
+      "stage_maker_reusable": true,
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "stage_maker_tags": [
+        "decoration"
+      ],
+      "stage_maker_category": "street_props",
+      "readability": {
+        "base_albedo_contrast_p90_p10": 9.4,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 7,
+        "textured_display": false
+      }
+    },
+    {
+      "id": "prop_neon_pylon",
+      "path": "res://assets/arena/props/prop_neon_pylon.glb",
+      "node": "prop_neon_pylon",
+      "category": "props",
+      "tri_count": 252,
+      "material_count": 1,
+      "materials": [
+        "Arena_CelPalette"
+      ],
+      "bounds": {
+        "min": [
+          -0.35,
+          0.0,
+          -0.35
+        ],
+        "max": [
+          0.35,
+          2.4,
+          0.35
+        ],
+        "size": [
+          0.7,
+          2.4,
+          0.7
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "prop_neon_pylon",
+      "multimesh_ready": true,
+      "integration": "additional",
+      "placements": [],
+      "sha256": "e79e3fc1ed98e39a0a7606c655554ff98f3bcc51582cc2d0120db5d249a7434a",
+      "kind": "neon pylon",
+      "collision": {
+        "type": "box",
+        "center": [
+          0.0,
+          1.2,
+          0.0
+        ],
+        "size": [
+          0.7,
+          2.4,
+          0.7
+        ]
+      },
+      "snap_grid_m": 0.5,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": false,
+      "stage_maker_reusable": true,
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "stage_maker_tags": [
+        "decoration"
+      ],
+      "stage_maker_category": "street_props",
+      "readability": {
+        "base_albedo_contrast_p90_p10": 10.596,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 6,
+        "textured_display": false
+      }
+    },
+    {
+      "id": "prop_bench",
+      "path": "res://assets/arena/props/prop_bench.glb",
+      "node": "prop_bench",
+      "category": "props",
+      "tri_count": 620,
+      "material_count": 1,
+      "materials": [
+        "Arena_CelPalette"
+      ],
+      "bounds": {
+        "min": [
+          -1.1,
+          0.0,
+          -0.35
+        ],
+        "max": [
+          1.1,
+          0.95,
+          0.35
+        ],
+        "size": [
+          2.2,
+          0.95,
+          0.7
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "prop_bench",
+      "multimesh_ready": true,
+      "integration": "additional",
+      "placements": [],
+      "sha256": "4de5c72b699b920578bf6ff9dd16a0af2a94c0ff8cc15c14f5f42e270d692d6a",
+      "kind": "bench",
+      "collision": {
+        "type": "box",
+        "center": [
+          0.0,
+          0.475,
+          0.0
+        ],
+        "size": [
+          2.2,
+          0.95,
+          0.7
+        ]
+      },
+      "snap_grid_m": 0.5,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": false,
+      "stage_maker_reusable": true,
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "stage_maker_tags": [
+        "decoration"
+      ],
+      "stage_maker_category": "street_props",
+      "readability": {
+        "base_albedo_contrast_p90_p10": 2.091,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 8,
+        "textured_display": false
+      }
+    },
+    {
+      "id": "prop_lantern",
+      "path": "res://assets/arena/props/prop_lantern.glb",
+      "node": "prop_lantern",
+      "category": "props",
+      "tri_count": 272,
+      "material_count": 1,
+      "materials": [
+        "Arena_CelPalette"
+      ],
+      "bounds": {
+        "min": [
+          -0.4,
+          0.0,
+          -0.4
+        ],
+        "max": [
+          0.4,
+          3.6,
+          0.4
+        ],
+        "size": [
+          0.8,
+          3.6,
+          0.8
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "prop_lantern",
+      "multimesh_ready": true,
+      "integration": "additional",
+      "placements": [],
+      "sha256": "a93b73f475d70eaed56ab10e42db45165578481eca6825403f6fadd8b30b6ba7",
+      "kind": "lantern",
+      "collision": {
+        "type": "box",
+        "center": [
+          0.0,
+          1.8,
+          0.0
+        ],
+        "size": [
+          0.8,
+          3.6,
+          0.8
+        ]
+      },
+      "snap_grid_m": 0.5,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": false,
+      "stage_maker_reusable": true,
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "stage_maker_tags": [
+        "decoration"
+      ],
+      "stage_maker_category": "lighting",
+      "readability": {
+        "base_albedo_contrast_p90_p10": 14.264,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 8,
+        "textured_display": false
+      }
+    },
+    {
+      "id": "prop_pole_6p2",
+      "path": "res://assets/arena/props/prop_pole_6p2.glb",
+      "node": "prop_pole_6p2",
+      "category": "props",
+      "tri_count": 352,
+      "material_count": 1,
+      "materials": [
+        "Arena_CelPalette"
+      ],
+      "bounds": {
+        "min": [
+          -0.08,
+          0.0,
+          -0.08
+        ],
+        "max": [
+          0.08,
+          6.2,
+          0.08
+        ],
+        "size": [
+          0.16,
+          6.2,
+          0.16
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "prop_pole_6p2",
+      "multimesh_ready": true,
+      "integration": "existing",
+      "placements": [
+        {
+          "position": [
+            10.0,
+            0.0,
+            18.0
+          ],
+          "rotation_y_degrees": 0,
+          "source": "_build_poles"
+        }
+      ],
+      "sha256": "295816cffc1f8acb6dc8d38c8b6d47fde9fdd375f65f0685db2127553fa39bba",
+      "collision": {
+        "type": "pole",
+        "radius": 0.08,
+        "height": 6.2
+      },
+      "snap_grid_m": 0.5,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": true,
+      "stage_maker_reusable": true,
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "stage_maker_tags": [
+        "power_pole",
+        "spiral",
+        "vertical_launch",
+        "chainable"
+      ],
+      "stage_maker_category": "power_poles",
+      "spiral_radius_m": 0.65,
+      "spiral": {
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "pole_radius_m": 0.08,
+        "radius_m": 0.65,
+        "min_height_m": 0.0,
+        "max_height_m": 6.2,
+        "pitch_m_per_turn": 2.0,
+        "directions": [
+          "clockwise",
+          "counterclockwise"
+        ],
+        "snap_distance_m": 0.85,
+        "note": "Suggested Stage Maker spiral. Existing controller retains its current pole movement."
+      },
+      "chain_attachments": [
+        {
+          "id": "base",
+          "type": "power_pole",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "direction": [
+            0,
+            -1,
+            0
+          ]
+        },
+        {
+          "id": "top",
+          "type": "vertical_launch",
+          "position": [
+            0,
+            6.2,
+            0
+          ],
+          "direction": [
+            0,
+            1,
+            0
+          ]
+        }
+      ],
+      "readability": {
+        "base_albedo_contrast_p90_p10": 3.851,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 5,
+        "textured_display": false
+      }
+    },
+    {
+      "id": "prop_pole_5p4",
+      "path": "res://assets/arena/props/prop_pole_5p4.glb",
+      "node": "prop_pole_5p4",
+      "category": "props",
+      "tri_count": 352,
+      "material_count": 1,
+      "materials": [
+        "Arena_CelPalette"
+      ],
+      "bounds": {
+        "min": [
+          -0.08,
+          0.0,
+          -0.08
+        ],
+        "max": [
+          0.08,
+          5.4,
+          0.08
+        ],
+        "size": [
+          0.16,
+          5.4,
+          0.16
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "prop_pole_5p4",
+      "multimesh_ready": true,
+      "integration": "existing",
+      "placements": [
+        {
+          "position": [
+            -16.0,
+            0.0,
+            8.0
+          ],
+          "rotation_y_degrees": 0,
+          "source": "_build_poles"
+        }
+      ],
+      "sha256": "9f9125fe582aa8ded83ba0a1760fec04e80b69c48a0549c256f3c8ab183c44dc",
+      "collision": {
+        "type": "pole",
+        "radius": 0.08,
+        "height": 5.4
+      },
+      "snap_grid_m": 0.5,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": true,
+      "stage_maker_reusable": true,
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "stage_maker_tags": [
+        "power_pole",
+        "spiral",
+        "vertical_launch",
+        "chainable"
+      ],
+      "stage_maker_category": "power_poles",
+      "spiral_radius_m": 0.65,
+      "spiral": {
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "pole_radius_m": 0.08,
+        "radius_m": 0.65,
+        "min_height_m": 0.0,
+        "max_height_m": 5.4,
+        "pitch_m_per_turn": 2.0,
+        "directions": [
+          "clockwise",
+          "counterclockwise"
+        ],
+        "snap_distance_m": 0.85,
+        "note": "Suggested Stage Maker spiral. Existing controller retains its current pole movement."
+      },
+      "chain_attachments": [
+        {
+          "id": "base",
+          "type": "power_pole",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "direction": [
+            0,
+            -1,
+            0
+          ]
+        },
+        {
+          "id": "top",
+          "type": "vertical_launch",
+          "position": [
+            0,
+            5.4,
+            0
+          ],
+          "direction": [
+            0,
+            1,
+            0
+          ]
+        }
+      ],
+      "readability": {
+        "base_albedo_contrast_p90_p10": 3.851,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 5,
+        "textured_display": false
+      }
+    },
+    {
+      "id": "prop_portal_arch_cyan",
+      "path": "res://assets/arena/props/prop_portal_arch_cyan.glb",
+      "node": "prop_portal_arch_cyan",
+      "category": "props",
+      "tri_count": 912,
+      "material_count": 1,
+      "materials": [
+        "Arena_CelPalette"
+      ],
+      "bounds": {
+        "min": [
+          -8.75,
+          0.0,
+          -0.225
+        ],
+        "max": [
+          8.75,
+          9.225,
+          0.225
+        ],
+        "size": [
+          17.5,
+          9.225,
+          0.45
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "prop_portal_arch_cyan",
+      "multimesh_ready": true,
+      "integration": "existing",
+      "placements": [
+        {
+          "position": [
+            0.0,
+            0.0,
+            6.0
+          ],
+          "rotation_y_degrees": 0,
+          "source": "_build_night_market_props"
+        }
+      ],
+      "sha256": "b847b1e03246f8527beaad9d78d6b2c4b77a7ece3a6a01906ff79b4e3a85c669",
+      "collision": {
+        "type": "none",
+        "note": "Original portal arches are visual only."
+      },
+      "snap_grid_m": 0.5,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": true,
+      "stage_maker_reusable": true,
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "stage_maker_tags": [
+        "decoration"
+      ],
+      "stage_maker_category": "lighting",
+      "readability": {
+        "base_albedo_contrast_p90_p10": 6.912,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 5,
+        "textured_display": false
+      }
+    },
+    {
+      "id": "prop_portal_arch_purple",
+      "path": "res://assets/arena/props/prop_portal_arch_purple.glb",
+      "node": "prop_portal_arch_purple",
+      "category": "props",
+      "tri_count": 912,
+      "material_count": 1,
+      "materials": [
+        "Arena_CelPalette"
+      ],
+      "bounds": {
+        "min": [
+          -8.75,
+          0.0,
+          -0.225
+        ],
+        "max": [
+          8.75,
+          9.225,
+          0.225
+        ],
+        "size": [
+          17.5,
+          9.225,
+          0.45
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "prop_portal_arch_purple",
+      "multimesh_ready": true,
+      "integration": "existing",
+      "placements": [
+        {
+          "position": [
+            0.0,
+            0.0,
+            -14.0
+          ],
+          "rotation_y_degrees": 0,
+          "source": "_build_night_market_props"
+        }
+      ],
+      "sha256": "fb01123b4746c2ee6eedf62992fa78ed5cb0cfdb4f63fd644d8c4ae5688b8fc6",
+      "collision": {
+        "type": "none",
+        "note": "Original portal arches are visual only."
+      },
+      "snap_grid_m": 0.5,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": true,
+      "stage_maker_reusable": true,
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "stage_maker_tags": [
+        "decoration"
+      ],
+      "stage_maker_category": "lighting",
+      "readability": {
+        "base_albedo_contrast_p90_p10": 3.902,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 5,
+        "textured_display": false
+      }
+    },
+    {
+      "id": "prop_portal_arch_pink",
+      "path": "res://assets/arena/props/prop_portal_arch_pink.glb",
+      "node": "prop_portal_arch_pink",
+      "category": "props",
+      "tri_count": 912,
+      "material_count": 1,
+      "materials": [
+        "Arena_CelPalette"
+      ],
+      "bounds": {
+        "min": [
+          -8.75,
+          0.0,
+          -0.225
+        ],
+        "max": [
+          8.75,
+          9.225,
+          0.225
+        ],
+        "size": [
+          17.5,
+          9.225,
+          0.45
+        ]
+      },
+      "pivot": "bottom-center",
+      "instancing_group": "prop_portal_arch_pink",
+      "multimesh_ready": true,
+      "integration": "existing",
+      "placements": [
+        {
+          "position": [
+            0.0,
+            0.0,
+            -34.0
+          ],
+          "rotation_y_degrees": 0,
+          "source": "_build_night_market_props"
+        }
+      ],
+      "sha256": "5e5a7fd92f4c84fe7b77e19d076f3fb9e8142ed38ad643286f5935967e0a6096",
+      "collision": {
+        "type": "none",
+        "note": "Original portal arches are visual only."
+      },
+      "snap_grid_m": 0.5,
+      "snap_rotation_degrees": 15,
+      "preserve_existing_placements": true,
+      "stage_maker_reusable": true,
+      "atmospheres_supported": [
+        "broad_daylight",
+        "sunset",
+        "night_time",
+        "nightclub"
+      ],
+      "stage_maker_tags": [
+        "decoration"
+      ],
+      "stage_maker_category": "lighting",
+      "readability": {
+        "base_albedo_contrast_p90_p10": 3.902,
+        "emission_required": false,
+        "palette_base_colors_include_neon_accents": true,
+        "palette_color_count": 5,
+        "textured_display": false
+      }
+    }
+  ]
+}
